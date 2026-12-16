@@ -67,7 +67,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .sub{left:10%;right:10%;text-align:center;font:700 4.4cqw/1.2 Montserrat,Arial,sans-serif}
 .f .cap,.f .hk{left:10%;right:10%;bottom:25.6%;text-align:center;font:800 6.85cqw/1.15 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
 .f .hk{font-size:6.1cqw;line-height:1.18}
-.f .hk span{display:block}.f .hk span+span,.f .cap b{color:var(--gold)}
+.f .hk span{display:block}.f .hk span+span,.f .cap b,.f .cap .g{color:var(--gold)}
 .f .cap,.f .ov,.f .cap,.f .hk{text-shadow:0 .3cqw 0 rgba(0,24,48,.8),.2cqw .2cqw 0 rgba(0,24,48,.75),-.2cqw .2cqw 0 rgba(0,24,48,.75),.2cqw -.2cqw 0 rgba(0,24,48,.75),-.2cqw -.2cqw 0 rgba(0,24,48,.75)}
 .f .ov{left:10%;right:10%;text-align:center;font:800 7cqw/1.12 Montserrat,Arial,sans-serif;text-wrap:balance;isolation:isolate}
 .f .ov::before{content:'';position:absolute;z-index:-1;left:-12.5%;right:-12.5%;top:-6cqw;bottom:-6cqw;background:linear-gradient(rgba(0,24,48,0),rgba(0,24,48,.44) 6cqw,rgba(0,24,48,.44) calc(100% - 6cqw),rgba(0,24,48,0));opacity:var(--bo,1)}
@@ -626,8 +626,8 @@ const B=[
 {id:5,t:[15.4,19.8],k:'G',fr:()=>gfx(shot5()+cap('*17,713* weren’t riding the bus at all.')),
  vo:"17,713 weren't riding the bus at all.",scr:'"17,713 of 51,525" with 17,713 in gold, over a raised panel holding a 10 × 10 grid of dots where 34 turn to gold rings.',
  mo:'Opens on 51,525 alone, which was just said. On "17,713" the gold rings sweep in and "17,713 of" appears word by word.',src:'"Of the 51,525 eligible students, 17,713 had not been using student transportation services." 34 dots = 34.4%, rounded down.'},
-{id:6,t:[19.8,22],k:'F',fr:()=>foot(interior(false),ovl('Routes Planned for Students <span class="g">Who Weren’t Riding</span>')),
- vo:'(Pause. Music only.)',scr:'Bus interior from the aisle: rows of empty high-back seats, split-sash windows, the roof hatch and the windshield ahead, with low sunrise light falling across the seat backs. One line over it with a hard outline, on a light navy band so it reads over the bright windows.',mo:'The line appears word by word, holds, cut.',src:'Scene F2. The post: the GPS data "helped avoid unnecessary bus assignments and route planning".',fl:'Was "Buses planned for kids who never got on". The post says some hadn’t requested service, so "never got on" overstates it.'},
+{id:6,t:[19.8,22],k:'F',fr:()=>foot(interior(false),cap('Routes Planned for Students *Who Weren’t Riding*')),
+ vo:'(Pause. Music only.)',scr:'Bus interior from the aisle: rows of empty high-back seats, split-sash windows, the roof hatch and the windshield ahead, with low sunrise light falling across the seat backs. One line in the caption band at the bottom, where all the other text sits, with a hard outline.',mo:'The line appears word by word, holds, cut.',src:'Scene F2. The post: the GPS data "helped avoid unnecessary bus assignments and route planning".',fl:'Was "Buses planned for kids who never got on". The post says some hadn’t requested service, so "never got on" overstates it.'},
 {id:7,t:[22,25.2],k:'F',fr:()=>foot(interior(true),cap('the plan around who *actually rides*.')),
  vo:'So they rebuilt the plan around who actually rides.',scr:'The same kind of interior in daylight, now with riders seen from behind. It answers the empty seats on purpose.',mo:'Hard cut, slow drift.',src:'Scene F3. No faces; students from behind only.',fl:'The audit may warn that two beats show bus interiors. The pairing is deliberate; say so in the handover.'},
 {id:8,t:[25.2,30],k:'G',fr:()=>gfx(shot8()+cap('to *111.3* students per bus.')),

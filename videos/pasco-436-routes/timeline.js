@@ -58,7 +58,7 @@ const SEG=[
    const head=`<span class="x2g" style="opacity:${op(fade(lt,.25))}">17,713</span> <span style="opacity:${op(fade(lt,.39))}">of</span> <span style="opacity:${op(fade(lt,.53))}">51,525</span>`;
    return gfx(shot5(head,Math.round(34*ease((lt-.25)/1)))+capAt(t,P5))}},
  {t:[19.8,22],f:(lt,t)=>{ANIM.dolly=.3*glide(lt/2.2);
-   return foot(interior(false),ovl(wordsAt(t,20.1,'Routes Planned for Students *Who Weren’t Riding*'),op(fade(t,20.1))))}},
+   return foot(interior(false),`<div class="cap">${wordsAt(t,20.1,'Routes Planned for Students *Who Weren’t Riding*')}</div>`)}},
  {t:[22,25.2],f:(lt,t)=>{ANIM.dolly=.3*glide(lt/3.2);
    return foot(interior(true),capAt(t,P7))}},
  {t:[25.2,30],f:(lt,t)=>{ANIM.drift=.05*lt;
