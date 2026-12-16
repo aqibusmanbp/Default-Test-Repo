@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasco Short storyboard</title>
+<meta name="claude:search" content="A storyboard for a 45-second vertical video about a school district that had 436 bus routes and 220 drivers. Fourteen 9:16 frames in a navy and gold look, each with its voiceover, on-screen text, motion and source, plus hook options, a fact check, a shot list and the decisions needed before the build. Also called a shot list, animatic plan or video script breakdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06182b);--ink:light-dark(#0d1b2a,#e6edf5);--mute:light-dark(#506176,#9fb1c6);--line:light-dark(#e2e8ef,#1c3653);--card:light-dark(#ffffff,#0b2139);--soft:light-dark(#f3f6f9,#0e2744);--navy:#00274C;--gold:#FCBA30;--kG:#F4B544;--kP:light-dark(#cfdae6,#8ea4bd);--kF:#7db2e5;--warn:light-dark(#b4432a,#ff9a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+.lede{color:var(--mute);margin-bottom:20px}
+header.band{background:var(--navy);color:#fff}
+header .meta{color:#c9d6e5;font-weight:500;margin-bottom:22px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.top .hero{max-width:280px}}
+.dec{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dec li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;font-size:15px}
+.dec b{color:var(--gold)}
+.dec span{display:block;color:#c9d6e5;font-size:14px;margin-top:2px}
+.status{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px;border-radius:6px;padding:4px 10px;margin-bottom:16px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;overflow-x:auto;border-bottom:1px solid var(--line);padding:10px max(5vw,16px);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px solid var(--gold)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.mix{display:grid;gap:14px;margin-top:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.track{position:relative;display:flex;height:34px;border-radius:6px;overflow:hidden}
+.track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#0d1b2a;border-right:1px solid rgba(255,255,255,.7)}
+.track .line{position:absolute;top:-4px;bottom:-4px;left:70%;width:3px;background:var(--ink);border:0}
+.mrow small{grid-column:2;color:var(--mute);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:4px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:12px;align-content:start}
+.hd{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;border-radius:5px;padding:2px 7px;color:#0d1b2a;background:var(--c)}
+.card dl{margin:0;display:grid;gap:8px;font-size:14px;line-height:1.45}
+.card dt{font-size:12px;font-weight:700;color:var(--mute)}
+.card dd{margin:0}
+.card dd.vo{font-style:italic}
+.flag{font-size:13px;border-left:3px solid var(--warn);padding:6px 10px;background:var(--soft);border-radius:0 6px 6px 0}
+.flag b{color:var(--warn)}
+/* frames: 1080x1920 geometry, 1 px = 1/10.8 cqw; y in % of 1920 */
+.f{position:relative;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;border-radius:8px;background:radial-gradient(120% 80% at 50% 40%,#0A3260,#00274C 55%,#001830);color:#fff;font-family:Montserrat,Arial,sans-serif}
+.f>*{position:absolute}
+.f .sc{inset:0;width:100%;height:100%}
+.f .st{left:0;right:0;top:0;height:33.3%;background:linear-gradient(rgba(0,24,48,.5),rgba(0,24,48,0))}
+.f .sb{left:0;right:0;bottom:0;height:42.7%;background:linear-gradient(rgba(0,24,48,0),rgba(0,24,48,.3) 45%,rgba(0,24,48,.62))}
+.f .lg{left:10%;top:10.4%;font:800 5.4cqw/1 Montserrat,Arial,sans-serif;letter-spacing:-.02em}
+.f .lg::before{content:"";display:inline-block;width:4.2cqw;height:4.2cqw;border-radius:1cqw;background:var(--gold);margin-right:1.4cqw;vertical-align:-.5cqw}
+.f .eb{left:10%;right:10%;top:29.2%;text-align:center;font:700 2.6cqw/1.2 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.f .tt{left:10%;right:10%;text-align:center;font:800 6.3cqw/1.12 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.f .sub{left:10%;right:10%;text-align:center;font:700 4.4cqw/1.2 Montserrat,Arial,sans-serif}
+.f .cap,.f .hk{left:10%;right:10%;bottom:25.6%;text-align:center;font:800 6.85cqw/1.15 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.f .hk{font-size:6.1cqw;line-height:1.18}
+.f .hk span{display:block}.f .hk span+span,.f .g,.f .cap b{color:var(--gold)}
+.f .cap,.f .ov{text-shadow:0 .3cqw 0 rgba(0,24,48,.8),.2cqw .2cqw 0 rgba(0,24,48,.75),-.2cqw .2cqw 0 rgba(0,24,48,.75),.2cqw -.2cqw 0 rgba(0,24,48,.75),-.2cqw -.2cqw 0 rgba(0,24,48,.75)}
+.f .ov{left:10%;right:10%;text-align:center;font:800 7cqw/1.12 Montserrat,Arial,sans-serif;text-wrap:balance}
+.f .vs{left:10%;right:10%;top:33%;display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.f .vs b{display:block;font:800 19cqw/1 Montserrat,Arial,sans-serif;letter-spacing:-.03em}
+.f .vs span{font:700 5.2cqw/1.4 Montserrat,Arial,sans-serif}
+.f .big{left:10%;right:10%;text-align:center;font:800 20cqw/1 Montserrat,Arial,sans-serif;letter-spacing:-.03em;color:var(--gold)}
+.f .bars{left:10%;right:10%;top:53%;display:grid;gap:2.4cqw}
+.f .bar{display:grid;grid-template-columns:17cqw minmax(0,1fr);align-items:center;font:700 3.4cqw Montserrat,Arial,sans-serif}
+.f .bar i{display:block;height:5cqw;border-radius:.8cqw;background:#5b7da3}
+.f .bar i.g{background:var(--gold)}
+.f .mon{aspect-ratio:16/9;background:#0d1b2a;border-radius:1.2cqw;padding:1cqw;transform:perspective(120cqw) rotateY(-9deg) rotateX(3deg)}
+.f .mon svg{display:block;width:100%;height:100%;border-radius:.6cqw}
+.f .end{left:10%;right:10%;top:38%;text-align:center;display:grid;gap:3cqw;justify-items:center}
+.f .end .lgb{font:800 9cqw/1 Montserrat,Arial,sans-serif;letter-spacing:-.02em}
+.f .end .lgb::before{content:"";display:inline-block;width:7cqw;height:7cqw;border-radius:1.6cqw;background:var(--gold);margin-right:2cqw;vertical-align:-1cqw}
+.f .end b{font:700 5.2cqw/1.2 Montserrat,Arial,sans-serif}
+.f .end span{font:500 3.15cqw/1.2 Montserrat,Arial,sans-serif}
+.f .end em{font:600 3.35cqw/1.2 Montserrat,Arial,sans-serif;color:var(--gold);font-style:normal}
+.hooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:22px;margin-top:18px}
+.hooks .card p{font-size:14px;margin:0}
+.rec{background:var(--gold);color:var(--navy);font-size:12px;font-weight:700;border-radius:5px;padding:2px 7px}
+.list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;max-width:900px}
+.list li{border-top:1px solid var(--line);padding-top:12px}
+.list b{display:block}
+.list span{color:var(--mute);font-size:15px}
+.tblw{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.ok{color:light-dark(#2b7a3e,#7ed99a);font-weight:700;white-space:nowrap}
+td.no{color:var(--warn);font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:16px}
+.box{background:var(--soft);border-radius:12px;padding:16px 18px}
+.box pre{white-space:pre-wrap;font:15px/1.6 Montserrat,Arial,sans-serif;margin:0 0 12px}
+button{font:700 15px Montserrat,Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+:root[data-theme=dark] button{border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button{border-color:var(--gold)}}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-top:16px}
+.ast ul{margin:8px 0 0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.note{font-size:13px;color:var(--mute)}
+footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <div class="status">Draft for review: hook and shot list</div>
+   <h1>436 routes. 220 drivers.</h1>
+   <div class="meta">Storyboard for video 1 of the short-form plan · Pasco County Schools · 9:16 · about 45 s of voice plus a 2 s end card · LinkedIn and YouTube Shorts</div>
+   <p style="color:#e6edf5">The story holds as the plan wrote it. I changed the frames and lines that break a house rule or a source, and each change is listed below. Nothing has been searched, downloaded or spent yet.</p>
+   <h3 style="margin-top:22px;color:#fff">Decide before the build</h3>
+   <ul class="dec" id="dec"></ul>
+  </div>
+  <div class="hero" id="hero"></div>
+ </div>
+</header>
+<nav class="scroll" aria-label="Sections">
+ <a href="#mix">Footage mix</a><a href="#frames">Frames</a><a href="#hooks">Hook options</a><a href="#changes">Changes from the plan</a><a href="#facts">Fact check</a><a href="#assets">What to source</a><a href="#script">Script and caption</a><a href="#build">Build notes</a>
+</nav>
+
+<section class="band" id="mix"><div class="wrap">
+ <h2>Footage and screens now carry 73% of the running time</h2>
+ <p class="lede">The house rule is at least 70% real footage and BusPlanner screens, set after the first Short read as too animated. At 40%, the plan's mix would fail that check, so I split the long number beats and put six story-specific shots between them: an empty seat, an empty driver's seat, a bus in Florida light. Every number still gets its own graphic.</p>
+ <div class="mix" id="mixbars"></div>
+ <div class="key"><span style="--c:var(--kF)">Footage</span><span style="--c:var(--kP)">BusPlanner screen</span><span style="--c:var(--kG)">Graphic</span><span>Black line: the 70% minimum</span></div>
+</div></section>
+
+<section class="band" id="frames" style="background:var(--soft)"><div class="wrap">
+ <h2>Fourteen frames, one per shot</h2>
+ <p class="lede">Each frame is drawn on the real 1080 × 1920 grid: the logo top left, graphics from y 560, captions ending at y 1428. Footage and screens are sketches of what to source. Text never moves more than a fade; only shapes, counters and cuts carry the punch.</p>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="hooks"><div class="wrap">
+ <h2>Three hooks for frame 0</h2>
+ <p class="lede">The hook has to read on the very first frame, before anything moves. A is the plan's opening with the numbers said once, not twice.</p>
+ <div class="hooks" id="hookgrid"></div>
+</div></section>
+
+<section class="band" id="changes" style="background:var(--soft)"><div class="wrap">
+ <h2>What changed from the plan's script, and why</h2>
+ <ul class="list" id="chg"></ul>
+</div></section>
+
+<section class="band" id="facts"><div class="wrap">
+ <h2>Every number checked against the Pasco post</h2>
+ <p class="lede">Source: the Pasco County webinar recap on busplanner.com, dated April 27, 2025, read on December 16, 2026. One figure does not add up, and two things the post says change what the video may claim.</p>
+ <div class="tblw"><table class="stack"><thead><tr><th>On screen</th><th>What the post says</th><th>Status</th></tr></thead><tbody id="fct"></tbody></table></div>
+</div></section>
+
+<section class="band" id="assets" style="background:var(--soft)"><div class="wrap">
+ <h2>What to source before the build</h2>
+ <div class="ast" id="ast"></div>
+</div></section>
+
+<section class="band" id="script"><div class="wrap">
+ <h2>Voiceover script and post caption</h2>
+ <p class="lede">Captions use the left column word for word. The voice generator gets the spelled-out version, so the numbers come out right.</p>
+ <div class="two">
+  <div class="box"><h3>Captions (as spoken)</h3><pre id="vo"></pre><button type="button" data-copy="vo">Copy script</button></div>
+  <div class="box"><h3>For the voice generator</h3><pre id="tts"></pre><button type="button" data-copy="tts">Copy for voice</button></div>
+  <div class="box"><h3>Post caption</h3><pre id="cap"></pre><button type="button" data-copy="cap">Copy caption</button><p class="note" style="margin-top:12px">The plan's caption said data "closed the gap, without cutting service". After the change Pasco still had 273 routes for 220 drivers, and it stopped busing students within two miles of school, so both halves overstate it.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="build" style="background:var(--soft)"><div class="wrap">
+ <h2>Build notes</h2>
+ <ul class="list" id="bld"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">Storyboard for the Pasco Short. Every quote in the fact check is from the post linked there. Footage, screens and the logo are drawn placeholders, not the assets.</div></footer>
+
+<script>
+{
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const lg='<div class="lg">BusPlanner</div>';
+const eb=s=>`<div class="eb">${s}</div>`;
+const cap=s=>`<div class="cap">${s.replace(/\*(.+?)\*/g,'<b>$1</b>')}</div>`;
+
+/* ---------- footage sketches, 1080x1920 ---------- */
+function aerial(){
+ let s='<defs><linearGradient id="am" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a" stop-opacity=".35"/><stop offset=".6" stop-color="#ffd59a" stop-opacity="0"/></linearGradient></defs><rect width="1080" height="1920" fill="#6e8c5c"/>';
+ for(let i=0;i<150;i++)s+=`<circle cx="${R(i)*1080}" cy="${R(i+500)*1920}" r="${14+R(i+900)*16}" fill="${R(i+77)>.5?'#4d6e41':'#3f5f37'}"/>`;
+ for(let gy=0;gy<15;gy++){const y=60+gy*130;s+=`<rect x="0" y="${y-30}" width="1080" height="18" fill="#d9d5cb"/>`;
+  for(let gx=0;gx<12;gx++){const x=20+gx*92,dx=(x+31-760)/250,dy=(y+24-1100)/180;if(dx*dx+dy*dy<1.25||Math.abs(x+31-358)<70)continue;
+   const c=['#b9705a','#9aa3ab','#c9b8a0','#8c5a48','#d8d2c4'][Math.floor(R(gx*31+gy)*5)];
+   s+=`<rect x="${x}" y="${y}" width="62" height="48" fill="${c}"/><rect x="${x}" y="${y+24}" width="62" height="24" fill="#000" opacity=".16"/>`}}
+ s+='<rect x="330" y="0" width="56" height="1920" fill="#cfcac0"/><path d="M358 0V1920" stroke="#fff" stroke-width="4" stroke-dasharray="30 30"/>';
+ s+='<ellipse cx="760" cy="1100" rx="230" ry="160" fill="#3b7da3" stroke="#a8d4e8" stroke-width="6"/><rect width="1080" height="1920" fill="url(#am)"/>';
+ return s}
+function interior(riders){
+ const sky=riders?['#cfe8ff','#f4fbff']:['#ffcf8a','#fff0cf'];
+ let s=`<defs><linearGradient id="w${riders?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[0]}"/></linearGradient><linearGradient id="c${riders?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7d0d7"/><stop offset="1" stop-color="#eef2f4"/></linearGradient></defs>`;
+ s+=`<rect width="1080" height="1920" fill="url(#c${riders?1:0})"/>`;
+ s+=`<polygon points="0,380 430,640 430,780 0,1060" fill="url(#w${riders?1:0})"/><polygon points="1080,380 650,640 650,780 1080,1060" fill="url(#w${riders?1:0})"/>`;
+ s+=`<rect x="430" y="640" width="220" height="200" fill="#cfd6db"/><rect x="455" y="660" width="170" height="110" fill="url(#w${riders?1:0})"/>`;
+ s+='<polygon points="0,1920 1080,1920 650,800 430,800" fill="#3b4046"/>';
+ const hair=['#3a2a22','#6b4a32','#c9a27a','#1f1a17','#8a5a3c'];
+ for(let i=7;i>=0;i--){const d=1+i*.6,w=360/d,h=400/d,off=330/d,bot=800+1140/d;
+  for(const sd of[-1,1]){const cx=540+sd*off;
+   if(riders&&i>0&&R(i*2+sd+3)>.3)s+=`<circle cx="${cx+(R(i+sd*7)-.5)*w*.3}" cy="${bot-h-12/d}" r="${62/d}" fill="${hair[Math.floor(R(i*5+sd)*5)]}"/>`;
+   s+=`<rect x="${cx-w/2}" y="${bot-h}" width="${w}" height="${h}" rx="${36/d}" fill="#2d5b88"/><rect x="${cx-w/2}" y="${bot-h}" width="${w}" height="${h*.13}" rx="${30/d}" fill="#4b7cb0"/>`}}
+ return s}
+function busSide(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="430" cy="232" rx="470" ry="22" fill="#000" opacity=".22"/><rect x="0" y="0" width="760" height="220" rx="22" fill="#f5b400"/><rect x="740" y="80" width="140" height="140" rx="14" fill="#f5b400"/><rect x="740" y="80" width="140" height="22" rx="8" fill="#e0a200"/>${[0,1,2,3,4,5,6,7,8].map(k=>`<rect x="${30+k*80}" y="28" width="62" height="64" rx="6" fill="#2c3e50"/>`).join('')}<rect x="0" y="120" width="880" height="10" fill="#1d1d1d"/><rect x="0" y="160" width="880" height="10" fill="#1d1d1d"/><rect x="870" y="190" width="26" height="30" rx="4" fill="#222"/><circle cx="868" cy="130" r="12" fill="#fff6cf"/><circle cx="170" cy="222" r="50" fill="#222"/><circle cx="170" cy="222" r="18" fill="#9aa0a6"/><circle cx="680" cy="222" r="50" fill="#222"/><circle cx="680" cy="222" r="18" fill="#9aa0a6"/></g>`}
+function palm(x,b,h){let s=`<path d="M${x} ${b} Q${x+40} ${b-h/2} ${x+28} ${b-h}" stroke="#5a4632" stroke-width="18" fill="none"/>`;const tx=x+28,ty=b-h;
+ for(let k=0;k<7;k++){const a=-Math.PI*(.05+k*.15),ex=tx+Math.cos(a)*170,ey=ty+Math.sin(a)*60+60;s+=`<path d="M${tx} ${ty} Q${(tx+ex)/2} ${ty-70} ${ex} ${ey}" stroke="#2f5a32" stroke-width="16" fill="none" stroke-linecap="round"/>`}return s}
+function sunrise(){
+ let s='<defs><linearGradient id="sr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbfe6"/><stop offset=".45" stop-color="#ffd29a"/><stop offset=".62" stop-color="#ffb070"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sr)"/><circle cx="800" cy="1000" r="70" fill="#ffe7b3"/>';
+ s+='<rect y="1180" width="1080" height="740" fill="#6d7f4e"/><rect y="1300" width="1080" height="240" fill="#4a4d52"/><path d="M0 1420H1080" stroke="#f3e6b0" stroke-width="8" stroke-dasharray="60 50"/>';
+ s+=palm(90,1260,520)+palm(300,1240,430)+palm(960,1250,560);
+ return s+busSide(120,1210,.95)}
+function busStop(){
+ let s='<defs><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f5"/><stop offset="1" stop-color="#f6efdc"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#bs)"/>';
+ s+='<rect y="980" width="1080" height="260" fill="#7c9a63"/><path d="M0 1000 Q200 900 380 990 T760 960 T1080 990 V1060 H0Z" fill="#5f7d4c"/><rect y="1240" width="1080" height="680" fill="#55595e"/><rect y="1470" width="1080" height="34" fill="#c9c4b8"/><rect y="1504" width="1080" height="420" fill="#9a9a92"/>';
+ s+=palm(930,1060,420);
+ s+='<rect x="300" y="820" width="480" height="640" rx="34" fill="#f5b400"/><rect x="420" y="840" width="240" height="32" rx="6" fill="#222"/><rect x="340" y="890" width="400" height="250" rx="16" fill="#36536b" stroke="#9fc1d8" stroke-width="6"/><path d="M540 890V1140" stroke="#f5b400" stroke-width="12"/><rect x="440" y="1250" width="200" height="110" rx="8" fill="#333"/><circle cx="375" cy="1300" r="26" fill="#fff6cf"/><circle cx="705" cy="1300" r="26" fill="#fff6cf"/><circle cx="330" cy="850" r="16" fill="#e53935"/><circle cx="750" cy="850" r="16" fill="#e53935"/><rect x="290" y="1390" width="500" height="54" rx="10" fill="#222"/><rect x="320" y="1440" width="70" height="40" fill="#222"/><rect x="690" y="1440" width="70" height="40" fill="#222"/>';
+ const o=(cx,cy,r)=>Array.from({length:8},(_,k)=>{const a=Math.PI/8+k*Math.PI/4;return `${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`}).join(' ');
+ s+=`<rect x="250" y="1030" width="50" height="16" fill="#333"/><polygon points="${o(205,1038,62)}" fill="#c62828" stroke="#fff" stroke-width="8"/>`;
+ [[870,1440,'#e8590c'],[935,1452,'#1e6fd9'],[995,1436,'#2b8a3e']].forEach(([x,y,c])=>{s+=`<circle cx="${x}" cy="${y-118}" r="20" fill="#3a2a22"/><rect x="${x-24}" y="${y-98}" width="48" height="76" rx="12" fill="${c}"/><rect x="${x-16}" y="${y-22}" width="12" height="40" fill="#2d3540"/><rect x="${x+4}" y="${y-22}" width="12" height="40" fill="#2d3540"/>`});
+ return s}
+function depot(){
+ let s='<defs><linearGradient id="dp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3557"/><stop offset=".42" stop-color="#e9a26a"/><stop offset=".48" stop-color="#f4c28e"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#dp)"/><rect y="900" width="1080" height="1020" fill="#3c4148"/>';
+ for(let r=0;r<4;r++){const y=930+r*r*38+r*80,sc=.32+r*.2;for(let k=-7;k<=7;k++){const x=540+k*125*sc;s+=`<rect x="${x-48*sc}" y="${y}" width="${96*sc}" height="${250*sc}" rx="${8*sc}" fill="#f2b300"/><rect x="${x-48*sc}" y="${y}" width="${96*sc}" height="${36*sc}" rx="${8*sc}" fill="#c98f00"/><rect x="${x-36*sc}" y="${y+50*sc}" width="${72*sc}" height="${40*sc}" fill="#2c3e50"/>`}}
+ s+='<path d="M150 900V700M930 900V690" stroke="#2a2e33" stroke-width="10"/><rect x="120" y="690" width="60" height="14" fill="#fff1c9"/><rect x="900" y="680" width="60" height="14" fill="#fff1c9"/>';
+ s+='<ellipse cx="540" cy="1900" rx="60" ry="12" fill="#000" opacity=".3"/><circle cx="540" cy="1712" r="26" fill="#2a1f1a"/><rect x="510" y="1738" width="60" height="110" rx="14" fill="#1c2f4a"/><rect x="514" y="1840" width="20" height="60" fill="#2d3540"/><rect x="546" y="1840" width="20" height="60" fill="#2d3540"/>';
+ return s}
+const foot=(scene,extra)=>`<svg class="sc" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene}</svg><div class="st"></div><div class="sb"></div>${lg}${extra}`;
+
+/* ---------- BusPlanner screen sketches, 1600x900 ---------- */
+function ui(k){
+ let s='<rect width="1600" height="900" fill="#eef2f6"/><rect width="1600" height="56" fill="#1d3a5c"/>'+[0,1,2,3].map(i=>`<rect x="${40+i*120}" y="18" width="90" height="20" rx="6" fill="#ffffff" opacity="${i?'.35':'.85'}"/>`).join('');
+ s+='<rect y="56" width="380" height="844" fill="#fff"/>'+Array.from({length:9},(_,i)=>`<rect x="24" y="${86+i*80}" width="330" height="54" rx="8" fill="#eef2f6"/><circle cx="52" cy="${113+i*80}" r="9" fill="${k==='gps'?(i%4===3?'#f08c00':'#2b8a3e'):'#9aa9b8'}"/><rect x="74" y="${106+i*80}" width="${120+R(i)*140}" height="14" rx="7" fill="#c7d1db"/>`).join('');
+ if(k==='dash'){
+  s+=[0,1,2].map(i=>`<rect x="${420+i*390}" y="90" width="360" height="160" rx="12" fill="#fff"/><rect x="${450+i*390}" y="120" width="140" height="14" rx="7" fill="#c7d1db"/><rect x="${450+i*390}" y="160" width="${180-i*30}" height="40" rx="8" fill="${['#1e6fd9','#2b8a3e','#f08c00'][i]}"/>`).join('');
+  s+='<rect x="420" y="280" width="740" height="580" rx="12" fill="#fff"/>'+Array.from({length:12},(_,i)=>{const h=120+R(i+40)*300;return `<rect x="${460+i*56}" y="${820-h}" width="36" height="${h}" rx="4" fill="${i>8?'#FCBA30':'#1e6fd9'}"/>`}).join('');
+  s+='<rect x="1190" y="280" width="370" height="580" rx="12" fill="#fff"/><polyline points="1220,780 1280,720 1340,740 1400,640 1460,600 1530,480" fill="none" stroke="#2b8a3e" stroke-width="8"/>';
+  return s}
+ s+='<rect x="380" y="56" width="1220" height="844" fill="#e4eaee"/>';
+ for(let i=0;i<7;i++)s+=`<path d="M380 ${150+i*120}H1600" stroke="#fff" stroke-width="14"/>`;
+ for(let i=0;i<8;i++)s+=`<path d="M${460+i*150} 56V900" stroke="#fff" stroke-width="14"/>`;
+ s+='<path d="M380 860L1600 200" stroke="#fbe7a8" stroke-width="22"/><rect x="1310" y="590" width="290" height="310" fill="#bcd9ea"/><rect x="460" y="630" width="300" height="240" fill="#d4e7cf"/>';
+ if(k==='stops'){const pts=[[760,270],[910,270],[910,390],[760,390],[760,510],[910,510],[1060,510],[1060,390],[1060,270],[1210,270],[1210,390],[1210,510]];
+  s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#1e6fd9" stroke-width="9" stroke-linejoin="round"/>`;
+  const st=[];for(let j=0;j<pts.length-1;j++){const n=j%2?2:1;for(let q=1;q<=n;q++){const t=q/(n+1);st.push([pts[j][0]+(pts[j+1][0]-pts[j][0])*t,pts[j][1]+(pts[j+1][1]-pts[j][1])*t])}}
+  st.push(...pts.slice(0,3));s+=st.slice(0,20).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#e8590c" stroke="#fff" stroke-width="4"/>`).join('')}
+ if(k==='gps'){[[610,150,760,150],[910,270,910,510],[1210,390,1360,390],[1060,630,1060,750],[760,750,910,750]].forEach(([a,b,c,d],i)=>{s+=`<path d="M${a} ${b}L${c} ${d}" stroke="#1e6fd9" stroke-width="8" opacity=".45" stroke-dasharray="4 14" stroke-linecap="round"/><rect x="${c-20}" y="${d-14}" width="40" height="28" rx="7" fill="#f5b400" stroke="#1d1d1d" stroke-width="4"/>`})}
+ if(k==='clean'){[['#1e6fd9','M460 150H910V390H1210'],['#2b8a3e','M610 870V510H1060V150'],['#c2255c','M1360 150V630H1060V870'],['#f08c00','M460 510H760V270']].forEach(([c,d])=>{s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="10" stroke-linejoin="round"/>`});
+  [[910,150],[910,390],[610,510],[1060,330],[1360,390],[1060,750],[610,510],[760,390]].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="#fff" stroke="#1d3a5c" stroke-width="6"/>`})}
+ return s}
+const mon=(k,top,w)=>`<div class="mon" style="top:${top}%;left:${(100-w)/2}%;width:${w}%"><svg viewBox="0 0 1600 900" aria-hidden="true">${ui(k)}</svg></div>`;
+const ring='<svg style="left:41.5%;top:53%;width:17cqw;height:17cqw" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#FCBA30" stroke-width="6"/><text x="50" y="68" text-anchor="middle" font-size="52" font-weight="800" fill="#FCBA30" font-family="Montserrat,Arial">?</text></svg>';
+const vs='<div class="eb">Pasco County Schools, Florida</div><div class="vs"><div><b>436</b><span>Routes</span></div><div><b class="g">220</b><span>Drivers</span></div></div>';
+const dots=()=>`<svg style="left:33.3%;top:43.6%;width:33.3cqw;height:33.3cqw" viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:100},(_,i)=>{const x=5+(i%10)*10,y=5+Math.floor(i/10)*10;return i<34?`<circle cx="${x}" cy="${y}" r="3.4" fill="none" stroke="#FCBA30" stroke-width="1.4"/>`:`<circle cx="${x}" cy="${y}" r="3.6" fill="#fff" opacity=".92"/>`}).join('')}</svg>`;
+
+const C={G:['Graphic','var(--kG)'],P:['BusPlanner screen','var(--kP)'],F:['Footage','var(--kF)'],E:['End card','var(--kG)']};
+const B=[
+{id:1,t:[0,3],k:'G',fr:()=>lg+vs+ring+'<div class="hk"><span>Not Enough Drivers</span><span>What Would You Do?</span></div>',
+ vo:'436 bus routes. 220 drivers.',scr:'Eyebrow "Pasco County Schools, Florida". 436 in white beside 220 in gold, labelled Routes and Drivers. Hook in the caption band: "Not Enough Drivers / What Would You Do?"',
+ mo:'All of it is on screen and still on frame 0. At 1.5 s a gold ring draws around a "?" (a shape, so it may move). The hook fades out in place as the beat ends.',src:'"With 436 routes planned and only 220 drivers available."',gk:'versus (new)'},
+{id:2,t:[3,5.6],k:'F',fr:()=>foot(aerial(),cap("That was Pasco County Schools' *reality*.")),
+ vo:"That was Pasco County Schools' reality.",scr:'Aerial of Pasco County suburbs in morning light, slow drift.',mo:'Hard cut in, small punch-in, slow drift.',src:'Shot F1. Pasco b-roll first, else Envato with location proof (Wesley Chapel, Land O’ Lakes, New Port Richey).'},
+{id:3,t:[5.6,11.4],k:'P',fr:()=>lg+eb('Stop Placement')+'<div class="tt" style="top:32.3%">20 Stops, Same Neighborhood</div>'+mon('stops',43,74)+cap('stopping *20 times*'),
+ vo:'The data showed some buses stopping 20 times in one neighborhood, where 3 stops would do.',scr:'Header above the monitor, never on it. BusPlanner map: one route with 20 stops in a few blocks. On "where 3 stops", the monitor cuts to the same blocks with 3 stops.',
+ mo:'The monitor pushes in slowly; the second capture replaces the first.',src:'"buses were stopping 20 times in the same neighborhood, where 3 stops would have sufficed."',fl:'Sandbox data, not Pasco’s map: a real district’s routes count as customer data.',gk:'product'},
+{id:4,t:[11.4,15.4],k:'P',fr:()=>lg+eb('GPS Data')+mon('gps',35,80)+cap('something *bigger*.'),
+ vo:'Then GPS showed something bigger. Of 51,525 eligible students,',scr:'BusPlanner GPS view: buses moving along their routes, a list of runs beside the map.',mo:'Slow push; bus markers step along their trails.',src:'"Using GPS data, Brian and his team tracked which eligible students used bus services."',gk:'product'},
+{id:5,t:[15.4,19.8],k:'G',fr:()=>lg+eb('Eligible Students')+'<div class="tt" style="top:32.3%;font-size:7.8cqw"><span class="g">17,713</span> of 51,525</div><div class="sub" style="top:38.4%">Weren’t Using the Bus</div>'+dots()+cap("*17,713* weren't riding the bus at all."),
+ vo:"17,713 weren't riding the bus at all.",scr:'"17,713 of 51,525" with 17,713 in gold, "Weren’t Using the Bus" under it, and a 10 × 10 grid of dots where 34 turn to gold rings.',
+ mo:'Opens on 51,525 alone, which was just said. On "17,713" the gold rings sweep in and "17,713 of" fades in.',src:'"Of the 51,525 eligible students, 17,713 had not been using student transportation services." 34 dots = 34.4%, rounded down.',gk:'share (new)'},
+{id:6,t:[19.8,22],k:'F',fr:()=>foot(interior(false),'<div class="ov" style="top:40%">Routes Planned for Students <span class="g">Who Weren’t Riding</span></div>'),
+ vo:'(Pause. Music only.)',scr:'Bus interior, rows of empty seats, early light. One line over it with a hard outline.',mo:'The line fades in, holds, cut.',src:'Shot F2. The post: the GPS data "helped avoid unnecessary bus assignments and route planning".',fl:'Was "Buses planned for kids who never got on". The post says some hadn’t requested service, so "never got on" overstates it.'},
+{id:7,t:[22,25.2],k:'F',fr:()=>foot(interior(true),cap('So they rebuilt the plan around who *actually rides*.')),
+ vo:'So they rebuilt the plan around who actually rides.',scr:'The same kind of interior, now with riders seen from behind. It answers the empty seats on purpose.',mo:'Hard cut, slow drift.',src:'Shot F3. No faces; students from behind only.',fl:'The audit may warn that two beats show bus interiors. The pairing is deliberate; say so in the handover.'},
+{id:8,t:[25.2,30],k:'G',fr:()=>lg+eb('Average Students per Bus')+'<div class="big" style="top:32%">111.3</div><div class="sub" style="top:45%;font-size:5.2cqw">Up From 77.5</div><div class="bars"><div class="bar"><span>Before</span><i style="width:69.6%"></i></div><div class="bar"><span>After</span><i class="g" style="width:100%"></i></div></div>'+cap('to *111.3* students per bus.'),
+ vo:'Average load went from 77.5 to 111.3 students per bus.',scr:'A counter that ticks from 77.5 up to 111.3 in gold, "Up From 77.5" under it, and two bars, Before and After.',
+ mo:'The counter ticks on the words; the gold bar grows to full width (a shape).',src:'"increased average bus occupancy from 77.5 to 111.3 students per bus."',fl:'Not a bus filling with dots: a school bus seats about 72 to 77, so 111 riders inside one would look wrong to any director. The figure is per bus, most likely over its daily runs; Pasco can confirm.',gk:'stat'},
+{id:9,t:[30,35.4],k:'P',fr:()=>lg+eb('Total Routes')+'<div class="tt" style="top:32%;font-size:9cqw">436 → <span class="g">273</span></div><div class="sub" style="top:38.6%">163 Fewer Routes</div>'+mon('clean',44.5,70)+cap('from 436 to *273*.'),
+ vo:"Routes dropped from 436 to 273. That's 163 fewer.",scr:'Header counter above the monitor: 436 → 273, then "163 Fewer Routes". BusPlanner map with a few clean, separate routes.',
+ mo:'The counter ticks down to 273 on the word; "163 Fewer Routes" fades in on "fewer". No stamp.',src:'"reduce total routes from 436 to 273". 163 is 436 minus 273.',fl:'The plan stamped "−35%" here. 436 to 273 is a 37.4% drop, so the percentage is held back until Pasco says which base its 35% uses.',gk:'product + header counter (new)'},
+{id:10,t:[35.4,38],k:'F',fr:()=>foot(sunrise(),'<div class="ov" style="top:31%">Planned in 4 Months</div>'+cap('over *winter break*.')),
+ vo:'They did it mid-year, over winter break.',scr:'A school bus driving past palms at sunrise, no lettering. Label "Planned in 4 Months".',mo:'Tracking shot; the label fades in.',src:'Shot F4. "implemented midway through the school year, during a tight four-month window over winter break."',fl:'Florida, not snow: the plan’s "winter morning" would read as the wrong state.'},
+{id:11,t:[38,40.8],k:'F',fr:()=>foot(busStop(),'<div class="ov" style="top:31%">Live in <span class="g">January</span></div>'+cap('When students came back in January, it *worked*.')),
+ vo:'When students came back in January, it worked.',scr:'A bus at a stop, stop arm out, students far off and from behind. Label "Live in January".',mo:'Hard cut, slow push.',src:'Shot F5. "And when students returned in January, the plan worked well!"'},
+{id:12,t:[40.8,42.6],k:'F',fr:()=>foot(depot(),cap('Short on *drivers*?')),
+ vo:'Short on drivers?',scr:'Depot at dawn: rows of parked buses and one driver walking away from the camera.',mo:'Hard cut, slow push toward the driver.',src:'Shot F6.'},
+{id:13,t:[42.6,45.4],k:'P',fr:()=>lg+mon('dash',36,80)+cap('in *your data*.'),
+ vo:'The answer might already be in your data.',scr:'A BusPlanner ridership report, no header.',mo:'Slow push; the last bars fill in.',src:'"might" keeps it a suggestion, not a promise.',gk:'product'},
+{id:14,t:[45.3,47.4],k:'E',fr:()=>'<div class="end"><div class="lgb">BusPlanner</div><b>Short on Drivers?</b><span>Start With Your Data</span><em>busplanner.com</em></div>',
+ vo:'(Voice ends at 45.4 s; the card holds 2 s.)',scr:'Navy field, the logo large, "Short on Drivers?", "Start With Your Data", busplanner.com in gold.',mo:'Starts 0.1 s before the voice ends and holds.',src:'House end card.'}
+];
+const card=b=>`<article class="card"><div class="hd"><span>Shot ${b.id}</span><span>${b.t[0].toFixed(1)}–${b.t[1].toFixed(1)} s</span><span class="chip" style="--c:${C[b.k][1]}">${C[b.k][0]}</span></div><div class="f" role="img" aria-label="Frame ${b.id}">${b.fr()}</div><dl><dt>Voiceover</dt><dd class="vo">${b.vo}</dd><dt>On screen</dt><dd>${b.scr}</dd><dt>Motion</dt><dd>${b.mo}</dd><dt>Source</dt><dd>${b.src}</dd></dl>${b.fl?`<div class="flag"><b>Note:</b> ${b.fl}</div>`:''}</article>`;
+document.getElementById('grid').innerHTML=B.map(card).join('');
+document.getElementById('hero').innerHTML=`<div class="f" role="img" aria-label="Frame 0, the hook">${B[0].fr()}</div><p class="note" style="color:#c9d6e5;margin-top:10px">Frame 0, hook A</p>`;
+
+/* mix bars */
+const sum=k=>B.filter(b=>b.k===k).reduce((a,b)=>a+b.t[1]-b.t[0],0);
+const T=45.4,f=sum('F'),p=sum('P'),g=sum('G'),pc=x=>Math.round(x/T*100);
+const row=(name,segs,note)=>`<div class="mrow"><b>${name}</b><div class="track">${segs.map(([w,c,l])=>`<i style="width:${w}%;background:${c}">${l}</i>`).join('')}<i class="line" aria-hidden="true"></i></div><small>${note}</small></div>`;
+document.getElementById('mixbars').innerHTML=
+ row('This storyboard',[[f/T*100,'var(--kF)',pc(f)+'%'],[p/T*100,'var(--kP)',pc(p)+'%'],[g/T*100,'var(--kG)',pc(g)+'%']],`Footage ${f.toFixed(1)} s, screens ${p.toFixed(1)} s, graphics ${g.toFixed(1)} s. Footage plus screens: ${pc(f+p)}%, which passes.`)+
+ row("Plan's script",[[10,'var(--kF)','10%'],[30,'var(--kP)','30%'],[60,'var(--kG)','60%']],"Footage plus screens: 40%. It fails the 70% check unless the owner signs off on an exception.");
+
+/* hooks */
+const H=[
+ {n:'A',rec:1,fr:()=>lg+vs+ring+'<div class="hk"><span>Not Enough Drivers</span><span>What Would You Do?</span></div>',t:'The numbers sit above; the hook asks the question. Each thing is said once. End card: "Short on Drivers? / Start With Your Data".'},
+ {n:'B',fr:()=>lg+vs+ring+'<div class="hk"><span>436 Routes, 220 Drivers</span><span>What Would You Do?</span></div>',t:'The plan’s own words. Clearest muted, but the numbers appear twice on one screen.'},
+ {n:'C',fr:()=>foot(depot(),'<div class="hk"><span>436 Bus Routes</span><span>Only 220 Drivers</span></div>'),t:'Opens on real buses with no drivers. Strongest if Pasco sends yard footage of its own; shot 12 then needs a new subject.'}];
+document.getElementById('hookgrid').innerHTML=H.map(h=>`<article class="card"><div class="hd"><span>Hook ${h.n}</span>${h.rec?'<span class="rec">Recommended</span>':''}</div><div class="f" role="img" aria-label="Hook ${h.n}">${h.fr()}</div><p>${h.t}</p></article>`).join('');
+
+/* decisions */
+const D=[
+ ['Hook','A, B or C. I recommend A.'],
+ ['Footage mix','The 73% version on this page (recommended), or the plan’s 40% with a signed exception.'],
+ ['The percentage','Show "163 Fewer Routes" (recommended), or "35%" once Pasco confirms what it is measured against.'],
+ ['Voice','ElevenLabs, generated by a person (the house practice), or a human voice. Which voice?'],
+ ['Pasco','Sign-off on the script and numbers, plus their own bus b-roll if they have any, and what covered the 53 routes still above 220 drivers.'],
+ ['Screens','Who can capture four BusPlanner screens from a sandbox with made-up data?']];
+document.getElementById('dec').innerHTML=D.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+
+/* changes */
+const CH=[
+ ['The hook is on screen and still on frame 0','The plan had "436 routes" slam in. House rule since the first Shorts: the hook reads on frame 0 and text never bounces. The punch moves to the cuts, the drawn ring and the counters.'],
+ ['The red "?" is a gold ring','The navy look has no red. Gold is the one emphasis colour.'],
+ ['"−35%" is now "163 Fewer Routes"','436 to 273 is a 37.4% drop, not 35%. The post says 35% and the fleet-costs post says "nearly 50 percent", so the only safe figures are the two route counts and their difference until Pasco settles it.'],
+ ['The bus no longer fills with dots','111.3 students can’t ride one bus at once. A counter and two bars show the same figure without implying it.'],
+ ['Six footage shots, not one','Takes footage and screens from 40% to 73% to meet the 70% rule. Each shot is tied to its line (empty seats, then riders, then an empty yard), so it reads as the story, not as an ad.'],
+ ['BusPlanner screens use sandbox data','Pasco’s real routes are customer data, which the house rules keep off screen. A person captures them from a sandbox, unlabelled and never presented as Pasco’s map.'],
+ ['Neighborhood, not neighbourhood','US spelling, matching the post and a US audience.'],
+ ['Florida light, not a winter morning','Pasco County is north of Tampa. Snow or frost would put the story in the wrong state.'],
+ ['Line 3 is tighter','"When they looked at the data, some buses were stopping" became "The data showed some buses stopping" to keep the voice near 45 s.'],
+ ['The silent beat’s line is accurate','"Buses planned for kids who never got on" became "Routes Planned for Students Who Weren’t Riding". The post counts students who hadn’t requested service as well as those who didn’t ride.'],
+ ['The post caption no longer says the gap closed','273 routes is still 53 more than 220 drivers, and Pasco stopped busing students within two miles of school. "Closed the gap, without cutting service" is not what the post says.'],
+ ['No person is named','The plan calls the webinar speaker "the director"; he is the Operations Specialist. A clip of him needs his consent and the owner’s ruling on naming people in videos. Until then, district only.']];
+document.getElementById('chg').innerHTML=CH.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+
+/* facts */
+const F=[
+ ['436 routes, 220 drivers','"With 436 routes planned and only 220 drivers available"','ok','Matches'],
+ ['20 stops where 3 would do','"buses were stopping 20 times in the same neighborhood, where 3 stops would have sufficed"','ok','Matches'],
+ ['17,713 of 51,525 not using the bus','"Of the 51,525 eligible students, 17,713 had not been using student transportation services, either because they didn’t ride or hadn’t requested service"','ok','Matches'],
+ ['77.5 → 111.3 students per bus','"increased average bus occupancy from 77.5 to 111.3 students per bus"','ok','Matches'],
+ ['436 → 273 routes','"reduce total routes from 436 to 273"','ok','Matches'],
+ ['35% fewer routes','"i.e., a 35% decrease". The arithmetic gives 37.4%, and post #137 says "nearly 50 percent".','no','Conflict: ask Pasco'],
+ ['Mid-year, 4 months, live in January','"implemented midway through the school year, during a tight four-month window over winter break. And when students returned in January, the plan worked well!"','ok','Matches'],
+ ['273 routes vs 220 drivers','Not explained in the post.','no','Open: viewers will ask'],
+ ['(Not in the video) the two-mile zone','"Students living within two miles of their school no longer received transportation". This is why "without cutting service" comes out.','no','Keep out, or ask Pasco']];
+document.getElementById('fct').innerHTML=F.map(([a,b,c,d])=>`<tr><td><b>${a}</b></td><td>${b}</td><td class="${c}">${d}</td></tr>`).join('');
+
+/* assets */
+const A=[
+ ['Footage, six shots',['F1 · Aerial of Pasco County suburbs, morning (shot 2)','F2 · Bus interior, rows of empty seats, early light (shot 6)','F3 · Bus interior with riders seen from behind (shot 7)','F4 · School bus passing palms at sunrise (shot 10)','F5 · Bus at a stop, stop arm out, students far off (shot 11)','F6 · Depot at dawn, one driver walking away (shot 12)'],'Florida scenery, no district or operator lettering, no children’s faces, native vertical or 4K. Pasco’s own b-roll first; with their OK its lettering is fine. Then Envato through the connector, and a person downloads and registers each item.'],
+ ['BusPlanner screens, four',['P1 · One neighborhood with a 20-stop route, then the same blocks with 3 stops (two captures, shot 3)','P2 · GPS view with buses moving (shot 4)','P3 · A clean route map with a few routes (shot 9)','P4 · A ridership report (shot 13)'],'A person captures them at 2x from a sandbox with made-up students, drivers and addresses, and confirms there is no customer data. No Demo labels.'],
+ ['Voice and music',['Voice: about 45 s, read from the voice-generator script below. Pasco is said PAS-koh.','Music: modern and steady, about 100 to 118 BPM, no vocals. A person auditions and picks; it sits about 18 dB under the voice.'],'No whooshes or sound effects on the cuts.']];
+document.getElementById('ast').innerHTML=A.map(([h,l,n])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note" style="margin-top:10px">${n}</p></div>`).join('');
+
+/* script */
+document.getElementById('vo').textContent=B.filter(b=>b.k!=='E').map(b=>b.vo).join('\n');
+document.getElementById('tts').textContent="Four hundred thirty-six bus routes. Two hundred twenty drivers.\nThat was Pasco County Schools' reality.\nThe data showed some buses stopping twenty times in one neighborhood, where three stops would do.\nThen GPS showed something bigger. Of fifty-one thousand, five hundred twenty-five eligible students,\nseventeen thousand, seven hundred thirteen weren't riding the bus at all.\n[pause, 2 seconds]\nSo they rebuilt the plan around who actually rides.\nAverage load went from seventy-seven point five to one hundred eleven point three students per bus.\nRoutes dropped from four hundred thirty-six to two hundred seventy-three. That's one hundred sixty-three fewer.\nThey did it mid-year, over winter break.\nWhen students came back in January, it worked.\nShort on drivers?\nThe answer might already be in your data.";
+document.getElementById('cap').textContent="Pasco County Schools had 436 bus routes planned and 220 drivers. Their GPS data showed 17,713 eligible students weren't using the bus, so they rebuilt the plan mid-year: 163 fewer routes, live in January.\n#StudentTransportation #K12 #SchoolBus";
+for(const btn of document.querySelectorAll('button[data-copy]'))btn.addEventListener('click',async()=>{const t=document.getElementById(btn.dataset.copy).textContent,o=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch(e){btn.textContent='Select the text to copy'}setTimeout(()=>{btn.textContent=o},1800)});
+
+/* build */
+const BL=[
+ ['Where it gets built','The house Remotion template is on the owner’s Windows machine, and this cloud session can’t reach it. Build in Claude Code desktop on that machine, or put the template in a GitHub repository I can attach.'],
+ ['Look','The navy look, which the owner rated best on 2026-09-24. This is a new series, not Doing More With Less, so it needs its own entry in series.json; one look across all five plan videos keeps them reading as one family.'],
+ ['No speaker chip','No person appears, so the chip row stays empty. Graphics still start at y 560, so the grid matches the other Shorts.'],
+ ['Template additions (owner’s OK first)','A Florida value for region (the list is Texas-only today); new graphics: versus (shot 1), share (shot 5) and a header counter on a product shot (shot 9); a text line over footage (shots 6, 10 and 11) if the template doesn’t have one.'],
+ ['Audit expectations','Footage share passes at 73%. Captions are checked word for word against the script above. Expect one warning for the two bus interiors (shots 6 and 7). Every label is in Title Case with no dashes.'],
+ ['Approval steps that follow','Each download, any credit spend, the screen captures and the music pick get their own yes. A person uploads to LinkedIn and YouTube after Pasco signs off.']];
+document.getElementById('bld').innerHTML=BL.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
