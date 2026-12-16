@@ -473,7 +473,7 @@ const bus2d=(o={})=>{
  s+=R(92,348,427,401,11,N1)+R(98,351,421,357,3,N2)+R(165,362,298,383,5,N0)+`<circle cx="137" cy="373" r="7" fill="${N0}"/><circle cx="329" cy="373" r="7" fill="${N0}"/>`;
  return s+'</g>'};
 
-/* The same Type C bus seen from the side, facing right (940 x 320 space, ground at y 300). */
+/* The same Type C bus seen from the side, facing right (720 x 320 space, ground at y 300). */
 const busProfile=(o={})=>{
  const Y0='#FFD86E',Y1='#FFC93F',Y2='#FCBA30',Y3='#EFA91F',Y4='#D9920F',N0='#0b1726',N1='#1c2b3d',N2='#2a3d52',G0='#0F3B66',G1='#1B5287';
  const f=v=>Math.round(v*10)/10;
@@ -487,38 +487,38 @@ const busProfile=(o={})=>{
  const R=(x0,y0,x1,y1,r,c,x='')=>`<rect x="${x0}" y="${y0}" width="${f(x1-x0)}" height="${f(y1-y0)}" rx="${r}" fill="${c}"${x}/>`;
  const C=(cx,cy,r,c)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>`;
  let s='<g>';
- if(o.shadow!==false)s+=R(10,294,930,308,7,'#001830',` opacity="${o.shadowOp??.3}"`);
+ if(o.shadow!==false)s+=R(10,294,722,308,7,'#001830',` opacity="${o.shadowOp??.3}"`);
  /* dark underside between the wheels */
- s+=R(270,250,790,268,4,N0);
+ s+=R(236,250,582,268,4,N0);
  /* body: passenger section and cab, rounded roof corners */
- s+=P([[16,56],[756,56],[772,104],[774,258],[16,258]],Y2,[30,34,30,4,8]);
- s+=P([[16,56],[756,56],[764,80],[18,80]],Y1,[30,30,4,4]);
- s+=P([[26,56],[748,56],[750,62],[24,62]],Y0,[6,6,2,2]);
+ s+=P([[16,56],[548,56],[564,104],[566,258],[16,258]],Y2,[30,34,30,4,8]);
+ s+=P([[16,56],[548,56],[556,80],[18,80]],Y1,[30,30,4,4]);
+ s+=P([[26,56],[540,56],[542,62],[24,62]],Y0,[6,6,2,2]);
  /* hood and fender, rounded nose */
- s+=P([[762,176],[884,186],[914,206],[916,262],[762,262]],Y2,[8,22,10,4,4]);
- s+=P([[762,176],[884,186],[900,196],[762,190]],Y0,[6,14,4,4]);
- s+=R(904,198,912,252,3,N0)+R(892,206,906,222,4,'#F4F8FC')+R(880,207,890,215,3,'#FF9F1C');
+ s+=P([[554,176],[676,186],[706,206],[708,262],[554,262]],Y2,[8,22,10,4,4]);
+ s+=P([[554,176],[676,186],[692,196],[554,190]],Y0,[6,14,4,4]);
+ s+=R(696,198,704,252,3,N0)+R(684,206,698,222,4,'#F4F8FC')+R(672,207,682,215,3,'#FF9F1C');
  /* wheel arches */
- s+=`<path d="M176 258A52 52 0 0 1 280 258Z" fill="${N0}"/><path d="M780 262A52 52 0 0 1 884 262Z" fill="${N0}"/>`;
+ s+=`<path d="M128 258A52 52 0 0 1 232 258Z" fill="${N0}"/><path d="M572 262A52 52 0 0 1 676 262Z" fill="${N0}"/>`;
  /* windows with a sash line, and the folding door */
- for(let k=0;k<10;k++){const x=40+k*64;
+ for(let k=0;k<7;k++){const x=40+k*64;
   s+=R(x,88,x+54,160,8,N0)+R(x+3,91,x+51,157,6,G0)+P([[x+6,94],[x+24,94],[x+10,154],[x+6,154]],G1,2,' opacity=".6"');
   s+=`<path d="M${x+2} 120H${x+52}" stroke="#DDE8F2" stroke-width="2.4"/>`}
- s+=`<path d="M690 84V256M754 92V256" stroke="${Y4}" stroke-width="1.8"/>`;
- s+=R(694,88,751,200,7,N0)+R(697,91,721,197,5,G0)+R(724,91,748,197,5,G0)+P([[700,94],[712,94],[702,194],[700,194]],G1,2,' opacity=".6"');
+ s+=`<path d="M482 84V256M546 92V256" stroke="${Y4}" stroke-width="1.8"/>`;
+ s+=R(486,88,543,200,7,N0)+R(489,91,513,197,5,G0)+R(516,91,540,197,5,G0)+P([[492,94],[504,94],[494,194],[492,194]],G1,2,' opacity=".6"');
  /* rub rails, broken at the door and the rear arch */
  const rail=(x0,x1,y)=>R(x0,y,x1,y+8,3,N1);
- s+=rail(20,688,168)+rail(20,688,202)+rail(20,172,234)+rail(284,688,234)+rail(694,752,214)+rail(694,752,236)+rail(20,172,250)+rail(284,758,250);
+ s+=rail(20,480,168)+rail(20,480,202)+rail(20,124,234)+rail(236,480,234)+rail(486,544,214)+rail(486,544,236)+rail(20,124,250)+rail(236,550,250);
  /* cab: driver's window, lamp sliver, mirror and markers */
- s+=P([[756,60],[766,74],[770,106],[758,108]],N0,3)+C(762,84,4.2,'#FF5A44');
- s+=C(700,72,3.6,'#FF9F1C')+C(24,74,3.6,'#FF9F1C')+C(24,236,4,'#FF5A44')+R(10,246,24,262,3,N1);
- s+=`<path d="M770 108L792 100M771 156L792 142" stroke="${N0}" stroke-width="3.2" stroke-linecap="round"/>`+R(786,86,804,150,7,N1)+R(790,92,797,144,3,N2);
+ s+=P([[548,60],[558,74],[562,106],[550,108]],N0,3)+C(554,84,4.2,'#FF5A44');
+ s+=C(492,72,3.6,'#FF9F1C')+C(24,74,3.6,'#FF9F1C')+C(24,236,4,'#FF5A44')+R(10,246,24,262,3,N1);
+ s+=`<path d="M562 108L584 100M563 156L584 142" stroke="${N0}" stroke-width="3.2" stroke-linecap="round"/>`+R(578,86,596,150,7,N1)+R(582,92,589,144,3,N2);
  /* bumper */
- s+=R(898,250,926,274,7,N1)+R(758,254,780,266,3,N1);
+ s+=R(690,250,718,274,7,N1)+R(550,254,572,266,3,N1);
  /* near wheels: tyre, rim and hub with lugs */
  const wheel=(cx,cy)=>C(cx,cy,42,N0)+C(cx,cy,30,N1)+C(cx,cy,22,'#7f95ab')+C(cx,cy,15,'#5a7896')+C(cx,cy,5,N2)
   +[0,1,2,3,4,5].map(i=>{const t=i/6*Math.PI*2;return C(f(cx+Math.cos(t)*10),f(cy+Math.sin(t)*10),1.8,'#c9d6e3')}).join('');
- s+=wheel(228,258)+wheel(832,258);
+ s+=wheel(180,258)+wheel(624,258);
  return s+'</g>'};
 
 function sunrise(){
@@ -530,7 +530,7 @@ function sunrise(){
  s+=`<path d="M0 1222 ${Array.from({length:18},(_,i)=>`Q${i*60+30} ${f1(1160-R(i+40)*60)} ${i*60+60} 1222`).join(' ')} V1270H0Z" fill="${P.n6}"/>`;
  s+=palm(640,1250,260,P.n5,.55)+palm(735,1255,320,P.n5,.65);
  s+=`<rect y="1248" width="1080" height="960" fill="${P.n3}"/><rect y="1330" width="1080" height="250" fill="${P.n1}"/><rect y="1330" width="1080" height="6" fill="${P.l2}" opacity=".6"/><rect y="1574" width="1080" height="6" fill="${P.l2}" opacity=".6"/><path d="M0 1462H1080" stroke="${P.g}" stroke-width="8" stroke-dasharray="70 50" stroke-dashoffset="${ANIM.road||0}"/>`;
- s+=`<g transform="translate(${ANIM.bus||0} 0)"><g transform="translate(80 1230) scale(1)">${busProfile({shadowOp:.35})}</g></g>`;
+ s+=`<g transform="translate(${ANIM.bus||0} 0)"><g transform="translate(95 1170) scale(1.2)">${busProfile({shadowOp:.35})}</g></g>`;
  s+=`<g transform="translate(${ANIM.fg||0} 0)">`+palm(-30,1720,620,P.n2,.9)+'</g></g>';
  s+=`<path transform="translate(${ANIM.fg||0} 0)" d="M0 1920V1810 ${Array.from({length:60},(_,i)=>`L${i*30+15} ${f1(1760-R(i+70)*80)} L${i*30+30} 1812`).join(' ')} V1920Z" fill="${P.n0}"/>`;
  return svg(s)}
