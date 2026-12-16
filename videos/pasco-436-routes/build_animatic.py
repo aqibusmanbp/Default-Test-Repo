@@ -20,9 +20,9 @@ hooks = [
     ("const q=pts.map(([X,Z])=>pr(X,Z));", "const q=pts.map(([X,Z])=>pr(X,Math.max(.4,Z-DR)));"),
     # sunrise tracking shot: road dashes, bus and foreground palms move
     ('stroke-dasharray="70 50"', 'stroke-dasharray="70 50" stroke-dashoffset="${ANIM.road||0}"'),
-    ("s+=busSide(110,1218,.92);", "s+=`<g transform=\"translate(${ANIM.bus||0} 0)\">`+busSide(110,1218,.92)+'</g>';"),
-    ("s+=palm(40,1720,620,P.n2,.9)+palm(1000,1740,700,P.n2,1)+'</g>';",
-     "s+=`<g transform=\"translate(${ANIM.fg||0} 0)\">`+palm(40,1720,620,P.n2,.9)+palm(1000,1740,700,P.n2,1)+palm(1420,1730,660,P.n2,.95)+'</g></g>';"),
+    ("s+=`<g transform=\"translate(1058.8 995) scale(-1.15 1.15)\">${bus2d({shadowOp:.35})}</g>`;", "s+=`<g transform=\"translate(${ANIM.bus||0} 0)\"><g transform=\"translate(1058.8 995) scale(-1.15 1.15)\">${bus2d({shadowOp:.35})}</g></g>`;"),
+    ("s+=palm(-30,1720,620,P.n2,.9)+'</g>';",
+     "s+=`<g transform=\"translate(${ANIM.fg||0} 0)\">`+palm(-30,1720,620,P.n2,.9)+'</g></g>';"),
     ("s+=`<path d=\"M0 1920V1810 ${Array.from({length:36}",
      "s+=`<path transform=\"translate(${ANIM.fg||0} 0)\" d=\"M0 1920V1810 ${Array.from({length:60}"),
     # screens: 3-stop version, moving GPS markers, filling bars
