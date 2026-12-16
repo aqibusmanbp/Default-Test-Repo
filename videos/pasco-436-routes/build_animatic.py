@@ -33,8 +33,6 @@ hooks = [
     # 3D scenes: the camera moves
     ("camera([0.1,1.62,-1.25],[0.05,1.62,10],760,540,700)",
      "camera([0.1,1.62,-1.25+(ANIM.dolly||0)],[0.05,1.62,10+(ANIM.dolly||0)],760,540,700)"),
-    ("camera([5.0,1.3,9.5],[0.2,1.3,-1.5],1750,590,960)",
-     "camera([5.0-.45*(ANIM.push||0),1.3,9.5-.9*(ANIM.push||0)],[0.2,1.3,-1.5],1750,590,960)"),
 ]
 for old, new in hooks:
     n = code.count(old)
