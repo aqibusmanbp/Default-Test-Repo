@@ -29,11 +29,11 @@ GOLD = "#FCBA30"
 BUS, BUS_HI, BUS_LO = "#F9B934", "#FFCC52", "#EAA423"
 WIN, WIN_HI = "#E4EBF4", "#F5F8FC"
 PAX = "#B3C2D7"
-FLOOR, FLOOR_HI, FLOOR_SH = "#EFDDBB", "#F6EAD3", "#DCC6A0"
+FLOOR, FLOOR_HI, FLOOR_SH, FLOOR_LN = "#F8F1E4", "#FCF8F1", "#EADFCB", "#F1E7D6"
 B1, B2, B3, B4 = "#E3E9F2", "#D2DCE9", "#C1CFE2", "#AFC0D8"
 # 1939: muted, archival
-A_FLOOR, A_SH = "#DCCBAC", "#C6B391"
-A1, A2, A3 = "#E4DBCB", "#D6CAB5", "#C7B89F"
+A_FLOOR, A_FLOOR_LN, A_SH = "#EFE8DA", "#E6DCCA", "#DCCDB3"
+A1, A2, A3, A4 = "#E4DBCB", "#D6CAB5", "#C7B89F", "#B8A88E"
 WOOD_T, WOOD_F, WOOD_L = "#B48E68", "#8F6D4F", "#7C5E44"
 RED = "#D64534"
 
@@ -51,33 +51,17 @@ def pct_x(x):
     return f"{x / 10.8:.3f}%"
 
 
-# ---------------------------------------------------------------- scenery
-def sky(kind="now"):
-    return f'<rect width="1080" height="1920" fill="url(#{"gSky" if kind == "now" else "gSkyA"})"/>'
+# ---------------------------------------------------------------- helpers
+def shade(hexcol, f):
+    h = hexcol.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02X%02X%02X" % (int(r * f), int(g * f), int(b * f))
 
 
-def floor(fy=1150, kind="now"):
-    if kind == "now":
-        return (f'<rect y="{fy}" width="1080" height="{1920 - fy}" fill="{FLOOR}"/>'
-                f'<rect y="{fy}" width="1080" height="44" fill="{FLOOR_HI}"/>')
-    return f'<rect y="{fy}" width="1080" height="{1920 - fy}" fill="{A_FLOOR}"/>'
-
-
-def bushes(fy, items, fill):
-    out = [f'<rect x="0" y="{fy - 40}" width="1080" height="40" fill="{fill}"/>']
-    for x, r in items:
-        out.append(f'<circle cx="{x}" cy="{fy - r * 0.55:.0f}" r="{r}" fill="{fill}"/>')
-    return "".join(out)
-
-
-def lolly(x, fy, r, h, fill, trunk):
-    return (f'<rect x="{x - 4}" y="{fy - h}" width="8" height="{h}" fill="{trunk}"/>'
-            f'<circle cx="{x}" cy="{fy - h}" r="{r}" fill="{fill}"/>')
-
-
-def cone(x, fy, w, h, fill, trunk):
-    return (f'<rect x="{x - 3}" y="{fy - h * 0.35:.0f}" width="6" height="{h * 0.35:.0f}" fill="{trunk}"/>'
-            f'<ellipse cx="{x}" cy="{fy - h * 0.62:.0f}" rx="{w / 2}" ry="{h * 0.45:.0f}" fill="{fill}"/>')
+def tint(hexcol, f):
+    h = hexcol.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02X%02X%02X" % (int(r + (255 - r) * f), int(g + (255 - g) * f), int(b + (255 - b) * f))
 
 
 def windows_grid(x0, y0, cols, rows, w, h, gx, gy, fill):
@@ -85,219 +69,267 @@ def windows_grid(x0, y0, cols, rows, w, h, gx, gy, fill):
                    for r in range(rows) for c in range(cols))
 
 
-def school(cx, fy, s=1.0, body=B3, win=B1, roof=B4):
-    """Soft-blue school, as in references 3 and 7: two wings, a pediment and a clock."""
+def framed_windows(x0, y0, cols, rows, w, h, gx, gy, frame, glass, sill, bar):
+    """Windows with a frame, a cross bar and a sill."""
+    o = []
+    for r in range(rows):
+        for c in range(cols):
+            x, y = x0 + c * (w + gx), y0 + r * (h + gy)
+            o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{frame}"/>'
+                     f'<rect x="{x + 4}" y="{y + 4}" width="{w - 8}" height="{h - 8}" rx="2" fill="{glass}"/>'
+                     f'<rect x="{x + w / 2 - 1.5:.1f}" y="{y + 4}" width="3" height="{h - 8}" fill="{bar}"/>'
+                     f'<rect x="{x + 4}" y="{y + h * 0.45:.1f}" width="{w - 8}" height="3" fill="{bar}"/>'
+                     f'<polygon points="{x + 6},{y + 6} {x + w * 0.42:.1f},{y + 6} {x + 6},{y + h * 0.4:.1f}" fill="#FFFFFF" fill-opacity=".45"/>'
+                     f'<rect x="{x - 4}" y="{y + h}" width="{w + 8}" height="6" rx="2" fill="{sill}"/>')
+    return "".join(o)
+
+
+# ---------------------------------------------------------------- scenery
+def sky(kind="now"):
+    return f'<rect width="1080" height="1920" fill="url(#{"gSky" if kind == "now" else "gSkyA"})"/>'
+
+
+def floor(fy=1150, kind="now"):
+    base, line = (FLOOR, FLOOR_LN) if kind == "now" else (A_FLOOR, A_FLOOR_LN)
+    return (f'<rect y="{fy}" width="1080" height="{1920 - fy}" fill="{base}"/>'
+            f'<rect y="{fy}" width="1080" height="8" fill="{line}"/>')
+
+
+def tree(x, fy, h=150, r=60, tone=B3, dark=B4, light=B2, trunk=B4):
+    """A round tree in three tones: shade low right, highlight high left."""
+    cy = fy - h
+    o = [f'<path d="M{x - 6} {fy}L{x - 3} {cy}H{x + 3}L{x + 6} {fy}Z" fill="{trunk}"/>',
+         f'<path d="M{x} {fy - h * 0.45:.0f}L{x + r * 0.42:.0f} {fy - h * 0.8:.0f}M{x} {fy - h * 0.6:.0f}L{x - r * 0.36:.0f} {fy - h * 0.9:.0f}" stroke="{trunk}" stroke-width="5" stroke-linecap="round"/>']
+    blobs = [(0, 0, r), (-r * 0.62, r * 0.3, r * 0.7), (r * 0.64, r * 0.26, r * 0.74), (r * 0.05, -r * 0.55, r * 0.68)]
+    for dx, dy, rr in blobs:
+        o.append(f'<circle cx="{x + dx + r * 0.1:.0f}" cy="{cy + dy + r * 0.12:.0f}" r="{rr:.0f}" fill="{dark}"/>')
+    for dx, dy, rr in blobs:
+        o.append(f'<circle cx="{x + dx:.0f}" cy="{cy + dy:.0f}" r="{rr * 0.94:.0f}" fill="{tone}"/>')
+    o.append(f'<circle cx="{x - r * 0.24:.0f}" cy="{cy - r * 0.62:.0f}" r="{r * 0.3:.0f}" fill="{light}"/>'
+             f'<circle cx="{x - r * 0.72:.0f}" cy="{cy + r * 0.2:.0f}" r="{r * 0.22:.0f}" fill="{light}"/>')
+    return "".join(o)
+
+
+def poplar(x, fy, h=210, w=74, tone=B3, dark=B4, trunk=B4):
+    """A tall tree as in reference 7: one leaf shape, shaded on its right side."""
+    cy, ry, rx = fy - h * 0.58, h * 0.42, w / 2
+    leaf = (f'M{x} {cy - ry:.0f}C{x + rx * 1.15:.0f} {cy - ry * 0.4:.0f} {x + rx * 1.1:.0f} {cy + ry * 0.75:.0f} {x} {cy + ry:.0f}'
+            f'C{x - rx * 1.1:.0f} {cy + ry * 0.75:.0f} {x - rx * 1.15:.0f} {cy - ry * 0.4:.0f} {x} {cy - ry:.0f}Z')
+    lit = (f'M{x} {cy - ry:.0f}C{x + rx * 0.5:.0f} {cy - ry * 0.4:.0f} {x + rx * 0.45:.0f} {cy + ry * 0.75:.0f} {x} {cy + ry:.0f}'
+           f'C{x - rx * 1.1:.0f} {cy + ry * 0.75:.0f} {x - rx * 1.15:.0f} {cy - ry * 0.4:.0f} {x} {cy - ry:.0f}Z')
+    return (f'<rect x="{x - 4}" y="{fy - h * 0.3:.0f}" width="8" height="{h * 0.3:.0f}" fill="{trunk}"/>'
+            f'<path d="{leaf}" fill="{dark}"/><path d="{lit}" fill="{tone}"/>'
+            f'<path d="M{x} {cy + ry * 0.9:.0f}V{cy - ry * 0.35:.0f}" stroke="{dark}" stroke-width="4" stroke-linecap="round"/>')
+
+
+def bush_row(fy, items, tone, dark):
+    o = [f'<rect x="-10" y="{fy - 34}" width="1100" height="34" fill="{tone}"/>']
+    for x, r in items:
+        o.append(f'<circle cx="{x + r * 0.12:.0f}" cy="{fy - r * 0.5:.0f}" r="{r}" fill="{dark}"/>')
+    for x, r in items:
+        o.append(f'<circle cx="{x}" cy="{fy - r * 0.56:.0f}" r="{r * 0.94:.0f}" fill="{tone}"/>')
+    return "".join(o)
+
+
+def skyline(fy, tone=B1, win="#EEF2F8", roof=None):
+    """Far town blocks, as in references 4 to 7."""
+    roof = roof or shade(tone, 0.96)
+    blocks = [(-20, 120, 190), (96, 90, 250), (182, 130, 160), (600, 110, 230), (706, 150, 300), (852, 100, 200), (948, 150, 260)]
+    o = []
+    for x, w, h in blocks:
+        o.append(f'<rect x="{x}" y="{fy - h}" width="{w}" height="{h}" fill="{tone}"/>'
+                 f'<rect x="{x - 4}" y="{fy - h - 10}" width="{w + 8}" height="12" fill="{roof}"/>')
+        o.append(windows_grid(x + 14, fy - h + 22, max(1, (w - 18) // 34), max(1, (h - 60) // 46), 20, 26, 14, 20, win))
+    return "".join(o)
+
+
+def school(cx, fy, s=1.0, body=B3, win=B1, roof=B4, trim=B2, flag=True):
+    """Soft-blue school, as in references 3 and 7: two wings, a portico, a pediment, a clock and a flag."""
+    dark = shade(body, 0.9)
     g = [f'<g transform="translate({cx} {fy}) scale({s})">']
-    g.append(f'<rect x="-300" y="-230" width="190" height="230" fill="{body}"/>')
-    g.append(f'<rect x="110" y="-230" width="190" height="230" fill="{body}"/>')
-    g.append(f'<rect x="-310" y="-240" width="210" height="14" fill="{roof}"/>')
-    g.append(f'<rect x="100" y="-240" width="210" height="14" fill="{roof}"/>')
-    g.append(windows_grid(-284, -206, 4, 4, 30, 34, 14, 16, win))
-    g.append(windows_grid(126, -206, 4, 4, 30, 34, 14, 16, win))
-    g.append(f'<rect x="-120" y="-300" width="240" height="300" fill="{body}"/>')
-    g.append(f'<polygon points="-140,-298 0,-372 140,-298" fill="{roof}"/>')
-    g.append(f'<circle cx="0" cy="-326" r="22" fill="{win}"/>')
-    g.append(f'<path d="M0 -326V-340M0 -326H10" stroke="{roof}" stroke-width="4" stroke-linecap="round"/>')
-    g.append(windows_grid(-96, -270, 4, 3, 30, 36, 18, 18, win))
-    g.append(f'<rect x="-50" y="-108" width="100" height="108" fill="{roof}"/>')
-    g.append(f'<rect x="-36" y="-92" width="30" height="92" fill="{win}"/><rect x="6" y="-92" width="30" height="92" fill="{win}"/>')
+    for x0 in (-320, 110):
+        g.append(f'<rect x="{x0}" y="-236" width="210" height="236" fill="{body}"/>')
+        g.append(f'<rect x="{x0 - 8}" y="-252" width="226" height="18" rx="3" fill="{roof}"/>'
+                 f'<rect x="{x0}" y="-234" width="210" height="6" fill="{trim}"/>')
+        g.append(framed_windows(x0 + 18, -206, 4, 3, 34, 46, 13, 18, trim, win, trim, body))
+        g.append(f'<rect x="{x0}" y="-14" width="210" height="14" fill="{roof}"/>')
+    # the main block's shadow on the wings
+    g.append(f'<rect x="-128" y="-236" width="18" height="236" fill="{dark}"/><rect x="110" y="-236" width="18" height="236" fill="{dark}"/>')
+    g.append(f'<rect x="-128" y="-316" width="256" height="316" fill="{body}"/>')
+    g.append(f'<polygon points="-150,-312 0,-392 150,-312" fill="{roof}"/><polygon points="-118,-318 0,-380 118,-318" fill="{trim}"/>')
+    g.append(f'<rect x="-140" y="-322" width="280" height="14" rx="3" fill="{roof}"/>')
+    g.append(f'<circle cx="0" cy="-346" r="24" fill="{roof}"/><circle cx="0" cy="-346" r="18" fill="{win}"/>'
+             f'<path d="M0 -346V-358M0 -346L9 -341" stroke="{roof}" stroke-width="3.5" stroke-linecap="round"/>')
+    g.append(framed_windows(-104, -290, 4, 2, 36, 50, 20, 22, trim, win, trim, body))
+    # portico, door and steps
+    g.append(f'<rect x="-84" y="-148" width="168" height="14" rx="3" fill="{roof}"/>')
+    for px in (-76, -46, 34, 64):
+        g.append(f'<rect x="{px}" y="-134" width="12" height="112" fill="{trim}"/>')
+    g.append(f'<path d="M-30 -22V-96Q-30 -124 0 -124Q30 -124 30 -96V-22Z" fill="{roof}"/>'
+             f'<rect x="-24" y="-96" width="21" height="72" rx="2" fill="{win}"/><rect x="3" y="-96" width="21" height="72" rx="2" fill="{win}"/>')
+    g.append(f'<rect x="-96" y="-22" width="192" height="12" fill="{trim}"/><rect x="-112" y="-10" width="224" height="10" fill="{roof}"/>')
+    if flag:
+        g.append(f'<rect x="246" y="-340" width="5" height="90" fill="{roof}"/><circle cx="248.5" cy="-342" r="5" fill="{roof}"/>'
+                 f'<path d="M251 -336H296L284 -322L296 -308H251Z" fill="{GOLD}"/>')
     g.append("</g>")
     return "".join(g)
 
 
-def present_backdrop(fy=1150):
-    """Sky, a soft-blue school and bush line, and the beige ground."""
-    out = [sky("now")]
-    out.append(bushes(fy, [(40, 70), (150, 90), (260, 60), (820, 80), (930, 96), (1050, 70)], B1))
-    out.append(school(540, fy, 1.05))
-    out.append(cone(130, fy, 70, 180, B3, B4))
-    out.append(lolly(960, fy, 46, 120, B3, B4))
-    out.append(bushes(fy, [(0, 60), (110, 52), (420, 44), (640, 50), (980, 56), (1080, 60)], B2))
+def present_backdrop(fy=1150, school_x=540, school_s=1.0):
+    """Sky, far town, trees, the soft-blue school and a bush line, and the light ground."""
+    out = [sky("now"), skyline(fy - 30, B1, "#EEF2F8")]
+    out.append(tree(70, fy - 20, 170, 74, B2, B3, B1, B3))
+    out.append(poplar(250, fy - 10, 230, 80, B2, B3, B3))
+    out.append(tree(1000, fy - 20, 190, 80, B2, B3, B1, B3))
+    out.append(school(school_x, fy, school_s))
+    out.append(poplar(140, fy, 260, 92, B3, B4, B4))
+    out.append(tree(930, fy, 160, 64, B3, B4, B2, B4))
+    out.append(bush_row(fy, [(20, 58), (120, 48), (380, 40), (700, 42), (980, 52), (1080, 58)], B2, B3))
     out.append(floor(fy, "now"))
     return "".join(out)
 
 
 def oldtown(fy=1150):
-    """1930s town in archival tones: gabled houses, a schoolhouse with a belfry."""
+    """1930s town in archival tones: gabled houses with porches and a schoolhouse with a belfry."""
     o = []
-    for x, w, h in [(-20, 170, 150), (150, 140, 120), (690, 150, 140), (840, 180, 170), (1010, 120, 130)]:
-        o.append(f'<rect x="{x}" y="{fy - h}" width="{w}" height="{h}" fill="{A2}"/>')
-        o.append(f'<polygon points="{x - 10},{fy - h} {x + w / 2},{fy - h - 60} {x + w + 10},{fy - h}" fill="{A3}"/>')
-        o.append(windows_grid(x + 22, fy - h + 26, max(1, (w - 30) // 50), 2, 26, 30, 24, 22, A1))
-    # schoolhouse
+    for x, w, h, c in [(-30, 180, 160, A2), (150, 150, 128, A1), (690, 160, 146, A1), (850, 190, 178, A2), (1030, 130, 136, A1)]:
+        rf = A3 if c == A1 else A4
+        o.append(f'<rect x="{x}" y="{fy - h}" width="{w}" height="{h}" fill="{c}"/>')
+        o.append(f'<rect x="{x + w - 46}" y="{fy - h - 70}" width="20" height="40" fill="{rf}"/>')
+        o.append(f'<polygon points="{x - 12},{fy - h + 2} {x + w / 2},{fy - h - 64} {x + w + 12},{fy - h + 2}" fill="{rf}"/>'
+                 f'<polygon points="{x + w / 2},{fy - h - 64} {x + w + 12},{fy - h + 2} {x + w / 2},{fy - h + 2}" fill="{shade(rf, 0.92)}"/>')
+        o.append(framed_windows(x + 20, fy - h + 26, max(1, (w - 30) // 52), 2, 26, 32, 26, 20, A3, "#EEE9DE", A3, c))
+        o.append(f'<rect x="{x + 8}" y="{fy - 50}" width="{w - 16}" height="8" fill="{A3}"/>')
     sx = 400
-    o.append(f'<rect x="{sx}" y="{fy - 180}" width="260" height="180" fill="{A2}"/>')
-    o.append(f'<polygon points="{sx - 16},{fy - 180} {sx + 130},{fy - 270} {sx + 276},{fy - 180}" fill="{A3}"/>')
-    o.append(f'<rect x="{sx + 108}" y="{fy - 330}" width="44" height="70" fill="{A2}"/>')
-    o.append(f'<polygon points="{sx + 100},{fy - 330} {sx + 130},{fy - 362} {sx + 160},{fy - 330}" fill="{A3}"/>')
-    o.append(f'<rect x="{sx + 118}" y="{fy - 318}" width="24" height="30" rx="12" fill="{A1}"/>')
-    o.append(f'<rect x="{sx + 108}" y="{fy - 96}" width="44" height="96" fill="{A3}"/>')
-    o.append(windows_grid(sx + 26, fy - 150, 2, 1, 40, 56, 22, 0, A1))
-    o.append(windows_grid(sx + 172, fy - 150, 2, 1, 40, 56, 22, 0, A1))
-    o.append(lolly(330, fy, 52, 130, A2, A3))
-    o.append(lolly(1040, fy, 40, 110, A2, A3))
+    o.append(f'<rect x="{sx}" y="{fy - 186}" width="270" height="186" fill="{A2}"/>')
+    o.append(f'<polygon points="{sx - 18},{fy - 184} {sx + 135},{fy - 276} {sx + 288},{fy - 184}" fill="{A4}"/>'
+             f'<polygon points="{sx + 135},{fy - 276} {sx + 288},{fy - 184} {sx + 135},{fy - 184}" fill="{shade(A4, 0.92)}"/>')
+    o.append(f'<rect x="{sx + 112}" y="{fy - 338}" width="46" height="78" fill="{A2}"/>'
+             f'<polygon points="{sx + 102},{fy - 336} {sx + 135},{fy - 372} {sx + 168},{fy - 336}" fill="{A4}"/>'
+             f'<path d="M{sx + 122} {fy - 290}V{fy - 312}Q{sx + 135} {fy - 326} {sx + 148} {fy - 312}V{fy - 290}Z" fill="{A3}"/>'
+             f'<circle cx="{sx + 135}" cy="{fy - 300}" r="6" fill="{A4}"/>')
+    o.append(f'<rect x="{sx + 110}" y="{fy - 100}" width="50" height="100" fill="{A4}"/><rect x="{sx + 116}" y="{fy - 94}" width="38" height="94" fill="{A3}"/>')
+    o.append(framed_windows(sx + 26, fy - 154, 2, 1, 38, 58, 20, 0, A3, "#EEE9DE", A3, A2))
+    o.append(framed_windows(sx + 176, fy - 154, 2, 1, 38, 58, 20, 0, A3, "#EEE9DE", A3, A2))
+    o.append(tree(330, fy, 130, 54, A2, A3, A1, A3))
+    o.append(tree(1050, fy, 112, 44, A2, A3, A1, A3))
     return "".join(o)
 
 
-# ---------------------------------------------------------------- vehicles
-BUS_BODY = "M26 0H652Q670 0 676 16L710 120H772Q794 120 794 142V216Q794 232 778 232H22Q8 232 8 218V18Q8 0 26 0Z"
+def house(x, fy, w, h, body, roof, win, door, trim):
+    """A street house for the morning scenes: gable, porch, chimney."""
+    rd = shade(roof, 0.9)
+    return (f'<rect x="{x + w * 0.66:.0f}" y="{fy - h - 74}" width="22" height="50" fill="{rd}"/>'
+            f'<rect x="{x}" y="{fy - h}" width="{w}" height="{h}" fill="{body}"/>'
+            f'<polygon points="{x - 14},{fy - h + 4} {x + w / 2},{fy - h - 70} {x + w + 14},{fy - h + 4}" fill="{roof}"/>'
+            f'<polygon points="{x + w / 2},{fy - h - 70} {x + w + 14},{fy - h + 4} {x + w / 2},{fy - h + 4}" fill="{rd}"/>'
+            f'<rect x="{x + w / 2 - 14}" y="{fy - h - 40}" width="28" height="22" rx="3" fill="{win}"/>'
+            + framed_windows(x + 18, fy - h + 24, 1, 1, 40, 50, 0, 0, trim, win, trim, body)
+            + framed_windows(x + w - 58, fy - h + 24, 1, 1, 40, 50, 0, 0, trim, win, trim, body)
+            + f'<rect x="{x + w / 2 - 18}" y="{fy - 70}" width="36" height="70" rx="3" fill="{door}"/>'
+            f'<circle cx="{x + w / 2 + 9}" cy="{fy - 36}" r="3" fill="{trim}"/>'
+            f'<rect x="{x + w / 2 - 34}" y="{fy - 82}" width="68" height="10" rx="2" fill="{trim}"/>'
+            f'<rect x="{x + w / 2 - 30}" y="{fy - 8}" width="60" height="8" fill="{trim}"/>')
 
 
-def wheel(cx, cy, r=56, tire="#1C2A3E", hub="#D2D9E2", inner="#A8B3C2"):
-    bolts = "".join(f'<circle cx="{cx + 19 * math.cos(a):.1f}" cy="{cy + 19 * math.sin(a):.1f}" r="3" fill="{inner}"/>'
-                    for a in [i * 2 * math.pi / 5 for i in range(5)])
-    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{tire}"/><circle cx="{cx}" cy="{cy}" r="{r * 0.54:.0f}" fill="{hub}"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r * 0.22:.0f}" fill="{inner}"/>{bolts}')
+# ---------------------------------------------------------------- the approved bus
+BUS_W, BUS_H = 894, 445
+BUS_SHADOW = "0,424 70,442 352,452 560,428 742,422 902,398 884,380 600,382 330,394 70,404"
 
 
-def bus_side(x, y, s=1.0, shadow=FLOOR_SH, pax=True):
-    """The reference bus (ref 1): a conventional yellow school bus, side view, facing right.
-    Local size about 810 x 300; roof at y 0, wheel bottoms at y 294."""
-    o = [f'<g transform="translate({x} {y}) scale({s})">']
-    if shadow:
-        o.append(f'<ellipse cx="400" cy="298" rx="410" ry="13" fill="{shadow}"/>')
-    o.append(f'<rect x="-10" y="200" width="30" height="24" rx="5" fill="{NAVY2}"/>')
-    o.append(f'<rect x="778" y="200" width="32" height="24" rx="5" fill="{NAVY2}"/>')
-    o.append(f'<path d="{BUS_BODY}" fill="{BUS}"/>')
-    o.append(f'<path d="M26 0H652Q670 0 676 16L680 28H8V18Q8 0 26 0Z" fill="{BUS_HI}"/>')
-    o.append(f'<path d="M8 204H794V216Q794 232 778 232H22Q8 232 8 218Z" fill="{BUS_LO}"/>')
-    o.append(f'<rect x="40" y="34" width="550" height="92" rx="10" fill="{NAVY2}"/>')
-    for i in range(7):
-        wx = 50 + i * 77
-        o.append(f'<rect x="{wx}" y="42" width="68" height="76" rx="6" fill="{WIN}"/>')
-        o.append(f'<path d="M{wx + 10} 42H{wx + 30}L{wx + 6} 96V54Z" fill="{WIN_HI}"/>')
-        if pax and i in (1, 3, 4, 6):
-            o.append(f'<circle cx="{wx + 34}" cy="94" r="13" fill="{PAX}"/>'
-                     f'<rect x="{wx + 16}" y="106" width="36" height="12" rx="6" fill="{PAX}"/>')
-    o.append(f'<rect x="600" y="30" width="54" height="188" rx="6" fill="{NAVY2}"/>')
-    for dx in (606, 630):
-        o.append(f'<rect x="{dx}" y="38" width="18" height="84" rx="3" fill="{WIN}"/>'
-                 f'<rect x="{dx}" y="128" width="18" height="82" rx="3" fill="{WIN}"/>')
-    o.append(f'<polygon points="664,30 678,30 703,112 664,112" fill="{WIN}" stroke="{NAVY2}" stroke-width="6" stroke-linejoin="round"/>')
-    o.append(f'<circle cx="676" cy="92" r="11" fill="{PAX}"/>')
-    rails = [(138, [(8, 598), (654, 794)]), (160, [(8, 598), (654, 794)]), (182, [(8, 598), (654, 794)])]
-    for yy, spans in rails:
-        for a, b in spans:
-            o.append(f'<rect x="{a}" y="{yy - 3}" width="{b - a}" height="6" fill="{NAVY2}"/>')
-    o.append(f'<rect x="722" y="126" width="46" height="5" rx="2" fill="{BUS_LO}"/>')
-    o.append(f'<rect x="785" y="146" width="9" height="18" rx="3" fill="#FFF4CC"/>')
-    o.append(f'<rect x="8" y="34" width="9" height="36" fill="#D9503F"/><rect x="8" y="74" width="9" height="16" fill="#F0902A"/>')
-    o.append(f'<rect x="28" y="-7" width="14" height="9" rx="3" fill="#D9503F"/><rect x="632" y="-7" width="14" height="9" rx="3" fill="#F0902A"/>')
-    o.append(f'<path d="M710 116L746 64" stroke="{NAVY2}" stroke-width="6" stroke-linecap="round"/>')
-    o.append(f'<rect x="738" y="30" width="18" height="42" rx="6" fill="{NAVY2}"/>')
-    o.append(f'<path d="M90 232A70 70 0 0 1 230 232Z" fill="{NAVY2}"/><path d="M620 232A70 70 0 0 1 760 232Z" fill="{NAVY2}"/>')
-    o.append(wheel(160, 238) + wheel(690, 238))
-    o.append("</g>")
-    return "".join(o)
+def abus(x, y, w=900, shadow=None):
+    """The approved bus (assets/bus.png, cut from the owner's image), front left, facing left.
+    Local size 894 x 445; tyres touch the ground at about y 404 to 444."""
+    s = w / BUS_W
+    sh = f'<polygon points="{BUS_SHADOW}" fill="{shadow}"/>' if shadow else ""
+    return f'<g transform="translate({x} {y}) scale({s:.4f})">{sh}<use href="#bus" width="{BUS_W}" height="{BUS_H}"/></g>'
 
 
-def bus_silhouette(x, y, tone, hole):
-    """The same bus as one darker yellow shape, windows cut out (frame 0)."""
-    o = [f'<g transform="translate({x} {y})">']
-    o.append(f'<rect x="-10" y="200" width="30" height="24" rx="5" fill="{tone}"/><rect x="778" y="200" width="32" height="24" rx="5" fill="{tone}"/>')
-    o.append(f'<path d="{BUS_BODY}" fill="{tone}"/>')
-    o.append(f'<path d="M710 116L746 64" stroke="{tone}" stroke-width="6" stroke-linecap="round"/><rect x="738" y="30" width="18" height="42" rx="6" fill="{tone}"/>')
-    for i in range(7):
-        o.append(f'<rect x="{50 + i * 77}" y="42" width="68" height="76" rx="6" fill="{hole}"/>')
-    for dx in (606, 630):
-        o.append(f'<rect x="{dx}" y="38" width="18" height="84" rx="3" fill="{hole}"/><rect x="{dx}" y="128" width="18" height="82" rx="3" fill="{hole}"/>')
-    o.append(f'<polygon points="666,34 676,34 698,108 666,108" fill="{hole}"/>')
-    o.append(f'<circle cx="160" cy="238" r="56" fill="{tone}"/><circle cx="690" cy="238" r="56" fill="{tone}"/>')
-    o.append(f'<circle cx="160" cy="238" r="26" fill="{hole}"/><circle cx="690" cy="238" r="26" fill="{hole}"/>')
-    o.append("</g>")
-    return "".join(o)
+def bus_at(x, y, w):
+    """Where a point of the bus lands: returns a function from local to frame px."""
+    s = w / BUS_W
+    return lambda px, py: (x + px * s, y + py * s)
 
 
-def bus_front(x, y, s=1.0, shadow="#8C9196", driver=True):
-    """Front view of a conventional school bus. Local box 440 x 432."""
-    o = [f'<g transform="translate({x} {y}) scale({s})">']
-    if shadow:
-        o.append(f'<ellipse cx="220" cy="432" rx="236" ry="12" fill="{shadow}"/>')
-    # mirrors
-    o.append(f'<path d="M40 118L2 150V214M400 118L438 150V214" stroke="{NAVY2}" stroke-width="6" fill="none" stroke-linejoin="round"/>')
-    o.append(f'<rect x="-12" y="146" width="26" height="56" rx="9" fill="{NAVY2}"/><rect x="426" y="146" width="26" height="56" rx="9" fill="{NAVY2}"/>')
-    o.append(f'<path d="M40 40Q40 0 80 0H360Q400 0 400 40V300H40Z" fill="{BUS}"/>')
-    o.append(f'<path d="M40 40Q40 0 80 0H360Q400 0 400 40V50H40Z" fill="{BUS_HI}"/>')
-    for cx, c, r in [(80, "#D9503F", 13), (138, "#F0902A", 11), (302, "#F0902A", 11), (360, "#D9503F", 13)]:
-        o.append(f'<circle cx="{cx}" cy="26" r="{r + 5}" fill="{NAVY2}"/><circle cx="{cx}" cy="26" r="{r}" fill="{c}"/>')
-    o.append(f'<rect x="168" y="14" width="104" height="26" rx="5" fill="{NAVY2}"/>')
-    for wx in (56, 226):
-        o.append(f'<rect x="{wx}" y="68" width="158" height="146" rx="12" fill="{WIN}" stroke="{NAVY2}" stroke-width="8"/>')
-        o.append(f'<path d="M{wx + 16} 76H{wx + 52}L{wx + 10} 150V88Z" fill="{WIN_HI}"/>')
-    if driver:
-        o.append(f'<circle cx="306" cy="160" r="24" fill="{PAX}"/><rect x="270" y="186" width="72" height="24" rx="12" fill="{PAX}"/>')
-    o.append(f'<rect x="40" y="236" width="360" height="7" fill="{NAVY2}"/><rect x="40" y="262" width="360" height="7" fill="{NAVY2}"/>')
-    # hood, grille, lights
-    o.append(f'<path d="M104 300V268Q104 248 124 248H316Q336 248 336 268V300Z" fill="{BUS_LO}"/>')
-    o.append(f'<rect x="104" y="290" width="232" height="84" fill="{BUS}"/>')
-    o.append(f'<rect x="172" y="282" width="96" height="84" rx="8" fill="#2B323C"/>')
-    for gy in range(296, 360, 13):
-        o.append(f'<rect x="182" y="{gy}" width="76" height="5" rx="2" fill="#4A535F"/>')
-    o.append(f'<path d="M58 300H112V380H64Q58 380 58 372Z" fill="#232B36"/><path d="M382 300H328V380H376Q382 380 382 372Z" fill="#232B36"/>')
-    for hx in (138, 302):
-        o.append(f'<circle cx="{hx}" cy="324" r="22" fill="#D8D0B4"/><circle cx="{hx}" cy="324" r="16" fill="#FFF6D2"/>')
-    o.append(f'<rect x="50" y="370" width="340" height="30" rx="7" fill="#1E2733"/>')
-    o.append(f'<rect x="66" y="388" width="46" height="44" rx="10" fill="#1C2A3E"/><rect x="328" y="388" width="46" height="44" rx="10" fill="#1C2A3E"/>')
-    o.append("</g>")
-    return "".join(o)
-
-
+# ---------------------------------------------------------------- 1930s vehicles
 def spoked(cx, cy, r, tire, rim, spoke):
-    sp = "".join(f'<path d="M{cx} {cy}L{cx + (r - 8) * math.cos(a):.1f} {cy + (r - 8) * math.sin(a):.1f}" stroke="{spoke}" stroke-width="4"/>'
-                 for a in [i * math.pi / 5 for i in range(10)])
-    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{tire}"/><circle cx="{cx}" cy="{cy}" r="{r - 8}" fill="{rim}"/>{sp}'
-            f'<circle cx="{cx}" cy="{cy}" r="7" fill="{spoke}"/>')
+    sp = "".join(f'<path d="M{cx} {cy}L{cx + (r - 9) * math.cos(a):.1f} {cy + (r - 9) * math.sin(a):.1f}" stroke="{spoke}" stroke-width="3.5"/>'
+                 for a in [i * math.pi / 6 for i in range(12)])
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{tire}"/><circle cx="{cx}" cy="{cy}" r="{r - 7}" fill="{rim}"/>{sp}'
+            f'<circle cx="{cx}" cy="{cy}" r="9" fill="{spoke}"/><circle cx="{cx}" cy="{cy}" r="4" fill="{rim}"/>')
+
+
+def disc_wheel(cx, cy, r, tire, rim, hub):
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{tire}"/><circle cx="{cx}" cy="{cy}" r="{r * 0.62:.0f}" fill="{rim}"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r * 0.62:.0f}" fill="none" stroke="{tint(rim, 0.3)}" stroke-width="3"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r * 0.26:.0f}" fill="{hub}"/>'
+            + "".join(f'<circle cx="{cx + r * 0.42 * math.cos(a):.1f}" cy="{cy + r * 0.42 * math.sin(a):.1f}" r="2.6" fill="{hub}"/>'
+                      for a in [i * 2 * math.pi / 6 for i in range(6)]))
 
 
 def school_wagon(x, y, s, body="#8FA68F", dark="#6F876F"):
     """1920s motor school wagon: a wooden body on a truck chassis. Wheel bottoms at y 200."""
-    ink = "#4E4740"
+    ink, glass, lite = "#4E4740", "#E9E3D5", tint(body, 0.25)
     o = [f'<g transform="translate({x} {y}) scale({s})">',
-         f'<ellipse cx="180" cy="204" rx="180" ry="9" fill="{A_SH}"/>',
-         f'<rect x="30" y="140" width="300" height="10" fill="{ink}"/>',
-         f'<rect x="10" y="22" width="222" height="120" rx="6" fill="{body}"/>',
-         f'<rect x="0" y="10" width="262" height="16" rx="5" fill="{dark}"/>',
-         windows_grid(26, 40, 4, 1, 36, 44, 14, 0, "#E9E3D5"),
-         f'<rect x="10" y="100" width="222" height="4" fill="{dark}"/><rect x="10" y="118" width="222" height="4" fill="{dark}"/>',
-         f'<rect x="232" y="26" width="6" height="116" fill="{dark}"/><rect x="256" y="26" width="6" height="116" fill="{dark}"/>',
-         f'<path d="M262 76H322Q336 76 336 92V142H262Z" fill="{dark}"/>',
-         f'<rect x="332" y="70" width="11" height="74" rx="3" fill="#A79D8C"/>',
-         f'<path d="M244 152Q290 104 340 152Z" fill="{ink}"/><path d="M34 152Q80 104 128 152Z" fill="{ink}"/>',
-         f'<circle cx="342" cy="90" r="9" fill="#EFE8D6" stroke="{ink}" stroke-width="3"/>',
+         f'<path d="M-10 206H372L352 194H8Z" fill="{A_SH}"/>',
+         f'<rect x="24" y="142" width="312" height="10" fill="{ink}"/>',
+         f'<rect x="10" y="24" width="222" height="120" rx="6" fill="{body}"/>',
+         f'<rect x="10" y="24" width="222" height="16" fill="{lite}"/>',
+         "".join(f'<rect x="{px}" y="88" width="3" height="54" fill="{dark}"/>' for px in range(34, 230, 24)),
+         f'<rect x="-4" y="10" width="270" height="18" rx="6" fill="{dark}"/><rect x="-4" y="10" width="270" height="6" rx="3" fill="{tint(dark, 0.2)}"/>',
+         framed_windows(24, 40, 4, 1, 38, 40, 14, 0, dark, glass, dark, body),
+         f'<rect x="10" y="100" width="222" height="5" fill="{dark}"/>',
+         f'<rect x="232" y="28" width="30" height="116" fill="{body}"/><rect x="236" y="36" width="22" height="46" rx="3" fill="{glass}"/>',
+         f'<path d="M262 74H322Q338 74 338 92V144H262Z" fill="{dark}"/>',
+         "".join(f'<rect x="{lx}" y="86" width="4" height="40" rx="2" fill="{shade(dark, 0.82)}"/>' for lx in (276, 288, 300, 312)),
+         f'<rect x="334" y="70" width="12" height="76" rx="3" fill="#A79D8C"/>',
+         "".join(f'<rect x="336" y="{gy}" width="8" height="3" fill="#7F7667"/>' for gy in range(78, 140, 9)),
+         f'<path d="M244 154Q292 104 342 154Z" fill="{ink}"/><path d="M30 154Q80 104 130 154Z" fill="{ink}"/>',
+         f'<rect x="128" y="150" width="118" height="6" rx="3" fill="{ink}"/>',
+         f'<circle cx="346" cy="94" r="10" fill="#EFE8D6" stroke="{ink}" stroke-width="3"/>',
          spoked(80, 166, 34, ink, "#B9AE9B", ink), spoked(292, 166, 34, ink, "#B9AE9B", ink), "</g>"]
     return "".join(o)
 
 
 def old_bus(x, y, s, body="#B0685B", band="#7E4C43", stripe="#E4D6C2"):
     """1930s bus in a colour of its own. Wheel bottoms at y 200."""
-    ink = "#403A35"
+    ink, glass = "#403A35", "#E9E3D5"
+    lite, dk = tint(body, 0.22), shade(body, 0.86)
     o = [f'<g transform="translate({x} {y}) scale({s})">',
-         f'<ellipse cx="195" cy="204" rx="195" ry="9" fill="{A_SH}"/>',
-         f'<rect x="320" y="86" width="64" height="74" rx="14" fill="{body}"/>',
-         f'<rect x="6" y="6" width="334" height="154" rx="28" fill="{body}"/>',
-         f'<rect x="20" y="28" width="292" height="58" rx="8" fill="{band}"/>',
-         windows_grid(28, 34, 6, 1, 36, 46, 11, 0, "#E9E3D5"),
-         f'<rect x="318" y="30" width="18" height="52" rx="4" fill="#E9E3D5"/>',
-         f'<rect x="6" y="112" width="378" height="8" fill="{stripe}"/>',
-         f'<path d="M36 160Q82 112 128 160Z" fill="{ink}"/><path d="M272 160Q318 112 364 160Z" fill="{ink}"/>',
-         f'<rect x="372" y="146" width="20" height="16" rx="4" fill="{ink}"/>',
-         f'<circle cx="378" cy="104" r="9" fill="#EFE8D6" stroke="{ink}" stroke-width="3"/>',
-         wheel(82, 168, 32, ink, "#BFB4A2", "#8E8576"), wheel(318, 168, 32, ink, "#BFB4A2", "#8E8576"), "</g>"]
+         f'<path d="M-6 206H404L384 194H10Z" fill="{A_SH}"/>',
+         f'<path d="M318 84H362Q392 84 392 116V160H318Z" fill="{body}"/>',
+         "".join(f'<rect x="{lx}" y="98" width="4" height="34" rx="2" fill="{dk}"/>' for lx in (336, 348, 360)),
+         f'<rect x="388" y="104" width="10" height="56" rx="3" fill="#A79D8C"/>',
+         f'<rect x="6" y="6" width="334" height="156" rx="30" fill="{body}"/>',
+         f'<path d="M36 6H310Q340 6 340 36V40H6V36Q6 6 36 6Z" fill="{lite}"/>',
+         f'<rect x="6" y="130" width="334" height="32" fill="{dk}"/>',
+         f'<rect x="20" y="30" width="292" height="60" rx="8" fill="{band}"/>',
+         framed_windows(28, 36, 6, 1, 36, 46, 11, 0, band, glass, band, band),
+         f'<rect x="318" y="30" width="18" height="96" rx="4" fill="{band}"/><rect x="321" y="34" width="12" height="44" rx="2" fill="{glass}"/>',
+         f'<rect x="6" y="112" width="386" height="8" fill="{stripe}"/>',
+         f'<path d="M34 162Q82 110 130 162Z" fill="{ink}"/><path d="M272 162Q320 110 368 162Z" fill="{ink}"/>',
+         f'<rect x="384" y="148" width="20" height="14" rx="4" fill="#B8AE9C"/>',
+         f'<circle cx="384" cy="96" r="10" fill="#EFE8D6" stroke="{ink}" stroke-width="3"/>',
+         disc_wheel(82, 168, 32, ink, "#BFB4A2", "#8E8576"), disc_wheel(320, 168, 32, ink, "#BFB4A2", "#8E8576"), "</g>"]
     return "".join(o)
 
 
 def sedan(x, y, s, body="#7088A6", dark="#5B7190"):
     """1930s sedan with separate fenders and white-wall tyres. Wheel bottoms at y 200."""
-    ink = "#3E3A36"
+    ink, lite = "#3E3A36", tint(body, 0.25)
     o = [f'<g transform="translate({x} {y}) scale({s})">',
-         f'<ellipse cx="170" cy="204" rx="170" ry="9" fill="{A_SH}"/>',
+         f'<path d="M0 206H350L332 194H16Z" fill="{A_SH}"/>',
          f'<path d="M10 150Q10 120 40 116L110 110Q140 60 190 58H230Q262 60 282 108L318 116Q332 120 332 140V160H10Z" fill="{body}"/>',
-         f'<path d="M128 108Q150 72 190 70H226Q248 72 264 108Z" fill="#E9E3D5"/><rect x="196" y="68" width="7" height="42" fill="{body}"/>',
+         f'<path d="M118 108Q146 62 190 60H230Q258 62 276 104L282 108Z" fill="{lite}"/>',
+         f'<path d="M128 108Q150 74 190 72H226Q248 74 264 108Z" fill="#E9E3D5"/><rect x="196" y="70" width="7" height="40" fill="{body}"/>',
+         f'<path d="M150 108Q160 90 176 82" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>',
+         f'<rect x="196" y="116" width="2" height="40" fill="{dark}"/><rect x="176" y="126" width="14" height="4" rx="2" fill="{dark}"/>',
          f'<path d="M226 164Q236 112 288 116Q330 120 334 164Z" fill="{dark}"/><path d="M8 164Q12 118 60 116Q106 118 114 164Z" fill="{dark}"/>',
          f'<rect x="104" y="156" width="132" height="8" fill="#4B4F57"/>',
-         f'<circle cx="324" cy="120" r="9" fill="#EFE8D6" stroke="{ink}" stroke-width="3"/>',
-         f'<circle cx="62" cy="170" r="30" fill="{ink}"/><circle cx="62" cy="170" r="20" fill="#EEE8DB"/><circle cx="62" cy="170" r="11" fill="#8F887C"/>',
-         f'<circle cx="282" cy="170" r="30" fill="{ink}"/><circle cx="282" cy="170" r="20" fill="#EEE8DB"/><circle cx="282" cy="170" r="11" fill="#8F887C"/>',
+         f'<rect x="326" y="148" width="18" height="10" rx="4" fill="#C9C2B4"/><rect x="0" y="148" width="16" height="10" rx="4" fill="#C9C2B4"/>',
+         f'<circle cx="326" cy="122" r="10" fill="#EFE8D6" stroke="{ink}" stroke-width="3"/>',
+         f'<circle cx="62" cy="170" r="30" fill="{ink}"/><circle cx="62" cy="170" r="20" fill="#EEE8DB"/><circle cx="62" cy="170" r="11" fill="#8F887C"/><circle cx="62" cy="170" r="4" fill="#EEE8DB"/>',
+         f'<circle cx="282" cy="170" r="30" fill="{ink}"/><circle cx="282" cy="170" r="20" fill="#EEE8DB"/><circle cx="282" cy="170" r="11" fill="#8F887C"/><circle cx="282" cy="170" r="4" fill="#EEE8DB"/>',
          "</g>"]
     return "".join(o)
 
@@ -308,99 +340,211 @@ HAIR = ["#4A3F36", "#6E6257", "#2F2A26", "#9A8E80"]
 
 
 def hair(cx, top, kind, col):
+    hi = tint(col, 0.22)
     if kind == "short":
-        return f'<path d="M{cx - 36} {top + 46}Q{cx - 39} {top + 2} {cx} {top}Q{cx + 39} {top + 2} {cx + 36} {top + 46}Q{cx + 30} {top + 20} {cx + 6} {top + 18}Q{cx - 20} {top + 20} {cx - 36} {top + 46}Z" fill="{col}"/>'
+        return (f'<path d="M{cx - 36} {top + 46}Q{cx - 39} {top + 2} {cx} {top}Q{cx + 39} {top + 2} {cx + 36} {top + 46}Q{cx + 30} {top + 20} {cx + 6} {top + 18}Q{cx - 20} {top + 20} {cx - 36} {top + 46}Z" fill="{col}"/>'
+                f'<path d="M{cx - 20} {top + 9}Q{cx} {top + 3} {cx + 18} {top + 8}" stroke="{hi}" stroke-width="4" fill="none" stroke-linecap="round"/>')
     if kind == "part":
-        return f'<path d="M{cx - 36} {top + 48}Q{cx - 40} {top + 2} {cx + 2} {top}Q{cx + 40} {top + 2} {cx + 36} {top + 44}Q{cx + 20} {top + 16} {cx - 14} {top + 22}Q{cx - 28} {top + 28} {cx - 36} {top + 48}Z" fill="{col}"/>'
+        return (f'<path d="M{cx - 36} {top + 48}Q{cx - 40} {top + 2} {cx + 2} {top}Q{cx + 40} {top + 2} {cx + 36} {top + 44}Q{cx + 20} {top + 16} {cx - 14} {top + 22}Q{cx - 28} {top + 28} {cx - 36} {top + 48}Z" fill="{col}"/>'
+                f'<path d="M{cx - 8} {top + 8}Q{cx + 14} {top + 5} {cx + 26} {top + 16}" stroke="{hi}" stroke-width="4" fill="none" stroke-linecap="round"/>')
     if kind == "bald":
         return (f'<path d="M{cx - 35} {top + 54}Q{cx - 37} {top + 28} {cx - 25} {top + 20}L{cx - 23} {top + 44}Z" fill="{col}"/>'
-                f'<path d="M{cx + 35} {top + 54}Q{cx + 37} {top + 28} {cx + 25} {top + 20}L{cx + 23} {top + 44}Z" fill="{col}"/>')
+                f'<path d="M{cx + 35} {top + 54}Q{cx + 37} {top + 28} {cx + 25} {top + 20}L{cx + 23} {top + 44}Z" fill="{col}"/>'
+                f'<ellipse cx="{cx - 12}" cy="{top + 16}" rx="10" ry="5" fill="#FFFFFF" fill-opacity=".28"/>')
     if kind == "cap":
         return (f'<path d="M{cx - 36} {top + 40}Q{cx - 36} {top - 2} {cx} {top - 2}Q{cx + 36} {top - 2} {cx + 36} {top + 40}Z" fill="{col}"/>'
-                f'<path d="M{cx - 40} {top + 30}H{cx + 54}Q{cx + 60} {top + 38} {cx + 50} {top + 42}H{cx - 40}Z" fill="{shade(col, 0.8)}"/>'
+                f'<path d="M{cx - 36} {top + 40}Q{cx - 36} {top - 2} {cx} {top - 2}Q{cx - 18} {top + 4} {cx - 22} {top + 40}Z" fill="{hi}"/>'
+                f'<path d="M{cx - 40} {top + 30}H{cx + 54}Q{cx + 60} {top + 38} {cx + 50} {top + 42}H{cx - 40}Z" fill="{shade(col, 0.78)}"/>'
                 f'<rect x="{cx - 8}" y="{top + 12}" width="16" height="10" rx="3" fill="#C9B98F"/>')
-    # bob
-    return f'<path d="M{cx - 42} {top + 80}Q{cx - 48} {top - 4} {cx} {top - 4}Q{cx + 48} {top - 4} {cx + 42} {top + 80}H{cx + 30}Q{cx + 34} {top + 26} {cx} {top + 22}Q{cx - 34} {top + 26} {cx - 30} {top + 80}Z" fill="{col}"/>'
+    return (f'<path d="M{cx - 42} {top + 80}Q{cx - 48} {top - 4} {cx} {top - 4}Q{cx + 48} {top - 4} {cx + 42} {top + 80}H{cx + 30}Q{cx + 34} {top + 26} {cx} {top + 22}Q{cx - 34} {top + 26} {cx - 30} {top + 80}Z" fill="{col}"/>'
+            f'<path d="M{cx - 26} {top + 8}Q{cx - 6} {top} {cx + 16} {top + 6}" stroke="{hi}" stroke-width="4" fill="none" stroke-linecap="round"/>')
 
 
-def person(cx, top, base, suit, skin, hcol, hkind, tie="#8C5A4E", woman=False, glasses=False, hands=True, s=1.0):
+def person(cx, top, base, suit, skin, hcol, hkind, tie="#8C5A4E", woman=False, glasses=False, hands=True, s=1.0, chair=True):
     """Upper body seen across a table: head at `top`, torso down to `base`.
     With s, the figure is drawn at that scale, standing on the same `base`."""
     if s != 1.0:
-        inner = person(cx, base - (base - top) / s, base, suit, skin, hcol, hkind, tie, woman, glasses, hands)
+        inner = person(cx, base - (base - top) / s, base, suit, skin, hcol, hkind, tie, woman, glasses, hands, 1.0, chair)
         return f'<g transform="translate({cx} {base}) scale({s}) translate({-cx} {-base})">{inner}</g>'
-    dark = shade(suit, 0.82)
+    dark, deep = shade(suit, 0.84), shade(suit, 0.72)
+    skd = shade(skin, 0.86)
     o = []
-    o.append(f'<path d="M{cx - 64} {base}V{top + 150}Q{cx - 64} {top + 108} {cx - 24} {top + 104}H{cx + 24}Q{cx + 64} {top + 108} {cx + 64} {top + 150}V{base}Z" fill="{suit}"/>')
+    if chair:
+        o.append(f'<rect x="{cx - 60}" y="{top + 84}" width="120" height="{base - top - 84}" rx="16" fill="{WOOD_F}"/>'
+                 f'<rect x="{cx - 60}" y="{top + 84}" width="120" height="18" rx="9" fill="{WOOD_T}"/>'
+                 f'<rect x="{cx - 52}" y="{top + 90}" width="40" height="5" rx="2" fill="#FFFFFF" fill-opacity=".22"/>')
+    torso = (f'M{cx - 64} {base}V{top + 150}Q{cx - 64} {top + 108} {cx - 24} {top + 104}H{cx + 24}'
+             f'Q{cx + 64} {top + 108} {cx + 64} {top + 150}V{base}Z')
+    o.append(f'<path d="{torso}" fill="{suit}"/>')
+    o.append(f'<path d="M{cx + 34} {top + 105}Q{cx + 64} {top + 110} {cx + 64} {top + 150}V{base}H{cx + 40}Z" fill="{dark}"/>')
+    o.append(f'<path d="M{cx - 48} {top + 132}Q{cx - 52} {top + 170} {cx - 50} {base}" stroke="{deep}" stroke-width="2.5" fill="none"/>'
+             f'<path d="M{cx + 48} {top + 132}Q{cx + 52} {top + 170} {cx + 50} {base}" stroke="{deep}" stroke-width="2.5" fill="none"/>')
     if woman:
-        o.append(f'<path d="M{cx - 22} {top + 104}Q{cx} {top + 140} {cx + 22} {top + 104}Z" fill="#F2ECE0"/>')
-        o.append(f'<path d="M{cx - 22} {top + 104}L{cx - 34} {top + 122}L{cx - 8} {top + 118}ZM{cx + 22} {top + 104}L{cx + 34} {top + 122}L{cx + 8} {top + 118}Z" fill="#F2ECE0"/>')
+        o.append(f'<path d="M{cx - 22} {top + 104}Q{cx} {top + 142} {cx + 22} {top + 104}Z" fill="#F2ECE0"/>')
+        o.append(f'<path d="M{cx - 22} {top + 104}L{cx - 36} {top + 124}L{cx - 8} {top + 118}ZM{cx + 22} {top + 104}L{cx + 36} {top + 124}L{cx + 8} {top + 118}Z" fill="#F7F2E8"/>')
+        o.append(f'<circle cx="{cx - 34}" cy="{top + 150}" r="6" fill="#C9A35A"/><circle cx="{cx - 34}" cy="{top + 150}" r="2.5" fill="#E8D19A"/>')
     else:
-        o.append(f'<polygon points="{cx - 18},{top + 104} {cx + 18},{top + 104} {cx},{top + 152}" fill="#F2ECE0"/>')
-        o.append(f'<polygon points="{cx - 6},{top + 112} {cx + 6},{top + 112} {cx + 9},{top + 166} {cx},{top + 178} {cx - 9},{top + 166}" fill="{tie}"/>')
-        o.append(f'<polygon points="{cx - 18},{top + 104} {cx - 2},{top + 160} {cx - 32},{top + 128}" fill="{dark}"/>')
-        o.append(f'<polygon points="{cx + 18},{top + 104} {cx + 2},{top + 160} {cx + 32},{top + 128}" fill="{dark}"/>')
-    o.append(f'<rect x="{cx - 11}" y="{top + 78}" width="22" height="28" fill="{skin}"/>')
-    o.append(f'<circle cx="{cx - 34}" cy="{top + 50}" r="7" fill="{skin}"/><circle cx="{cx + 34}" cy="{top + 50}" r="7" fill="{skin}"/>')
+        o.append(f'<polygon points="{cx - 18},{top + 104} {cx + 18},{top + 104} {cx},{top + 154}" fill="#F2ECE0"/>')
+        o.append(f'<polygon points="{cx - 6},{top + 112} {cx + 6},{top + 112} {cx + 9},{top + 166} {cx},{top + 178} {cx - 9},{top + 166}" fill="{tie}"/>'
+                 f'<polygon points="{cx - 7},{top + 104} {cx + 7},{top + 104} {cx + 5},{top + 114} {cx - 5},{top + 114}" fill="{shade(tie, 0.85)}"/>')
+        o.append(f'<polygon points="{cx - 18},{top + 104} {cx - 2},{top + 162} {cx - 34},{top + 130}" fill="{deep}"/>')
+        o.append(f'<polygon points="{cx + 18},{top + 104} {cx + 2},{top + 162} {cx + 34},{top + 130}" fill="{deep}"/>')
+        o.append(f'<polygon points="{cx - 44},{top + 150} {cx - 30},{top + 150} {cx - 34},{top + 140}" fill="#F2ECE0"/>')
+    o.append(f'<rect x="{cx - 11}" y="{top + 76}" width="22" height="30" fill="{skin}"/><rect x="{cx - 11}" y="{top + 76}" width="22" height="9" fill="{skd}"/>')
+    o.append(f'<circle cx="{cx - 34}" cy="{top + 50}" r="7.5" fill="{skin}"/><circle cx="{cx + 34}" cy="{top + 50}" r="7.5" fill="{skin}"/>'
+             f'<circle cx="{cx - 34}" cy="{top + 50}" r="3.5" fill="{skd}"/><circle cx="{cx + 34}" cy="{top + 50}" r="3.5" fill="{skd}"/>')
     o.append(f'<ellipse cx="{cx}" cy="{top + 46}" rx="34" ry="40" fill="{skin}"/>')
+    o.append(f'<path d="M{cx + 20} {top + 16}Q{cx + 36} {top + 40} {cx + 22} {top + 78}Q{cx + 34} {top + 60} {cx + 34} {top + 46}Q{cx + 34} {top + 26} {cx + 20} {top + 16}Z" fill="{skd}" fill-opacity=".55"/>')
     o.append(hair(cx, top, hkind, hcol))
-    o.append(f'<circle cx="{cx - 12}" cy="{top + 50}" r="3.4" fill="#2E2A27"/><circle cx="{cx + 12}" cy="{top + 50}" r="3.4" fill="#2E2A27"/>')
+    o.append(f'<path d="M{cx - 19} {top + 39}Q{cx - 12} {top + 35} {cx - 5} {top + 39}M{cx + 5} {top + 39}Q{cx + 12} {top + 35} {cx + 19} {top + 39}" stroke="{shade(hcol, 0.9)}" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    o.append(f'<circle cx="{cx - 12}" cy="{top + 50}" r="3.6" fill="#2E2A27"/><circle cx="{cx + 12}" cy="{top + 50}" r="3.6" fill="#2E2A27"/>')
+    o.append(f'<path d="M{cx + 1} {top + 52}L{cx - 4} {top + 61}H{cx + 3}" stroke="{skd}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
     if glasses:
         o.append(f'<circle cx="{cx - 12}" cy="{top + 50}" r="10" fill="none" stroke="#2E2A27" stroke-width="2.5"/>'
                  f'<circle cx="{cx + 12}" cy="{top + 50}" r="10" fill="none" stroke="#2E2A27" stroke-width="2.5"/>'
-                 f'<path d="M{cx - 2} {top + 50}H{cx + 2}" stroke="#2E2A27" stroke-width="2.5"/>')
-    o.append(f'<path d="M{cx - 9} {top + 64}Q{cx} {top + 71} {cx + 9} {top + 64}" stroke="#2E2A27" stroke-width="3" fill="none" stroke-linecap="round"/>')
+                 f'<path d="M{cx - 2} {top + 50}H{cx + 2}M{cx - 22} {top + 48}L{cx - 33} {top + 46}M{cx + 22} {top + 48}L{cx + 33} {top + 46}" stroke="#2E2A27" stroke-width="2.5"/>')
+    o.append(f'<path d="M{cx - 9} {top + 67}Q{cx} {top + 74} {cx + 9} {top + 67}" stroke="#5E3F33" stroke-width="3" fill="none" stroke-linecap="round"/>')
     if hands:
-        o.append(f'<rect x="{cx - 74}" y="{base - 40}" width="50" height="40" rx="18" fill="{dark}"/>'
-                 f'<rect x="{cx + 24}" y="{base - 40}" width="50" height="40" rx="18" fill="{dark}"/>')
-        o.append(f'<ellipse cx="{cx - 22}" cy="{base - 9}" rx="16" ry="10" fill="{skin}"/><ellipse cx="{cx + 22}" cy="{base - 9}" rx="16" ry="10" fill="{skin}"/>')
+        o.append(f'<path d="M{cx - 66} {base}L{cx - 58} {base - 44}Q{cx - 50} {base - 52} {cx - 36} {base - 44}L{cx - 22} {base}Z" fill="{dark}"/>'
+                 f'<path d="M{cx + 66} {base}L{cx + 58} {base - 44}Q{cx + 50} {base - 52} {cx + 36} {base - 44}L{cx + 22} {base}Z" fill="{deep}"/>')
+        o.append(f'<rect x="{cx - 34}" y="{base - 14}" width="8" height="14" fill="#F2ECE0"/><rect x="{cx + 26}" y="{base - 14}" width="8" height="14" fill="#F2ECE0"/>')
+        o.append(f'<ellipse cx="{cx - 16}" cy="{base - 7}" rx="15" ry="9" fill="{skin}"/><ellipse cx="{cx + 16}" cy="{base - 7}" rx="15" ry="9" fill="{skin}"/>'
+                 f'<path d="M{cx - 6} {base - 10}h4M{cx + 2} {base - 10}h4" stroke="{skd}" stroke-width="2.5" stroke-linecap="round"/>')
     return "".join(o)
 
 
-def shade(hexcol, f):
-    h = hexcol.lstrip("#")
-    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
-    return "#%02X%02X%02X" % (int(r * f), int(g * f), int(b * f))
+# ---------------------------------------------------------------- rooms and tables
+def hands_on_table(cx, y, suit, skin, s=1.0):
+    """Sleeves and hands resting on the table top, drawn after the table."""
+    dk, skd = shade(suit, 0.84), shade(skin, 0.86)
+    o = [f'<g transform="translate({cx} {y}) scale({s})">']
+    for side in (-1, 1):
+        x = 30 * side
+        o.append(f'<path d="M{x - 18} -10Q{x} -16 {x + 18} -10L{x + 16} 6H{x - 16}Z" fill="{dk}"/>'
+                 f'<rect x="{x - 14 + 14 * side * -0.4:.0f}" y="-2" width="8" height="8" fill="#F2ECE0"/>'
+                 f'<ellipse cx="{x - 14 * side}" cy="3" rx="16" ry="8" fill="{skin}"/>'
+                 f'<path d="M{x - 22 * side} 0h{-6 * side}" stroke="{skd}" stroke-width="2.5" stroke-linecap="round"/>')
+    o.append("</g>")
+    return "".join(o)
 
 
-# ---------------------------------------------------------------- 1939 room and table
+def room_wall(kind="1939", rail=952, win=(140, 640, 270, 290), board=(590, 652, 360, 252), clock=(500, 690), bottom=1150):
+    """The back wall: paper above a chair rail, panelled wainscot below, a curtained window,
+    a chalkboard (1939) or a route board (today), and a wall clock."""
+    if kind == "1939":
+        wall, wains, panel, rail_c, frame, view, curtain = "url(#gSkyA)", "#E6DAC4", "#DDCFB6", "#C7B595", "#CDBEA4", "#E9ECE5", "#B9A58C"
+    else:
+        wall, wains, panel, rail_c, frame, view, curtain = "url(#gSky)", "#F4ECDD", "#EDE2CF", "#E2D3B8", "#D9E2EE", "#E7EEF6", B3
+    o = [f'<rect width="1080" height="{bottom}" fill="{wall}"/>']
+    o.append(f'<rect y="{rail + 10}" width="1080" height="{bottom - rail - 10}" fill="{wains}"/>')
+    for px in range(24, 1080, 176):
+        o.append(f'<rect x="{px}" y="{rail + 30}" width="148" height="{max(10, bottom - rail - 60)}" rx="4" fill="none" stroke="{panel}" stroke-width="5"/>')
+    o.append(f'<rect y="{rail}" width="1080" height="12" fill="{rail_c}"/><rect y="{rail}" width="1080" height="4" fill="{tint(rail_c, 0.3)}"/>')
+    if win:
+        x, y, w, h = win
+        o.append(f'<rect x="{x - 12}" y="{y - 12}" width="{w + 24}" height="{h + 24}" rx="4" fill="{frame}"/>'
+                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{view}"/>')
+        if kind == "1939":
+            o.append(tree(x + w * 0.3, y + h, h * 0.5, w * 0.16, "#D6DBCE", "#CBD1C2", "#E0E4DA", "#C2C6B8"))
+        else:
+            o.append(f'<g transform="translate({x} {y + h}) scale(.42)"><g transform="translate(-200 0)">{skyline(0, B2, B1)}</g></g>')
+            o.append(f'<g transform="translate({x + w * 0.18:.0f} {y + h - 52})"><g transform="scale(.1)"><use href="#bus" width="{BUS_W}" height="{BUS_H}"/></g></g>')
+        o.append(f'<rect x="{x + w / 2 - 4}" y="{y}" width="8" height="{h}" fill="{frame}"/><rect x="{x}" y="{y + h * 0.48:.0f}" width="{w}" height="8" fill="{frame}"/>')
+        o.append(f'<polygon points="{x + 8},{y + 8} {x + w * 0.3:.0f},{y + 8} {x + 8},{y + h * 0.35:.0f}" fill="#FFFFFF" fill-opacity=".4"/>')
+        o.append(f'<rect x="{x - 26}" y="{y + h + 10}" width="{w + 52}" height="14" rx="3" fill="{rail_c}"/>')
+        o.append(f'<rect x="{x - 40}" y="{y - 30}" width="{w + 80}" height="10" rx="5" fill="{shade(rail_c, 0.85)}"/>')
+        cd = shade(curtain, 0.86)
+        for side, cxx in ((-1, x - 6), (1, x + w + 6)):
+            o.append(f'<path d="M{cxx - 34} {y - 24}H{cxx + 34}Q{cxx + 16 * side} {y + h * 0.5:.0f} {cxx + 30 * side} {y + h + 10}H{cxx - 30 * side}Q{cxx - 14 * side} {y + h * 0.5:.0f} {cxx - 34} {y - 24}Z" fill="{curtain}"/>')
+            o.append(f'<path d="M{cxx - 10} {y - 20}Q{cxx - 2 * side} {y + h * 0.5:.0f} {cxx + 8 * side} {y + h + 8}" stroke="{cd}" stroke-width="8" fill="none"/>')
+    if board:
+        x, y, w, h = board
+        if kind == "1939":
+            o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#A88663"/><rect x="{x}" y="{y}" width="{w}" height="6" rx="3" fill="#BC9C78"/>'
+                     f'<rect x="{x + 14}" y="{y + 14}" width="{w - 28}" height="{h - 28}" fill="#6F7B71"/>'
+                     f'<path d="M{x + 50} {y + 60}Q{x + 110} {y + 44} {x + 170} {y + 64}M{x + 50} {y + 96}Q{x + 100} {y + 88} {x + 130} {y + 100}M{x + 190} {y + 88}Q{x + 240} {y + 72} {x + 290} {y + 90}" stroke="#8D978E" stroke-width="5" fill="none" stroke-linecap="round"/>'
+                     f'<rect x="{x + 60}" y="{y + 140}" width="96" height="40" rx="8" fill="none" stroke="#97A198" stroke-width="4"/>'
+                     f'<circle cx="{x + 80}" cy="{y + 186}" r="9" fill="none" stroke="#97A198" stroke-width="4"/><circle cx="{x + 136}" cy="{y + 186}" r="9" fill="none" stroke="#97A198" stroke-width="4"/>'
+                     f'<rect x="{x + 6}" y="{y + h}" width="{w - 12}" height="10" fill="#93744F"/>'
+                     f'<rect x="{x + 60}" y="{y + h - 6}" width="34" height="8" rx="3" fill="#EDE7DA"/><rect x="{x + w - 110}" y="{y + h - 10}" width="54" height="12" rx="3" fill="#7A6450"/>')
+        else:
+            o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{NAVY}"/><rect x="{x + 12}" y="{y + 12}" width="{w - 24}" height="{h - 24}" rx="6" fill="#E9EEF5"/>'
+                     f'<path d="M{x + 40} {y + h - 50}Q{x + w * 0.35:.0f} {y + 40} {x + w * 0.62:.0f} {y + h * 0.55:.0f}T{x + w - 40} {y + 50}" stroke="{NAVY}" stroke-width="5" fill="none" stroke-dasharray="14 10"/>'
+                     + pin(x + 40, y + h - 40, 0.42) + pin(x + w * 0.62, y + h * 0.55, 0.42) + pin(x + w - 40, y + 60, 0.42))
+    if clock:
+        x, y = clock
+        o.append(f'<circle cx="{x}" cy="{y}" r="36" fill="{shade(rail_c, 0.8)}"/><circle cx="{x}" cy="{y}" r="29" fill="#FBF8F1"/>'
+                 + "".join(f'<rect x="{x - 1.5}" y="{y - 26}" width="3" height="6" fill="#8C7F6A" transform="rotate({a} {x} {y})"/>' for a in range(0, 360, 30))
+                 + f'<path d="M{x} {y}V{y - 18}M{x} {y}L{x + 13} {y + 6}" stroke="#3E3A36" stroke-width="3.5" stroke-linecap="round"/><circle cx="{x}" cy="{y}" r="3" fill="#3E3A36"/>')
+    return "".join(o)
+
+
+def boards(y0, y1, kind="1939"):
+    """The floor: plain and light, a skirting board where it meets the wall."""
+    base, line = (A_FLOOR, A_FLOOR_LN) if kind == "1939" else (FLOOR, FLOOR_LN)
+    skirt = "#D9CBB2" if kind == "1939" else "#EADFCB"
+    return (f'<rect y="{y0}" width="1080" height="{y1 - y0}" fill="{base}"/>'
+            f'<rect y="{y0 - 14}" width="1080" height="14" fill="{skirt}"/><rect y="{y0}" width="1080" height="6" fill="{line}"/>')
+
+
 def room():
-    o = [sky("1939")]
-    o.append(f'<rect y="952" width="1080" height="10" fill="#D5C6AC"/><rect y="962" width="1080" height="190" fill="#E8DCC7"/>')
-    # window, left
-    o.append(f'<rect x="150" y="640" width="250" height="300" fill="#D3C6AF"/>')
-    o.append(windows_grid(164, 654, 2, 3, 104, 82, 14, 12, "#DEE2DE"))
-    o.append(f'<rect x="138" y="936" width="274" height="12" fill="#C9BBA2"/>')
-    # chalkboard, right
-    o.append(f'<rect x="590" y="652" width="360" height="252" rx="4" fill="#A88663"/>')
-    o.append(f'<rect x="604" y="666" width="332" height="224" fill="#6F7B71"/>')
-    o.append(f'<path d="M640 712Q700 696 760 716M640 748Q690 740 720 752M780 740Q830 724 880 742" stroke="#8D978E" stroke-width="5" fill="none" stroke-linecap="round"/>')
-    o.append(f'<rect x="596" y="898" width="348" height="10" fill="#93744F"/>')
-    o.append(floor(1150, "1939"))
+    return room_wall("1939", clock=(1012, 720)) + boards(1150, 1920)
+
+
+def paint_can(cx, by, w=46, h=52, body="#A39C8E", band="#CBC2B0", paint=None):
+    rim = shade(body, 0.85)
+    o = [f'<rect x="{cx - w / 2}" y="{by - h}" width="{w}" height="{h}" rx="4" fill="{body}"/>',
+         f'<rect x="{cx - w / 2}" y="{by - h + 12}" width="{w}" height="16" fill="{band}"/>',
+         f'<rect x="{cx - w / 2 + w * 0.62:.1f}" y="{by - h}" width="{w * 0.38:.1f}" height="{h}" fill="{rim}" fill-opacity=".45"/>',
+         f'<ellipse cx="{cx}" cy="{by - h}" rx="{w / 2}" ry="{w * 0.16:.1f}" fill="{rim}"/>']
+    if paint:
+        o.append(f'<ellipse cx="{cx}" cy="{by - h}" rx="{w / 2 - 4}" ry="{w * 0.12:.1f}" fill="{paint}"/>')
     return "".join(o)
 
 
 def long_table():
-    o = [f'<ellipse cx="540" cy="1192" rx="450" ry="12" fill="{A_SH}"/>',
-         f'<rect x="170" y="1062" width="26" height="126" fill="{WOOD_L}"/><rect x="884" y="1062" width="26" height="126" fill="{WOOD_L}"/>',
+    o = [f'<path d="M110 1196H970L940 1180H140Z" fill="{A_SH}"/>',
+         f'<rect x="170" y="1060" width="28" height="128" fill="{WOOD_L}"/><rect x="882" y="1060" width="28" height="128" fill="{WOOD_L}"/>',
+         f'<rect x="170" y="1060" width="9" height="128" fill="#FFFFFF" fill-opacity=".14"/><rect x="882" y="1060" width="9" height="128" fill="#FFFFFF" fill-opacity=".14"/>',
          f'<rect x="140" y="1018" width="800" height="48" fill="{WOOD_F}"/>',
-         f'<rect x="128" y="1002" width="824" height="18" rx="4" fill="{WOOD_T}"/>']
-    # papers, a small swatch deck, paint cans
-    o.append(f'<rect x="470" y="994" width="96" height="9" rx="2" fill="#F1EBDF"/><rect x="478" y="986" width="84" height="9" rx="2" fill="#E6DFD0"/>')
+         f'<rect x="160" y="1028" width="360" height="28" rx="3" fill="none" stroke="{WOOD_L}" stroke-width="3"/><rect x="560" y="1028" width="360" height="28" rx="3" fill="none" stroke="{WOOD_L}" stroke-width="3"/>',
+         f'<rect x="128" y="1000" width="824" height="20" rx="4" fill="url(#gWood)"/>',
+         f'<rect x="128" y="1000" width="824" height="4" rx="2" fill="#D9B892"/>']
+    o.append(f'<rect x="452" y="992" width="104" height="10" rx="2" fill="#F6F1E6" transform="rotate(-3 504 997)"/><rect x="462" y="985" width="90" height="9" rx="2" fill="#E6DFD0" transform="rotate(4 507 990)"/>')
+    o.append(f'<rect x="560" y="994" width="60" height="5" rx="2" fill="#5C4A3A" transform="rotate(-8 590 996)"/>')
+    o.append(f'<rect x="612" y="993" width="92" height="9" rx="2" fill="#F6F1E6" transform="rotate(2 658 997)"/><rect x="622" y="987" width="76" height="8" rx="2" fill="#E6DFD0"/>')
     for i, c in enumerate(["#9AA79B", "#B7998C", "#8E9DB0", "#A9A08C", "#C2B39A"]):
-        o.append(f'<rect x="628" y="952" width="16" height="52" rx="4" fill="{c}" transform="rotate({-34 + i * 17} 636 1000)"/>')
-    for cxn, h in ((800, 46), (880, 36)):
-        o.append(f'<rect x="{cxn - 20}" y="{1002 - h}" width="40" height="{h}" rx="4" fill="#A39C8E"/>'
-                 f'<rect x="{cxn - 20}" y="{1002 - h + 12}" width="40" height="14" fill="#CBC2B0"/>'
-                 f'<ellipse cx="{cxn}" cy="{1002 - h}" rx="20" ry="6" fill="#BDB5A6"/>')
+        o.append(f'<rect x="828" y="952" width="16" height="50" rx="4" fill="{c}" stroke="#F7F1E6" stroke-width="1.5" transform="rotate({-34 + i * 17} 836 998)"/>')
+    o.append(f'<circle cx="836" cy="998" r="5" fill="#6B5848"/>')
+    o.append(paint_can(922, 1002, 40, 44, paint="#B7998C"))
     return "".join(o)
 
 
-def table_closeup():
-    return (f'<rect x="0" y="1096" width="1080" height="58" fill="{WOOD_T}"/>'
-            f'<rect x="0" y="1096" width="1080" height="7" fill="#C49E77"/>'
-            f'<rect x="0" y="1154" width="1080" height="42" fill="{WOOD_F}"/>'
-            f'<rect x="0" y="1196" width="1080" height="10" fill="{A_SH}"/>')
+def table_front(y_top=1084, y_front=1136, y_base=1192, kind="1939"):
+    """A table seen front on and a little from above: its top, its front edge, its legs."""
+    if kind == "1939":
+        top_f, edge, leg, sh = "url(#gWood)", WOOD_F, WOOD_L, A_SH
+    else:
+        top_f, edge, leg, sh = "url(#gWoodNow)", NAVY, NAVY2, FLOOR_SH
+    return (f'<path d="M-20 {y_base + 4}H1100V{y_base + 14}H-20Z" fill="{sh}"/>'
+            f'<polygon points="40,{y_top} 1040,{y_top} 1100,{y_front} -20,{y_front}" fill="{top_f}"/>'
+            f'<polygon points="40,{y_top} 1040,{y_top} 1043,{y_top + 6} 37,{y_top + 6}" fill="#FFFFFF" fill-opacity=".22"/>'
+            + "".join(f'<path d="M{x0} {y_top + 12 + k * 13}H{x0 + ln}" stroke="#000000" stroke-opacity=".06" stroke-width="3" stroke-linecap="round"/>'
+                      for k, (x0, ln) in enumerate([(90, 300), (520, 420), (60, 220), (700, 300)]))
+            + f'<rect x="-20" y="{y_front}" width="1120" height="{y_base - y_front}" fill="{edge}"/>'
+            f'<rect x="-20" y="{y_front}" width="1120" height="5" fill="#FFFFFF" fill-opacity=".18"/>')
+
+
+def tabletop_scene():
+    """The table seen from above at an angle, filling the lower frame, for the paint samples."""
+    o = [room_wall("1939", rail=820, win=(110, 650, 250, 160), board=(640, 650, 330, 160), clock=(522, 714), bottom=930)]
+    o.append(f'<rect y="930" width="1080" height="990" fill="{A_FLOOR}"/>')
+    o.append(f'<polygon points="30,900 1050,900 1180,1172 -100,1172" fill="url(#gWood)"/>')
+    for k, (x0, x1, y) in enumerate([(60, 420, 930), (520, 980, 952), (20, 300, 990), (380, 900, 1020), (40, 640, 1066), (700, 1100, 1100), (-40, 380, 1130)]):
+        o.append(f'<path d="M{x0} {y}H{x1}" stroke="#000000" stroke-opacity=".055" stroke-width="4" stroke-linecap="round"/>')
+    o.append(f'<polygon points="30,900 1050,900 1054,908 26,908" fill="#FFFFFF" fill-opacity=".25"/>')
+    o.append(f'<rect x="-20" y="1172" width="1120" height="28" fill="{WOOD_F}"/><rect x="-20" y="1172" width="1120" height="5" fill="#FFFFFF" fill-opacity=".16"/>')
+    return "".join(o)
 
 
 def muted_colours(n=50, seed=1939):
@@ -421,35 +565,84 @@ PICK = 33  # the strip that becomes the warm orange-yellow
 PICK_MUTED = "#D1A55A"
 
 
-def fan(cx=540, cy=1132, length=446, spread=70, n=50):
+def sample_strip(x, y_end, length, col, w=44):
+    """One paint strip: three shades of its colour and a white tab at the rivet end."""
+    lt, dk = tint(col, 0.28), shade(col, 0.86)
+    seg = (length - 54) / 3
+    yb = y_end + length
+    return (f'<rect x="{x - w / 2}" y="{y_end}" width="{w}" height="{length}" rx="9" fill="#FBF8F1" stroke="#E5DCCB" stroke-width="2"/>'
+            f'<rect x="{x - w / 2 + 4}" y="{y_end + 4}" width="{w - 8}" height="{seg:.1f}" rx="6" fill="{lt}"/>'
+            f'<rect x="{x - w / 2 + 4}" y="{y_end + 6 + seg:.1f}" width="{w - 8}" height="{seg:.1f}" fill="{col}"/>'
+            f'<rect x="{x - w / 2 + 4}" y="{y_end + 8 + 2 * seg:.1f}" width="{w - 8}" height="{seg:.1f}" fill="{dk}"/>'
+            f'<rect x="{x - 12}" y="{yb - 40}" width="24" height="4" rx="2" fill="#D8CFBE"/><rect x="{x - 9}" y="{yb - 30}" width="18" height="4" rx="2" fill="#D8CFBE"/>')
+
+
+def fan_on_table(cx=540, cy=1128, length=372, spread=78, n=50, squash=0.5):
     cols = muted_colours(n)
     cols[PICK] = PICK_MUTED
-    o = []
+    strips, shadow = [], []
     for i in range(n):
         a = -spread + i * (2 * spread / (n - 1))
-        o.append(f'<rect x="{cx - 22}" y="{cy - length - 40}" width="44" height="{length}" rx="9" fill="{cols[i]}" '
-                 f'stroke="#F7F1E6" stroke-width="2" transform="rotate({a:.2f} {cx} {cy})"/>')
-    o.append(f'<circle cx="{cx}" cy="{cy}" r="20" fill="#6B5848"/><circle cx="{cx}" cy="{cy}" r="8" fill="#D8CBB5"/>')
-    return "".join(o)
+        shadow.append(f'<rect x="{cx - 22}" y="{cy - length - 26}" width="44" height="{length}" rx="9" fill="#8A6A4D" fill-opacity=".55" transform="rotate({a:.2f} {cx} {cy})"/>')
+        strips.append(f'<g transform="rotate({a:.2f} {cx} {cy})">{sample_strip(cx, cy - length - 26, length, cols[i])}</g>')
+    flat = f"translate({cx} {cy}) scale(1 {squash}) translate({-cx} {-cy})"
+    return (f'<g transform="translate(10 12) {flat}">{"".join(shadow)}</g>'
+            f'<g transform="{flat}">{"".join(strips)}</g>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="20" ry="12" fill="#6B5848"/><ellipse cx="{cx}" cy="{cy - 2}" rx="8" ry="5" fill="#D8CBB5"/>')
 
 
-def strip(x, y, ang, col, h=300):
-    return f'<rect x="{x - 22}" y="{y - h / 2}" width="44" height="{h}" rx="9" fill="{col}" stroke="#F7F1E6" stroke-width="2" transform="rotate({ang} {x} {y})"/>'
+def flat_strip(x, y, ang, col, length=230, squash=0.5):
+    """A loose strip lying on the table."""
+    return (f'<g transform="translate({x} {y}) scale(1 {squash}) rotate({ang})">'
+            f'<rect x="-14" y="{-length / 2 + 12}" width="44" height="{length}" rx="9" fill="#8A6A4D" fill-opacity=".5"/>'
+            f'<g transform="translate(0 {-length / 2})">{sample_strip(0, 0, length, col)}</g></g>')
 
 
-CARD = dict(x=240, y=616, w=600, h=528, label=185)
+def notebook(x, y, ang=-8):
+    return (f'<g transform="translate({x} {y}) scale(1 .55) rotate({ang})">'
+            f'<rect x="-86" y="-110" width="180" height="230" rx="8" fill="#8A6A4D" fill-opacity=".5"/>'
+            f'<rect x="-96" y="-122" width="180" height="230" rx="8" fill="#7E6B58"/><rect x="-90" y="-118" width="170" height="222" rx="5" fill="#F4EFE4"/>'
+            + "".join(f'<rect x="-76" y="{-96 + k * 24}" width="{130 - (k % 3) * 22}" height="5" rx="2" fill="#CFC5B2"/>' for k in range(8))
+            + f'<rect x="40" y="-150" width="12" height="200" rx="5" fill="#C8A35C" transform="rotate(24 46 -50)"/></g>')
 
 
-def swatch_card(colour, gloss=False, base_shadow=A_SH):
+CARD = dict(x=250, y=640, w=580, h=470, label=168)
+TABLE = dict(top=1084, front=1136, base=1186)
+
+
+def card_holder(kind="1939"):
+    """The little wooden block with a slot that holds the sample card upright on the table."""
+    x, w = CARD["x"] + 130, CARD["w"] - 260
+    y = CARD["y"] + CARD["h"] - 16
+    col, side = (WOOD_F, WOOD_L) if kind == "1939" else (NAVY2, NAVY)
+    return (f'<path d="M{x - 30} {y + 44}H{x + w + 110}L{x + w + 60} {y + 20}H{x}Z" fill="#000000" fill-opacity=".12"/>'
+            f'<polygon points="{x + 8},{y - 6} {x + w - 8},{y - 6} {x + w},{y + 6} {x},{y + 6}" fill="{tint(col, 0.25)}"/>'
+            f'<rect x="{x}" y="{y + 6}" width="{w}" height="30" rx="3" fill="{col}"/>'
+            f'<rect x="{x + w - 70}" y="{y + 6}" width="70" height="30" fill="{side}"/>')
+
+
+def swatch_card(colour, gloss=False, check=False, kind="1939"):
+    """A sample card standing in its holder on the table: a wide colour field inside
+    a white card, a label panel, and a flat shadow on the wall and the table."""
     x, y, w, h, lab = CARD["x"], CARD["y"], CARD["w"], CARD["h"], CARD["label"]
+    m = 24
     top = h - lab
-    o = [f'<rect x="{x + 16}" y="{y + 16}" width="{w}" height="{h}" rx="22" fill="{base_shadow}"/>',
-         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="#FFFDF7"/>',
-         f'<path d="M{x} {y + top}V{y + 22}Q{x} {y} {x + 22} {y}H{x + w - 22}Q{x + w} {y} {x + w} {y + 22}V{y + top}Z" fill="{colour}"/>']
+    wall_sh = A_SH if kind == "1939" else "#ECE2CF"
+    o = [f'<rect x="{x + 22}" y="{y - 8}" width="{w}" height="{h - 60}" rx="24" fill="{wall_sh}"/>',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="24" fill="#FFFDF7"/>',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="24" fill="none" stroke="#E6DDCB" stroke-width="3"/>',
+         f'<rect x="{x + m}" y="{y + m}" width="{w - 2 * m}" height="{top - m}" rx="14" fill="{colour}"/>',
+         f'<rect x="{x + m}" y="{y + m}" width="{w - 2 * m}" height="{top - m}" rx="14" fill="url(#gSheen)"/>',
+         f'<path d="M{x + m} {y + top - 34}V{y + top - 14}Q{x + m} {y + top} {x + m + 14} {y + top}H{x + w - m - 14}Q{x + w - m} {y + top} {x + w - m} {y + top - 14}V{y + top - 34}Z" fill="{shade(colour, 0.92)}"/>',
+         f'<circle cx="{x + w / 2}" cy="{y + 12}" r="6" fill="#E6DDCB"/>']
     if gloss:
-        o.append(f'<polygon points="{x + 150},{y} {x + 290},{y} {x + 60},{y + top} {x},{y + top} {x},{y + 170}" fill="#FFFFFF" fill-opacity=".30"/>')
-        o.append(f'<polygon points="{x + 330},{y} {x + 370},{y} {x + 140},{y + top} {x + 100},{y + top}" fill="#FFFFFF" fill-opacity=".22"/>')
-    o.append(f'<rect x="{x}" y="{y + top}" width="{w}" height="4" fill="#E9E1D0"/>')
+        o.append(f'<polygon points="{x + m + 140},{y + m} {x + m + 270},{y + m} {x + m + 60},{y + top} {x + m},{y + top} {x + m},{y + m + 190}" fill="#FFFFFF" fill-opacity=".30"/>')
+        o.append(f'<polygon points="{x + m + 310},{y + m} {x + m + 350},{y + m} {x + m + 140},{y + top} {x + m + 100},{y + top}" fill="#FFFFFF" fill-opacity=".22"/>')
+    if check:
+        cx, cy = x + w - 6, y + 6
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="46" fill="{NAVY}"/><circle cx="{cx}" cy="{cy}" r="38" fill="{GOLD}"/>'
+                 f'<path d="M{cx - 17} {cy + 1}L{cx - 5} {cy + 13}L{cx + 18} {cy - 12}" stroke="{NAVY}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append(card_holder(kind))
     return "".join(o)
 
 
@@ -458,7 +651,7 @@ def card_label(main, sub=None):
     x, y, w, h, lab = CARD["x"], CARD["y"], CARD["w"], CARD["h"], CARD["label"]
     top = y + h - lab
     inner = f'<span class="cm">{main}</span>' + (f'<span class="cs">{sub}</span>' if sub else "")
-    return (f'<div class="cl" style="left:{pct_x(x + 28)};width:{pct_x(w - 56)};top:{pct_y(top + 6)};height:{pct_y(lab - 12)}">'
+    return (f'<div class="cl" style="left:{pct_x(x + 28)};width:{pct_x(w - 56)};top:{pct_y(top + 2)};height:{pct_y(lab - 30)}">'
             f'{inner}</div>')
 
 
@@ -474,9 +667,11 @@ def red_tag(cx, cy, rot=-7, opacity=1):
     w, h = 560, 116
     x0, y0 = cx - w / 2, cy - h / 2
     return (f'<g transform="rotate({rot} {cx} {cy})" opacity="{opacity}">'
+            f'<path d="M{x0 + 30} {y0 + 10}H{x0 + w}V{y0 + h + 10}H{x0 + 30}L{x0} {y0 + h - 20}V{y0 + 40}Z" fill="#000000" fill-opacity=".14"/>'
             f'<path d="M{x0 + 30} {y0}H{x0 + w - 10}Q{x0 + w} {y0} {x0 + w} {y0 + 10}V{y0 + h - 10}Q{x0 + w} {y0 + h} {x0 + w - 10} {y0 + h}H{x0 + 30}L{x0} {y0 + h - 30}V{y0 + 30}Z" fill="{RED}"/>'
-            f'<path d="M{x0 + 30} {y0 + h}H{x0 + w - 10}Q{x0 + w} {y0 + h} {x0 + w} {y0 + h - 10}V{y0 + h - 2}Q{x0 + w} {y0 + h + 8} {x0 + w - 10} {y0 + h + 8}H{x0 + 30}Z" fill="#A6301F"/>'
-            f'<circle cx="{x0 + 34}" cy="{cy}" r="11" fill="#F4E9DA"/>'
+            f'<path d="M{x0 + 30} {y0}H{x0 + w - 10}Q{x0 + w} {y0} {x0 + w} {y0 + 10}V{y0 + 18}H{x0 + 22}L{x0 + 30} {y0}Z" fill="#E86A57"/>'
+            f'<circle cx="{x0 + 34}" cy="{cy}" r="12" fill="#F4E9DA"/><circle cx="{x0 + 34}" cy="{cy}" r="5" fill="#A6301F"/>'
+            f'<path d="M{x0 + 34} {cy}C{x0 - 10} {cy - 30} {x0 - 30} {cy - 70} {x0 - 40} {cy - 110}" stroke="#C9B48F" stroke-width="4" fill="none"/>'
             f'<polygon points="{x0 + 92},{cy - 26} {x0 + 120},{cy + 24} {x0 + 64},{cy + 24}" fill="#FFFFFF"/>'
             f'<rect x="{x0 + 89}" y="{cy - 8}" width="6" height="18" rx="2" fill="{RED}"/><circle cx="{x0 + 92}" cy="{cy + 16}" r="3.5" fill="{RED}"/>'
             f'<text x="{x0 + 140}" y="{cy + 15}" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="42" fill="#FFFFFF">Lead-Based Paint</text>'
@@ -484,7 +679,9 @@ def red_tag(cx, cy, rot=-7, opacity=1):
 
 
 def pin(cx, cy, s=1.0):
-    return (f'<g transform="translate({cx} {cy}) scale({s})"><path d="M0 0C-34 -40 -40 -58 -40 -74A40 40 0 0 1 40 -74C40 -58 34 -40 0 0Z" fill="{GOLD}"/>'
+    return (f'<g transform="translate({cx} {cy}) scale({s})"><ellipse cx="0" cy="2" rx="22" ry="7" fill="#000000" fill-opacity=".14"/>'
+            f'<path d="M0 0C-34 -40 -40 -58 -40 -74A40 40 0 0 1 40 -74C40 -58 34 -40 0 0Z" fill="{GOLD}"/>'
+            f'<path d="M0 0C-34 -40 -40 -58 -40 -74A40 40 0 0 1 0 -114C-14 -96 -18 -70 0 0Z" fill="#FFD36E"/>'
             f'<circle cx="0" cy="-74" r="15" fill="{NAVY}"/></g>')
 
 
@@ -513,43 +710,82 @@ def standin():
     return '<div class="si">Stock clip, drawn stand-in</div>'
 
 
+# the bus holds the same place in shots 1 and 2, so the yellow can fall away around it
+HERO = dict(x=90, y=752, w=900)
+
+
 def f01():
-    body = f'<rect width="1080" height="1920" fill="{GOLD}"/>' + bus_silhouette(140, 880, "#EEA61C", GOLD)
-    return frame_svg(body) + logo("m") + title(400, "<span>Why Are</span><span>School Buses</span><span>Yellow?</span>", 104, "tt hook") + cap("It’s not random.")
+    o = [f'<rect width="1080" height="1920" fill="{GOLD}"/>']
+    for r, c in [(900, "#FDC444"), (740, GOLD), (580, "#FDC444"), (420, GOLD)]:
+        o.append(f'<circle cx="540" cy="1000" r="{r}" fill="{c}"/>')
+    o.append(f'<rect y="1076" width="1080" height="844" fill="{FLOOR}"/><rect y="1076" width="1080" height="8" fill="{FLOOR_HI}"/>')
+    o.append(f'<rect y="1118" width="1080" height="112" fill="#F1E7D6"/><rect y="1228" width="1080" height="8" fill="#E7DAC3"/>')
+    o.append("".join(f'<rect x="{x}" y="1206" width="70" height="8" rx="4" fill="#FFFFFF"/>' for x in range(20, 1080, 150)))
+    # the navy card, with a hard offset shadow and a keyline
+    o.append(f'<rect x="60" y="150" width="960" height="700" rx="48" fill="#D99A18"/>'
+             f'<rect x="60" y="128" width="960" height="700" rx="48" fill="url(#gNavyCard)"/>'
+             f'<rect x="84" y="152" width="912" height="652" rx="30" fill="none" stroke="#1C4675" stroke-width="3"/>')
+    o.append(abus(HERO["x"], HERO["y"], HERO["w"], "#E8D9BE"))
+    return (frame_svg("".join(o)) + logo("w") + title(372, "<span>Why Are</span><span>School Buses</span><span class=\"g\">Yellow?</span>", 104, "tt hook w")
+            + cap("It’s not random."))
 
 
 def f02():
-    body = present_backdrop() + bus_side(140, 880) + stamp(540, 470, "1939")
+    body = present_backdrop(1076, school_x=650, school_s=1.0) + abus(HERO["x"], HERO["y"], HERO["w"], FLOOR_SH) + stamp(540, 450, "1939")
     return frame_svg(body) + logo() + cap("It was decided in one meeting in <b>1939</b>.")
 
 
+def telegraph_pole(x, fy, h=520, col=None):
+    col = col or A4
+    top = fy - h
+    return (f'<rect x="{x - 7}" y="{top}" width="14" height="{h}" fill="{col}"/><rect x="{x - 7}" y="{top}" width="5" height="{h}" fill="#FFFFFF" fill-opacity=".18"/>'
+            f'<rect x="{x - 70}" y="{top + 36}" width="140" height="12" rx="2" fill="{col}"/><rect x="{x - 52}" y="{top + 82}" width="104" height="10" rx="2" fill="{col}"/>'
+            + "".join(f'<rect x="{x + dx - 4}" y="{top + 24}" width="8" height="13" rx="3" fill="#EDE6D8"/>' for dx in (-58, -30, 30, 58)))
+
+
+def street_lamp(x, fy, h=250, col=None):
+    col = col or A4
+    return (f'<rect x="{x - 5}" y="{fy - h}" width="10" height="{h}" fill="{col}"/><rect x="{x - 14}" y="{fy - 16}" width="28" height="16" rx="3" fill="{col}"/>'
+            f'<path d="M{x - 18} {fy - h}L{x - 12} {fy - h - 38}H{x + 12}L{x + 18} {fy - h}Z" fill="#EFE6D2"/><rect x="{x - 22}" y="{fy - h - 2}" width="44" height="8" rx="3" fill="{col}"/>'
+            f'<path d="M{x - 14} {fy - h - 38}L{x} {fy - h - 52}L{x + 14} {fy - h - 38}Z" fill="{col}"/>')
+
+
 def f03():
-    body = [sky("1939"), oldtown(1150), floor(1150, "1939"),
-            f'<rect y="1150" width="1080" height="64" fill="#D0BE9D"/>',
-            old_bus(-300, 970, 1.05, "#CFC7B6", "#5F8A88", "#6F9C9A"),
-            school_wagon(118, 970, 1.05),
-            old_bus(520, 970, 1.05),
-            sedan(952, 970, 1.05)]
+    fy = 1060
+    body = [sky("1939"),
+            f'<g transform="translate(540 {fy}) scale(1.22) translate(-540 {-fy})">{oldtown(fy)}</g>',
+            f'<path d="M-20 {fy - 452}Q300 {fy - 400} 560 {fy - 440}T1100 {fy - 446}M-20 {fy - 410}Q300 {fy - 360} 560 {fy - 400}T1100 {fy - 404}" stroke="{A4}" stroke-width="3" fill="none"/>',
+            telegraph_pole(150, fy + 6, col="#A39480"), telegraph_pole(930, fy + 6, col="#A39480"),
+            street_lamp(330, fy, col="#9A8B76"), street_lamp(560, fy, 270, col="#9A8B76"),
+            f'<rect y="{fy}" width="1080" height="{1920 - fy}" fill="{A_FLOOR}"/>',
+            f'<rect y="{fy}" width="1080" height="22" fill="#E3D7C2"/><rect y="{fy + 22}" width="1080" height="6" fill="#D3C4AA"/>',
+            f'<rect y="{fy + 28}" width="1080" height="112" fill="#E8DECB"/>',
+            "".join(f'<rect x="{x}" y="{fy + 80}" width="70" height="7" rx="3" fill="#F3EDE2"/>' for x in range(10, 1080, 150)),
+            f'<rect y="{fy + 140}" width="1080" height="6" fill="#D3C4AA"/>',
+            sedan(360, fy + 50 - 170, 0.85),
+            school_wagon(-50, fy + 132 - 250, 1.25),
+            old_bus(610, fy + 132 - 250, 1.25)]
     return frame_svg("".join(body)) + logo() + cap("With no <b>national standard</b>,")
 
 
 def f04():
     body = [room()]
     S = 1.15
-    # a transport official (cap), a school leader (glasses), a paint expert (paint cans in front)
     seated = [(476, "#4F5A66", SKIN[1], "#46505C", "cap", "#7A5148", False, False),
               (656, "#7B7064", SKIN[0], HAIR[3], "bald", "#55606E", False, True),
               (836, "#6A6270", SKIN[2], HAIR[2], "bob", None, True, False)]
     for cx, suit, skin, hc, hk, tie, woman, gl in seated:
-        body.append(person(cx, 1004 - 170 * S, 1004, suit, skin, hc, hk, tie or "#8C5A4E", woman, gl, s=S))
-    # Dr. Cyr: a generic standing figure, one hand open toward the table
-    cx, top = 268, 1004 - 230 * S
-    body.append(person(cx, top, 1004, "#3F4B5C", SKIN[3], HAIR[0], "part", "#7A3F38", hands=False, s=S))
-    body.append(f'<path d="M{cx + 60} {top + 150}Q{cx + 92} {top + 196} {cx + 120} {top + 176}" stroke="#36414F" stroke-width="38" fill="none" stroke-linecap="round"/>')
-    body.append(f'<ellipse cx="{cx + 132}" cy="{top + 168}" rx="17" ry="14" fill="{SKIN[3]}"/>')
+        body.append(person(cx, 1002 - 170 * S, 1002, suit, skin, hc, hk, tie or "#8C5A4E", woman, gl, s=S))
+    cx, top = 268, 1002 - 230 * S
+    body.append(person(cx, top, 1002, "#3F4B5C", SKIN[3], HAIR[0], "part", "#7A3F38", hands=False, s=S, chair=False))
+    body.append(f'<path d="M{cx + 60} {top + 150}Q{cx + 92} {top + 196} {cx + 120} {top + 176}" stroke="#36414F" stroke-width="38" fill="none" stroke-linecap="round"/>'
+                f'<path d="M{cx + 104} {top + 184}L{cx + 116} {top + 178}" stroke="#F2ECE0" stroke-width="10" stroke-linecap="round"/>')
+    body.append(f'<ellipse cx="{cx + 134}" cy="{top + 168}" rx="17" ry="14" fill="{SKIN[3]}"/><ellipse cx="{cx + 146}" cy="{top + 160}" rx="7" ry="5" fill="{SKIN[3]}"/>')
     body.append(long_table())
-    # name card with its pointer
-    body.append(f'<rect x="108" y="588" width="440" height="132" rx="16" fill="{NAVY}"/><polygon points="244,718 292,718 268,738" fill="{NAVY}"/>')
+    for cx, suit, skin, *_ in seated:
+        body.append(hands_on_table(cx, 1004, suit, skin, S))
+    body.append(f'<rect x="108" y="604" width="440" height="132" rx="16" fill="{shade(A_SH, 0.92)}"/>'
+                f'<rect x="108" y="588" width="440" height="132" rx="16" fill="{NAVY}"/><polygon points="244,718 292,718 268,738" fill="{NAVY}"/>')
     ov = (logo() + eyebrow(332, "1939 Conference") + title(392, "Teachers College, Columbia University", 60)
           + f'<div class="nc" style="left:{pct_x(108)};top:{pct_y(588)};width:{pct_x(440)};height:{pct_y(132)}"><span class="n1">Dr. Frank Cyr</span><span class="n2">Educator from Nebraska</span></div>'
           + cap("<b>Dr. Frank Cyr</b> brought"))
@@ -557,34 +793,48 @@ def f04():
 
 
 def f05():
-    body = room() + table_closeup() + fan()
-    return frame_svg(body) + logo() + title(330, "50", 220, "tt num") + cap("They went through <b>50 paint samples</b>")
+    cols = muted_colours()
+    body = [tabletop_scene(),
+            paint_can(150, 990, 70, 74, "#A39C8E", "#CBC2B0", "#9AA79B"), paint_can(232, 1004, 56, 58, "#9B9486", "#C5BBA8", "#B7998C"),
+            notebook(905, 1000),
+            fan_on_table(),
+            flat_strip(150, 1120, -62, cols[7]), flat_strip(930, 1128, 58, cols[21], 210)]
+    return frame_svg("".join(body)) + logo() + title(330, "50", 220, "tt num") + cap("They went through <b>50 paint samples</b>")
+
+
+def card_room(kind="1939"):
+    if kind == "1939":
+        return (room_wall("1939", rail=930, win=(40, 660, 170, 250), board=(870, 680, 220, 220), clock=None, bottom=TABLE["top"])
+                + boards(TABLE["top"], 1920) + table_front(**{"y_top": TABLE["top"], "y_front": TABLE["front"], "y_base": TABLE["base"]}))
+    return (room_wall("now", rail=930, win=(40, 660, 170, 250), board=(870, 680, 220, 220), clock=None, bottom=TABLE["top"])
+            + boards(TABLE["top"], 1920, "now") + table_front(TABLE["top"], TABLE["front"], TABLE["base"], "now"))
 
 
 def f06():
     cols = muted_colours()
-    body = [room(), table_closeup(),
-            strip(150, 1010, -38, cols[3]), strip(930, 860, 22, cols[41]), strip(1010, 1110, 64, cols[17], 260),
-            strip(80, 760, -14, cols[28], 260),
-            swatch_card("#F5A523")]
-    return frame_svg("".join(body)) + logo() + title(330, "1", 220, "tt num") + card_label("Warm Orange-Yellow") + cap("that stood out <b>in any light</b>.")
+    body = [card_room(), flat_strip(120, 1114, -70, cols[3], 200, 0.32), flat_strip(965, 1112, 64, cols[41], 200, 0.32),
+            swatch_card("#F5A523", check=True)]
+    return frame_svg("".join(body)) + logo() + title(330, "1", 220, "tt num") + card_label("Warm Orange-Yellow", "Chosen in 1939") + cap("that stood out <b>in any light</b>.")
 
 
 def fog_scene():
     o = ['<rect width="1080" height="1920" fill="url(#gFog)"/>']
-    for x, r in [(60, 90), (200, 70), (880, 80), (1020, 100)]:
-        o.append(f'<circle cx="{x}" cy="{960 - r * 0.4:.0f}" r="{r}" fill="#B9BFC2"/>')
-    o.append('<rect y="930" width="1080" height="70" fill="#B9BFC2"/>')
-    o.append('<rect y="1000" width="1080" height="920" fill="#A3A7A6"/>')
-    o.append('<polygon points="420,1000 660,1000 1080,1560 1080,1920 0,1920 0,1560" fill="#7E8384"/>')
-    for i, (y, h) in enumerate([(1040, 30), (1110, 44), (1210, 62), (1350, 86)]):
-        w = 10 + i * 6
-        o.append(f'<rect x="{540 - w / 2}" y="{y}" width="{w}" height="{h}" fill="#E7E3D6"/>')
-    o.append(bus_front(320, 610, 1.0, "#6E7273"))
-    o.append('<polygon points="436,934 480,934 300,1420 120,1420" fill="url(#gBeam)"/>')
-    o.append('<polygon points="600,934 644,934 960,1420 780,1420" fill="url(#gBeam)"/>')
-    for y, h, a in [(560, 120, .55), (700, 70, .38), (790, 40, .30), (1020, 50, .28), (1120, 90, .34)]:
-        o.append(f'<rect y="{y}" width="1080" height="{h}" fill="#F2F3F1" fill-opacity="{a}"/>')
+    o.append(f'<g opacity=".5">{skyline(1010, "#CCD2D6", "#DCE0E2")}</g>')
+    for x, h, w in [(60, 220, 80), (190, 170, 64), (880, 200, 76), (1010, 240, 84)]:
+        o.append(poplar(x, 1010, h, w, "#C3C9CC", "#B8BFC3", "#B8BFC3"))
+    o.append('<rect y="1000" width="1080" height="920" fill="#D9DBD9"/>')
+    o.append('<polygon points="900,1000 1080,1000 1080,1050 120,1300 -40,1300 -40,1220" fill="#BFC3C4"/>')
+    o.append("".join(f'<polygon points="{x},{y} {x + 70},{y - 18} {x + 74},{y - 12} {x + 4},{y + 6}" fill="#EDEBE3"/>'
+                     for x, y in [(860, 1056), (640, 1114), (420, 1172), (200, 1230)]))
+    o.append('<rect y="600" width="1080" height="160" fill="#F4F5F3" fill-opacity=".5"/>')
+    o.append(abus(110, 760, 860, "#B3B7B8"))
+    p = bus_at(110, 760, 860)
+    for hx, hy in [(31, 301), (270, 301)]:
+        x, y = p(hx, hy)
+        o.append(f'<polygon points="{x - 6:.0f},{y - 10:.0f} {x + 6:.0f},{y + 12:.0f} {x - 330:.0f},{y + 300:.0f} {x - 420:.0f},{y + 120:.0f}" fill="url(#gBeam)"/>'
+                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="#FFF6D6" fill-opacity=".85"/>')
+    for y, h, a in [(740, 80, .30), (840, 46, .22), (1010, 60, .26), (1100, 70, .22)]:
+        o.append(f'<rect y="{y}" width="1080" height="{h}" fill="#F4F5F3" fill-opacity="{a}"/>')
     return "".join(o)
 
 
@@ -594,36 +844,38 @@ def f07():
 
 
 def f08():
-    body = room() + table_closeup() + swatch_card("#EB9C1A") + red_tag(676, 610)
+    body = card_room() + swatch_card("#EB9C1A") + red_tag(690, 650)
     return frame_svg(body) + logo() + card_label("National School Bus Chrome") + cap("was <b>lead-based paint</b>.")
 
 
 def f09():
-    body = room() + table_closeup() + swatch_card("#EB9C1A") + stamp(540, 436, "1978", rot=-5, w=410, h=184)
+    body = card_room() + swatch_card("#EB9C1A") + stamp(540, 446, "1978", rot=-5, w=410, h=184)
     return frame_svg(body) + logo() + card_label("National School Bus Chrome") + cap("After the <b>1978</b> lead paint ban,")
 
 
 def f10():
-    body = present_backdrop() + swatch_card("#FBBE1E", gloss=True, base_shadow=FLOOR_SH)
+    body = card_room("now") + swatch_card("#FBBE1E", gloss=True, kind="now")
     return (frame_svg(body) + logo() + card_label("National School Bus Glossy Yellow", "Colour 13432")
             + cap("<b>colour 13432</b>."))
 
 
 def morning_street():
     o = ['<rect width="1080" height="1920" fill="url(#gMorn)"/>',
-         '<circle cx="880" cy="720" r="58" fill="#FFE9B0"/>']
-    for x, w, h in [(0, 200, 150), (220, 180, 120), (600, 220, 140), (840, 240, 160)]:
-        o.append(f'<rect x="{x}" y="{1100 - h}" width="{w}" height="{h}" fill="#C9D6E3"/>'
-                 f'<polygon points="{x - 10},{1100 - h} {x + w / 2},{1100 - h - 56} {x + w + 10},{1100 - h}" fill="#B6C6D8"/>')
-    o.append(lolly(470, 1100, 70, 150, "#A9C29B", "#8C7A66"))
-    o.append(lolly(560, 1100, 50, 110, "#B8CDA9", "#8C7A66"))
-    o.append('<rect y="1100" width="1080" height="56" fill="#E6E1D6"/><rect y="1150" width="1080" height="8" fill="#C9C3B6"/>')
-    o.append('<rect y="1158" width="1080" height="762" fill="#959BA1"/>')
-    o.append('<rect x="896" y="836" width="9" height="270" fill="#6C7580"/>'
-             '<rect x="852" y="800" width="96" height="104" rx="8" fill="#FFFFFF" stroke="#6C7580" stroke-width="5"/>'
-             f'<rect x="878" y="826" width="44" height="34" rx="6" fill="{BUS}"/><rect x="884" y="832" width="32" height="12" rx="2" fill="{WIN}"/>'
-             '<rect x="872" y="872" width="56" height="8" rx="3" fill="#6C7580"/>')
-    o.append(bus_side(60, 900, 0.95, "#80868C"))
+         '<circle cx="880" cy="700" r="58" fill="#FFEFC4"/>',
+         skyline(1010, "#D6E2EE", "#E8EFF6")]
+    o.append(tree(80, 1046, 180, 76, "#B9CCB0", "#A9BEA0", "#CADBC2", "#9C8C78"))
+    o.append(house(150, 1046, 230, 150, "#EEF1F4", "#B6C6D8", "#D6E3EF", "#9FB3CB", "#FFFFFF"))
+    o.append(house(640, 1046, 220, 140, "#F3EEE6", "#AFC0D3", "#D6E3EF", "#B39C82", "#FFFFFF"))
+    o.append(tree(470, 1046, 160, 66, "#B9CCB0", "#A9BEA0", "#CADBC2", "#9C8C78"))
+    o.append(tree(960, 1046, 200, 84, "#B9CCB0", "#A9BEA0", "#CADBC2", "#9C8C78"))
+    o.append(bush_row(1046, [(260, 30), (560, 34), (820, 30)], "#BFD2B6", "#AFC4A6"))
+    o.append('<rect y="1046" width="1080" height="44" fill="#EEE9DF"/><rect y="1088" width="1080" height="10" fill="#DAD3C5"/>')
+    o.append('<rect y="1098" width="1080" height="822" fill="#CDD2D7"/>')
+    o.append("".join(f'<rect x="{x}" y="1300" width="90" height="10" rx="5" fill="#F4F4F2"/>' for x in range(30, 1080, 190)))
+    o.append(f'<rect x="96" y="820" width="10" height="250" fill="#6C7580"/><rect x="58" y="780" width="86" height="104" rx="10" fill="#FFFFFF" stroke="#6C7580" stroke-width="5"/>'
+             f'<rect x="76" y="800" width="50" height="40" rx="7" fill="{BUS}"/><rect x="82" y="806" width="38" height="14" rx="2" fill="{WIN}"/>'
+             f'<circle cx="86" cy="844" r="5" fill="{NAVY2}"/><circle cx="116" cy="844" r="5" fill="{NAVY2}"/><rect x="70" y="856" width="62" height="10" rx="4" fill="#6C7580"/>')
+    o.append(abus(190, 790, 860, "#B8BEC4"))
     return "".join(o)
 
 
@@ -633,14 +885,14 @@ def f11():
 
 
 def bus_row():
-    o = ['<rect width="1080" height="1920" fill="url(#gMorn)"/>',
-         '<rect x="-20" y="700" width="1120" height="390" fill="#D6B9A2"/>',
-         '<rect x="-20" y="684" width="1120" height="22" fill="#BFA08A"/>',
-         windows_grid(30, 730, 9, 2, 76, 84, 40, 40, "#E8EEF4"),
-         '<rect x="440" y="960" width="200" height="130" fill="#BFA08A"/><rect x="460" y="980" width="70" height="110" fill="#E8EEF4"/><rect x="550" y="980" width="70" height="110" fill="#E8EEF4"/>',
-         '<rect y="1088" width="1080" height="832" fill="#A7ABAF"/>']
-    for x, y, s in [(30, 948, 0.34), (190, 928, 0.42), (390, 900, 0.52), (640, 866, 0.66)]:
-        o.append(bus_front(x, y, s, "#8E9297", driver=False))
+    o = ['<rect width="1080" height="1920" fill="url(#gMorn)"/>', skyline(1040, "#D6E2EE", "#E8EFF6")]
+    o.append(school(560, 1040, 1.25, "#C9D6E6", "#EEF3F9", "#AFC0D8", "#DCE5F0"))
+    o.append(bush_row(1040, [(60, 34), (300, 30), (780, 34), (1040, 36)], "#BFD2B6", "#AFC4A6"))
+    o.append('<rect y="1040" width="1080" height="34" fill="#EEE9DF"/><rect y="1072" width="1080" height="8" fill="#DAD3C5"/>')
+    o.append('<rect y="1080" width="1080" height="840" fill="#D3D7DB"/>')
+    o.append(abus(900, 956, 270, "#BCC1C6"))
+    o.append(abus(600, 926, 400, "#BCC1C6"))
+    o.append(abus(40, 881, 600, "#BCC1C6"))
     return "".join(o)
 
 
@@ -650,32 +902,42 @@ def f12():
 
 
 def f13():
-    o = ['<rect width="1080" height="1920" fill="url(#gNavy)"/>',
-         '<circle cx="540" cy="760" r="430" fill="#FFFFFF" fill-opacity=".03"/>',
-         '<circle cx="540" cy="760" r="300" fill="#FFFFFF" fill-opacity=".03"/>']
-    # route: school, dashed path, small bus, stop pin
-    o.append(f'<g transform="translate(250 1362) scale(.5)">{school(0, 0, 1, "#4D6E99", "#8FA9CB", "#3B5A85")}</g>')
-    o.append(f'<path d="M360 1350Q600 1162 872 1328" stroke="{GOLD}" stroke-width="10" stroke-dasharray="24 18" fill="none" stroke-linecap="round"/>')
-    o.append(f'<g transform="rotate(-14 560 1228)">{bus_side(466, 1182, 0.24, None, pax=False)}</g>')
-    o.append(pin(880, 1338, 1.05))
-    return (frame_svg("".join(o)) + '<i class="lg w c"></i>'
-            + '<div class="ec" style="top:36%"><span>We Didn’t Pick the Colour.</span><span class="g">We Plan Where It Goes.</span></div>'
-            + '<div class="ef" style="top:55.7%">Follow for more school bus stories.</div>')
+    o = ['<rect width="1080" height="1920" fill="url(#gSky)"/>', skyline(1110, B1, "#EEF2F8")]
+    o.append(tree(80, 1110, 160, 66, B2, B3, B1, B3) + poplar(980, 1110, 230, 82, B2, B3, B3) + tree(860, 1110, 120, 50, B2, B3, B1, B3))
+    o.append(bush_row(1110, [(40, 40), (300, 34), (640, 36), (1040, 42)], B2, B3))
+    o.append(f'<rect y="1110" width="1080" height="810" fill="{FLOOR}"/><rect y="1110" width="1080" height="8" fill="{FLOOR_LN}"/>')
+    o.append('<rect y="1138" width="1080" height="96" fill="#F1E7D6"/><rect y="1232" width="1080" height="8" fill="#E7DAC3"/>')
+    # the navy panel with a curved foot and a quiet route network
+    o.append(f'<path d="M0 0H1080V880Q540 990 0 880Z" fill="url(#gNavy)"/>')
+    net = [("M-20 760L180 700L340 760L520 690", (180, 700), (340, 760)), ("M640 120L820 190L980 150L1100 210", (820, 190), (980, 150)),
+           ("M760 820L900 760L1100 800", (900, 760), None)]
+    for d, a, b in net:
+        o.append(f'<path d="{d}" stroke="#123F70" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+        for pnt in (a, b):
+            if pnt:
+                o.append(f'<circle cx="{pnt[0]}" cy="{pnt[1]}" r="11" fill="#00274C" stroke="#1E5288" stroke-width="5"/>')
+    # the bus breaks out of the panel and drives a gold route to a stop
+    o.append(f'<path d="M260 1196H40" stroke="{GOLD}" stroke-width="10" stroke-dasharray="22 16" stroke-linecap="round"/>')
+    o.append(abus(250, 812, 760, "#E8D9BE"))
+    o.append(pin(108, 1206, 1.05))
+    return (frame_svg("".join(o)) + logo("w")
+            + '<div class="ec" style="top:21.2%"><span>We Didn’t Pick the Colour.</span><span class="g">We Plan Where It Goes.</span></div>'
+            + '<div class="ef n" style="top:68.4%">Follow for more school bus stories.</div>')
 
 
 FRAMES = [
     dict(n=1, t="0.0 to 1.4 s", d=1.4, k="v", f=f01, ft=False,
          vo="It’s not random.",
-         on="Full-screen school-bus yellow. “Why Are School Buses Yellow?” in navy, centred. The bus already sits low in the frame as a darker yellow shape with its windows cut out.",
+         on="Full-screen school-bus yellow with tone-on-tone rings. A navy card holds the white logo and the question in white, “Yellow?” in gold. The approved bus stands on a cream road below, its roof breaking over the card’s edge.",
          mo="Still from frame 0, so the question reads before anything moves.",
-         note="The question is readable on frame 0, as the production notes ask."),
+         note="No navy type on yellow: the question sits on navy and the caption on the cream road."),
     dict(n=2, t="1.4 to 4.0 s", d=2.6, k="v", f=f02,
          vo="It was decided in one meeting in 1939.",
-         on="The yellow falls away around the bus: cream sky, a soft-blue school, beige ground. “1939” stamps in where the question was.",
-         mo="On the beat at 1.4 s the field wipes out from the bus in 8 frames and the question fades in place. The stamp’s border presses down with no overshoot; the year appears with it by opacity."),
+         on="The yellow falls away around the bus: cream sky, a soft-blue town, trees and the school’s clock tower, the light ground. “1939” stamps in where the card was.",
+         mo="On the beat at 1.4 s the card fades in place and the field wipes out from the bus in 8 frames; the bus does not move. The stamp’s border presses down with no overshoot; the year appears with it by opacity."),
     dict(n=3, t="4.0 to 6.0 s", d=2.0, k="v", f=f03,
          vo="With no national standard,",
-         on="A road in 1930s tones. A motor school wagon, two buses and a sedan, each a different colour, roll past.",
+         on="A 1930s street in archival tones, with telegraph wires and gas lamps. A green motor school wagon, a blue sedan and a red bus, each a different colour, roll past.",
          mo="The palette cross-fades to sepia in 6 frames as the first vehicle enters; the vehicles slide left to right at one steady speed, bodies bobbing on their springs."),
     dict(n=4, t="6.0 to 9.0 s", d=3.0, k="v", f=f04,
          vo="Dr. Frank Cyr brought transport officials, school leaders and paint experts to one table.",
@@ -684,20 +946,22 @@ FRAMES = [
          note="Dr. Cyr is a generic figure with a name card, not a likeness (production notes)."),
     dict(n=5, t="9.0 to 11.5 s", d=2.5, k="v", f=f05,
          vo="They went through 50 paint samples",
-         on="Close on the table. Fifty muted paint strips fan out from one rivet. A counter reads 50.",
-         mo="The fan opens in 12 frames; shapes may spring. The counter holds at 50."),
+         on="Close on the table, seen from above. Fifty muted paint strips lie fanned out on the wood from one rivet, beside paint cans and a notebook. A counter reads 50.",
+         mo="The fan opens across the table top in 12 frames; shapes may spring. The counter holds at 50.",
+         note="The samples lie on the table, not in the air."),
     dict(n=6, t="11.5 to 14.0 s", d=2.5, k="v", f=f06,
          vo="and kept the one that stood out in any light.",
-         on="The strips drop away one by one and the counter ticks 50 to 1. The last one grows into a card in full warm orange-yellow, labelled “Warm Orange-Yellow”: the only saturated colour on screen.",
-         mo="Strips fall in quick groups, then slower, so the count lands on 1 with “stood out”. The card’s colour saturates in 6 frames; its label fades in."),
+         on="The strips slide off the table and the counter ticks 50 to 1. The last one becomes a sample card standing in a wooden holder on the table: a warm orange-yellow field in a white card, a check badge, the label “Warm Orange-Yellow” / “Chosen in 1939”. It is the only strong colour in the room.",
+         mo="Strips slide away in quick groups, then slower, so the count lands on 1 with “stood out”. The card rises 16 px into its holder, its colour saturates in 6 frames and the badge pops in (a shape, so it may spring); the label fades in.",
+         note="The same card and holder carry shots 8 to 10."),
     dict(n=7, t="14.0 to 18.0 s", d=4.0, k="s", f=f07, ft=True,
          vo="Yellow is one of the easiest colours to spot, especially at dawn and dusk.",
          on="Stock: a real yellow school bus coming out of morning fog, headlights on. Text: “Stands Out in Rain, Fog, Snow and Low Light”.",
          mo="The clip plays at its own speed; the line fades in 9 frames after the cut and holds.",
-         note="Drawn stand-in. The final is a licensed clip with no readable lettering and no children."),
+         note="Drawn stand-in with the approved bus. The final is a licensed clip with no readable lettering and no children."),
     dict(n=8, t="18.0 to 21.0 s", d=3.0, k="v", f=f08,
          vo="The catch? The original “school bus chrome” was lead-based paint.",
-         on="Back to the card on the table, now a deeper chrome yellow, labelled “National School Bus Chrome”. A red tag: “Lead-Based Paint”.",
+         on="Back to the card in its holder, now a deeper chrome yellow, labelled “National School Bus Chrome”. A red tag on a string: “Lead-Based Paint”.",
          mo="The label cross-fades. The tag lands on “lead-based paint”: it drops 16 px into place at its angle in 4 frames, with no overshoot and no sound."),
     dict(n=9, t="21.0 to 22.5 s", d=1.5, k="v", f=f09,
          vo="After the 1978 lead paint ban,",
@@ -705,22 +969,22 @@ FRAMES = [
          mo="Same stamp move as 1939, on the beat of “1978”; the tag fades out as it lands."),
     dict(n=10, t="22.5 to 25.0 s", d=2.5, k="v", f=f10,
          vo="it became glossy yellow, colour 13432.",
-         on="A diagonal wipe turns the card glossy yellow and the room back into the present: cream sky, soft-blue school. New label: “National School Bus Glossy Yellow” / “Colour 13432”.",
+         on="A diagonal wipe turns the card glossy yellow and the room into today: cream walls, a navy table, a route board, a bus outside the window. New label: “National School Bus Glossy Yellow” / “Colour 13432”.",
          mo="One hard-edged wipe, 10 frames, crosses card and background together; the gloss bands ride in with it. The label cross-fades."),
     dict(n=11, t="25.0 to 27.0 s", d=2.0, k="s", f=f11, ft=True,
          vo="Today, millions of kids",
          on="Stock: a yellow school bus pulling up to a stop on a bright morning. Text: “Still Yellow Today”.",
          mo="The line fades in after the cut and holds into shot 12.",
-         note="Drawn stand-in. No recognizable children; no district lettering."),
+         note="Drawn stand-in with the approved bus. No recognizable children; no district lettering."),
     dict(n=12, t="27.0 to 29.0 s", d=2.0, k="s", f=f12, ft=True,
          vo="still ride to school in that yellow.",
          on="Stock: a row of yellow buses outside a school. “Still Yellow Today” stays.",
          mo="A slow push along the row, if the clip has one.",
-         note="Drawn stand-in. No readable school name."),
+         note="Drawn stand-in with the approved bus. No readable school name."),
     dict(n=13, t="29.0 to 32.0 s", d=3.0, k="v", f=f13, ft=True,
          vo="We didn’t pick the colour. We plan where it goes.",
-         on="Navy. The BusPlanner logo, “We Didn’t Pick the Colour.” / “We Plan Where It Goes.”, and the small line “Follow for more school bus stories.” A small bus rides a dashed gold route from a school to a stop.",
-         mo="Logo and lines fade in; the bus drives the route and stops at the pin; hold to the end.",
+         on="A navy panel with a quiet route network holds the white logo, “We Didn’t Pick the Colour.” and, in gold, “We Plan Where It Goes.” Below it the approved bus breaks out of the panel and drives a dashed gold route to a stop pin; “Follow for more school bus stories.” sits in navy under the road.",
+         mo="Logo and lines fade in; the bus drives in from the right along the route and stops at the pin; hold to the end.",
          note="The line is the voiceover, so the end card carries no caption under it. No demo ask."),
 ]
 
@@ -792,13 +1056,14 @@ SOURCE = [
     ("Stock B, shot 11", "A yellow school bus pulling up to a stop on a bright morning. At least 3 s. No recognizable children, no lettering.", "Same"),
     ("Stock C, shot 12", "A row of yellow buses outside a school. At least 3 s. No readable school or district name.", "Same"),
     ("Music", "A light, curious bed, human-made stock, sitting about 18 dB under the voice. No sound effects.", "A person auditions and picks"),
+    ("Bus", "The approved bus, cut out of your image for the frames (assets/bus.png, 894 × 445 px). It covers the frames at up to full width; a bigger master or the vector file would keep it sharp if a shot pushes in.", "In hand"),
     ("Logos", "In hand from busplanner.com: navy, white, and a one-colour navy made from the navy file for the yellow frame.", "Done"),
 ]
 
 CHANGES = [
     ("On-screen headings in Title Case", "House rule V108: “Why Are School Buses Yellow?”, “Stands Out in Rain, Fog, Snow and Low Light” (no full stop), “Still Yellow Today”, the swatch labels and the end card."),
-    ("The bus is on frame 0", "As a darker yellow shape with its windows cut out, so frame 0 is not an empty field and the cut-out reveals a bus that was already there."),
-    ("Captions in navy, key words on a yellow marker", "Gold type cannot be read on cream (about 1.6:1). Navy on the marker keeps the series’ gold word on every page."),
+    ("One approved bus", "The bus you approved is cut out of its street scene and used wherever a bus appears today: shots 1, 2, 7, 11, 12 and 13. Its place in shots 1 and 2 is the same, so the yellow can fall away around it."),
+    ("No navy type on yellow", "The question sits on a navy card in white and gold. Captions are navy on the light ground, and their key words are yellow on a navy marker."),
     ("No caption on the end card", "Its line is the voiceover word for word; showing both says it twice."),
 ]
 
@@ -811,7 +1076,7 @@ DECISIONS = [
 
 
 CSS = r"""
-:root{color-scheme:light dark;--bg:light-dark(#FFFDF8,#0B1A2B);--ink:light-dark(#0D1B2A,#E8EDF3);--mute:light-dark(#536273,#A3B3C5);--line:light-dark(#E8E1D3,#213650);--card:light-dark(#FFFFFF,#0F2238);--soft:light-dark(#FBF5EA,#122A44);--navy:#00274C;--gold:#FCBA30;--vec:#F4B544;--stk:#7DB2E5;--warn:light-dark(#B4432A,#FF9A7D);--ok:light-dark(#2F7D4E,#7FD3A0)}
+:root{color-scheme:light dark;--bg:light-dark(#FFFDF8,#0B1A2B);--ink:light-dark(#0D1B2A,#E8EDF3);--mute:light-dark(#536273,#A3B3C5);--line:light-dark(#E8E1D3,#213650);--card:light-dark(#FFFFFF,#0F2238);--soft:light-dark(#FBF5EA,#122A44);--navy:#00274C;--gold:#FCBA30;--vec:light-dark(#00274C,#4F86C6);--stk:#9CC5EC;--warn:light-dark(#B4432A,#FF9A7D);--ok:light-dark(#2F7D4E,#7FD3A0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -823,18 +1088,20 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800
 h3{font-size:17px;margin:0 0 6px;font-weight:700}
 p{margin:0 0 12px;max-width:70ch}
 .lede{color:var(--mute);margin-bottom:20px}
-header.band{background:#FCBA30;color:#00274C}
-header .hlogo{width:190px;aspect-ratio:1024/186;background:var(--lgM) left/contain no-repeat;margin-bottom:22px}
-.hero .f{box-shadow:0 0 0 3px #00274C,0 12px 0 rgba(0,39,76,.22)}
+header.band{background:#00274C;color:#FFFFFF}
+header .hlogo{width:190px;aspect-ratio:1000/182;background:var(--lgW) left/contain no-repeat;margin-bottom:22px}
+.hero .f{box-shadow:0 0 0 3px #FCBA30}
 header .meta{font-weight:600;margin-bottom:18px}
-header p{color:#14304F}
-.status{display:inline-block;background:#00274C;color:#fff;font-weight:700;font-size:14px;border-radius:6px;padding:4px 10px;margin-bottom:16px}
+header p{color:#D5DFEA}
+.status{display:inline-block;background:transparent;color:#FCBA30;border:2px solid #FCBA30;font-weight:700;font-size:14px;border-radius:6px;padding:4px 10px;margin-bottom:16px}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,56px);align-items:start}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.top .hero{max-width:300px}}
 .hero figcaption{font-size:14px;font-weight:600;margin-top:8px}
 .dec{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.dec li{background:rgba(255,255,255,.42);border:1px solid rgba(0,39,76,.18);border-radius:10px;padding:12px 14px;font-size:15px;color:#14304F}
-.dec b{display:block;color:#00274C;font-size:16px}
+.dec li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 14px;font-size:15px;color:#D5DFEA}
+.dec b{display:block;color:#FFFFFF;font-size:16px}
+.round{background:rgba(252,186,48,.12);border:1px solid rgba(252,186,48,.5);border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:15px;color:#F3F6FA;max-width:70ch}
+.round b{color:#FCBA30}
 nav.scroll{display:flex;gap:6px;white-space:nowrap;overflow-x:auto;border-bottom:1px solid var(--line);padding:10px max(5vw,16px);background:var(--bg)}
 nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px}
 nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px solid var(--gold)}
@@ -842,6 +1109,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .alt{background:var(--soft)}
 .tl{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:16px 0 6px}
 .tl i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#0D1B2A;border-right:2px solid var(--bg)}
+.tl i.v{color:#FFFFFF}
 .tl i.v{background:var(--vec)}.tl i.s{background:var(--stk)}
 .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .split{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px}
@@ -852,11 +1120,12 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:12px;align-content:start}
 .hd{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap}
 .chip{font-size:12px;font-weight:700;border-radius:5px;padding:2px 7px;color:#0D1B2A;background:var(--c)}
+.chip.v{color:#FFFFFF}
 .card dl{margin:0;display:grid;gap:8px;font-size:14px;line-height:1.45}
 .card dt{font-size:12px;font-weight:700;color:var(--mute)}
 .card dd{margin:0}
 .card dd.vo{font-style:italic}
-.flag{font-size:13px;border-left:3px solid var(--gold);padding:6px 10px;background:var(--soft);border-radius:0 6px 6px 0}
+.flag{font-size:13px;border-left:3px solid var(--navy);padding:6px 10px;background:var(--soft);border-radius:0 6px 6px 0}
 /* frames: 1080 x 1920 geometry; 1 px = 1/10.8 cqw */
 .f{position:relative;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;border-radius:8px;background:#FFFDF8;font-family:Montserrat,Arial,sans-serif;color:#00274C}
 .f>*{position:absolute}
@@ -868,9 +1137,10 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .eb{left:10%;right:10%;text-align:center;font:700 2.593cqw/1.2 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2C5A8C}
 .f .tt{left:10%;right:10%;text-align:center;font:800 var(--fs)/1.08 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
 .f .tt.hook{line-height:1.04;letter-spacing:-.02em}.f .tt.hook span{display:block}
+.f .tt.w{color:#FFFFFF}.f .tt.w .g{color:#FCBA30}
 .f .tt.num{line-height:1;letter-spacing:-.03em}
 .f .cap{left:10%;right:10%;bottom:25.625%;text-align:center;font:800 6.667cqw/1.15 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
-.f .cap b{font-weight:800;background:#FCBA30;color:#00274C;padding:0 .12em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.f .cap b{font-weight:800;background:#00274C;color:#FCBA30;padding:0 .12em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .f.ft .cap,.f.ft .tt{color:#fff;text-shadow:0 .3cqw 0 #00274C,.28cqw 0 0 #00274C,-.28cqw 0 0 #00274C,0 -.28cqw 0 #00274C,.2cqw .2cqw 0 #00274C,-.2cqw .2cqw 0 #00274C,.2cqw -.2cqw 0 #00274C,-.2cqw -.2cqw 0 #00274C}
 .f.ft .cap b{text-shadow:none}
 .f .nc{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff}
@@ -882,6 +1152,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .ec{left:10%;right:10%;text-align:center;font:800 6.667cqw/1.12 Montserrat,Arial,sans-serif;color:#fff;text-wrap:balance}
 .f .ec span{display:block}.f .ec span+span{margin-top:2.2cqw;color:#FCBA30}
 .f .ef{left:10%;right:10%;text-align:center;font:500 3.333cqw/1.3 Montserrat,Arial,sans-serif;color:#C9D6E5}
+.f .ef.n{color:#00274C;font-weight:600}
 .f .si{left:3%;bottom:2.2%;font:700 2.6cqw/1 Montserrat,Arial,sans-serif;background:rgba(13,27,42,.82);color:#fff;border-radius:99px;padding:1.4cqw 2.6cqw}
 .look{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:18px;align-items:start}
 @media(max-width:820px){.look{grid-template-columns:minmax(0,1fr)}}
@@ -900,7 +1171,7 @@ th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:8px 
 td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 td.st{white-space:nowrap;font-weight:700}
 td.st.y{color:var(--ok)}td.st.c{color:var(--warn)}
-mark{background:#FCBA30;color:#0D1B2A;border-radius:3px;padding:0 3px}
+mark{background:#00274C;color:#FCBA30;border-radius:3px;padding:0 3px}
 .chg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:14px}
 .chg div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
 .chg b{display:block;font-size:15px;margin-bottom:2px}
@@ -919,10 +1190,15 @@ footer{color:var(--mute);font-size:13px}
 DEFS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFFBF3"/><stop offset="1" stop-color="#FCEACB"/></linearGradient>
 <linearGradient id="gSkyA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F1E7"/><stop offset=".55" stop-color="#EFE6D5"/><stop offset="1" stop-color="#E4D5BB"/></linearGradient>
-<linearGradient id="gFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BCC4CC"/><stop offset=".5" stop-color="#DADDDC"/><stop offset="1" stop-color="#CFCBC2"/></linearGradient>
-<linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CDEE"/><stop offset=".55" stop-color="#DDEBF6"/><stop offset="1" stop-color="#FFF1D6"/></linearGradient>
+<linearGradient id="gFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3D9DE"/><stop offset=".5" stop-color="#E9EBEA"/><stop offset="1" stop-color="#E2E0DA"/></linearGradient>
+<linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDAF2"/><stop offset=".55" stop-color="#E6F0F8"/><stop offset="1" stop-color="#FFF5E2"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A67E"/><stop offset="1" stop-color="#B38D67"/></linearGradient>
+<linearGradient id="gWoodNow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E3C8"/><stop offset="1" stop-color="#E6CFAA"/></linearGradient>
+<linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".26"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".06"/></linearGradient>
+<linearGradient id="gNavyCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3768"/><stop offset="1" stop-color="#00274C"/></linearGradient>
 <radialGradient id="gNavy" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#0D3A6B"/><stop offset=".55" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></radialGradient>
 <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8D8" stop-opacity=".6"/><stop offset="1" stop-color="#FFF8D8" stop-opacity="0"/></linearGradient>
+<symbol id="bus" viewBox="0 0 894 445"><image href="data:image/webp;base64,@BUS@" width="894" height="445"/></symbol>
 </defs></svg>"""
 
 
@@ -970,13 +1246,13 @@ def build():
         kind = ("Vector", "var(--vec)") if fr["k"] == "v" else ("Stock footage", "var(--stk)")
         note = f'<div class="flag">{e(fr["note"])}</div>' if fr.get("note") else ""
         cards.append(
-            f'<article class="card"><div class="hd">Shot {fr["n"]}&nbsp; {fr["t"]} <span class="chip" style="--c:{kind[1]}">{kind[0]}</span></div>'
+            f'<article class="card"><div class="hd">Shot {fr["n"]}&nbsp; {fr["t"]} <span class="chip{" v" if fr["k"] == "v" else ""}" style="--c:{kind[1]}">{kind[0]}</span></div>'
             f'{frame_div(fr)}<dl><dt>Voiceover</dt><dd class="vo">{e(fr["vo"])}</dd><dt>On screen</dt><dd>{e(fr["on"])}</dd>'
             f'<dt>Motion</dt><dd>{e(fr["mo"])}</dd></dl>{note}</article>')
 
     refs = "".join(f'<img src="data:image/jpeg;base64,{b64(f"assets/refs/ref{i}.jpg")}" alt="Style reference {i}">' for i in range(1, 8))
     pal_now = [("#FFFFFF", "Sky", "white to cream"), ("#FCEACB", "Sky, far corner", "#FCEACB"), (FLOOR, "Ground", FLOOR),
-               (B2, "Far blue", B2), (B4, "Near blue", B4), (NAVY, "Navy", "type, windows, rails"), (BUS, "Bus yellow", BUS), (GOLD, "Marker gold", GOLD)]
+               (B2, "Far blue", B2), (B4, "Near blue", B4), (NAVY, "Navy", "type, windows, rails"), (BUS, "Bus yellow", BUS), (GOLD, "Accent gold", "on navy only")]
     pal_old = [("#EFE6D5", "1939 wall", "#EFE6D5"), (A_FLOOR, "1939 floor", A_FLOOR), (A3, "1939 shapes", A3), (WOOD_T, "Table", WOOD_T),
                ("#5D6470", "Suits", "slate, taupe, brown"), (RED, "Red tag", "one use only")]
 
@@ -1002,22 +1278,23 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>School bus yellow storyboard</title>
-<meta name="claude:search" content="A storyboard for a 32-second vertical history explainer on why school buses are yellow. Thirteen 9:16 frames drawn as flat vector illustrations in cream, beige, soft blue, navy and school-bus yellow, with 1939 scenes in muted archival tones, each with its voiceover, on-screen text and motion, plus a fact check, a sourcing list, caption pages and build notes. Also called a shot list or animatic plan.">
+<meta name="claude:search" content="A storyboard for a 32-second vertical history explainer on why school buses are yellow. Thirteen 9:16 frames drawn as flat vector illustrations in cream, soft blue, navy and school-bus yellow, with the approved school bus, with 1939 scenes in muted archival tones, each with its voiceover, on-screen text and motion, plus a fact check, a sourcing list, caption pages and build notes. Also called a shot list or animatic plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>:root{{--lgN:url(data:image/png;base64,{lg['N']});--lgM:url(data:image/png;base64,{lg['M']});--lgW:url(data:image/png;base64,{lg['W']})}}{CSS}</style>
 </head>
 <body>
-{DEFS}
+{DEFS.replace("@BUS@", b64("assets/bus.webp"))}
 <header class="band"><div class="wrap top">
 <div>
 <div class="hlogo" role="img" aria-label="BusPlanner"></div>
-<span class="status">Draft for review: storyboard</span>
+<span class="status">Draft for review: storyboard, round 2</span>
 <h1>Why are school buses yellow?</h1>
 <div class="meta">Storyboard for video 3 · History explainer · 9:16 · 32 s in the script · voiceover · YouTube Shorts</div>
 <p>Thirteen frames, one per shot, drawn on the real 1080 × 1920 Shorts grid in the flat vector style of your seven references. The story and every line are the script’s, and every fact matches the BusPlanner post; two lines drift from its wording. Nothing has been searched, downloaded or spent beyond the BusPlanner logos.</p>
-<h3>Decide before the build</h3>
+<p class="round"><b>Round 2, your notes applied:</b> a lighter ground in every frame; a new cover with no navy type on yellow; the paint samples on the table in shots 5 and 6, with a new sample card; a new end card; the approved bus wherever a bus appears; more detail in every scene. Caption key words are now yellow on navy.</p>
+<h3 style="color:#fff">Decide before the build</h3>
 <ul class="dec">{dec_html}</ul>
 </div>
 <figure class="hero" style="margin:0">{hero}<figcaption>Frame 0: the question on full yellow</figcaption></figure>
@@ -1040,7 +1317,7 @@ def build():
 <li><b>Placement.</b> Logo top left at y 200; eyebrows, titles and counters between y 330 and 560; the scene from y 600 to 1200; captions end at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons.</li>
 <li><b>Edges.</b> Flat shapes with hard edges, as in the references: no blur, glow or soft shadow. Shadows are flat shapes on the ground.</li>
 <li><b>Motion.</b> Text appears by opacity and moves 16 px at most; shapes, wipes, counters and cuts carry the punch.</li>
-<li><b>Captions.</b> At most two lines, navy on the light ground (white with a hard navy outline over footage), the key words on a yellow marker.</li>
+<li><b>Captions.</b> At most two lines, navy on the light ground (white with a hard navy outline over footage), the key words in yellow on a navy marker. No navy type sits on yellow anywhere.</li>
 </ul>
 <div class="grid">{''.join(cards)}</div>
 </div></section>
@@ -1053,7 +1330,7 @@ def build():
 
 <section class="band alt" id="look"><div class="wrap">
 <h2>The look comes from your seven references</h2>
-<p class="lede">Your references are 4:5. The frames keep their make-up (a white-to-cream sky, a beige ground, soft-blue buildings behind, navy and yellow up front) and add height for the text above and the captions below.</p>
+<p class="lede">Your references are 4:5. The frames keep their make-up (a white-to-cream sky, a light cream ground, soft-blue buildings behind, navy and yellow up front) and add height for the text above and the captions below.</p>
 <div class="look"><div>
 <div class="refs">{refs}</div>
 <h3>Today</h3><div class="pal">{pal(pal_now)}</div>
