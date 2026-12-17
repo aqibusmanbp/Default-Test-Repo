@@ -177,7 +177,12 @@ def school(cx, fy, s=1.0, body=B3, win=B1, roof=B4, trim=B2, flag=True):
 
 def present_backdrop(fy=1150, school_x=540, school_s=1.0):
     """Sky, far town, trees, the soft-blue school and a bush line, and the light ground."""
-    out = [sky("now"), skyline(fy - 30, B1, "#EEF2F8")]
+    return sky("now") + town(fy, school_x, school_s) + floor(fy, "now")
+
+
+def town(fy=1150, school_x=540, school_s=1.0):
+    """The soft-blue town of today without its sky or ground."""
+    out = [skyline(fy - 30, B1, "#EEF2F8")]
     out.append(tree(70, fy - 20, 170, 74, B2, B3, B1, B3))
     out.append(poplar(250, fy - 10, 230, 80, B2, B3, B3))
     out.append(tree(1000, fy - 20, 190, 80, B2, B3, B1, B3))
@@ -185,7 +190,6 @@ def present_backdrop(fy=1150, school_x=540, school_s=1.0):
     out.append(poplar(140, fy, 260, 92, B3, B4, B4))
     out.append(tree(930, fy, 160, 64, B3, B4, B2, B4))
     out.append(bush_row(fy, [(20, 58), (120, 48), (380, 40), (700, 42), (980, 52), (1080, 58)], B2, B3))
-    out.append(floor(fy, "now"))
     return "".join(out)
 
 
@@ -251,6 +255,176 @@ def bus_at(x, y, w):
     return lambda px, py: (x + px * s, y + py * s)
 
 
+# ---------------------------------------------------------------- the bus sheet, traced as vectors
+# The owner's bus sheet (assets/bus-views.jpg, 864 x 1152) is too small to place at frame size,
+# so its side and front views are traced here as flat shapes, at the sheet's own proportions.
+# Side view local units: 1520 x 700 (the sheet's side view at 4x); front view: 930 x 990 (3x).
+BV = dict(y="#F6B82F", hi="#F9C75C", lo="#EEAA2A", line="#D6941E", nv="#34495E", nvd="#283A4C",
+          gl="#3F5A71", gl2="#57728B", sash="#A3B0BA", rim="#E5A234", rimd="#C98A2A", red="#C94B45",
+          head="#F6EFDC", amber="#ED842A")
+
+
+def _rr(x, y, w, h, r, fill, extra=""):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"{extra}/>'
+
+
+def side_symbol():
+    """Driver side, front to the left, stop arm out of use. Ground at y 664."""
+    c = BV
+    o = ['<symbol id="busSide" viewBox="36 40 1452 626">']
+    # under the body: chassis, mud flaps
+    o.append(_rr(596, 536, 440, 44, 10, c["nvd"]))
+    o.append(_rr(356, 548, 18, 74, 5, c["nvd"]) + _rr(1205, 548, 18, 72, 5, c["nvd"]))
+    # wheel wells
+    o.append(f'<path d="M108.6 578A131 131 0 1 1 369.4 578Z" fill="{c["nvd"]}"/>')
+    o.append(f'<path d="M969.3 556A123 123 0 0 1 1214.7 556Z" fill="{c["nvd"]}"/>')
+    # the body: nose, hood, windshield, roof, rear face, then the sill with both wheel arches
+    body = ("M60 505L63 440C65 396 70 362 94 341C150 330 250 312 336 300L342 270L352 122Q356 58 384 45L400 43H1426"
+            "Q1462 44 1466 82L1480 494V556H1214.7A123 123 0 0 0 969.3 556H602L596 578H369.4A131 131 0 1 0 108.6 578H62Z")
+    o.append(f'<path d="{body}" fill="{c["y"]}"/>')
+    # roof cap and drip rail
+    o.append(f'<path d="M360 118L371 70Q378 46 400 44H1426Q1458 45 1463 72L1466 118Z" fill="{c["hi"]}"/>')
+    o.append(f'<rect x="388" y="118" width="1078" height="5" fill="#E9AC33"/>')
+    # hood: light top, the crease, the seam to the cowl, the fender rim
+    o.append(f'<path d="M84 356C140 334 240 314 332 303L334 322C250 330 150 348 80 380Z" fill="{c["hi"]}"/>')
+    o.append(f'<path d="M318 305C330 380 346 470 354 560" stroke="{c["line"]}" stroke-width="4" fill="none"/>')
+    # windshield seen edge on, and the sign pod's side at the top of the front cap
+    o.append(f'<path d="M358 140H390V286H342Z" fill="{c["nvd"]}"/><path d="M362 146H384V280H349Z" fill="{c["gl"]}"/>')
+    o.append(f'<path d="M382 48L344 64Q330 72 332 82L354 86L357 124H382Z" fill="{c["nvd"]}"/>')
+    # windows: the driver's two panes, then six passenger windows
+    o.append(_rr(415, 148, 152, 131, 7, c["nvd"]) + _rr(420, 153, 142, 121, 4, c["gl"]))
+    o.append(f'<rect x="420" y="211" width="142" height="8" fill="{c["sash"]}"/><rect x="489" y="153" width="9" height="121" fill="{c["sash"]}"/>')
+    o.append(f'<polygon points="440,153 466,153 446,274 420,274" fill="#FFFFFF" fill-opacity=".14"/>')
+    wins = [(612, 108), (750, 107), (887, 108), (1026, 107), (1165, 107), (1302, 108)]
+    for i, (x, w) in enumerate(wins):
+        o.append(_rr(x, 148, w, 131, 7, c["nvd"]) + _rr(x + 5, 153, w - 10, 121, 4, c["gl"]))
+        o.append(f'<rect x="{x + 5}" y="211" width="{w - 10}" height="8" fill="{c["sash"]}"/>')
+        if i in (1, 3, 4):
+            o.append(f'<polygon points="{x + w * .52:.0f},153 {x + w * .7:.0f},153 {x + w * .34:.0f},274 {x + w * .16:.0f},274" fill="#FFFFFF" fill-opacity=".14"/>')
+    # rails
+    o.append(_rr(413, 297, 1036, 14, 7, c["nv"]) + _rr(583, 378, 902, 14, 7, c["nv"]))
+    o.append(_rr(412, 458, 566, 14, 7, c["nv"]) + _rr(1204, 458, 244, 14, 7, c["nv"]))
+    o.append(_rr(604, 539, 344, 17, 6, c["nv"]) + _rr(1235, 539, 160, 17, 6, c["nv"]))
+    # compartment doors
+    for y, h in ((335, 97), (490, 84)):
+        o.append(_rr(430, y, 142, h, 8, "none", f' stroke="{c["line"]}" stroke-width="4"'))
+        o.append(_rr(538, y + h / 2 - 3, 18, 6, 3, c["line"]))
+    # wiper, lamps, bumpers
+    o.append(f'<path d="M292 368L342 410" stroke="{c["nvd"]}" stroke-width="8" stroke-linecap="round"/>')
+    o.append(_rr(66, 450, 40, 36, 8, c["head"]) + _rr(100, 450, 28, 36, 6, c["amber"]))
+    o.append(_rr(51, 505, 86, 66, 12, c["nv"]) + _rr(1421, 494, 65, 63, 8, c["nv"]))
+    o.append(f'<circle cx="395" cy="105" r="8" fill="{c["amber"]}"/><circle cx="1442" cy="105" r="8" fill="{c["red"]}"/>'
+             f'<circle cx="1390" cy="501" r="9" fill="{c["red"]}"/>')
+    # mirrors: the side mirror ahead of the driver's window, the crossover mirror on the nose
+    o.append(f'<path d="M400 136H410V300H400" stroke="{c["nvd"]}" stroke-width="6" fill="none"/>')
+    o.append(_rr(409, 156, 32, 78, 9, c["nvd"]) + _rr(409, 240, 32, 44, 9, c["nvd"]))
+    o.append(f'<path d="M62 330L112 428M48 344H106L166 392" stroke="{c["nvd"]}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+             f'<ellipse cx="62" cy="306" rx="16" ry="26" fill="{c["nvd"]}"/>')
+    # the stop arm, folded against the side
+    o.append(_rr(583, 324, 34, 70, 6, c["nvd"]))
+    oc = " ".join(f"{660 + 57 * math.cos(math.radians(22.5 + 45 * k)):.1f},{348 + 57 * math.sin(math.radians(22.5 + 45 * k)):.1f}" for k in range(8))
+    ic = " ".join(f"{660 + 50 * math.cos(math.radians(22.5 + 45 * k)):.1f},{348 + 50 * math.sin(math.radians(22.5 + 45 * k)):.1f}" for k in range(8))
+    o.append(f'<polygon points="{oc}" fill="#FFFFFF"/><polygon points="{ic}" fill="{c["red"]}"/>'
+             f'<text x="660" y="360" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="32" letter-spacing="-.5" fill="#FFFFFF">STOP</text>')
+    # wheels
+    for cx, cy, kind in ((239, 565, "f"), (1092, 564, "r")):
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="100" fill="{c["nv"]}"/><circle cx="{cx}" cy="{cy}" r="88" fill="none" stroke="{c["nvd"]}" stroke-width="6"/>')
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="66" fill="{c["rim"]}"/>')
+        if kind == "f":
+            o.append(f'<circle cx="{cx}" cy="{cy}" r="56" fill="none" stroke="{c["rimd"]}" stroke-width="4"/>')
+            o.append("".join(f'<rect x="{cx - 5}" y="{cy - 50}" width="10" height="16" rx="4" fill="{c["rimd"]}" transform="rotate({k * 45} {cx} {cy})"/>' for k in range(8)))
+        else:
+            o.append(f'<circle cx="{cx}" cy="{cy}" r="48" fill="{c["rimd"]}"/>')
+        o.append(f'<path d="M{cx - 52} {cy - 30}A60 60 0 0 1 {cx - 10} {cy - 60}" stroke="#F3BE52" stroke-width="7" fill="none" stroke-linecap="round"/>')
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="20" fill="{c["nvd"]}"/><circle cx="{cx}" cy="{cy}" r="8" fill="{c["nv"]}"/>')
+    o.append("</symbol>")
+    return "".join(o)
+
+
+def front_symbol():
+    """Head on, symmetric about x 465. Ground at y 935."""
+    c = BV
+    o = ['<symbol id="busFront" viewBox="24 24 882 914">']
+
+    def both(fn):
+        return fn(1) + fn(-1)
+
+    def mx(x, side):
+        return x if side == 1 else 930 - x
+    # tyres and the dark band under the bumper
+    o.append(_rr(103, 820, 98, 115, 18, c["nv"]) + _rr(729, 820, 98, 115, 18, c["nv"]) + _rr(228, 826, 474, 28, 8, c["nvd"]))
+    # body: the cap with its curved roof, then the wider lower body and fenders
+    o.append(f'<path d="M112 170Q112 128 140 112Q300 30 465 30Q630 30 790 112Q818 128 818 170V600H112Z" fill="{c["y"]}"/>')
+    o.append(f'<path d="M84 730V612Q86 556 140 530L790 530Q844 556 846 612V730Z" fill="{c["y"]}"/>')
+    o.append(f'<path d="M146 112Q300 34 465 34Q630 34 784 112L776 118Q630 46 465 46Q300 46 154 118Z" fill="{c["hi"]}"/>')
+    # sign band: lamp pods, the sign, clearance and marker lamps
+    o.append(both(lambda s: f'<path d="M{mx(132, s)} 92Q{mx(200, s)} 64 {mx(284, s)} 56L{mx(300, s)} 166H{mx(132, s)}Z" fill="{c["nvd"]}"/>'))
+    o.append(both(lambda s: f'<circle cx="{mx(190, s)}" cy="128" r="22" fill="{c["red"]}"/><circle cx="{mx(250, s)}" cy="128" r="22" fill="{c["amber"]}"/>'))
+    o.append(f'<text x="465" y="141" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="50" letter-spacing="-1" fill="{c["nvd"]}" textLength="276" lengthAdjust="spacingAndGlyphs">SCHOOL BUS</text>')
+    o.append("".join(_rr(x - 13, 42, 26, 12, 5, c["amber"]) for x in (410, 465, 520)))
+    o.append(both(lambda s: _rr(mx(103, s) - (0 if s == 1 else 10), 136, 10, 18, 3, c["red"])))
+    o.append(f'<rect x="112" y="168" width="706" height="8" fill="{c["lo"]}"/>')
+    # windshield
+    o.append(_rr(124, 182, 682, 222, 24, c["nvd"]))
+    o.append(_rr(135, 193, 326, 200, 16, "#48617A") + _rr(470, 193, 326, 200, 16, "#48617A"))
+    o.append("".join(f'<polygon points="{dx + 330},193 {dx + 380},193 {dx + 240},393 {dx + 190},393" fill="#FFFFFF" fill-opacity=".14"/>'
+                     f'<polygon points="{dx + 410},193 {dx + 428},193 {dx + 298},393 {dx + 280},393" fill="#FFFFFF" fill-opacity=".1"/>' for dx in (0, 335)))
+    o.append(f'<path d="M585 393A62 62 0 0 1 705 393" stroke="{c["gl2"]}" stroke-width="7" fill="none"/>')
+    o.append(f'<path d="M245 418L440 374M500 374L690 418" stroke="{c["nvd"]}" stroke-width="7" stroke-linecap="round"/>')
+    # hood: fender shading, the raised centre panel, the badge slot
+    o.append(both(lambda s: f'<path d="M{mx(84, s)} 730V612Q{mx(86, s)} 556 {mx(140, s)} 530H{mx(270, s)}V730Z" fill="{c["lo"]}"/>'))
+    o.append(f'<path d="M160 540Q158 446 236 428H694Q772 446 770 540Q465 556 160 540Z" fill="{c["hi"]}"/>')
+    o.append(_rr(436, 482, 58, 11, 5, "#E4A12C"))
+    # grille
+    o.append(_rr(292, 533, 346, 168, 22, c["nv"]))
+    o.append("".join(f'<rect x="312" y="{y}" width="306" height="9" rx="4" fill="#4A6075"/>' for y in range(552, 690, 19)))
+    o.append(f'<rect x="377" y="545" width="7" height="146" fill="{c["nv"]}"/><rect x="546" y="545" width="7" height="146" fill="{c["nv"]}"/>')
+    # headlights
+    o.append(both(lambda s: _rr(min(mx(97, s), mx(139, s)), 645, 42, 56, 8, c["amber"]) + _rr(min(mx(139, s), mx(241, s)), 645, 102, 56, 16, c["head"])
+                  + f'<ellipse cx="{mx(186, s)}" cy="672" rx="24" ry="14" fill="#FFFFFF"/>'))
+    # bumper
+    o.append(_rr(82, 722, 766, 108, 14, c["nv"]))
+    o.append(_rr(180, 764, 66, 30, 9, c["nvd"]) + _rr(314, 764, 302, 30, 9, c["nvd"]) + _rr(684, 764, 66, 30, 9, c["nvd"]))
+    o.append(f'<circle cx="266" cy="779" r="6" fill="#6B7D8F"/><circle cx="664" cy="779" r="6" fill="#6B7D8F"/>')
+    # mirrors: brackets, the two side mirrors, the crossover mirrors on their arms
+    o.append(both(lambda s: f'<path d="M{mx(116, s)} 196H{mx(58, s)}V404H{mx(116, s)}" stroke="{c["nvd"]}" stroke-width="6" fill="none" stroke-linejoin="round"/>'))
+    o.append(both(lambda s: _rr(min(mx(33, s), mx(88, s)), 222, 55, 98, 9, c["nvd"]) + _rr(min(mx(33, s), mx(88, s)), 334, 55, 52, 9, c["nvd"])))
+    o.append(both(lambda s: f'<path d="M{mx(66, s)} 470L{mx(134, s)} 596M{mx(88, s)} 482L{mx(222, s)} 548" stroke="{c["nvd"]}" stroke-width="7" stroke-linecap="round"/>'
+                  f'<ellipse cx="{mx(64, s)}" cy="455" rx="42" ry="32" fill="{c["nvd"]}"/>' + _rr(min(mx(122, s), mx(148, s)), 586, 26, 36, 6, c["nvd"])))
+    o.append("</symbol>")
+    return "".join(o)
+
+
+SIDE_VB = (36, 40, 1452, 626)    # bumper to rear bumper; the bottom edge is the ground
+FRONT_VB = (24, 24, 882, 914)
+
+
+def sbus(x, ground, w, shadow=None):
+    """The side view placed with its front bumper's left edge near x and its tyres on `ground`."""
+    vx, vy, vw, vh = SIDE_VB
+    s = w / vw
+    h = vh * s
+    sh = (f'<ellipse cx="{x + (760 - vx) * s:.1f}" cy="{ground - 6 * s:.1f}" rx="{690 * s:.1f}" ry="{14 * s:.1f}" fill="{shadow}"/>'
+          if shadow else "")
+    return sh + f'<use href="#busSide" x="{x:.1f}" y="{ground - h:.1f}" width="{w:.1f}" height="{h:.1f}"/>'
+
+
+def side_at(x, ground, w):
+    vx, vy, vw, vh = SIDE_VB
+    s = w / vw
+    top = ground - vh * s
+    return lambda px, py: (x + (px - vx) * s, top + (py - vy) * s)
+
+
+def fbus(cx, ground, w, shadow=None):
+    """The front view centred on cx with its tyres on `ground`."""
+    vx, vy, vw, vh = FRONT_VB
+    s = w / vw
+    h = vh * s
+    sh = (f'<ellipse cx="{cx:.1f}" cy="{ground - 8 * s:.1f}" rx="{420 * s:.1f}" ry="{20 * s:.1f}" fill="{shadow}"/>' if shadow else "")
+    return sh + f'<use href="#busFront" x="{cx - w / 2:.1f}" y="{ground - h:.1f}" width="{w:.1f}" height="{h:.1f}"/>'
+
+
 # ---------------------------------------------------------------- 1930s vehicles
 def spoked(cx, cy, r, tire, rim, spoke):
     sp = "".join(f'<path d="M{cx} {cy}L{cx + (r - 9) * math.cos(a):.1f} {cy + (r - 9) * math.sin(a):.1f}" stroke="{spoke}" stroke-width="3.5"/>'
@@ -267,50 +441,54 @@ def disc_wheel(cx, cy, r, tire, rim, hub):
                       for a in [i * 2 * math.pi / 6 for i in range(6)]))
 
 
-def school_wagon(x, y, s, body="#8FA68F", dark="#6F876F"):
-    """1920s motor school wagon: a wooden body on a truck chassis. Wheel bottoms at y 200."""
-    ink, glass, lite = "#4E4740", "#E9E3D5", tint(body, 0.25)
+def vintage_bus(x, y, s, body="#8FA68F", trim="#E4D6C2", kind="wagon"):
+    """A 1930s school bus on a truck chassis: a long hood with louvres, a radiator shell,
+    black fenders that sweep over the front wheel, a lamp on the fender and a wooden or steel body.
+    Front to the right; wheel bottoms at y 200."""
+    ink, glass, chrome = "#4E4740", "#E9E3D5", "#B9AE9B"
+    lite, dk = tint(body, 0.22), shade(body, 0.84)
     o = [f'<g transform="translate({x} {y}) scale({s})">',
-         f'<path d="M-10 206H372L352 194H8Z" fill="{A_SH}"/>',
-         f'<rect x="24" y="142" width="312" height="10" fill="{ink}"/>',
-         f'<rect x="10" y="24" width="222" height="120" rx="6" fill="{body}"/>',
-         f'<rect x="10" y="24" width="222" height="16" fill="{lite}"/>',
-         "".join(f'<rect x="{px}" y="88" width="3" height="54" fill="{dark}"/>' for px in range(34, 230, 24)),
-         f'<rect x="-4" y="10" width="270" height="18" rx="6" fill="{dark}"/><rect x="-4" y="10" width="270" height="6" rx="3" fill="{tint(dark, 0.2)}"/>',
-         framed_windows(24, 40, 4, 1, 38, 40, 14, 0, dark, glass, dark, body),
-         f'<rect x="10" y="100" width="222" height="5" fill="{dark}"/>',
-         f'<rect x="232" y="28" width="30" height="116" fill="{body}"/><rect x="236" y="36" width="22" height="46" rx="3" fill="{glass}"/>',
-         f'<path d="M262 74H322Q338 74 338 92V144H262Z" fill="{dark}"/>',
-         "".join(f'<rect x="{lx}" y="86" width="4" height="40" rx="2" fill="{shade(dark, 0.82)}"/>' for lx in (276, 288, 300, 312)),
-         f'<rect x="334" y="70" width="12" height="76" rx="3" fill="#A79D8C"/>',
-         "".join(f'<rect x="336" y="{gy}" width="8" height="3" fill="#7F7667"/>' for gy in range(78, 140, 9)),
-         f'<path d="M244 154Q292 104 342 154Z" fill="{ink}"/><path d="M30 154Q80 104 130 154Z" fill="{ink}"/>',
-         f'<rect x="128" y="150" width="118" height="6" rx="3" fill="{ink}"/>',
-         f'<circle cx="346" cy="94" r="10" fill="#EFE8D6" stroke="{ink}" stroke-width="3"/>',
-         spoked(80, 166, 34, ink, "#B9AE9B", ink), spoked(292, 166, 34, ink, "#B9AE9B", ink), "</g>"]
-    return "".join(o)
-
-
-def old_bus(x, y, s, body="#B0685B", band="#7E4C43", stripe="#E4D6C2"):
-    """1930s bus in a colour of its own. Wheel bottoms at y 200."""
-    ink, glass = "#403A35", "#E9E3D5"
-    lite, dk = tint(body, 0.22), shade(body, 0.86)
-    o = [f'<g transform="translate({x} {y}) scale({s})">',
-         f'<path d="M-6 206H404L384 194H10Z" fill="{A_SH}"/>',
-         f'<path d="M318 84H362Q392 84 392 116V160H318Z" fill="{body}"/>',
-         "".join(f'<rect x="{lx}" y="98" width="4" height="34" rx="2" fill="{dk}"/>' for lx in (336, 348, 360)),
-         f'<rect x="388" y="104" width="10" height="56" rx="3" fill="#A79D8C"/>',
-         f'<rect x="6" y="6" width="334" height="156" rx="30" fill="{body}"/>',
-         f'<path d="M36 6H310Q340 6 340 36V40H6V36Q6 6 36 6Z" fill="{lite}"/>',
-         f'<rect x="6" y="130" width="334" height="32" fill="{dk}"/>',
-         f'<rect x="20" y="30" width="292" height="60" rx="8" fill="{band}"/>',
-         framed_windows(28, 36, 6, 1, 36, 46, 11, 0, band, glass, band, band),
-         f'<rect x="318" y="30" width="18" height="96" rx="4" fill="{band}"/><rect x="321" y="34" width="12" height="44" rx="2" fill="{glass}"/>',
-         f'<rect x="6" y="112" width="386" height="8" fill="{stripe}"/>',
-         f'<path d="M34 162Q82 110 130 162Z" fill="{ink}"/><path d="M272 162Q320 110 368 162Z" fill="{ink}"/>',
-         f'<rect x="384" y="148" width="20" height="14" rx="4" fill="#B8AE9C"/>',
-         f'<circle cx="384" cy="96" r="10" fill="#EFE8D6" stroke="{ink}" stroke-width="3"/>',
-         disc_wheel(82, 168, 32, ink, "#BFB4A2", "#8E8576"), disc_wheel(320, 168, 32, ink, "#BFB4A2", "#8E8576"), "</g>"]
+         f'<path d="M-8 206H408L390 194H10Z" fill="{A_SH}"/>',
+         # chassis rail and the rear wheel arch
+         f'<rect x="14" y="148" width="300" height="10" fill="{ink}"/>',
+         # body with a crowned roof, its overhang and drip rail
+         f'<path d="M0 44Q0 22 22 20H254Q274 22 274 42V152H0Z" fill="{body}"/>',
+         f'<path d="M-6 26Q-4 12 14 12H262Q280 12 282 26L282 30H-6Z" fill="{dk}"/>',
+         f'<path d="M0 30H274V40H0Z" fill="{lite}"/>']
+    if kind == "coach":
+        o.append("".join(f'<rect x="{rx}" y="2" width="4" height="12" fill="{ink}"/>' for rx in (30, 110, 190, 250)))
+        o.append(f'<rect x="20" y="0" width="240" height="5" rx="2" fill="{ink}"/>')
+    # windows: five passenger bays and the entrance door at the front
+    o.append(framed_windows(12, 44, 5, 1, 34, 40, 10, 0, dk, glass, dk, body))
+    o.append(f'<rect x="236" y="40" width="32" height="108" rx="3" fill="{dk}"/><rect x="240" y="46" width="24" height="40" rx="2" fill="{glass}"/>'
+             f'<rect x="240" y="92" width="24" height="50" rx="2" fill="{body}"/><rect x="258" y="98" width="3" height="12" rx="1.5" fill="{ink}"/>')
+    # belt line, and a planked or panelled lower body
+    o.append(f'<rect x="0" y="94" width="236" height="9" fill="{trim}"/>')
+    if kind == "wagon":
+        o.append("".join(f'<rect x="{px}" y="106" width="3" height="42" fill="{dk}"/>' for px in range(16, 232, 18)))
+    else:
+        o.append(f'<rect x="10" y="110" width="104" height="32" rx="4" fill="none" stroke="{dk}" stroke-width="3"/><rect x="124" y="110" width="104" height="32" rx="4" fill="none" stroke="{dk}" stroke-width="3"/>')
+    o.append(f'<path d="M30 152Q78 100 126 152Z" fill="{ink}"/>')
+    # cowl, windshield and the long hood with louvres
+    o.append(f'<path d="M272 40L286 44L292 96H272Z" fill="{glass}"/><path d="M272 40L286 44L292 96" stroke="{dk}" stroke-width="4" fill="none"/>')
+    o.append(f'<path d="M272 96H362Q378 96 380 112V152H272Z" fill="{body}"/><path d="M272 96H362Q376 96 379 106H272Z" fill="{lite}"/>')
+    o.append("".join(f'<rect x="{lx}" y="110" width="5" height="30" rx="2.5" fill="{dk}"/>' for lx in (296, 310, 324, 338, 352)))
+    # radiator shell and cap, bumper
+    o.append(f'<rect x="374" y="88" width="16" height="66" rx="6" fill="{chrome}"/>'
+             + "".join(f'<rect x="377" y="{gy}" width="10" height="3" fill="#8F8676"/>' for gy in range(96, 148, 8))
+             + f'<rect x="378" y="80" width="8" height="10" rx="2" fill="{chrome}"/>'
+             f'<rect x="384" y="158" width="22" height="9" rx="4" fill="{chrome}"/>')
+    # black fenders: rear over the arch, front sweeping down to a short running board
+    o.append(f'<path d="M24 156Q30 120 78 118Q126 120 132 156Z" fill="{ink}"/>')
+    o.append(f'<path d="M262 168L270 160H292Q300 124 334 120Q372 120 392 160L394 168Z" fill="{ink}"/>'
+             f'<path d="M298 150Q306 128 334 126Q362 126 378 148" stroke="#6E655B" stroke-width="3" fill="none"/>')
+    # the lamp on its bar
+    o.append(f'<rect x="366" y="100" width="18" height="5" fill="{ink}"/><circle cx="392" cy="104" r="12" fill="#EFE8D6" stroke="{ink}" stroke-width="3.5"/><circle cx="395" cy="101" r="4" fill="#FFFFFF"/>')
+    if kind == "wagon":
+        o.append(spoked(78, 168, 32, ink, "#B9AE9B", ink) + spoked(330, 168, 32, ink, "#B9AE9B", ink))
+    else:
+        o.append(disc_wheel(78, 168, 32, ink, "#BFB4A2", "#8E8576") + disc_wheel(330, 168, 32, ink, "#BFB4A2", "#8E8576"))
+    o.append("</g>")
     return "".join(o)
 
 
@@ -448,7 +626,7 @@ def room_wall(kind="1939", rail=952, win=(140, 640, 270, 290), board=(590, 652, 
             o.append(tree(x + w * 0.3, y + h, h * 0.5, w * 0.16, "#D6DBCE", "#CBD1C2", "#E0E4DA", "#C2C6B8"))
         else:
             o.append(f'<g transform="translate({x} {y + h}) scale(.42)"><g transform="translate(-200 0)">{skyline(0, B2, B1)}</g></g>')
-            o.append(f'<g transform="translate({x + w * 0.18:.0f} {y + h - 52})"><g transform="scale(.1)"><use href="#bus" width="{BUS_W}" height="{BUS_H}"/></g></g>')
+            o.append(sbus(x + 18, y + h - 6, 150))
         o.append(f'<rect x="{x + w / 2 - 4}" y="{y}" width="8" height="{h}" fill="{frame}"/><rect x="{x}" y="{y + h * 0.48:.0f}" width="{w}" height="8" fill="{frame}"/>')
         o.append(f'<polygon points="{x + 8},{y + 8} {x + w * 0.3:.0f},{y + 8} {x + 8},{y + h * 0.35:.0f}" fill="#FFFFFF" fill-opacity=".4"/>')
         o.append(f'<rect x="{x - 26}" y="{y + h + 10}" width="{w + 52}" height="14" rx="3" fill="{rail_c}"/>')
@@ -525,7 +703,7 @@ def table_front(y_top=1084, y_front=1136, y_base=1192, kind="1939"):
     if kind == "1939":
         top_f, edge, leg, sh = "url(#gWood)", WOOD_F, WOOD_L, A_SH
     else:
-        top_f, edge, leg, sh = "url(#gWoodNow)", NAVY, NAVY2, FLOOR_SH
+        top_f, edge, leg, sh = "url(#gWoodNow)", "#D3DDEA", "#B9C8DB", FLOOR_SH
     return (f'<path d="M-20 {y_base + 4}H1100V{y_base + 14}H-20Z" fill="{sh}"/>'
             f'<polygon points="40,{y_top} 1040,{y_top} 1100,{y_front} -20,{y_front}" fill="{top_f}"/>'
             f'<polygon points="40,{y_top} 1040,{y_top} 1043,{y_top + 6} 37,{y_top + 6}" fill="#FFFFFF" fill-opacity=".22"/>'
@@ -710,28 +888,36 @@ def standin():
     return '<div class="si">Stock clip, drawn stand-in</div>'
 
 
-# the bus holds the same place in shots 1 and 2, so the yellow can fall away around it
-HERO = dict(x=90, y=752, w=900)
+# Shots 1, 2 and 13 take the layout of the BusPlanner post: a white-to-cream ground, a soft
+# circle in the top corner, the headline set left, and the side view on a gold line.
+POST_GROUND = 1170
+SIDE_HERO = dict(x=96, w=1162)   # bumper on the 108 margin; the rear runs off the frame
+
+
+def post_sky(circle=True):
+    return '<rect width="1080" height="1920" fill="url(#gPost)"/>' + ('<circle cx="1010" cy="250" r="300" fill="#FEF0D3"/>' if circle else "")
+
+
+def post_ground(g=POST_GROUND, line=True):
+    return (f'<rect y="{g}" width="1080" height="{1920 - g}" fill="#FFF3DA"/>'
+            + (f'<rect y="{g}" width="1080" height="12" fill="{GOLD}"/>' if line else ""))
+
+
+def headline(y, html_text, size):
+    return f'<div class="ph" style="top:{pct_y(y)};--fs:{cq(size)}">{html_text}</div>'
 
 
 def f01():
-    o = [f'<rect width="1080" height="1920" fill="{GOLD}"/>']
-    for r, c in [(900, "#FDC444"), (740, GOLD), (580, "#FDC444"), (420, GOLD)]:
-        o.append(f'<circle cx="540" cy="1000" r="{r}" fill="{c}"/>')
-    o.append(f'<rect y="1076" width="1080" height="844" fill="{FLOOR}"/><rect y="1076" width="1080" height="8" fill="{FLOOR_HI}"/>')
-    o.append(f'<rect y="1118" width="1080" height="112" fill="#F1E7D6"/><rect y="1228" width="1080" height="8" fill="#E7DAC3"/>')
-    o.append("".join(f'<rect x="{x}" y="1206" width="70" height="8" rx="4" fill="#FFFFFF"/>' for x in range(20, 1080, 150)))
-    # the navy card, with a hard offset shadow and a keyline
-    o.append(f'<rect x="60" y="150" width="960" height="700" rx="48" fill="#D99A18"/>'
-             f'<rect x="60" y="128" width="960" height="700" rx="48" fill="url(#gNavyCard)"/>'
-             f'<rect x="84" y="152" width="912" height="652" rx="30" fill="none" stroke="#1C4675" stroke-width="3"/>')
-    o.append(abus(HERO["x"], HERO["y"], HERO["w"], "#E8D9BE"))
-    return (frame_svg("".join(o)) + logo("w") + title(372, "<span>Why Are</span><span>School Buses</span><span class=\"g\">Yellow?</span>", 104, "tt hook w")
+    body = post_sky() + post_ground() + sbus(SIDE_HERO["x"], POST_GROUND, SIDE_HERO["w"])
+    return (frame_svg(body) + logo()
+            + headline(352, 'Why Are School<br>Buses <span class="pl">Yellow?</span>', 104)
             + cap("It’s not random."))
 
 
 def f02():
-    body = present_backdrop(1076, school_x=650, school_s=1.0) + abus(HERO["x"], HERO["y"], HERO["w"], FLOOR_SH) + stamp(540, 450, "1939")
+    g = POST_GROUND
+    body = (post_sky() + f'<g transform="translate(540 {g}) scale(1.6) translate(-540 {-g})">{town(g, school_x=600, school_s=1.0)}</g>' + post_ground()
+            + sbus(SIDE_HERO["x"], POST_GROUND, SIDE_HERO["w"]) + stamp(540, 418, "1939", w=410, h=184))
     return frame_svg(body) + logo() + cap("It was decided in one meeting in <b>1939</b>.")
 
 
@@ -762,9 +948,9 @@ def f03():
             f'<rect y="{fy + 28}" width="1080" height="112" fill="#E8DECB"/>',
             "".join(f'<rect x="{x}" y="{fy + 80}" width="70" height="7" rx="3" fill="#F3EDE2"/>' for x in range(10, 1080, 150)),
             f'<rect y="{fy + 140}" width="1080" height="6" fill="#D3C4AA"/>',
-            sedan(360, fy + 50 - 170, 0.85),
-            school_wagon(-50, fy + 132 - 250, 1.25),
-            old_bus(610, fy + 132 - 250, 1.25)]
+            sedan(380, fy + 50 - 170, 0.85),
+            vintage_bus(-96, fy + 132 - 250, 1.25, "#8FA68F", "#E4D6C2", "wagon"),
+            vintage_bus(560, fy + 132 - 250, 1.25, "#B0685B", "#E4D6C2", "coach")]
     return frame_svg("".join(body)) + logo() + cap("With no <b>national standard</b>,")
 
 
@@ -818,22 +1004,32 @@ def f06():
 
 
 def fog_scene():
+    """Morning fog: the road runs to the horizon and the bus comes head on, lamps lit.
+    Fog is flat translucent bands, never a blur."""
+    g, w, cx = 1196, 600, 540
     o = ['<rect width="1080" height="1920" fill="url(#gFog)"/>']
-    o.append(f'<g opacity=".5">{skyline(1010, "#CCD2D6", "#DCE0E2")}</g>')
-    for x, h, w in [(60, 220, 80), (190, 170, 64), (880, 200, 76), (1010, 240, 84)]:
-        o.append(poplar(x, 1010, h, w, "#C3C9CC", "#B8BFC3", "#B8BFC3"))
+    o.append(f'<g opacity=".45">{skyline(1000, "#CCD2D6", "#DCE0E2")}</g>')
+    for x, h, pw in [(70, 220, 80), (200, 170, 64), (880, 200, 76), (1010, 240, 84)]:
+        o.append(poplar(x, 1000, h, pw, "#C3C9CC", "#B8BFC3", "#B8BFC3"))
     o.append('<rect y="1000" width="1080" height="920" fill="#D9DBD9"/>')
-    o.append('<polygon points="900,1000 1080,1000 1080,1050 120,1300 -40,1300 -40,1220" fill="#BFC3C4"/>')
-    o.append("".join(f'<polygon points="{x},{y} {x + 70},{y - 18} {x + 74},{y - 12} {x + 4},{y + 6}" fill="#EDEBE3"/>'
-                     for x, y in [(860, 1056), (640, 1114), (420, 1172), (200, 1230)]))
-    o.append('<rect y="600" width="1080" height="160" fill="#F4F5F3" fill-opacity=".5"/>')
-    o.append(abus(110, 760, 860, "#B3B7B8"))
-    p = bus_at(110, 760, 860)
-    for hx, hy in [(31, 301), (270, 301)]:
-        x, y = p(hx, hy)
-        o.append(f'<polygon points="{x - 6:.0f},{y - 10:.0f} {x + 6:.0f},{y + 12:.0f} {x - 330:.0f},{y + 300:.0f} {x - 420:.0f},{y + 120:.0f}" fill="url(#gBeam)"/>'
-                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="#FFF6D6" fill-opacity=".85"/>')
-    for y, h, a in [(740, 80, .30), (840, 46, .22), (1010, 60, .26), (1100, 70, .22)]:
+    o.append('<polygon points="500,1000 580,1000 1300,1920 -220,1920" fill="#C3C7C8"/>')
+    o.append('<polygon points="500,1000 506,1000 -30,1920 -60,1920" fill="#E8E7E1"/><polygon points="574,1000 580,1000 1140,1920 1110,1920" fill="#E8E7E1"/>')
+    o.append("".join(f'<polygon points="{537 - k * 1.5:.1f},{y} {543 + k * 1.5:.1f},{y} {544 + k * 2:.1f},{y + 20 + k * 9} {536 - k * 2:.1f},{y + 20 + k * 9}" fill="#EDEBE3"/>'
+                     for k, y in enumerate([1030, 1080, 1150, 1250, 1390])))
+    o.append('<rect y="600" width="1080" height="150" fill="#F4F5F3" fill-opacity=".45"/>')
+    # lamp light falls on the road ahead of the bus
+    s_ = w / FRONT_VB[2]
+    top = g - FRONT_VB[3] * s_
+    for lx in (190, 740):
+        x = cx - w / 2 + (lx - FRONT_VB[0]) * s_
+        y = top + (672 - FRONT_VB[1]) * s_
+        o.append(f'<polygon points="{x - 30:.0f},{y:.0f} {x + 30:.0f},{y:.0f} {x + 150 * (1 if lx > 465 else -1) + 110:.0f},{1420} {x + 150 * (1 if lx > 465 else -1) - 110:.0f},{1420}" fill="url(#gBeam)"/>')
+    o.append(fbus(cx, g, w, "#BDC1C2"))
+    for lx in (190, 740):
+        x = cx - w / 2 + (lx - FRONT_VB[0]) * s_
+        y = top + (672 - FRONT_VB[1]) * s_
+        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{26 * s_ * 1.6:.0f}" fill="#FFF8DC" fill-opacity=".55"/>')
+    for y, h, a in [(700, 70, .30), (860, 40, .20), (1040, 54, .24), (1250, 80, .20)]:
         o.append(f'<rect y="{y}" width="1080" height="{h}" fill="#F4F5F3" fill-opacity="{a}"/>')
     return "".join(o)
 
@@ -902,42 +1098,34 @@ def f12():
 
 
 def f13():
-    o = ['<rect width="1080" height="1920" fill="url(#gSky)"/>', skyline(1110, B1, "#EEF2F8")]
-    o.append(tree(80, 1110, 160, 66, B2, B3, B1, B3) + poplar(980, 1110, 230, 82, B2, B3, B3) + tree(860, 1110, 120, 50, B2, B3, B1, B3))
-    o.append(bush_row(1110, [(40, 40), (300, 34), (640, 36), (1040, 42)], B2, B3))
-    o.append(f'<rect y="1110" width="1080" height="810" fill="{FLOOR}"/><rect y="1110" width="1080" height="8" fill="{FLOOR_LN}"/>')
-    o.append('<rect y="1138" width="1080" height="96" fill="#F1E7D6"/><rect y="1232" width="1080" height="8" fill="#E7DAC3"/>')
-    # the navy panel with a curved foot and a quiet route network
-    o.append(f'<path d="M0 0H1080V880Q540 990 0 880Z" fill="url(#gNavy)"/>')
-    net = [("M-20 760L180 700L340 760L520 690", (180, 700), (340, 760)), ("M640 120L820 190L980 150L1100 210", (820, 190), (980, 150)),
-           ("M760 820L900 760L1100 800", (900, 760), None)]
-    for d, a, b in net:
-        o.append(f'<path d="{d}" stroke="#123F70" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-        for pnt in (a, b):
-            if pnt:
-                o.append(f'<circle cx="{pnt[0]}" cy="{pnt[1]}" r="11" fill="#00274C" stroke="#1E5288" stroke-width="5"/>')
-    # the bus breaks out of the panel and drives a gold route to a stop
-    o.append(f'<path d="M260 1196H40" stroke="{GOLD}" stroke-width="10" stroke-dasharray="22 16" stroke-linecap="round"/>')
-    o.append(abus(250, 812, 760, "#E8D9BE"))
-    o.append(pin(108, 1206, 1.05))
-    return (frame_svg("".join(o)) + logo("w")
-            + '<div class="ec" style="top:21.2%"><span>We Didn’t Pick the Colour.</span><span class="g">We Plan Where It Goes.</span></div>'
-            + '<div class="ef n" style="top:68.4%">Follow for more school bus stories.</div>')
+    """The bookend of shot 1: the same ground and corner circle, the headline set left, and the
+    side-view bus on the gold line, which turns into a dashed route ahead of it to a stop."""
+    g, x, w = 1206, 300, 900
+    p = side_at(x, g, w)
+    nose = p(51, 0)[0]
+    o = [post_sky(), post_ground(g, line=False)]
+    o.append(f'<rect x="{nose + 20:.0f}" y="{g}" width="{1080 - nose:.0f}" height="12" fill="{GOLD}"/>')
+    o.append(f'<path d="M{nose - 18:.0f} {g + 6}H186" stroke="{GOLD}" stroke-width="12" stroke-dasharray="26 18"/>')
+    o.append(sbus(x, g, w))
+    o.append(pin(150, g + 8, 1.05))
+    return (frame_svg("".join(o)) + logo()
+            + headline(352, 'We Didn’t Pick<br>the Colour.<br>We Plan<br><span class="pl">Where It Goes.</span>', 88)
+            + f'<div class="ef p" style="top:{pct_y(1262)}">Follow for more school bus stories.</div>')
 
 
 FRAMES = [
     dict(n=1, t="0.0 to 1.4 s", d=1.4, k="v", f=f01, ft=False,
          vo="It’s not random.",
-         on="Full-screen school-bus yellow with tone-on-tone rings. A navy card holds the white logo and the question in white, “Yellow?” in gold. The approved bus stands on a cream road below, its roof breaking over the card’s edge.",
+         on="The layout of the BusPlanner post: a white-to-cream ground, a soft circle in the top corner, the navy logo, and the question set left in navy with “Yellow?” in yellow on a navy pill. Your bus, in side view, stands on the gold line with its nose on the text margin; its back runs off the frame.",
          mo="Still from frame 0, so the question reads before anything moves.",
-         note="No navy type on yellow: the question sits on navy and the caption on the cream road."),
+         note="Your post sets “Yellow?” in navy on a yellow pill. Your round 2 note rules out navy type on yellow, so the pill is navy with yellow type here."),
     dict(n=2, t="1.4 to 4.0 s", d=2.6, k="v", f=f02,
          vo="It was decided in one meeting in 1939.",
-         on="The yellow falls away around the bus: cream sky, a soft-blue town, trees and the school’s clock tower, the light ground. “1939” stamps in where the card was.",
-         mo="On the beat at 1.4 s the card fades in place and the field wipes out from the bus in 8 frames; the bus does not move. The stamp’s border presses down with no overshoot; the year appears with it by opacity."),
+         on="The question fades; a soft-blue town and the school’s clock tower rise behind the bus, which keeps its place on the gold line. “1939” stamps in where the question was.",
+         mo="On the beat at 1.4 s the headline fades in place and the town rises behind the bus in 8 frames; the bus does not move. The stamp’s border presses down with no overshoot; the year appears with it by opacity."),
     dict(n=3, t="4.0 to 6.0 s", d=2.0, k="v", f=f03,
          vo="With no national standard,",
-         on="A 1930s street in archival tones, with telegraph wires and gas lamps. A green motor school wagon, a blue sedan and a red bus, each a different colour, roll past.",
+         on="A 1930s street in archival tones, with telegraph wires and gas lamps. A green school wagon with a planked body, a blue sedan and a red coach with a roof rack, each a different colour, roll past on long hoods and black fenders.",
          mo="The palette cross-fades to sepia in 6 frames as the first vehicle enters; the vehicles slide left to right at one steady speed, bodies bobbing on their springs."),
     dict(n=4, t="6.0 to 9.0 s", d=3.0, k="v", f=f04,
          vo="Dr. Frank Cyr brought transport officials, school leaders and paint experts to one table.",
@@ -958,7 +1146,7 @@ FRAMES = [
          vo="Yellow is one of the easiest colours to spot, especially at dawn and dusk.",
          on="Stock: a real yellow school bus coming out of morning fog, headlights on. Text: “Stands Out in Rain, Fog, Snow and Low Light”.",
          mo="The clip plays at its own speed; the line fades in 9 frames after the cut and holds.",
-         note="Drawn stand-in with the approved bus. The final is a licensed clip with no readable lettering and no children."),
+         note="Drawn stand-in with the front view from your bus sheet. The final is a licensed clip with no readable lettering and no children."),
     dict(n=8, t="18.0 to 21.0 s", d=3.0, k="v", f=f08,
          vo="The catch? The original “school bus chrome” was lead-based paint.",
          on="Back to the card in its holder, now a deeper chrome yellow, labelled “National School Bus Chrome”. A red tag on a string: “Lead-Based Paint”.",
@@ -969,7 +1157,7 @@ FRAMES = [
          mo="Same stamp move as 1939, on the beat of “1978”; the tag fades out as it lands."),
     dict(n=10, t="22.5 to 25.0 s", d=2.5, k="v", f=f10,
          vo="it became glossy yellow, colour 13432.",
-         on="A diagonal wipe turns the card glossy yellow and the room into today: cream walls, a navy table, a route board, a bus outside the window. New label: “National School Bus Glossy Yellow” / “Colour 13432”.",
+         on="A diagonal wipe turns the card glossy yellow and the room into today: cream walls, a light table, a route board, your bus passing outside the window. New label: “National School Bus Glossy Yellow” / “Colour 13432”.",
          mo="One hard-edged wipe, 10 frames, crosses card and background together; the gloss bands ride in with it. The label cross-fades."),
     dict(n=11, t="25.0 to 27.0 s", d=2.0, k="s", f=f11, ft=True,
          vo="Today, millions of kids",
@@ -983,8 +1171,8 @@ FRAMES = [
          note="Drawn stand-in with the approved bus. No readable school name."),
     dict(n=13, t="29.0 to 32.0 s", d=3.0, k="v", f=f13, ft=True,
          vo="We didn’t pick the colour. We plan where it goes.",
-         on="A navy panel with a quiet route network holds the white logo, “We Didn’t Pick the Colour.” and, in gold, “We Plan Where It Goes.” Below it the approved bus breaks out of the panel and drives a dashed gold route to a stop pin; “Follow for more school bus stories.” sits in navy under the road.",
-         mo="Logo and lines fade in; the bus drives in from the right along the route and stops at the pin; hold to the end.",
+         on="A bookend of shot 1: the same ground and corner circle, the navy logo, “We Didn’t Pick the Colour. We Plan” set left in navy and “Where It Goes.” in yellow on a navy pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits under the road.",
+         mo="The lines fade in; the bus rolls in from the right along the line and stops short of the pin, the dashes still ahead of it; hold to the end.",
          note="The line is the voiceover, so the end card carries no caption under it. No demo ask."),
 ]
 
@@ -1056,14 +1244,15 @@ SOURCE = [
     ("Stock B, shot 11", "A yellow school bus pulling up to a stop on a bright morning. At least 3 s. No recognizable children, no lettering.", "Same"),
     ("Stock C, shot 12", "A row of yellow buses outside a school. At least 3 s. No readable school or district name.", "Same"),
     ("Music", "A light, curious bed, human-made stock, sitting about 18 dB under the voice. No sound effects.", "A person auditions and picks"),
-    ("Bus", "The approved bus, cut out of your image for the frames (assets/bus.png, 894 × 445 px). It covers the frames at up to full width; a bigger master or the vector file would keep it sharp if a shot pushes in.", "In hand"),
+    ("Bus", "Your bus sheet (assets/bus-views.jpg): its side and front views are traced as vectors for shots 1, 2, 7, 10 and 13. The approved 3/4 view is cut out at 894 × 445 px for shots 11 and 12. The sheet is 864 × 1152 px, so the original vector files would let the build place your exact artwork at full size.", "In hand; vector files wanted"),
     ("Logos", "In hand from busplanner.com: navy, white, and a one-colour navy made from the navy file for the yellow frame.", "Done"),
 ]
 
 CHANGES = [
     ("On-screen headings in Title Case", "House rule V108: “Why Are School Buses Yellow?”, “Stands Out in Rain, Fog, Snow and Low Light” (no full stop), “Still Yellow Today”, the swatch labels and the end card."),
-    ("One approved bus", "The bus you approved is cut out of its street scene and used wherever a bus appears today: shots 1, 2, 7, 11, 12 and 13. Its place in shots 1 and 2 is the same, so the yellow can fall away around it."),
-    ("No navy type on yellow", "The question sits on a navy card in white and gold. Captions are navy on the light ground, and their key words are yellow on a navy marker."),
+    ("Your bus, in three views", "The side view from your bus sheet carries shots 1, 2, 10 and 13, its front view shot 7, and the approved 3/4 view shots 11 and 12. The side and front views are traced as vectors from the sheet, so they stay sharp at any size."),
+    ("The post’s layout opens and closes the video", "Shot 1 takes the post’s layout: the question set left, a soft corner circle, the bus on a gold line. Shot 13 closes on the same layout, the gold line turning into a route to a stop."),
+    ("No navy type on yellow", "Headline pills are navy with yellow type, and caption key words are yellow on a navy marker. Your post’s “Yellow?” pill is navy on yellow, so it is the one place the video differs from the post."),
     ("No caption on the end card", "Its line is the voiceover word for word; showing both says it twice."),
 ]
 
@@ -1071,7 +1260,21 @@ DECISIONS = [
     ("Voice timing", "The {w} spoken words fit 32 s only at about {need} words a minute. At a natural Shorts pace, about 165, they run about {sec} s. I recommend the timeline follows the recorded voice, as the Pasco Short did; the other way is to cut about {cut} words."),
     ("A new look for the series?", "Video 1 is in the navy look; this one follows your light references. The house rule keeps one look per series, so confirm video 3 starts this light look, or that the history explainers are a series of their own."),
     ("Two lines against the post", "The post says conference, not meeting, and early morning and late afternoon, not dawn and dusk. Keep the script, or say “at one conference in 1939” and “especially early and late in the day”."),
+    ("The “Yellow?” pill", "Your post sets it in navy on a yellow pill; your round 2 note rules out navy type on yellow, so the frames use yellow type on a navy pill. Keep that, or say the post’s version is fine here."),
     ("Colour or color", "The script writes colour; the post and the federal standard’s name write color (color 13432). I would use color on screen and in the captions."),
+]
+
+
+QA = [
+    ("1", "The cover did not match the BusPlanner post on the same topic.", "Rebuilt on the post’s layout. The question is set left on the logo’s edge, the bus’s nose sits on the same margin, and the soft circle and gold line are the post’s."),
+    ("2", "With a cream cover, the yellow had nothing left to fall away from.", "The bus keeps its place from shot 1 and the town rises behind it. The stamp sits clear of the school roof."),
+    ("3", "The 1930s buses read as modern vans: no hood, a box for a cab.", "Redrawn as 1930s school buses on truck chassis, with long louvred hoods, radiator shells, black fenders and fender lamps. One has a planked wagon body and one a coach body with a roof rack, spaced so every hood shows."),
+    ("6, 8 to 10", "The card labels were in a different type style from the post’s info card.", "They now use the post’s style: an uppercase navy title with a grey line under it. Shot 10’s three-line label had touched the colour field; it now sits clear."),
+    ("7", "The brief says toward the camera, but the stand-in bus crossed the frame on a diagonal road.", "Your bus’s front view now comes head on down a road to the horizon, lamps lit, with the fog in flat bands."),
+    ("10", "The full-width navy table front was the heaviest shape in the video and cut the frame in two. The bus outside the window was a 90 px copy of the photo cut-out.", "The table front is now a light blue-grey, and the window shows the vector side view."),
+    ("13", "Route lines on the navy panel ran through “Where It Goes.”", "The end card now mirrors shot 1, with the route ahead of the bus and nothing behind the type."),
+    ("7, 11, 12", "The outline on white type over footage was built from 8 offsets and stepped at the corners.", "It is now built from 16 offsets, so the edge is even all round."),
+    ("All", "Every frame was rechecked after the changes.", "All text sits inside x 108 to 972 and y 192 to 1440, captions stay at two lines or fewer, and headings are in Title Case."),
 ]
 
 
@@ -1139,20 +1342,23 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .tt.hook{line-height:1.04;letter-spacing:-.02em}.f .tt.hook span{display:block}
 .f .tt.w{color:#FFFFFF}.f .tt.w .g{color:#FCBA30}
 .f .tt.num{line-height:1;letter-spacing:-.03em}
+.f .ph{left:10%;right:10%;text-align:left;font:800 var(--fs)/1.06 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#00274C}
+.f .ph .pl{display:inline-block;background:#00274C;color:#FCBA30;border-radius:.16em;padding:.02em .16em .06em;margin-top:.08em;line-height:1.02}
 .f .cap{left:10%;right:10%;bottom:25.625%;text-align:center;font:800 6.667cqw/1.15 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
 .f .cap b{font-weight:800;background:#00274C;color:#FCBA30;padding:0 .12em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.f.ft .cap,.f.ft .tt{color:#fff;text-shadow:0 .3cqw 0 #00274C,.28cqw 0 0 #00274C,-.28cqw 0 0 #00274C,0 -.28cqw 0 #00274C,.2cqw .2cqw 0 #00274C,-.2cqw .2cqw 0 #00274C,.2cqw -.2cqw 0 #00274C,-.2cqw -.2cqw 0 #00274C}
+.f.ft .cap,.f.ft .tt{color:#fff;text-shadow:0.300cqw 0.000cqw 0 #00274C,0.277cqw 0.115cqw 0 #00274C,0.212cqw 0.212cqw 0 #00274C,0.115cqw 0.277cqw 0 #00274C,0.000cqw 0.300cqw 0 #00274C,-0.115cqw 0.277cqw 0 #00274C,-0.212cqw 0.212cqw 0 #00274C,-0.277cqw 0.115cqw 0 #00274C,-0.300cqw 0.000cqw 0 #00274C,-0.277cqw -0.115cqw 0 #00274C,-0.212cqw -0.212cqw 0 #00274C,-0.115cqw -0.277cqw 0 #00274C,-0.000cqw -0.300cqw 0 #00274C,0.115cqw -0.277cqw 0 #00274C,0.212cqw -0.212cqw 0 #00274C,0.277cqw -0.115cqw 0 #00274C,0 .42cqw 0 #00274C}
 .f.ft .cap b{text-shadow:none}
 .f .nc{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff}
 .f .nc .n1{font:800 4.074cqw/1.15 Montserrat,Arial,sans-serif}
 .f .nc .n2{font:500 2.87cqw/1.3 Montserrat,Arial,sans-serif;color:#C9D6E5}
 .f .cl{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#00274C}
-.f .cl .cm{font:800 4.074cqw/1.12 Montserrat,Arial,sans-serif;text-wrap:balance}
-.f .cl .cs{font:600 3.148cqw/1.3 Montserrat,Arial,sans-serif;color:#4A5C72;margin-top:1.2cqw}
+.f .cl .cm{font:800 3.333cqw/1.16 Montserrat,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+.f .cl .cs{font:500 2.963cqw/1.3 Montserrat,Arial,sans-serif;color:#4A5C72;margin-top:1cqw}
 .f .ec{left:10%;right:10%;text-align:center;font:800 6.667cqw/1.12 Montserrat,Arial,sans-serif;color:#fff;text-wrap:balance}
 .f .ec span{display:block}.f .ec span+span{margin-top:2.2cqw;color:#FCBA30}
 .f .ef{left:10%;right:10%;text-align:center;font:500 3.333cqw/1.3 Montserrat,Arial,sans-serif;color:#C9D6E5}
 .f .ef.n{color:#00274C;font-weight:600}
+.f .ef.p{text-align:left;color:#00274C;font-weight:600;font-size:3.704cqw}
 .f .si{left:3%;bottom:2.2%;font:700 2.6cqw/1 Montserrat,Arial,sans-serif;background:rgba(13,27,42,.82);color:#fff;border-radius:99px;padding:1.4cqw 2.6cqw}
 .look{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:18px;align-items:start}
 @media(max-width:820px){.look{grid-template-columns:minmax(0,1fr)}}
@@ -1188,6 +1394,7 @@ footer{color:var(--mute);font-size:13px}
 """
 
 DEFS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gPost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFBF1"/><stop offset="1" stop-color="#FFF4DE"/></linearGradient>
 <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFFBF3"/><stop offset="1" stop-color="#FCEACB"/></linearGradient>
 <linearGradient id="gSkyA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F1E7"/><stop offset=".55" stop-color="#EFE6D5"/><stop offset="1" stop-color="#E4D5BB"/></linearGradient>
 <linearGradient id="gFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3D9DE"/><stop offset=".5" stop-color="#E9EBEA"/><stop offset="1" stop-color="#E2E0DA"/></linearGradient>
@@ -1270,6 +1477,7 @@ def build():
     vo_rows = "".join(f'<tr><td>{e(a)}</td><td>{e(b)}</td></tr>' for a, b in VO)
     vo_text = "\n".join(b for _, b in VO)
     chg = "".join(f'<div><b>{e(a)}</b>{e(b)}</div>' for a, b in CHANGES)
+    qa = "".join(f'<tr><td class="st">{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in QA)
 
     hero = frame_div(FRAMES[0])
     doc = f"""<!DOCTYPE html>
@@ -1285,21 +1493,21 @@ def build():
 <style>:root{{--lgN:url(data:image/png;base64,{lg['N']});--lgM:url(data:image/png;base64,{lg['M']});--lgW:url(data:image/png;base64,{lg['W']})}}{CSS}</style>
 </head>
 <body>
-{DEFS.replace("@BUS@", b64("assets/bus.webp"))}
+{DEFS.replace("@BUS@", b64("assets/bus.webp")).replace("</defs>", side_symbol() + front_symbol() + "</defs>")}
 <header class="band"><div class="wrap top">
 <div>
 <div class="hlogo" role="img" aria-label="BusPlanner"></div>
-<span class="status">Draft for review: storyboard, round 2</span>
+<span class="status">Draft for review: storyboard, round 3</span>
 <h1>Why are school buses yellow?</h1>
 <div class="meta">Storyboard for video 3 · History explainer · 9:16 · 32 s in the script · voiceover · YouTube Shorts</div>
 <p>Thirteen frames, one per shot, drawn on the real 1080 × 1920 Shorts grid in the flat vector style of your seven references. The story and every line are the script’s, and every fact matches the BusPlanner post; two lines drift from its wording. Nothing has been searched, downloaded or spent beyond the BusPlanner logos.</p>
-<p class="round"><b>Round 2, your notes applied:</b> a lighter ground in every frame; a new cover with no navy type on yellow; the paint samples on the table in shots 5 and 6, with a new sample card; a new end card; the approved bus wherever a bus appears; more detail in every scene. Caption key words are now yellow on navy.</p>
+<p class="round"><b>Round 3, from your post and bus sheet:</b> shot 1 follows the BusPlanner post, with your bus in side view on the gold line, and shot 13 closes on the same layout. The side and front views from your bus sheet are traced as vectors and used in shots 1, 2, 7, 10 and 13. A senior-design pass went over all thirteen frames; what it found and fixed is under Design QA.</p>
 <h3 style="color:#fff">Decide before the build</h3>
 <ul class="dec">{dec_html}</ul>
 </div>
-<figure class="hero" style="margin:0">{hero}<figcaption>Frame 0: the question on full yellow</figcaption></figure>
+<figure class="hero" style="margin:0">{hero}<figcaption>Frame 0: the question, in the layout of the BusPlanner post</figcaption></figure>
 </div></header>
-<nav class="scroll" aria-label="Sections"><a href="#mix">Mix</a><a href="#frames">Frames</a><a href="#changes">Changes from the script</a><a href="#look">Look and grid</a><a href="#facts">Fact check</a><a href="#source">What to source</a><a href="#script">Script and captions</a><a href="#build">Build notes</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#mix">Mix</a><a href="#frames">Frames</a><a href="#qa">Design QA</a><a href="#changes">Changes from the script</a><a href="#look">Look and grid</a><a href="#facts">Fact check</a><a href="#source">What to source</a><a href="#script">Script and captions</a><a href="#build">Build notes</a></nav>
 
 <section class="band" id="mix"><div class="wrap">
 <h2>Vector {vec:.0f} s, stock {total - vec:.0f} s: the plan’s 75 / 25 split</h2>
@@ -1322,13 +1530,19 @@ def build():
 <div class="grid">{''.join(cards)}</div>
 </div></section>
 
-<section class="band" id="changes"><div class="wrap">
+<section class="band" id="qa"><div class="wrap">
+<h2>Design QA, round 3</h2>
+<p class="lede">A senior-design pass over all thirteen frames: what it found, and what changed.</p>
+<div class="scrollx"><table class="stack"><thead><tr><th>Shot</th><th>Found</th><th>Fixed</th></tr></thead><tbody>{qa}</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="changes"><div class="wrap">
 <h2>What changed from the script, and why</h2>
 <p class="lede">The story, timing and words are the script’s. These are the only changes.</p>
 <div class="chg">{chg}</div>
 </div></section>
 
-<section class="band alt" id="look"><div class="wrap">
+<section class="band" id="look"><div class="wrap">
 <h2>The look comes from your seven references</h2>
 <p class="lede">Your references are 4:5. The frames keep their make-up (a white-to-cream sky, a light cream ground, soft-blue buildings behind, navy and yellow up front) and add height for the text above and the captions below.</p>
 <div class="look"><div>
@@ -1341,19 +1555,19 @@ def build():
 </div>
 </div></section>
 
-<section class="band" id="facts"><div class="wrap">
+<section class="band alt" id="facts"><div class="wrap">
 <h2>Every fact matches the post; two lines drift from its wording</h2>
 <p class="lede">Source: <a href="https://busplanner.com/resources/blog/why-school-buses-yellow/">“Why Are School Buses Yellow?”</a> on busplanner.com, by Team BusPlanner, January 13, 2026, read December 17, 2026.</p>
 <div class="scrollx"><table class="stack"><thead><tr><th>In the video</th><th>What the post says</th><th>Status</th></tr></thead><tbody>{facts}</tbody></table></div>
 </div></section>
 
-<section class="band alt" id="source"><div class="wrap">
+<section class="band" id="source"><div class="wrap">
 <h2>What to source before the build</h2>
 <p class="lede">Three stock clips, a voice and a music bed. Claude searches Envato only through its official connector, and a person downloads and registers every item.</p>
 <div class="scrollx"><table class="stack"><thead><tr><th>Item</th><th>What it needs</th><th>Who</th></tr></thead><tbody>{src}</tbody></table></div>
 </div></section>
 
-<section class="band" id="script"><div class="wrap two">
+<section class="band alt" id="script"><div class="wrap two">
 <div>
 <h2>Voiceover</h2>
 <p class="lede">As the script has it; the decisions above may change two lines.</p>
@@ -1370,7 +1584,7 @@ def build():
 </div>
 </div></section>
 
-<section class="band alt" id="build"><div class="wrap">
+<section class="band" id="build"><div class="wrap">
 <h2>Build notes</h2>
 <ul class="notes">
 <li>Built in Remotion at 1080 × 1920, 30 fps, one component per vector scene; the three stock clips conformed to 9:16 with <code>prep_clip.py</code>.</li>
