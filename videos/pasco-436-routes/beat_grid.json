@@ -1,0 +1,14 @@
+{
+  "note": "Music-only cut (2026-12-17): the approved 47.4 s timeline with every shot cut moved to the nearest beat of a 120 BPM track (a 0.5 s beat, 15 frames at 30 fps). timeline.js and music.py both read this file.",
+  "fps": 30,
+  "bpm": 120,
+  "dur": 47.5,
+  "shots": [[0, 3], [3, 5.5], [5.5, 11.5], [11.5, 15.5], [15.5, 20], [20, 22], [22, 25], [25, 30], [30, 35.5], [35.5, 38], [38, 41], [41, 42.5], [42.5, 45.5], [45.5, 47.5]],
+  "music": {
+    "intro": [0, 3],
+    "drop": 3,
+    "breath": [20, 22],
+    "lift": 22,
+    "end_card": 45.5
+  }
+}
