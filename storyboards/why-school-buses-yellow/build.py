@@ -236,25 +236,6 @@ def house(x, fy, w, h, body, roof, win, door, trim):
             f'<rect x="{x + w / 2 - 30}" y="{fy - 8}" width="60" height="8" fill="{trim}"/>')
 
 
-# ---------------------------------------------------------------- the approved bus
-BUS_W, BUS_H = 894, 445
-BUS_SHADOW = "0,424 70,442 352,452 560,428 742,422 902,398 884,380 600,382 330,394 70,404"
-
-
-def abus(x, y, w=900, shadow=None):
-    """The approved bus (assets/bus.png, cut from the owner's image), front left, facing left.
-    Local size 894 x 445; tyres touch the ground at about y 404 to 444."""
-    s = w / BUS_W
-    sh = f'<polygon points="{BUS_SHADOW}" fill="{shadow}"/>' if shadow else ""
-    return f'<g transform="translate({x} {y}) scale({s:.4f})">{sh}<use href="#bus" width="{BUS_W}" height="{BUS_H}"/></g>'
-
-
-def bus_at(x, y, w):
-    """Where a point of the bus lands: returns a function from local to frame px."""
-    s = w / BUS_W
-    return lambda px, py: (x + px * s, y + py * s)
-
-
 # ---------------------------------------------------------------- the bus sheet, traced as vectors
 # The owner's bus sheet (assets/bus-views.jpg, 864 x 1152) is too small to place at frame size,
 # so its side and front views are traced here as flat shapes, at the sheet's own proportions.
@@ -891,7 +872,8 @@ def standin():
 # Shots 1, 2 and 13 take the layout of the BusPlanner post: a white-to-cream ground, a soft
 # circle in the top corner, the headline set left, and the side view on a gold line.
 POST_GROUND = 1170
-SIDE_HERO = dict(x=96, w=1162)   # bumper on the 108 margin; the rear runs off the frame
+SIDE_HERO = dict(x=97, w=1080)   # bumper on the 108 margin; the rear runs off the frame
+TOP = 430   # the ink of the first line of text above a scene: 165 px clear of the logo, which ends at y 265
 
 
 def post_sky(circle=True):
@@ -910,14 +892,14 @@ def headline(y, html_text, size):
 def f01():
     body = post_sky() + post_ground() + sbus(SIDE_HERO["x"], POST_GROUND, SIDE_HERO["w"])
     return (frame_svg(body) + logo()
-            + headline(352, 'Why Are School<br>Buses <span class="pl">Yellow?</span>', 104)
+            + headline(406, 'Why Are School<br>Buses <span class="pl">Yellow?</span>', 96)
             + cap("It’s not random."))
 
 
 def f02():
     g = POST_GROUND
-    body = (post_sky() + f'<g transform="translate(540 {g}) scale(1.6) translate(-540 {-g})">{town(g, school_x=600, school_s=1.0)}</g>' + post_ground()
-            + sbus(SIDE_HERO["x"], POST_GROUND, SIDE_HERO["w"]) + stamp(540, 418, "1939", w=410, h=184))
+    body = (post_sky() + f'<g transform="translate(540 {g}) scale(1.6) translate(-540 {-g})">{town(g, school_x=680, school_s=1.0)}</g>' + post_ground()
+            + sbus(SIDE_HERO["x"], POST_GROUND, SIDE_HERO["w"]) + stamp(330, 540, "1939", w=410, h=184))
     return frame_svg(body) + logo() + cap("It was decided in one meeting in <b>1939</b>.")
 
 
@@ -972,7 +954,7 @@ def f04():
         body.append(hands_on_table(cx, 1004, suit, skin, S))
     body.append(f'<rect x="108" y="604" width="440" height="132" rx="16" fill="{shade(A_SH, 0.92)}"/>'
                 f'<rect x="108" y="588" width="440" height="132" rx="16" fill="{NAVY}"/><polygon points="244,718 292,718 268,738" fill="{NAVY}"/>')
-    ov = (logo() + eyebrow(332, "1939 Conference") + title(392, "Teachers College, Columbia University", 60)
+    ov = (logo() + eyebrow(420, "Columbia University, 1939") + title(466, "Teachers College", 60)
           + f'<div class="nc" style="left:{pct_x(108)};top:{pct_y(588)};width:{pct_x(440)};height:{pct_y(132)}"><span class="n1">Dr. Frank Cyr</span><span class="n2">Educator from Nebraska</span></div>'
           + cap("<b>Dr. Frank Cyr</b> brought"))
     return frame_svg("".join(body)) + ov
@@ -985,7 +967,7 @@ def f05():
             notebook(905, 1000),
             fan_on_table(),
             flat_strip(150, 1120, -62, cols[7]), flat_strip(930, 1128, 58, cols[21], 210)]
-    return frame_svg("".join(body)) + logo() + title(330, "50", 220, "tt num") + cap("They went through <b>50 paint samples</b>")
+    return frame_svg("".join(body)) + logo() + title(398, "50", 200, "tt num") + cap("They went through <b>50 paint samples</b>")
 
 
 def card_room(kind="1939"):
@@ -1000,13 +982,13 @@ def f06():
     cols = muted_colours()
     body = [card_room(), flat_strip(120, 1114, -70, cols[3], 200, 0.32), flat_strip(965, 1112, 64, cols[41], 200, 0.32),
             swatch_card("#F5A523", check=True)]
-    return frame_svg("".join(body)) + logo() + title(330, "1", 220, "tt num") + card_label("Warm Orange-Yellow", "Chosen in 1939") + cap("that stood out <b>in any light</b>.")
+    return frame_svg("".join(body)) + logo() + title(398, "1", 200, "tt num") + card_label("Warm Orange-Yellow", "Chosen in 1939") + cap("that stood out <b>in any light</b>.")
 
 
 def fog_scene():
     """Morning fog: the road runs to the horizon and the bus comes head on, lamps lit.
     Fog is flat translucent bands, never a blur."""
-    g, w, cx = 1196, 600, 540
+    g, w, cx = 1196, 540, 540
     o = ['<rect width="1080" height="1920" fill="url(#gFog)"/>']
     o.append(f'<g opacity=".45">{skyline(1000, "#CCD2D6", "#DCE0E2")}</g>')
     for x, h, pw in [(70, 220, 80), (200, 170, 64), (880, 200, 76), (1010, 240, 84)]:
@@ -1035,7 +1017,7 @@ def fog_scene():
 
 
 def f07():
-    return (frame_svg(fog_scene()) + logo() + title(330, "Stands Out in Rain, Fog, Snow and Low Light", 58)
+    return (frame_svg(fog_scene()) + logo() + title(414, "Stands Out in Rain, Fog, Snow and Low Light", 58)
             + cap("Yellow is one of the <b>easiest colours</b>") + standin())
 
 
@@ -1045,7 +1027,7 @@ def f08():
 
 
 def f09():
-    body = card_room() + swatch_card("#EB9C1A") + stamp(540, 446, "1978", rot=-5, w=410, h=184)
+    body = card_room() + swatch_card("#EB9C1A") + stamp(540, 803, "1978", rot=-5, w=410, h=184)
     return frame_svg(body) + logo() + card_label("National School Bus Chrome") + cap("After the <b>1978</b> lead paint ban,")
 
 
@@ -1067,40 +1049,41 @@ def morning_street():
     o.append(bush_row(1046, [(260, 30), (560, 34), (820, 30)], "#BFD2B6", "#AFC4A6"))
     o.append('<rect y="1046" width="1080" height="44" fill="#EEE9DF"/><rect y="1088" width="1080" height="10" fill="#DAD3C5"/>')
     o.append('<rect y="1098" width="1080" height="822" fill="#CDD2D7"/>')
-    o.append("".join(f'<rect x="{x}" y="1300" width="90" height="10" rx="5" fill="#F4F4F2"/>' for x in range(30, 1080, 190)))
-    o.append(f'<rect x="96" y="820" width="10" height="250" fill="#6C7580"/><rect x="58" y="780" width="86" height="104" rx="10" fill="#FFFFFF" stroke="#6C7580" stroke-width="5"/>'
-             f'<rect x="76" y="800" width="50" height="40" rx="7" fill="{BUS}"/><rect x="82" y="806" width="38" height="14" rx="2" fill="{WIN}"/>'
-             f'<circle cx="86" cy="844" r="5" fill="{NAVY2}"/><circle cx="116" cy="844" r="5" fill="{NAVY2}"/><rect x="70" y="856" width="62" height="10" rx="4" fill="#6C7580"/>')
-    o.append(abus(190, 790, 860, "#B8BEC4"))
+    o.append("".join(f'<rect x="{x}" y="1236" width="90" height="10" rx="5" fill="#F4F4F2"/>' for x in range(30, 1080, 190)))
+    sx = 112   # the bus-stop sign on the far curb, clear of the bus's nose
+    o.append(f'<rect x="{sx - 5}" y="860" width="10" height="214" fill="#6C7580"/><rect x="{sx - 43}" y="790" width="86" height="104" rx="10" fill="#FFFFFF" stroke="#6C7580" stroke-width="5"/>'
+             f'<rect x="{sx - 25}" y="810" width="50" height="40" rx="7" fill="{BV["y"]}"/><rect x="{sx - 19}" y="816" width="38" height="14" rx="2" fill="{WIN}"/>'
+             f'<circle cx="{sx - 15}" cy="854" r="5" fill="{NAVY2}"/><circle cx="{sx + 15}" cy="854" r="5" fill="{NAVY2}"/><rect x="{sx - 31}" y="866" width="62" height="10" rx="4" fill="#6C7580"/>')
+    o.append(sbus(224, 1186, 940, "#B8BEC4"))
     return "".join(o)
 
 
 def f11():
-    return (frame_svg(morning_street()) + logo() + title(330, "Still Yellow Today", 72)
+    return (frame_svg(morning_street()) + logo() + title(412, "Still Yellow Today", 72)
             + cap("Today, <b>millions of kids</b>") + standin())
 
 
 def bus_row():
     o = ['<rect width="1080" height="1920" fill="url(#gMorn)"/>', skyline(1040, "#D6E2EE", "#E8EFF6")]
-    o.append(school(560, 1040, 1.25, "#C9D6E6", "#EEF3F9", "#AFC0D8", "#DCE5F0"))
+    o.append(school(540, 1040, 1.15, "#C9D6E6", "#EEF3F9", "#AFC0D8", "#DCE5F0"))
     o.append(bush_row(1040, [(60, 34), (300, 30), (780, 34), (1040, 36)], "#BFD2B6", "#AFC4A6"))
     o.append('<rect y="1040" width="1080" height="34" fill="#EEE9DF"/><rect y="1072" width="1080" height="8" fill="#DAD3C5"/>')
     o.append('<rect y="1080" width="1080" height="840" fill="#D3D7DB"/>')
-    o.append(abus(900, 956, 270, "#BCC1C6"))
-    o.append(abus(600, 926, 400, "#BCC1C6"))
-    o.append(abus(40, 881, 600, "#BCC1C6"))
+    o.append(fbus(220, 1150, 330, "#BCC1C6"))
+    o.append(fbus(860, 1150, 330, "#BCC1C6"))
+    o.append(fbus(540, 1186, 420, "#BCC1C6"))
     return "".join(o)
 
 
 def f12():
-    return (frame_svg(bus_row()) + logo() + title(330, "Still Yellow Today", 72)
+    return (frame_svg(bus_row()) + logo() + title(412, "Still Yellow Today", 72)
             + cap("still ride to school in that <b>yellow</b>.") + standin())
 
 
 def f13():
     """The bookend of shot 1: the same ground and corner circle, the headline set left, and the
     side-view bus on the gold line, which turns into a dashed route ahead of it to a stop."""
-    g, x, w = 1206, 300, 900
+    g, x, w = 1250, 300, 880
     p = side_at(x, g, w)
     nose = p(51, 0)[0]
     o = [post_sky(), post_ground(g, line=False)]
@@ -1109,19 +1092,18 @@ def f13():
     o.append(sbus(x, g, w))
     o.append(pin(150, g + 8, 1.05))
     return (frame_svg("".join(o)) + logo()
-            + headline(352, 'We Didn’t Pick<br>the Colour.<br>We Plan<br><span class="pl">Where It Goes.</span>', 88)
-            + f'<div class="ef p" style="top:{pct_y(1262)}">Follow for more school bus stories.</div>')
+            + headline(406, 'We Didn’t Pick<br>the Colour.<br>We Plan<br><span class="pl">Where It Goes.</span>', 80)
+            + f'<div class="ef p" style="top:{pct_y(g + 56)}">Follow for more school bus stories.</div>')
 
 
 FRAMES = [
     dict(n=1, t="0.0 to 1.4 s", d=1.4, k="v", f=f01, ft=False,
          vo="It’s not random.",
-         on="The layout of the BusPlanner post: a white-to-cream ground, a soft circle in the top corner, the navy logo, and the question set left in navy with “Yellow?” in yellow on a navy pill. Your bus, in side view, stands on the gold line with its nose on the text margin; its back runs off the frame.",
-         mo="Still from frame 0, so the question reads before anything moves.",
-         note="Your post sets “Yellow?” in navy on a yellow pill. Your round 2 note rules out navy type on yellow, so the pill is navy with yellow type here."),
+         on="The layout of the BusPlanner post: a white-to-cream ground, a soft circle in the top corner, the navy logo, and the question set left in navy with “Yellow?” in navy on a BP yellow pill, as in the post. Your bus, in side view, stands on the gold line with its nose on the text margin; its back runs off the frame.",
+         mo="Still from frame 0, so the question reads before anything moves."),
     dict(n=2, t="1.4 to 4.0 s", d=2.6, k="v", f=f02,
          vo="It was decided in one meeting in 1939.",
-         on="The question fades; a soft-blue town and the school’s clock tower rise behind the bus, which keeps its place on the gold line. “1939” stamps in where the question was.",
+         on="The question fades; a soft-blue town and the school’s clock tower rise behind the bus, which keeps its place on the gold line. “1939” stamps in on the left, where the question was.",
          mo="On the beat at 1.4 s the headline fades in place and the town rises behind the bus in 8 frames; the bus does not move. The stamp’s border presses down with no overshoot; the year appears with it by opacity."),
     dict(n=3, t="4.0 to 6.0 s", d=2.0, k="v", f=f03,
          vo="With no national standard,",
@@ -1129,9 +1111,9 @@ FRAMES = [
          mo="The palette cross-fades to sepia in 6 frames as the first vehicle enters; the vehicles slide left to right at one steady speed, bodies bobbing on their springs."),
     dict(n=4, t="6.0 to 9.0 s", d=3.0, k="v", f=f04,
          vo="Dr. Frank Cyr brought transport officials, school leaders and paint experts to one table.",
-         on="A 1930s room at a long table. Eyebrow “1939 Conference”, title “Teachers College, Columbia University”. Name card: “Dr. Frank Cyr” / “Educator from Nebraska”. Paint cans and a swatch deck on the table hint at who is there.",
+         on="A 1930s room at a long table. Eyebrow “Columbia University, 1939”, title “Teachers College”. Name card: “Dr. Frank Cyr” / “Educator from Nebraska”. Paint cans and a swatch deck on the table hint at who is there.",
          mo="Cut on the beat. The labels fade in (6 frames, 12 px rise at most); his arm opens toward the table as “to one table” lands.",
-         note="Dr. Cyr is a generic figure with a name card, not a likeness (production notes)."),
+         note="Dr. Cyr is a generic figure with a name card, not a likeness (production notes). The place now splits over two lines, so the title fits on one line and the name card keeps its spot above him."),
     dict(n=5, t="9.0 to 11.5 s", d=2.5, k="v", f=f05,
          vo="They went through 50 paint samples",
          on="Close on the table, seen from above. Fifty muted paint strips lie fanned out on the wood from one rivet, beside paint cans and a notebook. A counter reads 50.",
@@ -1146,15 +1128,15 @@ FRAMES = [
          vo="Yellow is one of the easiest colours to spot, especially at dawn and dusk.",
          on="Stock: a real yellow school bus coming out of morning fog, headlights on. Text: “Stands Out in Rain, Fog, Snow and Low Light”.",
          mo="The clip plays at its own speed; the line fades in 9 frames after the cut and holds.",
-         note="Drawn stand-in with the front view from your bus sheet. The final is a licensed clip with no readable lettering and no children."),
+         note="Drawn stand-in with the front view from your bus sheet. The title and caption are navy with a thin white edge, so they hold over real footage. The final is a licensed clip with no readable lettering and no children."),
     dict(n=8, t="18.0 to 21.0 s", d=3.0, k="v", f=f08,
          vo="The catch? The original “school bus chrome” was lead-based paint.",
          on="Back to the card in its holder, now a deeper chrome yellow, labelled “National School Bus Chrome”. A red tag on a string: “Lead-Based Paint”.",
          mo="The label cross-fades. The tag lands on “lead-based paint”: it drops 16 px into place at its angle in 4 frames, with no overshoot and no sound."),
     dict(n=9, t="21.0 to 22.5 s", d=1.5, k="v", f=f09,
          vo="After the 1978 lead paint ban,",
-         on="“1978” stamps in above the card. The red tag is gone.",
-         mo="Same stamp move as 1939, on the beat of “1978”; the tag fades out as it lands."),
+         on="“1978” stamps onto the card’s chrome field. The red tag is gone.",
+         mo="Same stamp move as 1939, on the beat of “1978”; the tag fades out as it lands. The wipe in shot 10 clears the stamp."),
     dict(n=10, t="22.5 to 25.0 s", d=2.5, k="v", f=f10,
          vo="it became glossy yellow, colour 13432.",
          on="A diagonal wipe turns the card glossy yellow and the room into today: cream walls, a light table, a route board, your bus passing outside the window. New label: “National School Bus Glossy Yellow” / “Colour 13432”.",
@@ -1163,15 +1145,15 @@ FRAMES = [
          vo="Today, millions of kids",
          on="Stock: a yellow school bus pulling up to a stop on a bright morning. Text: “Still Yellow Today”.",
          mo="The line fades in after the cut and holds into shot 12.",
-         note="Drawn stand-in with the approved bus. No recognizable children; no district lettering."),
+         note="Drawn stand-in with the side view from your bus sheet, stop arm side to camera, at a stop on the far curb. No recognizable children; no district lettering."),
     dict(n=12, t="27.0 to 29.0 s", d=2.0, k="s", f=f12, ft=True,
          vo="still ride to school in that yellow.",
          on="Stock: a row of yellow buses outside a school. “Still Yellow Today” stays.",
          mo="A slow push along the row, if the clip has one.",
-         note="Drawn stand-in with the approved bus. No readable school name."),
-    dict(n=13, t="29.0 to 32.0 s", d=3.0, k="v", f=f13, ft=True,
+         note="Drawn stand-in: three front views from your bus sheet lined up outside the school. No readable school name."),
+    dict(n=13, t="29.0 to 32.0 s", d=3.0, k="v", f=f13,
          vo="We didn’t pick the colour. We plan where it goes.",
-         on="A bookend of shot 1: the same ground and corner circle, the navy logo, “We Didn’t Pick the Colour. We Plan” set left in navy and “Where It Goes.” in yellow on a navy pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits under the road.",
+         on="A bookend of shot 1: the same ground and corner circle, the navy logo, “We Didn’t Pick the Colour. We Plan” set left in navy and “Where It Goes.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits under the road.",
          mo="The lines fade in; the bus rolls in from the right along the line and stops short of the pin, the dashes still ahead of it; hold to the end.",
          note="The line is the voiceover, so the end card carries no caption under it. No demo ask."),
 ]
@@ -1244,15 +1226,16 @@ SOURCE = [
     ("Stock B, shot 11", "A yellow school bus pulling up to a stop on a bright morning. At least 3 s. No recognizable children, no lettering.", "Same"),
     ("Stock C, shot 12", "A row of yellow buses outside a school. At least 3 s. No readable school or district name.", "Same"),
     ("Music", "A light, curious bed, human-made stock, sitting about 18 dB under the voice. No sound effects.", "A person auditions and picks"),
-    ("Bus", "Your bus sheet (assets/bus-views.jpg): its side and front views are traced as vectors for shots 1, 2, 7, 10 and 13. The approved 3/4 view is cut out at 894 × 445 px for shots 11 and 12. The sheet is 864 × 1152 px, so the original vector files would let the build place your exact artwork at full size.", "In hand; vector files wanted"),
+    ("Bus", "Your bus sheet (assets/bus-views.jpg): its side and front views are traced as vectors for every bus in the video. The sheet is 864 × 1152 px, so the original vector files would let the build place your exact artwork at full size.", "In hand; vector files wanted"),
     ("Logos", "In hand from busplanner.com: navy, white, and a one-colour navy made from the navy file for the yellow frame.", "Done"),
 ]
 
 CHANGES = [
     ("On-screen headings in Title Case", "House rule V108: “Why Are School Buses Yellow?”, “Stands Out in Rain, Fog, Snow and Low Light” (no full stop), “Still Yellow Today”, the swatch labels and the end card."),
-    ("Your bus, in three views", "The side view from your bus sheet carries shots 1, 2, 10 and 13, its front view shot 7, and the approved 3/4 view shots 11 and 12. The side and front views are traced as vectors from the sheet, so they stay sharp at any size."),
+    ("Your bus, the same drawing in every frame", "The side view from your bus sheet carries shots 1, 2, 10, 11 and 13, and its front view shots 7 and 12. Both are traced as vectors from the sheet, so they stay sharp at any size. The photo-style 3/4 bus from round 2 is no longer used."),
     ("The post’s layout opens and closes the video", "Shot 1 takes the post’s layout: the question set left, a soft corner circle, the bus on a gold line. Shot 13 closes on the same layout, the gold line turning into a route to a stop."),
-    ("No navy type on yellow", "Headline pills are navy with yellow type, and caption key words are yellow on a navy marker. Your post’s “Yellow?” pill is navy on yellow, so it is the one place the video differs from the post."),
+    ("Highlights: navy type on a BP yellow box", "Caption key words and the headline pills (“Yellow?” and “Where It Goes.”) are navy on BP yellow #FCBA30, as in your post."),
+    ("Looser line spacing", "Captions are set at line height 1.3, against the house default of 1.15; headings at 1.18 to 1.2; labels at 1.3."),
     ("No caption on the end card", "Its line is the voiceover word for word; showing both says it twice."),
 ]
 
@@ -1260,21 +1243,20 @@ DECISIONS = [
     ("Voice timing", "The {w} spoken words fit 32 s only at about {need} words a minute. At a natural Shorts pace, about 165, they run about {sec} s. I recommend the timeline follows the recorded voice, as the Pasco Short did; the other way is to cut about {cut} words."),
     ("A new look for the series?", "Video 1 is in the navy look; this one follows your light references. The house rule keeps one look per series, so confirm video 3 starts this light look, or that the history explainers are a series of their own."),
     ("Two lines against the post", "The post says conference, not meeting, and early morning and late afternoon, not dawn and dusk. Keep the script, or say “at one conference in 1939” and “especially early and late in the day”."),
-    ("The “Yellow?” pill", "Your post sets it in navy on a yellow pill; your round 2 note rules out navy type on yellow, so the frames use yellow type on a navy pill. Keep that, or say the post’s version is fine here."),
     ("Colour or color", "The script writes colour; the post and the federal standard’s name write color (color 13432). I would use color on screen and in the captions."),
 ]
 
 
 QA = [
-    ("1", "The cover did not match the BusPlanner post on the same topic.", "Rebuilt on the post’s layout. The question is set left on the logo’s edge, the bus’s nose sits on the same margin, and the soft circle and gold line are the post’s."),
-    ("2", "With a cream cover, the yellow had nothing left to fall away from.", "The bus keeps its place from shot 1 and the town rises behind it. The stamp sits clear of the school roof."),
-    ("3", "The 1930s buses read as modern vans: no hood, a box for a cab.", "Redrawn as 1930s school buses on truck chassis, with long louvred hoods, radiator shells, black fenders and fender lamps. One has a planked wagon body and one a coach body with a roof rack, spaced so every hood shows."),
-    ("6, 8 to 10", "The card labels were in a different type style from the post’s info card.", "They now use the post’s style: an uppercase navy title with a grey line under it. Shot 10’s three-line label had touched the colour field; it now sits clear."),
-    ("7", "The brief says toward the camera, but the stand-in bus crossed the frame on a diagonal road.", "Your bus’s front view now comes head on down a road to the horizon, lamps lit, with the fog in flat bands."),
-    ("10", "The full-width navy table front was the heaviest shape in the video and cut the frame in two. The bus outside the window was a 90 px copy of the photo cut-out.", "The table front is now a light blue-grey, and the window shows the vector side view."),
-    ("13", "Route lines on the navy panel ran through “Where It Goes.”", "The end card now mirrors shot 1, with the route ahead of the bus and nothing behind the type."),
-    ("7, 11, 12", "The outline on white type over footage was built from 8 offsets and stepped at the corners.", "It is now built from 16 offsets, so the edge is even all round."),
-    ("All", "Every frame was rechecked after the changes.", "All text sits inside x 108 to 972 and y 192 to 1440, captions stay at two lines or fewer, and headings are in Title Case."),
+    ("11, 12", "The buses were the photo-style 3/4 view, so they did not match the traced buses in the other frames.", "Both now use the traced views from your bus sheet: the side view pulls up to a stop in shot 11, and three front views line up outside the school in shot 12."),
+    ("7, 11, 12", "White type over the light stand-ins was hard to read.", "Titles and captions over footage are BusPlanner navy #00274C with a thin hard white edge, so they read over light footage and still hold over dark footage."),
+    ("All", "Highlights were yellow type on a navy box.", "Every highlight is a BP yellow #FCBA30 box with navy type: the caption key words, “Yellow?” in shot 1 and “Where It Goes.” in shot 13. The page’s caption list uses the same marker."),
+    ("All", "Line spacing in the frame text was tight.", "Captions go from line height 1.15 to 1.3, titles from 1.08 to 1.2, headlines from 1.06 to 1.18, and labels and name cards to 1.25 to 1.4. Two-line caption pages still end at y 1428."),
+    ("1, 2, 4 to 7, 9, 11 to 13", "The first line of text sat about 75 to 110 px under the logo.", "The top text now starts at about y 430, 165 px under the logo. The scenes were laid out again to keep 64 px between the text and the picture: the hero bus is 1080 px wide in shots 1 and 2, the counters are 200 px, the front bus in shot 7 is 540 px wide, and the end card’s bus sits lower."),
+    ("2", "With the stamp lower, it would have covered the school’s clock.", "“1939” now stamps in on the left, where the question was, and the school sits to the right of it."),
+    ("4", "A two-line title would have pushed the name card into Dr. Cyr’s head.", "The eyebrow now carries the place, “Columbia University, 1939”, and the title “Teachers College” fits on one line, so the name card keeps its spot."),
+    ("9", "Lower down, the 1978 stamp crowded the top of the card.", "It now stamps onto the card’s chrome field, which ties the year to the paint it banned."),
+    ("All", "Every frame was rechecked after the changes.", "All text sits inside x 108 to 972 and y 192 to 1440, every caption page is two lines or fewer at the new line height, and no picture comes within 64 px of a caption."),
 ]
 
 
@@ -1286,8 +1268,8 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
 h3{font-size:17px;margin:0 0 6px;font-weight:700}
 p{margin:0 0 12px;max-width:70ch}
 .lede{color:var(--mute);margin-bottom:20px}
@@ -1337,26 +1319,26 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .lg.m{background-image:var(--lgM)}
 .f .lg.w{background-image:var(--lgW);aspect-ratio:1000/182}
 .f .lg.c{left:24.07%;top:27.08%;width:51.85cqw}
-.f .eb{left:10%;right:10%;text-align:center;font:700 2.593cqw/1.2 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2C5A8C}
-.f .tt{left:10%;right:10%;text-align:center;font:800 var(--fs)/1.08 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.f .eb{left:10%;right:10%;text-align:center;font:700 2.593cqw/1.3 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2C5A8C}
+.f .tt{left:10%;right:10%;text-align:center;font:800 var(--fs)/1.2 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
 .f .tt.hook{line-height:1.04;letter-spacing:-.02em}.f .tt.hook span{display:block}
 .f .tt.w{color:#FFFFFF}.f .tt.w .g{color:#FCBA30}
 .f .tt.num{line-height:1;letter-spacing:-.03em}
-.f .ph{left:10%;right:10%;text-align:left;font:800 var(--fs)/1.06 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#00274C}
-.f .ph .pl{display:inline-block;background:#00274C;color:#FCBA30;border-radius:.16em;padding:.02em .16em .06em;margin-top:.08em;line-height:1.02}
-.f .cap{left:10%;right:10%;bottom:25.625%;text-align:center;font:800 6.667cqw/1.15 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
-.f .cap b{font-weight:800;background:#00274C;color:#FCBA30;padding:0 .12em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.f.ft .cap,.f.ft .tt{color:#fff;text-shadow:0.300cqw 0.000cqw 0 #00274C,0.277cqw 0.115cqw 0 #00274C,0.212cqw 0.212cqw 0 #00274C,0.115cqw 0.277cqw 0 #00274C,0.000cqw 0.300cqw 0 #00274C,-0.115cqw 0.277cqw 0 #00274C,-0.212cqw 0.212cqw 0 #00274C,-0.277cqw 0.115cqw 0 #00274C,-0.300cqw 0.000cqw 0 #00274C,-0.277cqw -0.115cqw 0 #00274C,-0.212cqw -0.212cqw 0 #00274C,-0.115cqw -0.277cqw 0 #00274C,-0.000cqw -0.300cqw 0 #00274C,0.115cqw -0.277cqw 0 #00274C,0.212cqw -0.212cqw 0 #00274C,0.277cqw -0.115cqw 0 #00274C,0 .42cqw 0 #00274C}
-.f.ft .cap b{text-shadow:none}
+.f .ph{left:10%;right:10%;text-align:left;font:800 var(--fs)/1.18 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#00274C}
+.f .ph .pl{display:inline-block;background:#FCBA30;color:#00274C;border-radius:.16em;padding:.02em .18em .06em;margin-top:.1em;line-height:1.1}
+.f .cap{left:10%;right:10%;bottom:25.625%;text-align:center;font:800 6.667cqw/1.3 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.f .cap b{font-weight:800;background:#FCBA30;color:#00274C;padding:0 .12em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.f.ft .cap,.f.ft .tt{color:#00274C;text-shadow:0.260cqw 0.000cqw 0 #FFFFFF,0.240cqw 0.099cqw 0 #FFFFFF,0.184cqw 0.184cqw 0 #FFFFFF,0.099cqw 0.240cqw 0 #FFFFFF,0.000cqw 0.260cqw 0 #FFFFFF,-0.099cqw 0.240cqw 0 #FFFFFF,-0.184cqw 0.184cqw 0 #FFFFFF,-0.240cqw 0.099cqw 0 #FFFFFF,-0.260cqw 0.000cqw 0 #FFFFFF,-0.240cqw -0.099cqw 0 #FFFFFF,-0.184cqw -0.184cqw 0 #FFFFFF,-0.099cqw -0.240cqw 0 #FFFFFF,0.000cqw -0.260cqw 0 #FFFFFF,0.099cqw -0.240cqw 0 #FFFFFF,0.184cqw -0.184cqw 0 #FFFFFF,0.240cqw -0.099cqw 0 #FFFFFF}
+.f.ft .cap b{text-shadow:none;color:#00274C}
 .f .nc{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff}
-.f .nc .n1{font:800 4.074cqw/1.15 Montserrat,Arial,sans-serif}
-.f .nc .n2{font:500 2.87cqw/1.3 Montserrat,Arial,sans-serif;color:#C9D6E5}
+.f .nc .n1{font:800 4.074cqw/1.25 Montserrat,Arial,sans-serif}
+.f .nc .n2{font:500 2.87cqw/1.4 Montserrat,Arial,sans-serif;color:#C9D6E5}
 .f .cl{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#00274C}
-.f .cl .cm{font:800 3.333cqw/1.16 Montserrat,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
-.f .cl .cs{font:500 2.963cqw/1.3 Montserrat,Arial,sans-serif;color:#4A5C72;margin-top:1cqw}
-.f .ec{left:10%;right:10%;text-align:center;font:800 6.667cqw/1.12 Montserrat,Arial,sans-serif;color:#fff;text-wrap:balance}
+.f .cl .cm{font:800 3.333cqw/1.3 Montserrat,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+.f .cl .cs{font:500 2.963cqw/1.4 Montserrat,Arial,sans-serif;color:#4A5C72;margin-top:1cqw}
+.f .ec{left:10%;right:10%;text-align:center;font:800 6.667cqw/1.25 Montserrat,Arial,sans-serif;color:#fff;text-wrap:balance}
 .f .ec span{display:block}.f .ec span+span{margin-top:2.2cqw;color:#FCBA30}
-.f .ef{left:10%;right:10%;text-align:center;font:500 3.333cqw/1.3 Montserrat,Arial,sans-serif;color:#C9D6E5}
+.f .ef{left:10%;right:10%;text-align:center;font:500 3.333cqw/1.4 Montserrat,Arial,sans-serif;color:#C9D6E5}
 .f .ef.n{color:#00274C;font-weight:600}
 .f .ef.p{text-align:left;color:#00274C;font-weight:600;font-size:3.704cqw}
 .f .si{left:3%;bottom:2.2%;font:700 2.6cqw/1 Montserrat,Arial,sans-serif;background:rgba(13,27,42,.82);color:#fff;border-radius:99px;padding:1.4cqw 2.6cqw}
@@ -1377,7 +1359,7 @@ th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:8px 
 td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 td.st{white-space:nowrap;font-weight:700}
 td.st.y{color:var(--ok)}td.st.c{color:var(--warn)}
-mark{background:#00274C;color:#FCBA30;border-radius:3px;padding:0 3px}
+mark{background:#FCBA30;color:#00274C;border-radius:3px;padding:0 3px}
 .chg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:14px}
 .chg div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
 .chg b{display:block;font-size:15px;margin-bottom:2px}
@@ -1388,6 +1370,7 @@ mark{background:#00274C;color:#FCBA30;border-radius:3px;padding:0 3px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0 12px}
 .box p{margin:0 0 8px}.box p:last-child{margin:0}
 .vo td:first-child{white-space:nowrap;color:var(--mute);font-weight:600}
+#script td:first-child{white-space:nowrap}
 .notes{padding-left:20px;display:grid;gap:8px;max-width:82ch}
 footer{color:var(--mute);font-size:13px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:700}.stack td:empty{display:none}}
@@ -1405,7 +1388,6 @@ DEFS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 <linearGradient id="gNavyCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3768"/><stop offset="1" stop-color="#00274C"/></linearGradient>
 <radialGradient id="gNavy" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#0D3A6B"/><stop offset=".55" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></radialGradient>
 <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8D8" stop-opacity=".6"/><stop offset="1" stop-color="#FFF8D8" stop-opacity="0"/></linearGradient>
-<symbol id="bus" viewBox="0 0 894 445"><image href="data:image/webp;base64,@BUS@" width="894" height="445"/></symbol>
 </defs></svg>"""
 
 
@@ -1418,12 +1400,12 @@ def grid_diagram():
         '<rect x="972" y="880" width="108" height="820" fill="#00274C" fill-opacity=".14"/>',
         '<rect y="1440" width="1080" height="480" fill="#00274C" fill-opacity=".10"/>',
         '<rect x="108" y="200" width="360" height="65" rx="6" fill="#00274C" fill-opacity=".85"/>',
-        '<rect x="108" y="330" width="864" height="230" rx="8" fill="#2C5A8C" fill-opacity=".18" stroke="#2C5A8C" stroke-width="4" stroke-dasharray="14 10"/>',
-        '<rect x="108" y="600" width="864" height="600" rx="8" fill="#F4B544" fill-opacity=".22" stroke="#C98A12" stroke-width="4" stroke-dasharray="14 10"/>',
+        '<rect x="108" y="410" width="864" height="230" rx="8" fill="#2C5A8C" fill-opacity=".18" stroke="#2C5A8C" stroke-width="4" stroke-dasharray="14 10"/>',
+        '<rect x="108" y="664" width="864" height="536" rx="8" fill="#F4B544" fill-opacity=".22" stroke="#C98A12" stroke-width="4" stroke-dasharray="14 10"/>',
         '<rect x="108" y="1265" width="864" height="163" rx="8" fill="#00274C" fill-opacity=".16" stroke="#00274C" stroke-width="4"/>',
         '<path d="M108 0V1920M972 0V1920" stroke="#C0392B" stroke-width="3" stroke-dasharray="10 12"/>',
     ]
-    labels = [(232, "Logo", "#00274C", 500), (450, "Eyebrow, title, counter", "#14304F", 540), (900, "Scene · y 600 to 1200", "#7A520A", 540),
+    labels = [(232, "Logo", "#00274C", 500), (525, "Eyebrow, title, counter", "#14304F", 540), (932, "Scene · y 664 to 1200", "#7A520A", 540),
               (1360, "Captions end at y 1428", "#00274C", 540), (1680, "Shorts title and buttons", "#3D4E63", 540)]
     for y, t, c, x in labels:
         anchor = "start" if x == 500 else "middle"
@@ -1459,7 +1441,7 @@ def build():
 
     refs = "".join(f'<img src="data:image/jpeg;base64,{b64(f"assets/refs/ref{i}.jpg")}" alt="Style reference {i}">' for i in range(1, 8))
     pal_now = [("#FFFFFF", "Sky", "white to cream"), ("#FCEACB", "Sky, far corner", "#FCEACB"), (FLOOR, "Ground", FLOOR),
-               (B2, "Far blue", B2), (B4, "Near blue", B4), (NAVY, "Navy", "type, windows, rails"), (BUS, "Bus yellow", BUS), (GOLD, "Accent gold", "on navy only")]
+               (B2, "Far blue", B2), (B4, "Near blue", B4), (NAVY, "Navy", "type, windows, rails"), (BV["y"], "Bus yellow", BV["y"]), (GOLD, "BP yellow", "highlights, the gold line")]
     pal_old = [("#EFE6D5", "1939 wall", "#EFE6D5"), (A_FLOOR, "1939 floor", A_FLOOR), (A3, "1939 shapes", A3), (WOOD_T, "Table", WOOD_T),
                ("#5D6470", "Suits", "slate, taupe, brown"), (RED, "Red tag", "one use only")]
 
@@ -1486,22 +1468,22 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>School bus yellow storyboard</title>
-<meta name="claude:search" content="A storyboard for a 32-second vertical history explainer on why school buses are yellow. Thirteen 9:16 frames drawn as flat vector illustrations in cream, soft blue, navy and school-bus yellow, with the approved school bus, with 1939 scenes in muted archival tones, each with its voiceover, on-screen text and motion, plus a fact check, a sourcing list, caption pages and build notes. Also called a shot list or animatic plan.">
+<meta name="claude:search" content="A storyboard for a 32-second vertical history explainer on why school buses are yellow. Thirteen 9:16 frames drawn as flat vector illustrations in cream, soft blue, navy and school-bus yellow, with the BusPlanner school bus traced from the owner’s bus sheet, with 1939 scenes in muted archival tones, each with its voiceover, on-screen text and motion, plus a fact check, a sourcing list, caption pages and build notes. Also called a shot list or animatic plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>:root{{--lgN:url(data:image/png;base64,{lg['N']});--lgM:url(data:image/png;base64,{lg['M']});--lgW:url(data:image/png;base64,{lg['W']})}}{CSS}</style>
 </head>
 <body>
-{DEFS.replace("@BUS@", b64("assets/bus.webp")).replace("</defs>", side_symbol() + front_symbol() + "</defs>")}
+{DEFS.replace("</defs>", side_symbol() + front_symbol() + "</defs>")}
 <header class="band"><div class="wrap top">
 <div>
 <div class="hlogo" role="img" aria-label="BusPlanner"></div>
-<span class="status">Draft for review: storyboard, round 3</span>
+<span class="status">Draft for review: storyboard, round 4</span>
 <h1>Why are school buses yellow?</h1>
 <div class="meta">Storyboard for video 3 · History explainer · 9:16 · 32 s in the script · voiceover · YouTube Shorts</div>
 <p>Thirteen frames, one per shot, drawn on the real 1080 × 1920 Shorts grid in the flat vector style of your seven references. The story and every line are the script’s, and every fact matches the BusPlanner post; two lines drift from its wording. Nothing has been searched, downloaded or spent beyond the BusPlanner logos.</p>
-<p class="round"><b>Round 3, from your post and bus sheet:</b> shot 1 follows the BusPlanner post, with your bus in side view on the gold line, and shot 13 closes on the same layout. The side and front views from your bus sheet are traced as vectors and used in shots 1, 2, 7, 10 and 13. A senior-design pass went over all thirteen frames; what it found and fixed is under Design QA.</p>
+<p class="round"><b>Round 4, from your notes:</b> shots 11 and 12 now use the same traced buses as every other frame. Text over footage is BusPlanner navy, every highlight is a BP yellow box with navy type, the line spacing is looser throughout, and the top text now starts about 165 px under the logo. What changed in each frame is under Design QA.</p>
 <h3 style="color:#fff">Decide before the build</h3>
 <ul class="dec">{dec_html}</ul>
 </div>
@@ -1522,17 +1504,17 @@ def build():
 <p class="lede">Each frame shows the moment the shot settles, with the caption page on screen then.</p>
 <ul class="rules">
 <li><b>Colour tells the time.</b> Today is cream, soft blue and full yellow; 1939 is sepia and muted, so the chosen yellow is the one strong colour in the room. The wipe in shot 10 brings the present back.</li>
-<li><b>Placement.</b> Logo top left at y 200; eyebrows, titles and counters between y 330 and 560; the scene from y 600 to 1200; captions end at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons.</li>
+<li><b>Placement.</b> Logo top left at y 200 to 265; the first line of text from about y 430, 165 px clear of the logo; the scene from about y 660 to 1200; captions end at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons.</li>
 <li><b>Edges.</b> Flat shapes with hard edges, as in the references: no blur, glow or soft shadow. Shadows are flat shapes on the ground.</li>
 <li><b>Motion.</b> Text appears by opacity and moves 16 px at most; shapes, wipes, counters and cuts carry the punch.</li>
-<li><b>Captions.</b> At most two lines, navy on the light ground (white with a hard navy outline over footage), the key words in yellow on a navy marker. No navy type sits on yellow anywhere.</li>
+<li><b>Captions.</b> At most two lines at line height 1.3, navy on the light ground and over footage (with a thin hard white edge there), the key words in navy on a BP yellow box.</li>
 </ul>
 <div class="grid">{''.join(cards)}</div>
 </div></section>
 
 <section class="band" id="qa"><div class="wrap">
-<h2>Design QA, round 3</h2>
-<p class="lede">A senior-design pass over all thirteen frames: what it found, and what changed.</p>
+<h2>Design QA, round 4</h2>
+<p class="lede">Your round 4 notes, and what a second pass over all thirteen frames found.</p>
 <div class="scrollx"><table class="stack"><thead><tr><th>Shot</th><th>Found</th><th>Fixed</th></tr></thead><tbody>{qa}</tbody></table></div>
 </div></section>
 
@@ -1549,7 +1531,7 @@ def build():
 <div class="refs">{refs}</div>
 <h3>Today</h3><div class="pal">{pal(pal_now)}</div>
 <h3>1939</h3><div class="pal">{pal(pal_old)}</div>
-<p><b>Type:</b> Montserrat, the BusPlanner face. Hook 104 px 800, titles 58 to 72 px 800, counters 220 px, captions 72 px 800 at line height 1.15, labels 44 px 800, small lines 31 to 36 px 500 to 600. Headings in Title Case.</p>
+<p><b>Type:</b> Montserrat, the BusPlanner face. Hook 96 px 800 at line height 1.18, titles 58 to 72 px 800 at 1.2, counters 200 px, captions 72 px 800 at 1.3, labels 36 to 44 px 800 at 1.25 to 1.3, small lines 28 to 40 px 500 to 700. Headings in Title Case.</p>
 </div>
 <figure class="gridf" style="margin:0">{grid_diagram()}<figcaption style="font-size:13px;color:var(--mute);margin-top:6px">The grid, to scale. Red dashes: the 108 px margins. Shaded: what YouTube covers.</figcaption></figure>
 </div>
@@ -1589,6 +1571,8 @@ def build():
 <ul class="notes">
 <li>Built in Remotion at 1080 × 1920, 30 fps, one component per vector scene; the three stock clips conformed to 9:16 with <code>prep_clip.py</code>.</li>
 <li>No sound effects anywhere: the stamps and the red tag land silently, on a beat of the music.</li>
+<li>Captions are set at line height 1.3 for this video, against the house default of 1.15, per your round 4 note. A picture stays above y 1199 over a two-line caption page and above y 1292 over a one-line page, 64 px clear of the caption.</li>
+<li>Caption highlights are navy type on a BP yellow box. In Remotion this is the caption emphasis style for this look; the navy look of video 1 keeps its own.</li>
 <li>The music sits about 18 dB under the voice; the mix lands at -14 LUFS.</li>
 <li>Next step, once you approve this: a low-res animatic (540 × 960) with a scratch voice, like the Pasco draft, so the pacing can be judged in motion.</li>
 </ul>
