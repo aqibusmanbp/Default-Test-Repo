@@ -41,17 +41,17 @@ const ringAt=p=>{const o=(RC*(1-clamp(p))).toFixed(1);let s=ring;
  return s};
 
 /* caption pages: [text, spoken syllables] */
-const P2=pager(3,5.6,[['That was',2],['Pasco County Schools’ *reality*.',9]]);
-const P3=pager(5.6,11.4,[['The data showed some buses',7],['stopping *20 times*',5],['in one neighborhood,',5],['where *3 stops* would do.',5]]);
-const P4=pager(11.4,15.4,[['Then GPS showed something *bigger*.',9],['Of *51,525*',12],['eligible students,',6]]);
+const P2=pager(3,5.6,[['That *was*',2],['Pasco County Schools’ *reality*.',9]]);
+const P3=pager(5.6,11.4,[['The *data* showed some buses',7],['stopping *20 times*',5],['in *one neighborhood*,',5],['where *3 stops* would do.',5]]);
+const P4=pager(11.4,15.4,[['Then GPS showed something *bigger*.',9],['Of *51,525*',12],['*eligible students*,',6]]);
 const P5=pager(15.4,19.8,[['*17,713* weren’t riding the bus at all.',10]]);
-const P7=pager(22,25.2,[['So they rebuilt',4],['the plan around who *actually rides*.',10]]);
-const P8=pager(25.2,30,[['Average load went',5],['from 77.5',8],['to *111.3* students per bus.',13]]);
-const P9=pager(30,35.4,[['Routes dropped',2],['from 436 to *273*.',15],['That’s *163 fewer*.',10]]);
-const P10=pager(35.4,38,[['They did it mid-year,',5],['over *winter break*.',5]]);
-const P11=pager(38,40.8,[['When students',3],['came back in January, it *worked*.',9]]);
+const P7=pager(22,25.2,[['So they *rebuilt*',4],['the plan around who *actually rides*.',10]]);
+const P8=pager(25.2,30,[['*Average load* went',5],['from *77.5*',8],['to *111.3* students per bus.',13]]);
+const P9=pager(30,35.4,[['Routes *dropped*',2],['from 436 to *273*.',15],['That’s *163 fewer*.',10]]);
+const P10=pager(35.4,38,[['They did it *mid-year*,',5],['over *winter break*.',5]]);
+const P11=pager(38,40.8,[['When *students*',3],['came back in January, it *worked*.',9]]);
 const P12=pager(40.8,42.6,[['Short on *drivers*?',4]]);
-const P13=pager(42.6,45.4,[['The answer might already be',8],['in *your data*.',4]]);
+const P13=pager(42.6,45.4,[['The *answer* might already be',8],['in *your data*.',4]]);
 
 const SEG=[
  {t:[0,3],f:(lt)=>{ANIM.drift=.05*lt;

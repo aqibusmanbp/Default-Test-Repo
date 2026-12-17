@@ -1,7 +1,7 @@
 // Measures every text block and graphic on the 1080 x 1920 grid, for each shot and each caption page.
 // Fails when a graphic comes within 64 px of text ink, when two stacked text blocks (eyebrow, title, number,
 // subtitle, overlay line) come within 32 px of each other's ink, counting a number's zero-blur depth, or when
-// text leaves the safe zone (y 192 to 1440, x 108 to 972).
+// text leaves the safe zone (y 192 to 1440, x 108 to 972), or a caption page has no gold word.
 // node layout_check.js animatic.html
 const { chromium } = require('playwright');
 const path = require('path');
@@ -66,7 +66,10 @@ const path = require('path');
     }
     return out;
   });
-  let bad = 0;
+  // every caption page carries at least one gold word (*word*), 2026-12-17
+  const plain = await page.evaluate(() => Object.values(window.TIMELINE.pages).flat().filter(p => !p.txt.includes('*')).map(p => p.txt));
+  for (const t of plain) console.log(`caption page "${t}" has no gold word  ISSUES`);
+  let bad = plain.length;
   for (const r of res) { if (r.issues.length) bad++; console.log(`shot ${r.shot} @${r.t}s  text[${r.text.join(', ')}]  gfx[${r.gfx.join(', ')}]${r.issues.length ? '  ISSUES: ' + r.issues.join('; ') : ''}`); }
   console.log(bad ? `${bad} samples with issues` : 'layout OK');
   await browser.close();
