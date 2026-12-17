@@ -67,7 +67,7 @@ const SEG=[
    const head=`<span class="x2g" style="opacity:${op(fade(lt,.25))}">17,713</span> <span style="opacity:${op(fade(lt,.39))}">of</span> <span style="opacity:${op(fade(lt,.53))}">51,525</span>`;
    return gfx(shot5(head,Math.round(34*ease((lt-.25)/1)))+capAt(t,P5))}},
  {t:[19.8,22],f:(lt,t)=>{ANIM.dolly=.3*glide(lt/2.2);
-   return foot(interior(false),`<div class="cap">${wordsAt(t,20.1,'Routes Planned for Students *Who Weren’t Riding*')}</div>`)}},
+   return foot(interior(false),`<div class="cap">${wordsAt(t,20.1,'Routes Planned for Students *Not Riding*')}</div>`)}},
  {t:[22,25.2],f:(lt,t)=>{ANIM.dolly=.3*glide(lt/3.2);
    return foot(interior(true),capAt(t,P7))}},
  {t:[25.2,30],f:(lt,t)=>{ANIM.drift=.05*lt;
@@ -77,7 +77,7 @@ const SEG=[
    const a=P9[1].s+.3,b=P9[2].s-.15,v=Math.round(436-163*ease((t-a)/(b-a))),few=times(P9[2])[2];
    return gfx(shot9(`<span class="x2g" style="opacity:${op(fade(t,a))}">${v}</span>`,wordsAt(t,few,'163 Fewer Routes',.12),1+.02*glide(lt/5.4))+capAt(t,P9))}},
  {t:[35.4,38],f:(lt,t)=>{const p=lt/2.6;ANIM.bus=30*glide(p);ANIM.fg=-320*p;ANIM.road=220*p;
-   return foot(sunrise(),ovl(wordsAt(t,35.7,'Planned in 4 Months'))+capAt(t,P10))}},
+   return foot(sunrise(),ovl(wordsAt(t,35.7,'Planned in *4 Months*'))+capAt(t,P10))}},
  {t:[38,40.8],f:(lt,t)=>zoom(foot(busStop(),ovl(wordsAt(t,38.3,'Live in *January*'))+capAt(t,P11)),1+.04*glide(lt/2.8),50,55)},
  {t:[40.8,42.6],f:(lt,t)=>zoom(foot(depot(),capAt(t,P12)),1+.08*glide(lt/1.8),50,61)},
  {t:[42.6,45.3],f:(lt,t)=>{ANIM.drift=.05*lt;ANIM.dash=ease(lt/1.2);

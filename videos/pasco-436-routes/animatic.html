@@ -14,6 +14,8 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800
 h3{font-size:17px;margin:0 0 6px;font-weight:700}
 p{margin:0 0 12px;max-width:70ch}
 .lede{color:var(--mute);margin-bottom:20px}
+.rules{margin:-6px 0 24px;padding-left:20px;color:var(--mute);display:grid;gap:6px;max-width:80ch;font-size:15px}
+.rules b{color:var(--ink);font-weight:700}
 header.band{background:radial-gradient(90% 120% at 80% 20%,#0A3260,#00274C 60%,#001830);color:#fff}
 .hlogo{width:200px;aspect-ratio:1000/182;background:var(--logo) left/contain no-repeat;margin-bottom:22px}
 header .meta{color:#c9d6e5;font-weight:500;margin-bottom:22px}
@@ -30,15 +32,17 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 .mix{display:grid;gap:14px;margin-top:8px}
 .mrow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
-.track{position:relative;display:flex;height:34px;border-radius:6px;overflow:hidden}
-.track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#0d1b2a;border-right:1px solid rgba(255,255,255,.7)}
+.track{position:relative;display:flex;height:34px;border-radius:6px;overflow:hidden;container-type:inline-size}
+@container (max-width:340px){.track i.sm{color:transparent}}
+.track i{display:flex;align-items:center;justify-content:flex-start;padding-left:8px;white-space:nowrap;overflow:hidden;min-width:0;font-style:normal;font-size:12px;font-weight:700;color:#0d1b2a;border-right:1px solid rgba(255,255,255,.7)}
 .track .line{position:absolute;top:-4px;bottom:-4px;left:70%;width:3px;background:var(--ink);border:0}
 .mrow small{grid-column:2;color:var(--mute);font-size:13px}
 .key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:4px}
 .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px;margin-top:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:12px;align-content:start}
-.hd{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap}
+.hd{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;flex-wrap:wrap;min-height:24px}
+.hd .br{flex-basis:100%;height:0}
 .chip{font-size:12px;font-weight:700;border-radius:5px;padding:2px 7px;color:#0d1b2a;background:var(--c)}
 .card dl{margin:0;display:grid;gap:8px;font-size:14px;line-height:1.45}
 .card dt{font-size:12px;font-weight:700;color:var(--mute)}
@@ -78,6 +82,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .mon::after{content:"";position:absolute;left:43%;width:14%;top:100%;height:3.4cqw;background:linear-gradient(#1b2d44,#0b1726);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
 .f .mon::before{content:"";position:absolute;left:33%;width:34%;top:calc(100% + 3.4cqw);height:1.2cqw;border-radius:.6cqw;background:#1b2d44;box-shadow:0 .6cqw 0 #000c1a}
 .f .mon svg{display:block;width:100%;height:100%;border-radius:.6cqw}
+.f .tt .arw{position:static;display:inline-block;width:.95em;height:.48em;margin:0 .28em;vertical-align:.14em;overflow:visible}
 .f .end{left:10%;right:10%;top:37%;text-align:center;display:grid;gap:3cqw;justify-items:center}
 .f .end .lock{display:flex;gap:2.96cqw;align-items:center;margin-bottom:2cqw}
 .f .end .sep{width:.28cqw;height:6.73cqw;background:rgba(255,255,255,.55)}
@@ -184,8 +189,7 @@ function aerial(){
  /* a retention pond: one calm, dark shape under the caption band */
  const pond='M150 1236C270 1166 560 1176 720 1196C890 1218 1030 1280 1010 1400C992 1514 840 1590 600 1580C380 1570 150 1556 104 1440C76 1366 92 1280 150 1236Z';
  s+=`<path d="${pond}" fill="#3E7CB8"/><path d="${pond}" fill="#0A3260" transform="translate(540 1390) scale(.965) translate(-540 -1390)"/>`;
- s+=[[300,1300,120],[640,1520,150],[760,1290,90]].map(([x,y,w])=>`<path d="M${x} ${y}h${w}" stroke="#1F5C99" stroke-width="5" stroke-linecap="round"/>`).join('');
- [[80,1200,52],[1040,1250,48],[1000,1560,56],[70,1600,50]].forEach(([x,y,r])=>{s+=tree(x,y,r)});
+  [[80,1200,52],[1040,1250,48],[1000,1560,56],[70,1600,50]].forEach(([x,y,r])=>{s+=tree(x,y,r)});
  /* the bus, heading up the main road */
  s+=`<rect x="326" y="712" width="54" height="206" rx="10" fill="${P.n0}" opacity=".4"/><rect x="339" y="680" width="44" height="34" rx="9" fill="${P.g2}"/><rect x="334" y="700" width="54" height="206" rx="10" fill="${P.g}"/><rect x="341" y="720" width="40" height="168" rx="6" fill="${P.g3}"/><rect x="350" y="750" width="22" height="26" rx="3" fill="${P.l3}"/><rect x="350" y="830" width="22" height="26" rx="3" fill="${P.l3}"/>`;
  return svg(s+`<rect width="1080" height="1920" fill="url(#${lt})"/>`)}
@@ -269,7 +273,7 @@ function interior(riders){
    const gx=x-sd*.006;
    s+=poly([[gx,1.41,z0+.03],[gx,1.71,z0+.03],[gx,1.71,z1-.03],[gx,1.41,z1-.03]],sky[0]);
    s+=poly([[gx,1.09,z0+.03],[gx,1.37,z0+.03],[gx,1.37,z1-.03],[gx,1.09,z1-.03]],sky[1]);
-   const tp=[];for(let k=0;k<=8;k++){const zz=z0+.03+(z1-z0-.06)*k/8;tp.push([gx,1.17+R(ri*13+k+(sd>0?50:0))*.12,zz])}
+   const tp=[],ph=R(ri*13+(sd>0?50:0));for(let k=0;k<=16;k++){const u=k/16,zz=z0+.03+(z1-z0-.06)*u;tp.push([gx,1.15+.055*Math.abs(Math.sin((u*1.6+ph)*Math.PI)),zz])}
    s+=poly([[gx,1.09,z1-.03],[gx,1.09,z0+.03],...tp],tree);
    s+=poly([[gx,1.5,z0+.08],[gx,1.71,z0+.2],[gx,1.71,z0+.3],[gx,1.5,z0+.18]],'#FFFFFF','opacity=".28"');
    s+=poly([[x-sd*.012,1.37,z0],[x-sd*.012,1.41,z0],[x-sd*.012,1.41,z1],[x-sd*.012,1.37,z1]],'#8FA6BE');
@@ -280,7 +284,7 @@ function interior(riders){
  const fr=[[-W,0],...arc,[W,0]];
  s+=poly(fr.map(([x,y])=>[x,y,ZF]),'#1b2f45');
  s+=poly([[-1.02,1.04,ZF-.01],[1.02,1.04,ZF-.01],[1.02,1.84,ZF-.01],[-1.02,1.84,ZF-.01]],`url(#${gW})`);
- const hz=[];for(let k=0;k<=14;k++){const x=-1.02+2.04*k/14;hz.push([x,1.18+R(k+90)*.12,ZF-.012])}
+ const hz=[];for(let k=0;k<=40;k++){const x=-1.02+2.04*k/40;hz.push([x,1.16+.06*Math.abs(Math.sin((k/40*4.5+.2)*Math.PI)),ZF-.012])}
  s+=poly([[1.02,1.04,ZF-.012],[-1.02,1.04,ZF-.012],...hz],sun?'#12457F':'#4f8fcf');
  s+=poly([[-.9,1.04,ZF-.013],[.9,1.04,ZF-.013],[.18,1.16,ZF-.013],[-.18,1.16,ZF-.013]],sun?'#0A3260':'#3E7CB8');
  s+=bar([0,1.04,ZF-.015],[0,1.84,ZF-.015],.05,'#0b1726');
@@ -388,6 +392,10 @@ function busStop(){
   s+=`<rect x="${f1(X-.15*k)}" y="${f1(Y-h*.8*k)}" width="${u(.3)}" height="${u(h*.32)}" rx="${u(.07)}" fill="${bag}"/><rect x="${f1(X-.12*k)}" y="${f1(Y-h*.6*k)}" width="${u(.24)}" height="${u(h*.09)}" rx="${u(.03)}" fill="${mix(bag,'#000000',.25)}"/>`;
   s+=`<rect x="${f1(X-.05*k)}" y="${f1(Y-h*.93*k)}" width="${u(.1)}" height="${u(.08)}" fill="#1c2b3d"/><ellipse cx="${f1(X)}" cy="${f1(Y-(h-.1)*k)}" rx="${u(.1)}" ry="${u(.11)}" fill="${['#0b1726','#1c2333','#13233a'][i]}"/>`;
   if(i===0)s+=`<ellipse cx="${f1(X)}" cy="${f1(Y-(h-.22)*k)}" rx="${u(.04)}" ry="${u(.08)}" fill="#0b1726"/>`});
+ /* near foreground: a low shrub row on the lawn, so the caption sits on deep blue, not the pale sidewalk */
+ const hg=id('hg');s+=`<defs><linearGradient id="${hg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174d86"/><stop offset=".45" stop-color="#0F3B66"/><stop offset="1" stop-color="#0A3260"/></linearGradient></defs>`;
+ for(let x=-40,n=0;x<1140;x+=74,n++){const r=56+R(n+300)*22,cy=1236-R(n+320)*14;s+=`<circle cx="${f1(x)}" cy="${f1(cy)}" r="${f1(r)}" fill="#174d86"/><circle cx="${f1(x-r*.22)}" cy="${f1(cy-r*.28)}" r="${f1(r*.5)}" fill="#1F5C99"/>`}
+ s+=`<rect x="0" y="1236" width="1080" height="684" fill="url(#${hg})"/>`;
  return svg(s)}
 
 /* Type C school bus drawn after the approver's reference (911 x 524 space), facing left.
@@ -565,7 +573,7 @@ function depot(){
  s+=`<rect x="60" y="850" width="430" height="112" fill="${P.n3}"/><rect x="60" y="842" width="430" height="10" fill="${P.n5}"/>`+[0,1,2,3].map(i=>`<rect x="${86+i*100}" y="880" width="74" height="82" fill="${P.n2}"/>`).join('');
  s+=`<rect y="960" width="1080" height="960" fill="url(#${l})"/>`;
  for(let q=-10;q<=10;q++)s+=`<line x1="${540+q*30}" y1="962" x2="${540+q*260}" y2="1920" stroke="${P.l2}" stroke-width="3" opacity=".22"/>`;
- [[150,1360],[930,1340]].forEach(([x,b])=>{s+=`<rect x="${x-5}" y="${b-640}" width="10" height="640" fill="${P.n1}"/><rect x="${x-30}" y="${b-650}" width="60" height="14" rx="4" fill="${P.n1}"/><rect x="${x-24}" y="${b-638}" width="48" height="8" rx="3" fill="${P.g3}"/>`});
+ [[150,720],[930,700]].forEach(([x,t])=>{s+=`<rect x="${x-5}" y="${t}" width="10" height="${1180-t}" fill="${P.n1}"/><rect x="${x-30}" y="${t-10}" width="60" height="14" rx="4" fill="${P.n1}"/><rect x="${x-24}" y="${t+2}" width="48" height="8" rx="3" fill="${P.g3}"/>`});
  const mini=(cx,y,sc,far)=>{const u=v=>f1(v*sc),face=far?'#F2CF78':P.g,roof=far?'#FBE6B0':P.g3;
   return `<rect x="${f1(cx-60*sc)}" y="${f1(y)}" width="${u(120)}" height="${u(10)}" fill="${P.n0}" opacity=".35"/><polygon points="${f1(cx-60*sc)},${f1(y-150*sc)} ${f1(cx+60*sc)},${f1(y-150*sc)} ${f1(cx+50*sc)},${f1(y-190*sc)} ${f1(cx-50*sc)},${f1(y-190*sc)}" fill="${roof}"/><rect x="${f1(cx-60*sc)}" y="${f1(y-150*sc)}" width="${u(120)}" height="${u(150)}" rx="${u(8)}" fill="${face}"/><rect x="${f1(cx-50*sc)}" y="${f1(y-140*sc)}" width="${u(100)}" height="${u(50)}" rx="${u(5)}" fill="${P.n2}"/><rect x="${f1(cx-22*sc)}" y="${f1(y-72*sc)}" width="${u(44)}" height="${u(40)}" rx="${u(4)}" fill="${P.n1}"/><circle cx="${f1(cx-38*sc)}" cy="${f1(y-50*sc)}" r="${u(8)}" fill="${P.w}"/><circle cx="${f1(cx+38*sc)}" cy="${f1(y-50*sc)}" r="${u(8)}" fill="${P.w}"/><rect x="${f1(cx-62*sc)}" y="${f1(y-22*sc)}" width="${u(124)}" height="${u(14)}" rx="${u(4)}" fill="${P.n1}"/>`};
  [[1010,.26],[1062,.38],[1142,.56],[1262,.84]].forEach(([y,sc],ri)=>{const half=Math.ceil(540/(150*sc))+1;for(let q=-half;q<=half;q++){if(ri>1&&q===0)continue;s+=mini(540+q*150*sc,y,sc,ri<2)}});
@@ -606,8 +614,8 @@ const mon=(k,top,w,z=1)=>`<div class="mon" style="top:${top}%;left:${(100-w)/2}%
 const ring=`<svg style="left:41.5%;top:52.5%;width:17cqw;height:17cqw;overflow:visible" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="56" r="44" fill="#001126" opacity=".55"/><circle cx="50" cy="53.5" r="42" fill="none" stroke="#a36a06" stroke-width="8"/><circle cx="50" cy="50" r="42" fill="#0A3260" stroke="#FCBA30" stroke-width="8"/><text x="50" y="70.5" text-anchor="middle" font-size="54" font-weight="800" fill="#a36a06" font-family="Montserrat,Arial">?</text><text x="50" y="67" text-anchor="middle" font-size="54" font-weight="800" fill="#FCBA30" font-family="Montserrat,Arial">?</text></svg>`;
 const vs='<div class="eb">Pasco County Schools, Florida</div><div class="vs"><div><b class="x3w">436</b><span>Routes</span></div><div><b class="x3g">220</b><span>Drivers</span></div></div>';
 const dots=(n=34)=>`<div class="pan" style="left:31.5%;top:40.5%;width:37cqw;padding:2.6cqw"><svg viewBox="0 0 100 100" style="display:block;width:100%" aria-hidden="true">${Array.from({length:100},(_,i)=>{const x=5+(i%10)*10,y=5+Math.floor(i/10)*10;return i<n?`<circle cx="${x}" cy="${y+.9}" r="3.2" fill="none" stroke="#a36a06" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="3.2" fill="#0A3260" stroke="#FCBA30" stroke-width="1.5"/>`:`<circle cx="${x}" cy="${y+.9}" r="3.6" fill="#4f7fb5"/><circle cx="${x}" cy="${y}" r="3.6" fill="#fff"/>`}).join('')}</svg></div>`;
-const bar3=(x0,y,len,c)=>`<polygon points="${x0},${y} ${x0+18},${y-18} ${x0+len+18},${y-18} ${x0+len},${y}" fill="${c[1]}"/><polygon points="${x0+len},${y} ${x0+len+18},${y-18} ${x0+len+18},${y+46} ${x0+len},${y+64}" fill="${c[2]}"/><rect x="${x0}" y="${y}" width="${len}" height="64" fill="${c[0]}"/>`;
-const barsL=(len=680)=>`<svg style="left:10%;top:49.7%;width:80cqw" viewBox="0 0 864 220" aria-hidden="true"><text x="0" y="74" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">Before</text><text x="0" y="184" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">After</text>${bar3(150,32,473,['#3E7CB8','#7FB3E6','#1F5C99'])}${bar3(150,142,Math.round(len*10)/10,['#FCBA30','#FFD772','#D99A1E'])}</svg>`;
+const bar3=(x0,y,len,c)=>`<rect x="${x0}" y="${y+64}" width="${len}" height="19" fill="rgba(0,8,20,.5)"/><rect x="${x0}" y="${y+64}" width="${len}" height="13" fill="${c[3]}"/><rect x="${x0}" y="${y+64}" width="${len}" height="6" fill="${c[2]}"/><rect x="${x0}" y="${y}" width="${len}" height="64" fill="${c[0]}"/><rect x="${x0}" y="${y}" width="${len}" height="6" fill="${c[1]}"/>`;
+const barsL=(len=680)=>`<svg style="left:10%;top:49.7%;width:80cqw" viewBox="0 0 864 220" aria-hidden="true"><text x="0" y="74" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">Before</text><text x="0" y="184" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">After</text>${bar3(150,22,473,['#3E7CB8','#7FB3E6','#2f6aa6','#154a85'])}${bar3(150,132,Math.round(len*10)/10,['#FCBA30','#FFD772','#c98c12','#8f5f05'])}</svg>`;
 const bars=barsL();
 /* ---------- one placement grid for every shot (1080 x 1920) ----------
    eyebrow at y 560, title at y 620, a line over a scene at y 560, captions ending at y 1428;
@@ -621,7 +629,8 @@ const shot3=(k='stops',z=1)=>eb('Stop Placement')+ttl('20 Stops, Same Neighborho
 const shot4=(z=1)=>eb('GPS Data')+mon('gps',34.6,76,z);
 const shot5=(head='<span class="x2g">17,713</span> of 51,525',n=34)=>eb('Eligible Students Not Riding')+ttl(head,7.8)+dots(n);
 const shot8=(v='111.3',len=680,up='Up From 77.5')=>eb('Average Students per Bus')+`<div class="big x3g" style="top:${GY.big}%">${v}</div>`+sub(up,43.5,5.2)+barsL(len);
-const shot9=(right='<span class="x2g">273</span>',fewer='163 Fewer Routes',z=1)=>eb('Total Routes')+ttl('436 → '+right,9)+sub(fewer,39)+mon('clean',45,58,z);
+const ARW='<svg class="arw" viewBox="0 0 120 60" aria-label="to"><path d="M10 30H96M74 10L100 30L74 50" fill="none" stroke="#B8D4EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const shot9=(right='<span class="x2g">273</span>',fewer='163 Fewer Routes',z=1)=>eb('Total Routes')+ttl('436'+ARW+right,9)+sub(fewer,39)+mon('clean',45,58,z);
 const shot13=(z=1)=>mon('dash',32,78,z);
 const endCard=()=>depthBg()+'<div class="end"><div class="lock"><div class="lgb" role="img" aria-label="BusPlanner logo"></div><i class="sep" aria-hidden="true"></i><div class="lgq" role="img" aria-label="Pasco County Schools logo"></div></div><b>Short on Drivers?</b><span>Start With Your Data</span><em>busplanner.com</em></div>';
 
@@ -696,7 +705,7 @@ const SEG=[
    const head=`<span class="x2g" style="opacity:${op(fade(lt,.25))}">17,713</span> <span style="opacity:${op(fade(lt,.39))}">of</span> <span style="opacity:${op(fade(lt,.53))}">51,525</span>`;
    return gfx(shot5(head,Math.round(34*ease((lt-.25)/1)))+capAt(t,P5))}},
  {t:[19.8,22],f:(lt,t)=>{ANIM.dolly=.3*glide(lt/2.2);
-   return foot(interior(false),`<div class="cap">${wordsAt(t,20.1,'Routes Planned for Students *Who Weren’t Riding*')}</div>`)}},
+   return foot(interior(false),`<div class="cap">${wordsAt(t,20.1,'Routes Planned for Students *Not Riding*')}</div>`)}},
  {t:[22,25.2],f:(lt,t)=>{ANIM.dolly=.3*glide(lt/3.2);
    return foot(interior(true),capAt(t,P7))}},
  {t:[25.2,30],f:(lt,t)=>{ANIM.drift=.05*lt;
@@ -706,7 +715,7 @@ const SEG=[
    const a=P9[1].s+.3,b=P9[2].s-.15,v=Math.round(436-163*ease((t-a)/(b-a))),few=times(P9[2])[2];
    return gfx(shot9(`<span class="x2g" style="opacity:${op(fade(t,a))}">${v}</span>`,wordsAt(t,few,'163 Fewer Routes',.12),1+.02*glide(lt/5.4))+capAt(t,P9))}},
  {t:[35.4,38],f:(lt,t)=>{const p=lt/2.6;ANIM.bus=30*glide(p);ANIM.fg=-320*p;ANIM.road=220*p;
-   return foot(sunrise(),ovl(wordsAt(t,35.7,'Planned in 4 Months'))+capAt(t,P10))}},
+   return foot(sunrise(),ovl(wordsAt(t,35.7,'Planned in *4 Months*'))+capAt(t,P10))}},
  {t:[38,40.8],f:(lt,t)=>zoom(foot(busStop(),ovl(wordsAt(t,38.3,'Live in *January*'))+capAt(t,P11)),1+.04*glide(lt/2.8),50,55)},
  {t:[40.8,42.6],f:(lt,t)=>zoom(foot(depot(),capAt(t,P12)),1+.08*glide(lt/1.8),50,61)},
  {t:[42.6,45.3],f:(lt,t)=>{ANIM.drift=.05*lt;ANIM.dash=ease(lt/1.2);
