@@ -887,8 +887,8 @@ def post_ground(g=POST_GROUND, line=True):
             + (f'<rect y="{g}" width="1080" height="12" fill="{GOLD}"/>' if line else ""))
 
 
-def headline(y, html_text, size):
-    return f'<div class="ph" style="top:{pct_y(y)};--fs:{cq(size)}">{html_text}</div>'
+def headline(y, html_text, size, cls=""):
+    return f'<div class="ph{(" " + cls) if cls else ""}" style="top:{pct_y(y)};--fs:{cq(size)}">{html_text}</div>'
 
 
 def f01():
@@ -1088,7 +1088,7 @@ def f12():
 def f13():
     """The bookend of shot 1: the same ground and corner circle, the headline centred, and the
     side-view bus on the gold line, which turns into a dashed route ahead of it to a stop."""
-    g, x, w = POST_GROUND, 320, 920
+    g, x, w = 1200, 320, 800
     p = side_at(x, g, w)
     nose = p(51, 0)[0]
     o = [post_sky(), post_ground(g, line=False)]
@@ -1097,7 +1097,7 @@ def f13():
     o.append(sbus(x, g, w))
     o.append(pin(150, g + 8, 1.05))
     return (frame_svg("".join(o)) + logo()
-            + headline(406, 'We Didn’t Pick the Colour.<br>We Plan<br><span class="pl">Where It Goes.</span>', 62)
+            + headline(406, 'We Didn’t Pick the<br>Colour. We Plan<br><span class="pl">Where It Goes.</span>', 86, "end")
             + f'<div class="ef p" style="top:{pct_y(g + 44)}">Follow for more school bus stories.</div>'
             + f'<div class="url" style="top:{pct_y(g + 126)}">busplanner.com</div>')
 
@@ -1159,7 +1159,7 @@ FRAMES = [
          note="Drawn stand-in: three front views from your bus sheet lined up outside the school. No readable school name."),
     dict(n=13, t="29.0 to 32.0 s", d=3.0, k="v", f=f13,
          vo="We didn’t pick the colour. We plan where it goes.",
-         on="A bookend of shot 1: the same ground, gold line height and corner circle, the navy logo, three centred lines: “We Didn’t Pick the Colour.” / “We Plan” in navy / “Where It Goes.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits centred under the road, with busplanner.com in a navy pill below it.",
+         on="A bookend of shot 1: the same ground and corner circle, the navy logo, and three centred lines at one size, as in your reference: “We Didn’t Pick the” / “Colour. We Plan” in navy / “Where It Goes.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits centred under the road, with busplanner.com in a navy pill below it.",
          mo="The lines fade in; the bus rolls in from the right along the line and stops short of the pin, the dashes still ahead of it; hold to the end.",
          note="The line is the voiceover, so the end card carries no caption under it. No demo ask."),
 ]
@@ -1255,7 +1255,8 @@ DECISIONS = [
 
 QA = [
     ("4", "The solid navy name card was the heaviest shape in the frame and pulled the eye from the room.", "It is now a light card in the style of the post’s info card: cream, a thin warm rule, “Dr. Frank Cyr” in navy and “Educator from Nebraska” in grey, a little smaller, with no shadow. It still points to him."),
-    ("13", "The end line ran over four lines.", "It now sits on three: “We Didn’t Pick the Colour.” / “We Plan” / “Where It Goes.” at 62 px, the size at which the first line fits the margins. The bus stands on the same gold line height as shot 1, so the video ends where it began."),
+    ("13", "The three-line end line did not match your reference.", "It now follows it: “We Didn’t Pick the” / “Colour. We Plan” / “Where It Goes.”, all at 86 px, the size at which the first line fits the margins, with looser spacing between the lines (1.4) and a wider pill. The bus is a little smaller and lower, so the lines keep their room."),
+    ("1, 13", "The pill was tight at the sides next to your reference.", "Both pills, “Yellow?” and “Where It Goes.”, now have wider side padding and a slightly rounder corner."),
     ("All", "Every frame was rechecked after the changes.", "All text sits inside x 108 to 972 and y 192 to 1440, every caption page is two lines or fewer, and no picture comes within 64 px of a caption."),
 ]
 
@@ -1325,7 +1326,8 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .tt.w{color:#FFFFFF}.f .tt.w .g{color:#FCBA30}
 .f .tt.num{line-height:1;letter-spacing:-.03em}
 .f .ph{left:10%;right:10%;text-align:center;font:800 var(--fs)/1.18 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#00274C}
-.f .ph .pl{display:inline-block;background:#FCBA30;color:#00274C;border-radius:.16em;padding:.02em .18em .06em;margin-top:.1em;line-height:1.1}
+.f .ph .pl{display:inline-block;background:#FCBA30;color:#00274C;border-radius:.18em;padding:.04em .26em .08em;margin-top:.1em;line-height:1.1}
+.f .ph.end{line-height:1.4}.f .ph.end .pl{margin-top:.12em}
 .f .cap{left:10%;right:10%;bottom:25.625%;text-align:center;font:800 6.667cqw/1.3 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
 .f .cap b{font-weight:800;background:#FCBA30;color:#00274C;padding:0 .12em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .f.ft .cap,.f.ft .tt{color:#00274C}
@@ -1484,7 +1486,7 @@ def build():
 <h1>Why are school buses yellow?</h1>
 <div class="meta">Storyboard for video 3 · History explainer · 9:16 · 32 s in the script · voiceover · YouTube Shorts</div>
 <p>Thirteen frames, one per shot, drawn on the real 1080 × 1920 Shorts grid in the flat vector style of your seven references. The story and every line are the script’s, and every fact matches the BusPlanner post; two lines drift from its wording. Nothing has been searched, downloaded or spent beyond the BusPlanner logos.</p>
-<p class="round"><b>Round 6, from your notes:</b> the name card in shot 4 is now a light card that sits back in the room, and the end line in shot 13 is set on three lines. What changed is under Design QA.</p>
+<p class="round"><b>Round 6, from your notes:</b> the name card in shot 4 is now a light card that sits back in the room, and the end line in shot 13 follows your three-line reference. What changed is under Design QA.</p>
 <h3 style="color:#fff">Decide before the build</h3>
 <ul class="dec">{dec_html}</ul>
 </div>
