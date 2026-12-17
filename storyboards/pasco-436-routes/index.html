@@ -69,8 +69,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .hk{font-size:6.1cqw;line-height:1.18}
 .f .hk span{display:block}.f .hk span+span,.f .cap b,.f .cap .g{color:var(--gold)}
 .f .cap,.f .ov,.f .cap,.f .hk{text-shadow:0 .3cqw 0 rgba(0,24,48,.8),.2cqw .2cqw 0 rgba(0,24,48,.75),-.2cqw .2cqw 0 rgba(0,24,48,.75),.2cqw -.2cqw 0 rgba(0,24,48,.75),-.2cqw -.2cqw 0 rgba(0,24,48,.75)}
-.f .ov{left:10%;right:10%;text-align:center;font:800 7cqw/1.12 Montserrat,Arial,sans-serif;text-wrap:balance;isolation:isolate}
-.f .ov::before{content:'';position:absolute;z-index:-1;left:-12.5%;right:-12.5%;top:-6cqw;bottom:-6cqw;background:linear-gradient(rgba(0,24,48,0),rgba(0,24,48,.44) 6cqw,rgba(0,24,48,.44) calc(100% - 6cqw),rgba(0,24,48,0));opacity:var(--bo,1)}
+.f .ov{left:10%;right:10%;text-align:center;font:800 7cqw/1.12 Montserrat,Arial,sans-serif;text-wrap:balance}
 .f .ov .g{color:var(--gold)}
 /* depth on type: stacked zero-blur offsets, never a blur radius */
 .x3w{text-shadow:0 .3cqw 0 #3E7CB8,0 .6cqw 0 #2f6aa6,0 .9cqw 0 #1F5C99,0 1.2cqw 0 #154a85,0 1.8cqw 0 rgba(0,8,20,.5)}
@@ -150,7 +149,7 @@ footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
 <section class="band" id="frames" style="background:var(--soft)"><div class="wrap">
  <h2>Fourteen frames, one per shot</h2>
- <p class="lede">Each frame is drawn on the real 1080 × 1920 grid: the logo top left, graphics from y 560, captions ending at y 1428. The navy field now has depth: a lit centre, layered halo discs, a skyline on the horizon and a route-map floor that fades into the distance. Big numbers carry a solid extrusion. Every edge is hard, with no blur or glow, as the house rules require. Captions and the lines over scenes appear word by word, by opacity only, so nothing slides or bounces; shapes, counters and cuts carry the punch. Every shot uses one placement grid: eyebrows and lines over scenes at y 560, titles at y 620, captions ending at y 1428 with a hard outline, lines over scenes on a light navy band (44%, inside the 50% top-scrim limit), every graphic at least 64 px clear of the text around it, and stacked lines (a number and the line under it) at least 32 px apart. Every caption page stays on screen at least one second. Monitors face the camera. Where a spoken line runs past two caption lines, the frame shows the page that lands on the beat.</p>
+ <p class="lede">Each frame is drawn on the real 1080 × 1920 grid: the logo top left, graphics from y 560, captions ending at y 1428. The navy field now has depth: a lit centre, layered halo discs, a skyline on the horizon and a route-map floor that fades into the distance. Big numbers carry a solid extrusion. Every edge is hard, with no blur or glow, as the house rules require. Captions and the lines over scenes appear word by word, by opacity only, so nothing slides or bounces; shapes, counters and cuts carry the punch. Every shot uses one placement grid: eyebrows and lines over scenes at y 560, titles at y 620, captions ending at y 1428 with a hard outline, lines over scenes set on a deep blue part of the sky with the same hard outline, and no band behind them, every graphic at least 64 px clear of the text around it, and stacked lines (a number and the line under it) at least 32 px apart. Every caption page stays on screen at least one second. Monitors face the camera. Where a spoken line runs past two caption lines, the frame shows the page that lands on the beat.</p>
  <div class="grid" id="grid"></div>
 </div></section>
 
@@ -425,8 +424,8 @@ function busStop(){
  const W=1.25,ZR=-10.8,F=2822.2;
  const hy=960;
  const gs=id('gs');
- let s=`<defs><linearGradient id="${gs}" x1="0" y1="0" x2="0" y2="${f1(hy)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7FB3E6"/><stop offset=".7" stop-color="#C6DDF2"/><stop offset="1" stop-color="#EAF2F9"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#${gs})"/>`;
- s+=`<rect x="640" y="330" width="260" height="20" rx="10" fill="#fff" opacity=".45"/><rect x="150" y="610" width="210" height="16" rx="8" fill="#fff" opacity=".4"/>`;
+ let s=`<defs><linearGradient id="${gs}" x1="0" y1="0" x2="0" y2="${f1(hy)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1F5C99"/><stop offset=".68" stop-color="#2F6AA6"/><stop offset=".86" stop-color="#8FBDE9"/><stop offset="1" stop-color="#EAF2F9"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#${gs})"/>`;
+ s+=`<rect x="640" y="330" width="260" height="20" rx="10" fill="#fff" opacity=".3"/><rect x="150" y="800" width="210" height="16" rx="8" fill="#fff" opacity=".4"/>`;
  /* far treeline and houses on both sides of the street */
  const bb=(x,z)=>P([x,0,z]);
  for(let i=0;i<26;i++){const x=(i%2?-1:1)*(12+R(i)*10),z=-50-i*5,p=bb(x,z);if(!p)continue;const k=F/p[2],h=(5+R(i+30)*3)*k;s+=`<circle cx="${f1(p[0])}" cy="${f1(p[1]-h*.7)}" r="${f1(h*.45)}" fill="${i%3?'#5a8fc4':'#4a82bd'}"/>`}
@@ -483,12 +482,17 @@ const bus2d=(o={})=>{
  let s='<g>';
  if(o.shadow!==false)s+=`<path d="M96 446Q300 472 520 474Q706 472 846 424L826 396Q640 404 520 412L118 414Z" fill="#001830" opacity="${o.shadowOp??.28}"/>`;
  /* far-side wheels and the undercarriage, seen under the body */
- /* far tires: the tread faces the camera, grooves run round the tire, the top hides under the bumper and body */
- const farTire=(x0,x1,y0,y1,r)=>{const t=x0+(x1-x0)*.66,g=[.22,.4,.58].map(k=>f(x0+4+(t-x0-4)*k/.66*.9));
-  return `<path d="M${x0} ${y0}V${y1-r}Q${x0} ${y1} ${x0+r} ${y1}H${x1-r}Q${x1} ${y1} ${x1} ${y1-r}V${y0}Z" fill="${N0}"/>`
-   +`<path d="M${x0+4} ${y0}V${y1-r}Q${x0+4} ${y1-4} ${x0+r} ${y1-4}H${t-r*.6}Q${t} ${y1-4} ${t} ${y1-r}V${y0}Z" fill="${N1}"/>`
-   +g.map(x=>`<path d="M${x} ${y0}V${y1-r*.55}" stroke="${N0}" stroke-width="2.6" stroke-linecap="round"/>`).join('')};
- s+=farTire(118,212,330,456,24)+farTire(644,704,340,434,18);
+ /* tires, after the approver's reference: each one is a short cylinder, a dark tread band joining the
+    back edge to a sidewall a shade lighter, so it reads as one solid tire. Far tires and the inner rear dual
+    are drawn before the body, which covers their tops. */
+ const TT='#0b1726',TS='#172435',TH='#26374b';
+ const cyl=(sx,cy,rx,ry,d,side=TS)=>E(f(sx-d),cy,rx,ry,TT)+R(f(sx-d),cy-ry,sx,cy+ry,0,TT)+E(f(sx-.8),cy-1,rx,ry,TH)+E(sx,cy,rx,ry,side);
+ const uTire=(x0,x1,y0,y1,lines=0)=>{const m=f((x0+x1)/2),w=x1-x0,k=f(y1-w*.42);let t=`<path d="M${x0} ${y0}V${k}Q${x0} ${y1} ${m} ${y1}Q${x1} ${y1} ${x1} ${k}V${y0}Z" fill="${TT}"/>`
+  +`<path d="M${f(x0+w*.1)} ${y0}V${k}Q${f(x0+w*.1)} ${y1-5} ${f(m-w*.06)} ${y1-5}Q${f(x1-w*.22)} ${y1-5} ${f(x1-w*.22)} ${k}V${y0}Z" fill="${TS}"/>`;
+  for(let n=1;n<=lines;n++){const x=f(x0+w*.1+(w*.68)*n/(lines+1));t+=`<path d="M${x} ${y0}V${f(y1-9)}" stroke="${TT}" stroke-width="2" opacity=".7"/>`}
+  return t};
+ s+=uTire(118,212,330,456)+uTire(640,704,340,434,3);
+ s+=cyl(700,372,23,61,14)+[682,690].map(x=>`<path d="M${x} 386V428" stroke="${TS}" stroke-width="2"/>`).join('');
  s+=P([[500,388],[704,374],[704,398],[500,412]],N0,4);
  /* side wall, with the rounded roof shoulder */
  s+=P([[499,24],[788,115],[804,140],[805,340],[793,355],[760,362],[520,397],[500,397]],Y2,[4,18,4,10,6,4,4,4]);
@@ -516,11 +520,16 @@ const bus2d=(o={})=>{
  s+=`<path d="M490 300Q500 300 504 312" stroke="${Y4}" stroke-width="1.4" fill="none"/>`;
  s+=`<path d="M384.1 397A56 88 0 0 1 495.9 397Z" fill="${N0}"/><path d="M695 380A31 76 0 0 1 757 380Z" fill="${N0}"/>`;
  s+=R(486,362,494,392,2.5,N0);
- const wheel=(cx,cy,rx,ry,fx)=>E(cx,cy,rx,ry,N0)+tread(cx,cy,rx,ry,fx)+E(cx+fx,cy-1,rx*.66,ry*.95,N1)+E(cx+fx*1.1,cy-2,rx*.4,ry*.6,'#7f95ab')+E(cx+fx*1.18,cy-2,rx*.27,ry*.42,'#5a7896')+E(cx+fx*1.22,cy-2,rx*.1,ry*.15,N2)
-  +[0,1,2,3,4,5].map(i=>{const t=i/6*Math.PI*2;return E(f(cx+fx*1.18+Math.cos(t)*rx*.19),f(cy-2+Math.sin(t)*ry*.3),f(rx*.035),f(ry*.05),'#c9d6e3')}).join('');
- /* near tires: the tread band shows on the side toward the front, with one groove */
- const tread=(cx,cy,rx,ry,fx)=>[.66].map(k=>E(f(cx-fx*.3),cy,f(rx*k),f(ry*.94),'none',` stroke="${N2}" stroke-width="2.4"`)).join('');
- s+=wheel(432,392,52,73,22)+wheel(724,368,29,66,13);
+ /* near wheels: a solid tire (tread band toward the front), a steel rim set in the sidewall.
+    Front: a dish wheel with eight hand holes and six lug nuts. Rear: the outer of a dual pair, a deeper dish. */
+ const rimF=(x,y,rx,ry)=>E(x,y,rx,ry,'#808fa0')+E(f(x+rx*.06),y,f(rx*.84),f(ry*.84),'#617488')
+  +[0,1,2,3,4,5,6,7].map(i=>{const t=i/8*Math.PI*2+.2;return E(f(x+rx*.06+Math.cos(t)*rx*.6),f(y+Math.sin(t)*ry*.6),f(rx*.09),f(ry*.1),'#3f5164')}).join('')
+  +E(f(x+rx*.1),y,f(rx*.38),f(ry*.38),'#97a7b7')+E(f(x+rx*.12),y,f(rx*.2),f(ry*.2),'#2a3d52')
+  +[0,1,2,3,4,5].map(i=>{const t=i/6*Math.PI*2;return E(f(x+rx*.1+Math.cos(t)*rx*.29),f(y+Math.sin(t)*ry*.29),f(rx*.05),f(ry*.05),'#d3dde7')}).join('');
+ const rimR=(x,y,rx,ry)=>E(x,y,rx,ry,'#66778a')+E(f(x+rx*.1),y,f(rx*.78),f(ry*.8),'#34465a')+E(f(x+rx*.14),y,f(rx*.5),f(ry*.52),'#46596d')
+  +E(f(x+rx*.18),y,f(rx*.3),f(ry*.3),'#7d8fa1')+E(f(x+rx*.2),y,f(rx*.13),f(ry*.13),'#2a3d52');
+ s+=cyl(452,392,35,73,34)+rimF(456,392,22.5,43);
+ s+=cyl(724,372,24,61,12)+rimR(727,374,12.5,35);
  /* front cab face: cap, lamps, sign and markers */
  s+=P([[221,208],[222,30],[499,22],[500,212]],Y1,[4,40,4,4]);
  s+=`<path d="M226 92L228 66Q232 50 250 46L285 40L285 92Z" fill="${N0}"/><path d="M425 35L488 30Q500 32 500 46L500 80L425 80Z" fill="${N0}"/>`;
@@ -604,12 +613,12 @@ const busProfile=(o={})=>{
 
 function sunrise(){
  const g=id('sr');
- let s=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1240" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.n4}"/><stop offset=".38" stop-color="${P.n6}"/><stop offset=".62" stop-color="${P.l1}"/><stop offset=".86" stop-color="#FFE3A3"/><stop offset="1" stop-color="${P.g3}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#${g})"/><g transform="translate(0 -280)">`;
+ let s=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1240" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.n4}"/><stop offset=".3" stop-color="${P.n5}"/><stop offset=".55" stop-color="${P.n6}"/><stop offset=".72" stop-color="${P.l1}"/><stop offset=".88" stop-color="#FFE3A3"/><stop offset="1" stop-color="${P.g3}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#${g})"/><g transform="translate(0 -280)">`;
  s+=[[250,.18],[190,.28],[130,1]].map(([r,o])=>`<circle cx="770" cy="1150" r="${r}" fill="#FFF0C2" opacity="${o}"/>`).join('');
  s+=`<rect x="560" y="740" width="380" height="26" rx="13" fill="${P.l3}" opacity=".35"/><rect x="130" y="1010" width="320" height="22" rx="11" fill="${P.l3}" opacity=".3"/><rect x="620" y="1060" width="220" height="18" rx="9" fill="${P.w}" opacity=".25"/>`;
  s+=`<path d="M0 1190 ${Array.from({length:27},(_,i)=>`Q${i*40+20} ${f1(1130-R(i)*50)} ${i*40+40} 1190`).join(' ')} V1250H0Z" fill="#9DBBDD"/>`;
  s+=`<path d="M0 1222 ${Array.from({length:18},(_,i)=>`Q${i*60+30} ${f1(1160-R(i+40)*60)} ${i*60+60} 1222`).join(' ')} V1270H0Z" fill="${P.n6}"/>`;
- s+=palm(640,1250,260,P.n5,.55)+palm(735,1255,320,P.n5,.65);
+ s+=palm(640,1250,222,P.n5,.55)+palm(745,1255,228,P.n5,.65);
  s+=`<rect y="1248" width="1080" height="960" fill="${P.n3}"/><rect y="1330" width="1080" height="250" fill="${P.n1}"/><rect y="1330" width="1080" height="6" fill="${P.l2}" opacity=".6"/><rect y="1574" width="1080" height="6" fill="${P.l2}" opacity=".6"/><path d="M0 1462H1080" stroke="${P.g}" stroke-width="8" stroke-dasharray="70 50"/>`;
  s+=`<g transform="translate(95 1170) scale(1.2)">${busProfile({shadowOp:.35})}</g>`;
  s+=palm(-30,1720,620,P.n2,.9)+'</g>';
@@ -673,7 +682,7 @@ const bars=barsL();
    The storyboard frames and the draft video both draw from these, so they cannot drift apart. */
 const GY={tt:32.3,big:31.3,ov:29.2};
 const ttl=(h,fs)=>`<div class="tt x2w" style="top:${GY.tt}%${fs?`;font-size:${fs}cqw`:''}">${h}</div>`;
-const ovl=(h,bo)=>`<div class="ov" style="top:${GY.ov}%${bo==null?'':`;--bo:${bo}`}">${h}</div>`;
+const ovl=h=>`<div class="ov" style="top:${GY.ov}%">${h}</div>`;   /* no band behind it: the scene keeps a deep blue sky under the line */
 const sub=(h,top,fs)=>`<div class="sub" style="top:${top}%${fs?`;font-size:${fs}cqw`:''}">${h}</div>`;
 const shot3=(k='stops',z=1)=>eb('Stop Placement')+ttl('20 Stops, Same Neighborhood',5.6)+mon(k,42.4,55,z);
 const shot4=(z=1)=>eb('GPS Data')+mon('gps',34.6,76,z);
@@ -710,9 +719,9 @@ const B=[
  vo:"Routes dropped from 436 to 273. That's 163 fewer.",scr:'Header counter above the monitor: 436 → 273, then "163 Fewer Routes". BusPlanner map with a few clean, separate routes.',
  mo:'The counter ticks down to 273 on the word; "163 Fewer Routes" appears word by word on "fewer". No stamp.',src:'"reduce total routes from 436 to 273". 163 is 436 minus 273.',fl:'The plan stamped "−35%" here. 436 to 273 is a 37.4% drop, so the percentage is held back until Pasco says which base its 35% uses.'},
 {id:10,t:[35.4,38],k:'F',fr:()=>foot(sunrise(),ovl('Planned in 4 Months')+cap('over *winter break*.')),
- vo:'They did it mid-year, over winter break.',scr:'The Type C school bus from the approver’s reference (rounded roof cap, black rub rails, black bumper), seen from the side, driving past palms at sunrise, no lettering. Label "Planned in 4 Months".',mo:'Tracking shot; the label appears word by word.',src:'Scene F4. "implemented midway through the school year, during a tight four-month window over winter break."',fl:'Florida, not snow: the plan’s "winter morning" would read as the wrong state.'},
+ vo:'They did it mid-year, over winter break.',scr:'The Type C school bus from the approver’s reference (rounded roof cap, black rub rails, black bumper), seen from the side, driving past palms at sunrise, no lettering. Label "Planned in 4 Months" on the deep blue upper sky, with the sunrise glow kept lower down, so no band is needed behind it.',mo:'Tracking shot; the label appears word by word.',src:'Scene F4. "implemented midway through the school year, during a tight four-month window over winter break."',fl:'Florida, not snow: the plan’s "winter morning" would read as the wrong state.'},
 {id:11,t:[38,40.8],k:'F',fr:()=>foot(busStop(),ovl('Live in <span class="g">January</span>')+cap('came back in January, it *worked*.')),
- vo:'When students came back in January, it worked.',scr:'The same Type C bus as shot 10, drawn after the approver’s reference, at a stop on a quiet street, seen from the curb: red roof lamps on, a clean front with nothing sticking out of the bumper or over the glass, students waiting by the door seen from behind. Label "Live in January".',mo:'Hard cut, slow push; the label appears word by word.',src:'Scene F5. "And when students returned in January, the plan worked well!"'},
+ vo:'When students came back in January, it worked.',scr:'The same Type C bus as shot 10, drawn after the approver’s reference, at a stop on a quiet street, seen from the curb: red roof lamps on, a clean front with nothing sticking out of the bumper or over the glass, students waiting by the door seen from behind. Tires drawn after the reference: solid tires with steel dish wheels, the far front tire a rounded shape under the bumper, dual wheels at the rear. Label "Live in January" on a deep morning-blue sky that lightens toward the horizon, so no band is needed behind it.',mo:'Hard cut, slow push; the label appears word by word.',src:'Scene F5. "And when students returned in January, the plan worked well!"'},
 {id:12,t:[40.8,42.6],k:'F',fr:()=>foot(depot(),cap('Short on *drivers*?')),
  vo:'Short on drivers?',scr:'Depot at dawn: rows of parked buses and one driver walking away from the camera.',mo:'Hard cut, slow push toward the driver.',src:'Scene F6.'},
 {id:13,t:[42.6,45.4],k:'P',fr:()=>gfx(shot13()+cap('in *your data*.')),
