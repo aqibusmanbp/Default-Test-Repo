@@ -408,17 +408,21 @@ const bus2d=(o={})=>{
  let s='<g>';
  if(o.shadow!==false)s+=`<path d="M96 446Q300 472 520 474Q706 472 846 424L826 396Q640 404 520 412L118 414Z" fill="#001830" opacity="${o.shadowOp??.28}"/>`;
  /* far-side wheels and the undercarriage, seen under the body */
- /* tires, after the approver's reference: each one is a short cylinder, a dark tread band joining the
-    back edge to a sidewall a shade lighter, so it reads as one solid tire. Far tires and the inner rear dual
-    are drawn before the body, which covers their tops. */
- const TT='#0b1726',TS='#172435',TH='#26374b';
- const cyl=(sx,cy,rx,ry,d,side=TS)=>E(f(sx-d),cy,rx,ry,TT)+R(f(sx-d),cy-ry,sx,cy+ry,0,TT)+E(f(sx-.8),cy-1,rx,ry,TH)+E(sx,cy,rx,ry,side);
- const uTire=(x0,x1,y0,y1,lines=0)=>{const m=f((x0+x1)/2),w=x1-x0,k=f(y1-w*.42);let t=`<path d="M${x0} ${y0}V${k}Q${x0} ${y1} ${m} ${y1}Q${x1} ${y1} ${x1} ${k}V${y0}Z" fill="${TT}"/>`
-  +`<path d="M${f(x0+w*.1)} ${y0}V${k}Q${f(x0+w*.1)} ${y1-5} ${f(m-w*.06)} ${y1-5}Q${f(x1-w*.22)} ${y1-5} ${f(x1-w*.22)} ${k}V${y0}Z" fill="${TS}"/>`;
-  for(let n=1;n<=lines;n++){const x=f(x0+w*.1+(w*.68)*n/(lines+1));t+=`<path d="M${x} ${y0}V${f(y1-9)}" stroke="${TT}" stroke-width="2" opacity=".7"/>`}
-  return t};
- s+=uTire(118,212,330,456)+uTire(640,704,340,434,3);
- s+=cyl(700,372,23,61,14)+[682,690].map(x=>`<path d="M${x} 386V428" stroke="${TS}" stroke-width="2"/>`).join('');
+ /* tires, traced from the approver's reference bus: the same shapes and the colours sampled from the picture.
+    Each tire is a short cylinder: a tread band (#11212b) joins the back edge to a sidewall a touch lighter,
+    shaded top to bottom. The far front tire and the rear tread mass are drawn before the body, which covers their tops. */
+ const gid=id('tg'),fid=id('tf'),did=id('td'),rid=id('tr');
+ s+=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3041"/><stop offset=".55" stop-color="#172938"/><stop offset="1" stop-color="#132331"/></linearGradient>`
+  +`<linearGradient id="${fid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c2c39"/><stop offset=".5" stop-color="#16222c"/><stop offset="1" stop-color="#121b23"/></linearGradient>`
+  +`<linearGradient id="${did}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d758b"/><stop offset=".45" stop-color="#4b6277"/><stop offset="1" stop-color="#2c414f"/></linearGradient>`
+  +`<linearGradient id="${rid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1c29"/><stop offset=".82" stop-color="#0d1b28"/><stop offset="1" stop-color="#232d36"/></linearGradient></defs>`;
+ const TT='#11212b';
+ const cyl=(sx,cy,rx,ry,d)=>E(f(sx-d),cy,rx,ry,TT)+R(f(sx-d),cy-ry,sx,cy+ry,0,TT)+E(sx,cy,rx,ry,`url(#${gid})`);
+ /* far front tire: a U under the bumper, wide at the top, flat where it meets the road */
+ s+=`<path d="M114 340V408Q117 438 140 452H190Q209 438 212 408V340Z" fill="url(#${fid})"/>`
+  +`<path d="M114 340V408Q117 438 140 452H152Q134 440 131 410V340Z" fill="#1e2f3c"/>`;
+ /* rear: the inner dual and the far rear tires read as one tread mass with faint grooves */
+ s+=`<path d="M644 372V418Q644 443 668 443H706V372Z" fill="url(#${rid})"/><path d="M648 400V418Q648 438 668 439" fill="none" stroke="#1c2b38" stroke-width="1.6"/>`+[654,664,674,684,694].map(x=>`<path d="M${x} 398V439" stroke="#172634" stroke-width="1.6"/>`).join('');
  s+=P([[500,388],[704,374],[704,398],[500,412]],N0,4);
  /* side wall, with the rounded roof shoulder */
  s+=P([[499,24],[788,115],[804,140],[805,340],[793,355],[760,362],[520,397],[500,397]],Y2,[4,18,4,10,6,4,4,4]);
@@ -444,18 +448,21 @@ const bus2d=(o={})=>{
  /* wheel arches (dark), then the near wheels */
  s+=P([[425,238],[494,210],[503,212],[507,397],[425,397]],Y3,[6,10,4,4,4]);
  s+=`<path d="M490 300Q500 300 504 312" stroke="${Y4}" stroke-width="1.4" fill="none"/>`;
- s+=`<path d="M384.1 397A56 88 0 0 1 495.9 397Z" fill="${N0}"/><path d="M695 380A31 76 0 0 1 757 380Z" fill="${N0}"/>`;
+ s+=`<path d="M384.1 397A56 88 0 0 1 495.9 397Z" fill="#1f1b16"/><path d="M695 380A31 76 0 0 1 757 380Z" fill="#151817"/><path d="M692.5 380A33.5 79 0 0 1 759.5 380" fill="none" stroke="${Y0}" stroke-width="3"/>`;
  s+=R(486,362,494,392,2.5,N0);
- /* near wheels: a solid tire (tread band toward the front), a steel rim set in the sidewall.
-    Front: a dish wheel with eight hand holes and six lug nuts. Rear: the outer of a dual pair, a deeper dish. */
- const rimF=(x,y,rx,ry)=>E(x,y,rx,ry,'#808fa0')+E(f(x+rx*.06),y,f(rx*.84),f(ry*.84),'#617488')
-  +[0,1,2,3,4,5,6,7].map(i=>{const t=i/8*Math.PI*2+.2;return E(f(x+rx*.06+Math.cos(t)*rx*.6),f(y+Math.sin(t)*ry*.6),f(rx*.09),f(ry*.1),'#3f5164')}).join('')
-  +E(f(x+rx*.1),y,f(rx*.38),f(ry*.38),'#97a7b7')+E(f(x+rx*.12),y,f(rx*.2),f(ry*.2),'#2a3d52')
-  +[0,1,2,3,4,5].map(i=>{const t=i/6*Math.PI*2;return E(f(x+rx*.1+Math.cos(t)*rx*.29),f(y+Math.sin(t)*ry*.29),f(rx*.05),f(ry*.05),'#d3dde7')}).join('');
- const rimR=(x,y,rx,ry)=>E(x,y,rx,ry,'#66778a')+E(f(x+rx*.1),y,f(rx*.78),f(ry*.8),'#34465a')+E(f(x+rx*.14),y,f(rx*.5),f(ry*.52),'#46596d')
-  +E(f(x+rx*.18),y,f(rx*.3),f(ry*.3),'#7d8fa1')+E(f(x+rx*.2),y,f(rx*.13),f(ry*.13),'#2a3d52');
- s+=cyl(452,392,35,73,34)+rimF(456,392,22.5,43);
- s+=cyl(724,372,24,61,12)+rimR(727,374,12.5,35);
+ /* near wheels, traced from the reference: a dark steel dish with a thin bright lip, a stepped centre,
+    eight hand holes and a raised hub with six nuts; the rear is the outer of a dual pair, a plain deep dish. */
+ const rimF=(x,y,rx,ry)=>E(x,y,rx,ry,`url(#${did})`)+E(x,y,f(rx-.8),f(ry-.8),'none',' stroke="#7d93a8" stroke-width="1.6"')
+  +E(f(x+2),y,f(rx*.74),f(ry*.74),'none',' stroke="#2c4050" stroke-width="1.4"')
+  +[0,1,2,3,4,5,6,7].map(i=>{const t=i/8*Math.PI*2-.35,a=rx*.64,b=ry*.66,hx=f(x+.5+Math.cos(t)*a),hy=f(y+Math.sin(t)*b),deg=f(Math.atan2(b*Math.cos(t),-a*Math.sin(t))*180/Math.PI);
+   return E(hx,hy,f(rx*.21),f(rx*.14),'#0a1620',` transform="rotate(${deg} ${hx} ${hy})"`)}).join('')
+  +E(f(x+5),y-1,f(rx*.5),f(ry*.48),'#1f3040')+E(f(x+4.4),y-1.6,f(rx*.5),f(ry*.48),'none',' stroke="#3e5467" stroke-width="1.3"')
+  +E(f(x+6.5),y-1,f(rx*.27),f(ry*.27),'#16242f')
+  +[0,1,2,3,4,5].map(i=>{const t=i/6*Math.PI*2;return E(f(x+6+Math.cos(t)*rx*.38),f(y-1+Math.sin(t)*ry*.37),1.4,2.4,'#33485b')}).join('');
+ const rimR=(x,y,rx,ry)=>E(x,y,rx,ry,'#1e3445')+E(x,y,rx,ry,'none',' stroke="#58718a" stroke-width="1.5"')
+  +E(f(x+3),f(y+3),f(rx*.5),f(ry*.62),'#2f475a')+E(f(x+4),f(y+3),f(rx*.24),f(ry*.24),'#41596d');
+ s+=cyl(452,394,36,72,32)+rimF(453,393,21,43);
+ s+=cyl(726,380,24,62,12)+rimR(726,376,12,34);
  /* front cab face: cap, lamps, sign and markers */
  s+=P([[221,208],[222,30],[499,22],[500,212]],Y1,[4,40,4,4]);
  s+=`<path d="M226 92L228 66Q232 50 250 46L285 40L285 92Z" fill="${N0}"/><path d="M425 35L488 30Q500 32 500 46L500 80L425 80Z" fill="${N0}"/>`;
