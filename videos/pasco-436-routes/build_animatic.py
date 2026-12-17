@@ -1,4 +1,4 @@
-"""Build animatic.html: the approved storyboard's scenes, animated on the planned 47.4 s timeline.
+"""Build animatic.html: the approved storyboard's scenes, animated on the voice-timed timeline (voice_timing.json).
 
 Reads the storyboard page, reuses its styles, logos and scene drawings, adds animation hooks,
 and appends the timeline. render.js then captures it frame by frame.
@@ -41,6 +41,7 @@ for old, new in hooks:
     code = code.replace(old, new)
 
 timeline = (HERE / "timeline.js").read_text(encoding="utf-8")
+vt = (HERE / "voice_timing.json").read_text(encoding="utf-8").strip()
 
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Pasco Short animatic</title>
@@ -55,6 +56,7 @@ let ANIM={{}};
 function along(tr,p){{let L=0;const seg=[];for(let i=0;i<tr.length-1;i++){{const d=Math.hypot(tr[i+1][0]-tr[i][0],tr[i+1][1]-tr[i][1]);seg.push(d);L+=d}}
  let r=Math.max(0,Math.min(1,p))*L;for(let i=0;i<seg.length;i++){{if(r<=seg[i]){{const t=seg[i]?r/seg[i]:0;return[tr[i][0]+(tr[i+1][0]-tr[i][0])*t,tr[i][1]+(tr[i+1][1]-tr[i][1])*t]}}r-=seg[i]}}return tr[tr.length-1]}}
 {code}
+const VT={vt};
 {timeline}
 </script></body></html>"""
 out = HERE / "animatic.html"

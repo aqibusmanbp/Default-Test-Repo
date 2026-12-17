@@ -1,8 +1,11 @@
-/* The planned 47.4 s timeline. drawFrame(t) draws one frame at time t (seconds).
+/* The voice-timed timeline. drawFrame(t) draws one frame at time t (seconds).
+   VT (voice_timing.json, written by scratch_audio.py timing and inlined by build_animatic.py) gives every shot's
+   start and end and every caption page's times: a page appears just before its phrase is spoken and holds at least
+   one second, and its words appear one by one, spread by syllables over the phrase as it is spoken.
    Shots come from the storyboard's own builders (shot3, shot9, endCard...), so the video and the frames match.
-   Captions and the lines over scenes appear word by word, by opacity only: every word holds its place from
-   the start, so nothing reflows or slides. Word times are spread by spoken syllables. */
-const FPS=30,DUR=47.4;
+   Captions and the lines over scenes appear by opacity only: every word holds its place from the start, so
+   nothing reflows or slides. */
+const FPS=VT.FPS,DUR=VT.DUR;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
 const glide=x=>{x=clamp(x);return x*(2-x)*.5+x*.5};          /* slow camera moves: almost linear, soft landing */
@@ -16,19 +19,11 @@ const syl=w=>{const k=w.replace(/^[^\w]+|[^\w]+$/g,'');if(SYL[k])return SYL[k];
  return Math.max(1,(k.toLowerCase().replace(/’.*$/,'').replace(/([^aeiouy])e$/,'$1').match(/[aeiouy]+/g)||[]).length)};
 function tokens(txt){const out=[];let em=false;
  txt.split(' ').forEach(w=>{let x=w,on=em,close=false;if(x.startsWith('*')){x=x.slice(1);on=em=true}if(x.includes('*')){x=x.replace('*','');close=true}out.push({w:x,em:on});if(close)em=false});return out}
-/* Page times follow spoken syllables, but every page holds at least MIN_PAGE seconds so it can be read:
-   short pages get the floor and the rest of the time is shared by syllables (2026-12-17, "That was" in shot 2
-   was on screen for 0.4 s). */
+/* Page times come from the voice (VT.pages): s and e are when the page is on screen, v and d when its phrase
+   is spoken. Every page holds at least one second (2026-12-17: "That was" in shot 2 was on screen for 0.4 s). */
 const MIN_PAGE=1.0;
-function pager(t0,t1,list,a=.1,b=.25){const lo=t0+a,hi=t1-b,T=hi-lo;
- if(list.length*MIN_PAGE>T+1e-9)throw new Error('pages cannot each hold '+MIN_PAGE+' s: '+list.map(l=>l[0]).join(' / '));
- const fix=new Set();let d;
- for(;;){const free=list.filter((_,i)=>!fix.has(i)),W=free.reduce((s,p)=>s+p[1],0),left=T-fix.size*MIN_PAGE;
-  d=list.map((p,i)=>fix.has(i)?MIN_PAGE:left*p[1]/W);const lowI=d.findIndex((x,i)=>!fix.has(i)&&x<MIN_PAGE-1e-9);if(lowI<0)break;
-  d.forEach((x,i)=>{if(!fix.has(i)&&x<MIN_PAGE)fix.add(i)})}
- let c=lo;const P=list.map(([txt],i)=>{const s=c;c+=d[i];return{s,txt}});P.forEach((p,i)=>{p.e=i+1<P.length?P[i+1].s:hi});return P}
-function times(p){if(p.tm)return p.tm;const tk=tokens(p.txt),W=tk.reduce((a,k)=>a+syl(k.w),0),span=(p.e-p.s)*.85;let c=0;
- return p.tm=tk.map(k=>{const t=p.s+span*c/W;c+=syl(k.w);return t})}
+function times(p){if(p.tm)return p.tm;const tk=tokens(p.txt),W=tk.reduce((a,k)=>a+syl(k.w),0),span=p.d*.9;let c=0;
+ return p.tm=tk.map(k=>{const t=p.v+span*c/W;c+=syl(k.w);return t})}
 function capAt(t,P){let cur=null;for(const p of P)if(t>=p.s)cur=p;if(!cur)return'';const tm=times(cur);
  return `<div class="cap">${tokens(cur.txt).map((k,i)=>{const o=op(fade(t,tm[i]));return k.em?`<b style="opacity:${o}">${k.w}</b>`:`<span style="opacity:${o}">${k.w}</span>`}).join(' ')}</div>`}
 const wordsAt=(t,t0,txt,per=.14)=>tokens(txt).map((k,i)=>{const o=op(fade(t,t0+i*per));return `<span${k.em?' class="g"':''} style="opacity:${o}">${k.w}</span>`}).join(' ');
@@ -40,49 +35,41 @@ const ringAt=p=>{const o=(RC*(1-clamp(p))).toFixed(1);let s=ring;
  s=rep(s,'<circle cx="50" cy="50" r="42" fill="#0A3260" stroke="#FCBA30" stroke-width="8"/>',`<circle cx="50" cy="50" r="42" fill="#0A3260"/><circle cx="50" cy="50" r="42" fill="none" stroke="#FCBA30" stroke-width="8" stroke-dasharray="${RC}" stroke-dashoffset="${o}" transform="rotate(-90 50 50)"/>`);
  return s};
 
-/* caption pages: [text, spoken syllables] */
-const P2=pager(3,5.6,[['That *was*',2],['Pasco County Schools’ *reality*.',9]]);
-const P3=pager(5.6,11.4,[['The *data* showed some buses',7],['stopping *20 times*',5],['in *one neighborhood*,',5],['where *3 stops* would do.',5]]);
-const P4=pager(11.4,15.4,[['Then GPS showed something *bigger*.',9],['Of *51,525*',12],['*eligible students*,',6]]);
-const P5=pager(15.4,19.8,[['*17,713* weren’t riding the bus at all.',10]]);
-const P7=pager(22,25.2,[['So they *rebuilt*',4],['the plan around who *actually rides*.',10]]);
-const P8=pager(25.2,30,[['*Average load* went',5],['from *77.5*',8],['to *111.3* students per bus.',13]]);
-const P9=pager(30,35.4,[['Routes *dropped*',2],['from 436 to *273*.',15],['That’s *163 fewer*.',10]]);
-const P10=pager(35.4,38,[['They did it *mid-year*,',5],['over *winter break*.',5]]);
-const P11=pager(38,40.8,[['When *students*',3],['came back in January, it *worked*.',9]]);
-const P12=pager(40.8,42.6,[['Short on *drivers*?',4]]);
-const P13=pager(42.6,45.4,[['The *answer* might already be',8],['in *your data*.',4]]);
+/* caption pages, from the voice */
+const {P2,P3,P4,P5,P7,P8,P9,P10,P11,P12,P13}=VT.pages;
+Object.values(VT.pages).flat().forEach(p=>{if(p.e-p.s<MIN_PAGE-1e-6)throw new Error('page under '+MIN_PAGE+' s: '+p.txt)});
+const S=i=>VT.shots[i-1],L=i=>S(i)[1]-S(i)[0];
 
 const SEG=[
- {t:[0,3],f:(lt)=>{ANIM.drift=.05*lt;
-   const o=1-clamp((lt-2.7)/.3);          /* the hook is whole and still from frame 0, then fades out in place */
+ {t:S(1),f:(lt)=>{ANIM.drift=.05*lt;
+   const o=1-clamp((lt-(L(1)-.3))/.3);  /* the hook is whole and still from frame 0, then fades out in place */
    return gfxCo(vs+ringAt(ease((lt-1.5)/.5))+`<div class="hk" style="opacity:${op(o)}"><span>Not Enough Drivers</span><span>What Would You Do?</span></div>`)}},
- {t:[3,5.6],f:(lt,t)=>{const p=glide(lt/2.6);
+ {t:S(2),f:(lt,t)=>{const p=glide(lt/L(2));
    return zoom(foot(aerial(),capAt(t,P2)),1+.06*p,55,45,-1.2*p,-.4*p)}},
- {t:[5.6,11.4],f:(lt,t)=>{ANIM.drift=.05*lt;
-   return gfx(shot3(t>=P3[3].s?'stops3':'stops',1+.02*glide(lt/5.8))+capAt(t,P3))}},
- {t:[11.4,15.4],f:(lt,t)=>{ANIM.drift=.05*lt;ANIM.gps=.15+.85*Math.min(1,Math.floor(lt/.4)/9);
-   return gfx(shot4(1+.02*glide(lt/4))+capAt(t,P4))}},
- {t:[15.4,19.8],f:(lt,t)=>{ANIM.drift=.05*lt;
+ {t:S(3),f:(lt,t)=>{ANIM.drift=.05*lt;
+   return gfx(shot3(t>=P3[3].s?'stops3':'stops',1+.02*glide(lt/L(3)))+capAt(t,P3))}},
+ {t:S(4),f:(lt,t)=>{ANIM.drift=.05*lt;ANIM.gps=.15+.85*Math.min(1,Math.floor(lt/(L(4)/10))/9);
+   return gfx(shot4(1+.02*glide(lt/L(4)))+capAt(t,P4))}},
+ {t:S(5),f:(lt,t)=>{ANIM.drift=.05*lt;
    const head=`<span class="x2g" style="opacity:${op(fade(lt,.25))}">17,713</span> <span style="opacity:${op(fade(lt,.39))}">of</span> <span style="opacity:${op(fade(lt,.53))}">51,525</span>`;
    return gfx(shot5(head,Math.round(34*ease((lt-.25)/1)))+capAt(t,P5))}},
- {t:[19.8,22],f:(lt,t)=>{ANIM.dolly=.3*glide(lt/2.2);
-   return foot(interior(false),`<div class="cap">${wordsAt(t,20.1,'Routes Planned for Students *Not Riding*')}</div>`)}},
- {t:[22,25.2],f:(lt,t)=>{ANIM.dolly=.3*glide(lt/3.2);
+ {t:S(6),f:(lt,t)=>{ANIM.dolly=.3*glide(lt/L(6));
+   return foot(interior(false),`<div class="cap">${wordsAt(t,S(6)[0]+.3,'Routes Planned for Students *Not Riding*',.2)}</div>`)}},
+ {t:S(7),f:(lt,t)=>{ANIM.dolly=.3*glide(lt/L(7));
    return foot(interior(true),capAt(t,P7))}},
- {t:[25.2,30],f:(lt,t)=>{ANIM.drift=.05*lt;
-   const a=P8[2].s,p=ease((t-a)/.9),v=77.5+(111.3-77.5)*p;
-   return gfx(shot8(v.toFixed(1),473+207*p,wordsAt(t,a+1,'Up From 77.5',.12))+capAt(t,P8))}},
- {t:[30,35.4],f:(lt,t)=>{ANIM.drift=.05*lt;
-   const a=P9[1].s+.3,b=P9[2].s-.15,v=Math.round(436-163*ease((t-a)/(b-a))),few=times(P9[2])[2];
-   return gfx(shot9(`<span class="x2g" style="opacity:${op(fade(t,a))}">${v}</span>`,wordsAt(t,few,'163 Fewer Routes',.12),1+.02*glide(lt/5.4))+capAt(t,P9))}},
- {t:[35.4,38],f:(lt,t)=>{const p=lt/2.6;ANIM.bus=30*glide(p);ANIM.fg=-320*p;ANIM.road=220*p;
-   return foot(sunrise(),ovl(wordsAt(t,35.7,'Planned in *4 Months*'))+capAt(t,P10))}},
- {t:[38,40.8],f:(lt,t)=>zoom(foot(busStop(),ovl(wordsAt(t,38.3,'Live in *January*'))+capAt(t,P11)),1+.04*glide(lt/2.8),50,55)},
- {t:[40.8,42.6],f:(lt,t)=>zoom(foot(depot(),capAt(t,P12)),1+.08*glide(lt/1.8),50,61)},
- {t:[42.6,45.3],f:(lt,t)=>{ANIM.drift=.05*lt;ANIM.dash=ease(lt/1.2);
-   return gfx(shot13(1+.02*glide(lt/2.7))+capAt(t,P13))}},
- {t:[45.3,DUR+1],f:(lt)=>{ANIM.drift=.04*lt;return endCard()}},
+ {t:S(8),f:(lt,t)=>{ANIM.drift=.05*lt;
+   const a=P8[2].v,p=ease((t-a)/1.2),v=77.5+(111.3-77.5)*p;
+   return gfx(shot8(v.toFixed(1),473+207*p,wordsAt(t,a+1.4,'Up From 77.5',.16))+capAt(t,P8))}},
+ {t:S(9),f:(lt,t)=>{ANIM.drift=.05*lt;
+   const a=P9[1].v+.3,b=P9[1].v+P9[1].d,v=Math.round(436-163*ease((t-a)/(b-a))),few=times(P9[2])[2];
+   return gfx(shot9(`<span class="x2g" style="opacity:${op(fade(t,a))}">${v}</span>`,wordsAt(t,few,'163 Fewer Routes',.16),1+.02*glide(lt/L(9)))+capAt(t,P9))}},
+ {t:S(10),f:(lt,t)=>{const p=lt/L(10);ANIM.bus=30*glide(p);ANIM.fg=-320*p;ANIM.road=220*p;
+   return foot(sunrise(),ovl(wordsAt(t,S(10)[0]+.3,'Planned in *4 Months*',.2))+capAt(t,P10))}},
+ {t:S(11),f:(lt,t)=>zoom(foot(busStop(),ovl(wordsAt(t,S(11)[0]+.3,'Live in *January*',.2))+capAt(t,P11)),1+.04*glide(lt/L(11)),50,55)},
+ {t:S(12),f:(lt,t)=>zoom(foot(depot(),capAt(t,P12)),1+.08*glide(lt/L(12)),50,61)},
+ {t:S(13),f:(lt,t)=>{ANIM.drift=.05*lt;ANIM.dash=ease(lt/1.2);
+   return gfx(shot13(1+.02*glide(lt/L(13)))+capAt(t,P13))}},
+ {t:[S(14)[0],DUR+1],f:(lt)=>{ANIM.drift=.04*lt;return endCard()}},
 ];
 
 const frameEl=document.getElementById('frame');
