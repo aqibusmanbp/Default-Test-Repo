@@ -954,10 +954,13 @@ def f04():
     body.append(long_table())
     for cx, suit, skin, *_ in seated:
         body.append(hands_on_table(cx, 1004, suit, skin, S))
-    body.append(f'<rect x="108" y="604" width="440" height="132" rx="16" fill="{shade(A_SH, 0.92)}"/>'
-                f'<rect x="108" y="588" width="440" height="132" rx="16" fill="{NAVY}"/><polygon points="244,718 292,718 268,738" fill="{NAVY}"/>')
+    # a light name card in the post's info-card style: cream, a thin rule, navy name, grey line
+    nx, ny, nw, nh, r, px = 108, 596, 400, 112, 14, 268   # px: Dr. Cyr's centre
+    body.append(f'<path d="M{nx + r} {ny}H{nx + nw - r}Q{nx + nw} {ny} {nx + nw} {ny + r}V{ny + nh - r}Q{nx + nw} {ny + nh} {nx + nw - r} {ny + nh}'
+                f'H{px + 20}L{px} {ny + nh + 18}L{px - 20} {ny + nh}H{nx + r}Q{nx} {ny + nh} {nx} {ny + nh - r}V{ny + r}Q{nx} {ny} {nx + r} {ny}Z" '
+                f'fill="#FFFDF8" stroke="#D6C7AB" stroke-width="3" stroke-linejoin="round"/>')
     ov = (logo() + eyebrow(420, "Columbia University, 1939") + title(466, "Teachers College", 60)
-          + f'<div class="nc" style="left:{pct_x(108)};top:{pct_y(588)};width:{pct_x(440)};height:{pct_y(132)}"><span class="n1">Dr. Frank Cyr</span><span class="n2">Educator from Nebraska</span></div>'
+          + f'<div class="nc" style="left:{pct_x(nx)};top:{pct_y(ny)};width:{pct_x(nw)};height:{pct_y(nh)}"><span class="n1">Dr. Frank Cyr</span><span class="n2">Educator from Nebraska</span></div>'
           + cap("<b>Dr. Frank Cyr</b> brought"))
     return frame_svg("".join(body)) + ov
 
@@ -1085,7 +1088,7 @@ def f12():
 def f13():
     """The bookend of shot 1: the same ground and corner circle, the headline centred, and the
     side-view bus on the gold line, which turns into a dashed route ahead of it to a stop."""
-    g, x, w = 1210, 320, 800
+    g, x, w = POST_GROUND, 320, 920
     p = side_at(x, g, w)
     nose = p(51, 0)[0]
     o = [post_sky(), post_ground(g, line=False)]
@@ -1094,7 +1097,7 @@ def f13():
     o.append(sbus(x, g, w))
     o.append(pin(150, g + 8, 1.05))
     return (frame_svg("".join(o)) + logo()
-            + headline(406, 'We Didn’t Pick<br>the Colour.<br>We Plan<br><span class="pl">Where It Goes.</span>', 80)
+            + headline(406, 'We Didn’t Pick the Colour.<br>We Plan<br><span class="pl">Where It Goes.</span>', 62)
             + f'<div class="ef p" style="top:{pct_y(g + 44)}">Follow for more school bus stories.</div>'
             + f'<div class="url" style="top:{pct_y(g + 126)}">busplanner.com</div>')
 
@@ -1114,7 +1117,7 @@ FRAMES = [
          mo="The palette cross-fades to sepia in 6 frames as the first vehicle enters; the vehicles slide left to right at one steady speed, bodies bobbing on their springs."),
     dict(n=4, t="6.0 to 9.0 s", d=3.0, k="v", f=f04,
          vo="Dr. Frank Cyr brought transport officials, school leaders and paint experts to one table.",
-         on="A 1930s room at a long table. Eyebrow “Columbia University, 1939”, title “Teachers College”. Name card: “Dr. Frank Cyr” / “Educator from Nebraska”. Paint cans and a swatch deck on the table hint at who is there.",
+         on="A 1930s room at a long table. Eyebrow “Columbia University, 1939”, title “Teachers College”. A light name card over Dr. Cyr, cream with a thin rule like the post’s info card: “Dr. Frank Cyr” in navy, “Educator from Nebraska” in grey. Paint cans and a swatch deck on the table hint at who is there.",
          mo="Cut on the beat. The labels fade in (6 frames, 12 px rise at most); his arm opens toward the table as “to one table” lands.",
          note="Dr. Cyr is a generic figure with a name card, not a likeness (production notes). The place now splits over two lines, so the title fits on one line and the name card keeps its spot above him."),
     dict(n=5, t="9.0 to 11.5 s", d=2.5, k="v", f=f05,
@@ -1156,7 +1159,7 @@ FRAMES = [
          note="Drawn stand-in: three front views from your bus sheet lined up outside the school. No readable school name."),
     dict(n=13, t="29.0 to 32.0 s", d=3.0, k="v", f=f13,
          vo="We didn’t pick the colour. We plan where it goes.",
-         on="A bookend of shot 1: the same ground and corner circle, the navy logo, “We Didn’t Pick the Colour. We Plan” centred in navy and “Where It Goes.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits centred under the road, with busplanner.com in a navy pill below it.",
+         on="A bookend of shot 1: the same ground, gold line height and corner circle, the navy logo, three centred lines: “We Didn’t Pick the Colour.” / “We Plan” in navy / “Where It Goes.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits centred under the road, with busplanner.com in a navy pill below it.",
          mo="The lines fade in; the bus rolls in from the right along the line and stops short of the pin, the dashes still ahead of it; hold to the end.",
          note="The line is the voiceover, so the end card carries no caption under it. No demo ask."),
 ]
@@ -1251,12 +1254,8 @@ DECISIONS = [
 
 
 QA = [
-    ("1, 13", "The headlines and the end card’s follow line were set left.", "All are centred now. In shot 1 your bus stands whole and centred under the question, 864 px wide from margin to margin."),
-    ("2", "With the question centred, a stamp on the left no longer landed where the question had been.", "“1939” stamps in at the centre, and the town sits a little lower behind the bus so the stamp clears the school’s roof."),
-    ("7, 11, 12", "The white edge around the navy text.", "Removed: titles and captions over footage are plain navy. The stock briefs now ask for bright fog or sky behind the text, so it still reads over the real clips."),
-    ("6", "The check badge was navy and yellow.", "It is now a green badge with a white check, in a white ring."),
-    ("10", "The bus outside the window pulled the eye from the card.", "It is faded to 45%, so it reads as outside, behind the glass."),
-    ("13", "The end card had no web address.", "busplanner.com sits in a navy pill under the follow line."),
+    ("4", "The solid navy name card was the heaviest shape in the frame and pulled the eye from the room.", "It is now a light card in the style of the post’s info card: cream, a thin warm rule, “Dr. Frank Cyr” in navy and “Educator from Nebraska” in grey, a little smaller, with no shadow. It still points to him."),
+    ("13", "The end line ran over four lines.", "It now sits on three: “We Didn’t Pick the Colour.” / “We Plan” / “Where It Goes.” at 62 px, the size at which the first line fits the margins. The bus stands on the same gold line height as shot 1, so the video ends where it began."),
     ("All", "Every frame was rechecked after the changes.", "All text sits inside x 108 to 972 and y 192 to 1440, every caption page is two lines or fewer, and no picture comes within 64 px of a caption."),
 ]
 
@@ -1331,9 +1330,9 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .cap b{font-weight:800;background:#FCBA30;color:#00274C;padding:0 .12em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .f.ft .cap,.f.ft .tt{color:#00274C}
 .f.ft .cap b{color:#00274C}
-.f .nc{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff}
-.f .nc .n1{font:800 4.074cqw/1.25 Montserrat,Arial,sans-serif}
-.f .nc .n2{font:500 2.87cqw/1.4 Montserrat,Arial,sans-serif;color:#C9D6E5}
+.f .nc{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#00274C}
+.f .nc .n1{font:800 3.704cqw/1.25 Montserrat,Arial,sans-serif}
+.f .nc .n2{font:500 2.593cqw/1.4 Montserrat,Arial,sans-serif;color:#5B6B7D}
 .f .cl{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#00274C}
 .f .cl .cm{font:800 3.333cqw/1.3 Montserrat,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
 .f .cl .cs{font:500 2.963cqw/1.4 Montserrat,Arial,sans-serif;color:#4A5C72;margin-top:1cqw}
@@ -1481,11 +1480,11 @@ def build():
 <header class="band"><div class="wrap top">
 <div>
 <div class="hlogo" role="img" aria-label="BusPlanner"></div>
-<span class="status">Draft for review: storyboard, round 5</span>
+<span class="status">Draft for review: storyboard, round 6</span>
 <h1>Why are school buses yellow?</h1>
 <div class="meta">Storyboard for video 3 · History explainer · 9:16 · 32 s in the script · voiceover · YouTube Shorts</div>
 <p>Thirteen frames, one per shot, drawn on the real 1080 × 1920 Shorts grid in the flat vector style of your seven references. The story and every line are the script’s, and every fact matches the BusPlanner post; two lines drift from its wording. Nothing has been searched, downloaded or spent beyond the BusPlanner logos.</p>
-<p class="round"><b>Round 5, from your notes:</b> the first and last frames are centred, the text over footage has no outline, the check in shot 6 is green, the bus outside the window in shot 10 is faded back, and the end card ends on busplanner.com in a pill. What changed is under Design QA.</p>
+<p class="round"><b>Round 6, from your notes:</b> the name card in shot 4 is now a light card that sits back in the room, and the end line in shot 13 is set on three lines. What changed is under Design QA.</p>
 <h3 style="color:#fff">Decide before the build</h3>
 <ul class="dec">{dec_html}</ul>
 </div>
@@ -1515,8 +1514,8 @@ def build():
 </div></section>
 
 <section class="band" id="qa"><div class="wrap">
-<h2>Design QA, round 5</h2>
-<p class="lede">Your round 5 notes, and what a second pass over all thirteen frames found.</p>
+<h2>Design QA, round 6</h2>
+<p class="lede">Your round 6 notes, and what a second pass over all thirteen frames found.</p>
 <div class="scrollx"><table class="stack"><thead><tr><th>Shot</th><th>Found</th><th>Fixed</th></tr></thead><tbody>{qa}</tbody></table></div>
 </div></section>
 
