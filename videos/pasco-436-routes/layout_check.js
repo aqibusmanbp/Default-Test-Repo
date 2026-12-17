@@ -1,5 +1,7 @@
 // Measures every text block and graphic on the 1080 x 1920 grid, for each shot and each caption page.
-// Fails when a graphic comes within 64 px of text ink, or text leaves the safe zone (y 192 to 1440, x 108 to 972).
+// Fails when a graphic comes within 64 px of text ink, when two stacked text blocks (eyebrow, title, number,
+// subtitle, overlay line) come within 32 px of each other's ink, counting a number's zero-blur depth, or when
+// text leaves the safe zone (y 192 to 1440, x 108 to 972).
 // node layout_check.js animatic.html
 const { chromium } = require('playwright');
 const path = require('path');
@@ -47,6 +49,15 @@ const path = require('path');
         if (!overlapX) continue;
         const gap = x.inkT >= g.b ? x.inkT - g.b : g.t >= x.inkB ? g.t - x.inkB : -1;
         if (gap < 64) issues.push(`${g.c.split(' ')[0]} vs ${x.c.split(' ')[0]}: ${gap < 0 ? 'overlap' : gap.toFixed(0) + ' px'}`);
+      }
+      // stacked text: 32 px of clear space, ink to ink, below a block's depth extrusion (x3 1.8cqw, x2 0.9cqw)
+      const st = text.filter(x => !/\b(cap|hk|end)\b/.test(x.c)).sort((a, b) => a.inkT - b.inkT);
+      for (let i = 0; i < st.length; i++) for (let j = i + 1; j < st.length; j++) {
+        const u = st[i], d = st[j];
+        if (Math.min(u.r, d.r) - Math.max(u.l, d.l) <= 0) continue;
+        const depth = /\bx3[wg]\b/.test(u.c) ? 1.8 * 10.8 : /\bx2[wg]\b/.test(u.c) ? 0.9 * 10.8 : 0;
+        const gap = d.inkT - (u.inkB + depth);
+        if (gap < 32) issues.push(`${u.c.split(' ')[0]} vs ${d.c.split(' ')[0]}: ${gap.toFixed(0)} px of text spacing (32 min)`);
       }
       for (const x of text) {
         if (x.inkT < 192 || x.b > 1440.5) issues.push(`${x.c.split(' ')[0]} outside y 192..1440 (${x.inkT.toFixed(0)}..${x.b.toFixed(0)})`);

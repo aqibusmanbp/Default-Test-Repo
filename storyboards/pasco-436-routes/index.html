@@ -150,7 +150,7 @@ footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
 <section class="band" id="frames" style="background:var(--soft)"><div class="wrap">
  <h2>Fourteen frames, one per shot</h2>
- <p class="lede">Each frame is drawn on the real 1080 × 1920 grid: the logo top left, graphics from y 560, captions ending at y 1428. The navy field now has depth: a lit centre, layered halo discs, a skyline on the horizon and a route-map floor that fades into the distance. Big numbers carry a solid extrusion. Every edge is hard, with no blur or glow, as the house rules require. Captions and the lines over scenes appear word by word, by opacity only, so nothing slides or bounces; shapes, counters and cuts carry the punch. Every shot uses one placement grid: eyebrows and lines over scenes at y 560, titles at y 620, captions ending at y 1428 with a hard outline, lines over scenes on a light navy band (44%, inside the 50% top-scrim limit), and every graphic at least 64 px clear of the text around it. Monitors face the camera. Where a spoken line runs past two caption lines, the frame shows the page that lands on the beat.</p>
+ <p class="lede">Each frame is drawn on the real 1080 × 1920 grid: the logo top left, graphics from y 560, captions ending at y 1428. The navy field now has depth: a lit centre, layered halo discs, a skyline on the horizon and a route-map floor that fades into the distance. Big numbers carry a solid extrusion. Every edge is hard, with no blur or glow, as the house rules require. Captions and the lines over scenes appear word by word, by opacity only, so nothing slides or bounces; shapes, counters and cuts carry the punch. Every shot uses one placement grid: eyebrows and lines over scenes at y 560, titles at y 620, captions ending at y 1428 with a hard outline, lines over scenes on a light navy band (44%, inside the 50% top-scrim limit), every graphic at least 64 px clear of the text around it, and stacked lines (a number and the line under it) at least 32 px apart. Every caption page stays on screen at least one second. Monitors face the camera. Where a spoken line runs past two caption lines, the frame shows the page that lands on the beat.</p>
  <div class="grid" id="grid"></div>
 </div></section>
 
@@ -483,7 +483,12 @@ const bus2d=(o={})=>{
  let s='<g>';
  if(o.shadow!==false)s+=`<path d="M96 446Q300 472 520 474Q706 472 846 424L826 396Q640 404 520 412L118 414Z" fill="#001830" opacity="${o.shadowOp??.28}"/>`;
  /* far-side wheels and the undercarriage, seen under the body */
- s+=R(121,392,209,455,26,N0)+R(128,396,202,448,22,N1)+R(646,384,706,433,20,N0);
+ /* far tires: the tread faces the camera, grooves run round the tire, the top hides under the bumper and body */
+ const farTire=(x0,x1,y0,y1,r)=>{const t=x0+(x1-x0)*.66,g=[.22,.4,.58].map(k=>f(x0+4+(t-x0-4)*k/.66*.9));
+  return `<path d="M${x0} ${y0}V${y1-r}Q${x0} ${y1} ${x0+r} ${y1}H${x1-r}Q${x1} ${y1} ${x1} ${y1-r}V${y0}Z" fill="${N0}"/>`
+   +`<path d="M${x0+4} ${y0}V${y1-r}Q${x0+4} ${y1-4} ${x0+r} ${y1-4}H${t-r*.6}Q${t} ${y1-4} ${t} ${y1-r}V${y0}Z" fill="${N1}"/>`
+   +g.map(x=>`<path d="M${x} ${y0}V${y1-r*.55}" stroke="${N0}" stroke-width="2.6" stroke-linecap="round"/>`).join('')};
+ s+=farTire(118,212,330,456,24)+farTire(644,704,340,434,18);
  s+=P([[500,388],[704,374],[704,398],[500,412]],N0,4);
  /* side wall, with the rounded roof shoulder */
  s+=P([[499,24],[788,115],[804,140],[805,340],[793,355],[760,362],[520,397],[500,397]],Y2,[4,18,4,10,6,4,4,4]);
@@ -511,9 +516,11 @@ const bus2d=(o={})=>{
  s+=`<path d="M490 300Q500 300 504 312" stroke="${Y4}" stroke-width="1.4" fill="none"/>`;
  s+=`<path d="M384.1 397A56 88 0 0 1 495.9 397Z" fill="${N0}"/><path d="M695 380A31 76 0 0 1 757 380Z" fill="${N0}"/>`;
  s+=R(486,362,494,392,2.5,N0);
- const wheel=(cx,cy,rx,ry,fx)=>E(cx,cy,rx,ry,N0)+E(cx+fx,cy-1,rx*.66,ry*.95,N1)+E(cx+fx*1.1,cy-2,rx*.4,ry*.6,'#7f95ab')+E(cx+fx*1.18,cy-2,rx*.27,ry*.42,'#5a7896')+E(cx+fx*1.22,cy-2,rx*.1,ry*.15,N2)
+ const wheel=(cx,cy,rx,ry,fx)=>E(cx,cy,rx,ry,N0)+tread(cx,cy,rx,ry,fx)+E(cx+fx,cy-1,rx*.66,ry*.95,N1)+E(cx+fx*1.1,cy-2,rx*.4,ry*.6,'#7f95ab')+E(cx+fx*1.18,cy-2,rx*.27,ry*.42,'#5a7896')+E(cx+fx*1.22,cy-2,rx*.1,ry*.15,N2)
   +[0,1,2,3,4,5].map(i=>{const t=i/6*Math.PI*2;return E(f(cx+fx*1.18+Math.cos(t)*rx*.19),f(cy-2+Math.sin(t)*ry*.3),f(rx*.035),f(ry*.05),'#c9d6e3')}).join('');
- s+=wheel(432,392,52,73,22)+wheel(722,368,26,66,9);
+ /* near tires: the tread band shows on the side toward the front, with one groove */
+ const tread=(cx,cy,rx,ry,fx)=>[.66].map(k=>E(f(cx-fx*.3),cy,f(rx*k),f(ry*.94),'none',` stroke="${N2}" stroke-width="2.4"`)).join('');
+ s+=wheel(432,392,52,73,22)+wheel(724,368,29,66,13);
  /* front cab face: cap, lamps, sign and markers */
  s+=P([[221,208],[222,30],[499,22],[500,212]],Y1,[4,40,4,4]);
  s+=`<path d="M226 92L228 66Q232 50 250 46L285 40L285 92Z" fill="${N0}"/><path d="M425 35L488 30Q500 32 500 46L500 80L425 80Z" fill="${N0}"/>`;
@@ -658,7 +665,7 @@ const ring=`<svg style="left:41.5%;top:52.5%;width:17cqw;height:17cqw;overflow:v
 const vs='<div class="eb">Pasco County Schools, Florida</div><div class="vs"><div><b class="x3w">436</b><span>Routes</span></div><div><b class="x3g">220</b><span>Drivers</span></div></div>';
 const dots=(n=34)=>`<div class="pan" style="left:31.5%;top:40.5%;width:37cqw;padding:2.6cqw"><svg viewBox="0 0 100 100" style="display:block;width:100%" aria-hidden="true">${Array.from({length:100},(_,i)=>{const x=5+(i%10)*10,y=5+Math.floor(i/10)*10;return i<n?`<circle cx="${x}" cy="${y+.9}" r="3.2" fill="none" stroke="#a36a06" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="3.2" fill="#0A3260" stroke="#FCBA30" stroke-width="1.5"/>`:`<circle cx="${x}" cy="${y+.9}" r="3.6" fill="#4f7fb5"/><circle cx="${x}" cy="${y}" r="3.6" fill="#fff"/>`}).join('')}</svg></div>`;
 const bar3=(x0,y,len,c)=>`<polygon points="${x0},${y} ${x0+18},${y-18} ${x0+len+18},${y-18} ${x0+len},${y}" fill="${c[1]}"/><polygon points="${x0+len},${y} ${x0+len+18},${y-18} ${x0+len+18},${y+46} ${x0+len},${y+64}" fill="${c[2]}"/><rect x="${x0}" y="${y}" width="${len}" height="64" fill="${c[0]}"/>`;
-const barsL=(len=680)=>`<svg style="left:10%;top:47.6%;width:80cqw" viewBox="0 0 864 220" aria-hidden="true"><text x="0" y="74" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">Before</text><text x="0" y="184" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">After</text>${bar3(150,32,473,['#3E7CB8','#7FB3E6','#1F5C99'])}${bar3(150,142,Math.round(len*10)/10,['#FCBA30','#FFD772','#D99A1E'])}</svg>`;
+const barsL=(len=680)=>`<svg style="left:10%;top:49.7%;width:80cqw" viewBox="0 0 864 220" aria-hidden="true"><text x="0" y="74" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">Before</text><text x="0" y="184" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">After</text>${bar3(150,32,473,['#3E7CB8','#7FB3E6','#1F5C99'])}${bar3(150,142,Math.round(len*10)/10,['#FCBA30','#FFD772','#D99A1E'])}</svg>`;
 const bars=barsL();
 /* ---------- one placement grid for every shot (1080 x 1920) ----------
    eyebrow at y 560, title at y 620, a line over a scene at y 560, captions ending at y 1428;
@@ -671,8 +678,8 @@ const sub=(h,top,fs)=>`<div class="sub" style="top:${top}%${fs?`;font-size:${fs}
 const shot3=(k='stops',z=1)=>eb('Stop Placement')+ttl('20 Stops, Same Neighborhood',5.6)+mon(k,42.4,55,z);
 const shot4=(z=1)=>eb('GPS Data')+mon('gps',34.6,76,z);
 const shot5=(head='<span class="x2g">17,713</span> of 51,525',n=34)=>eb('Eligible Students Not Riding')+ttl(head,7.8)+dots(n);
-const shot8=(v='111.3',len=680,up='Up From 77.5')=>eb('Average Students per Bus')+`<div class="big x3g" style="top:${GY.big}%">${v}</div>`+sub(up,41.4,5.2)+barsL(len);
-const shot9=(right='<span class="x2g">273</span>',fewer='163 Fewer Routes',z=1)=>eb('Total Routes')+ttl('436 → '+right,9)+sub(fewer,37.6)+mon('clean',44,58,z);
+const shot8=(v='111.3',len=680,up='Up From 77.5')=>eb('Average Students per Bus')+`<div class="big x3g" style="top:${GY.big}%">${v}</div>`+sub(up,43.5,5.2)+barsL(len);
+const shot9=(right='<span class="x2g">273</span>',fewer='163 Fewer Routes',z=1)=>eb('Total Routes')+ttl('436 → '+right,9)+sub(fewer,39)+mon('clean',45,58,z);
 const shot13=(z=1)=>mon('dash',32,78,z);
 const endCard=()=>depthBg()+'<div class="end"><div class="lock"><div class="lgb" role="img" aria-label="BusPlanner logo"></div><i class="sep" aria-hidden="true"></i><div class="lgq" role="img" aria-label="Pasco County Schools logo"></div></div><b>Short on Drivers?</b><span>Start With Your Data</span><em>busplanner.com</em></div>';
 
@@ -683,11 +690,11 @@ const B=[
  vo:'436 bus routes. 220 drivers.',scr:'Eyebrow "Pasco County Schools, Florida". 436 in white beside 220 in gold, both with a solid extrusion, labelled Routes and Drivers. Hook in the caption band: "Not Enough Drivers / What Would You Do?" Pasco County Schools’ logo sits beside ours in the top row, with a thin rule between them, on this first frame and the end card only.',
  mo:'All of it is on screen and still on frame 0. At 1.5 s a gold ring draws around a "?" (a shape, so it may move). The route-map floor drifts slowly toward the camera. The hook fades out in place as the beat ends.',src:'"With 436 routes planned and only 220 drivers available."'},
 {id:2,t:[3,5.6],k:'F',fr:()=>foot(aerial(),cap("Pasco County Schools’ *reality*.")),
- vo:"That was Pasco County Schools' reality.",scr:'Aerial of a Pasco County neighborhood in morning light, a school bus on the main road. The road bends away before the caption, which sits over a dark retention pond, so the line reads cleanly.',mo:'Hard cut in, small punch-in, slow drift.',src:'Scene F1. Pasco b-roll first, else Envato with location proof (Wesley Chapel, Land O’ Lakes, New Port Richey).'},
+ vo:"That was Pasco County Schools' reality.",scr:'Aerial of a Pasco County neighborhood in morning light, a school bus on the main road. The road bends away before the caption, which sits over a dark retention pond, so the line reads cleanly. Two caption pages, “That was” then “Pasco County Schools’ reality.”, and “That was” holds a full second.',mo:'Hard cut in, small punch-in, slow drift.',src:'Scene F1. Pasco b-roll first, else Envato with location proof (Wesley Chapel, Land O’ Lakes, New Port Richey).'},
 {id:3,t:[5.6,11.4],k:'P',fr:()=>gfx(shot3()+cap('stopping *20 times*')),
  vo:'The data showed some buses stopping 20 times in one neighborhood, where 3 stops would do.',scr:'Header above the monitor, never on it. BusPlanner map: one route with 20 stops in a few blocks. On "where 3 stops", the monitor cuts to the same blocks with 3 stops.',
  mo:'The monitor pushes in slowly; the second capture replaces the first.',src:'"buses were stopping 20 times in the same neighborhood, where 3 stops would have sufficed."',fl:'Sandbox data, not Pasco’s map: a real district’s routes count as customer data.'},
-{id:4,t:[11.4,15.4],k:'P',fr:()=>gfx(shot4()+cap('something *bigger*.')),
+{id:4,t:[11.4,15.4],k:'P',fr:()=>gfx(shot4()+cap('Then GPS showed something *bigger*.')),
  vo:'Then GPS showed something bigger. Of 51,525 eligible students,',scr:'BusPlanner GPS view: buses moving along their routes, a list of runs beside the map.',mo:'Slow push; bus markers step along their trails.',src:'"Using GPS data, Brian and his team tracked which eligible students used bus services."'},
 {id:5,t:[15.4,19.8],k:'G',fr:()=>gfx(shot5()+cap('*17,713* weren’t riding the bus at all.')),
  vo:"17,713 weren't riding the bus at all.",scr:'"17,713 of 51,525" with 17,713 in gold, over a raised panel holding a 10 × 10 grid of dots where 34 turn to gold rings.',

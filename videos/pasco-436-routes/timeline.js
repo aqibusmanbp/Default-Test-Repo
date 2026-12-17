@@ -16,8 +16,17 @@ const syl=w=>{const k=w.replace(/^[^\w]+|[^\w]+$/g,'');if(SYL[k])return SYL[k];
  return Math.max(1,(k.toLowerCase().replace(/’.*$/,'').replace(/([^aeiouy])e$/,'$1').match(/[aeiouy]+/g)||[]).length)};
 function tokens(txt){const out=[];let em=false;
  txt.split(' ').forEach(w=>{let x=w,on=em,close=false;if(x.startsWith('*')){x=x.slice(1);on=em=true}if(x.includes('*')){x=x.replace('*','');close=true}out.push({w:x,em:on});if(close)em=false});return out}
-function pager(t0,t1,list,a=.1,b=.25){const W=list.reduce((s,p)=>s+p[1],0);let c=0;const lo=t0+a,hi=t1-b;
- const P=list.map(([txt,w])=>{const s=lo+(c/W)*(hi-lo);c+=w;return{s,txt}});P.forEach((p,i)=>{p.e=i+1<P.length?P[i+1].s:hi});return P}
+/* Page times follow spoken syllables, but every page holds at least MIN_PAGE seconds so it can be read:
+   short pages get the floor and the rest of the time is shared by syllables (2026-12-17, "That was" in shot 2
+   was on screen for 0.4 s). */
+const MIN_PAGE=1.0;
+function pager(t0,t1,list,a=.1,b=.25){const lo=t0+a,hi=t1-b,T=hi-lo;
+ if(list.length*MIN_PAGE>T+1e-9)throw new Error('pages cannot each hold '+MIN_PAGE+' s: '+list.map(l=>l[0]).join(' / '));
+ const fix=new Set();let d;
+ for(;;){const free=list.filter((_,i)=>!fix.has(i)),W=free.reduce((s,p)=>s+p[1],0),left=T-fix.size*MIN_PAGE;
+  d=list.map((p,i)=>fix.has(i)?MIN_PAGE:left*p[1]/W);const lowI=d.findIndex((x,i)=>!fix.has(i)&&x<MIN_PAGE-1e-9);if(lowI<0)break;
+  d.forEach((x,i)=>{if(!fix.has(i)&&x<MIN_PAGE)fix.add(i)})}
+ let c=lo;const P=list.map(([txt],i)=>{const s=c;c+=d[i];return{s,txt}});P.forEach((p,i)=>{p.e=i+1<P.length?P[i+1].s:hi});return P}
 function times(p){if(p.tm)return p.tm;const tk=tokens(p.txt),W=tk.reduce((a,k)=>a+syl(k.w),0),span=(p.e-p.s)*.85;let c=0;
  return p.tm=tk.map(k=>{const t=p.s+span*c/W;c+=syl(k.w);return t})}
 function capAt(t,P){let cur=null;for(const p of P)if(t>=p.s)cur=p;if(!cur)return'';const tm=times(cur);
@@ -34,7 +43,7 @@ const ringAt=p=>{const o=(RC*(1-clamp(p))).toFixed(1);let s=ring;
 /* caption pages: [text, spoken syllables] */
 const P2=pager(3,5.6,[['That was',2],['Pasco County Schools’ *reality*.',9]]);
 const P3=pager(5.6,11.4,[['The data showed some buses',7],['stopping *20 times*',5],['in one neighborhood,',5],['where *3 stops* would do.',5]]);
-const P4=pager(11.4,15.4,[['Then GPS showed',5],['something *bigger*.',4],['Of *51,525*',12],['eligible students,',6]]);
+const P4=pager(11.4,15.4,[['Then GPS showed something *bigger*.',9],['Of *51,525*',12],['eligible students,',6]]);
 const P5=pager(15.4,19.8,[['*17,713* weren’t riding the bus at all.',10]]);
 const P7=pager(22,25.2,[['So they rebuilt',4],['the plan around who *actually rides*.',10]]);
 const P8=pager(25.2,30,[['Average load went',5],['from 77.5',8],['to *111.3* students per bus.',13]]);

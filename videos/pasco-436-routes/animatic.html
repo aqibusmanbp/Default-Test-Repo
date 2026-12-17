@@ -409,7 +409,12 @@ const bus2d=(o={})=>{
  let s='<g>';
  if(o.shadow!==false)s+=`<path d="M96 446Q300 472 520 474Q706 472 846 424L826 396Q640 404 520 412L118 414Z" fill="#001830" opacity="${o.shadowOp??.28}"/>`;
  /* far-side wheels and the undercarriage, seen under the body */
- s+=R(121,392,209,455,26,N0)+R(128,396,202,448,22,N1)+R(646,384,706,433,20,N0);
+ /* far tires: the tread faces the camera, grooves run round the tire, the top hides under the bumper and body */
+ const farTire=(x0,x1,y0,y1,r)=>{const t=x0+(x1-x0)*.66,g=[.22,.4,.58].map(k=>f(x0+4+(t-x0-4)*k/.66*.9));
+  return `<path d="M${x0} ${y0}V${y1-r}Q${x0} ${y1} ${x0+r} ${y1}H${x1-r}Q${x1} ${y1} ${x1} ${y1-r}V${y0}Z" fill="${N0}"/>`
+   +`<path d="M${x0+4} ${y0}V${y1-r}Q${x0+4} ${y1-4} ${x0+r} ${y1-4}H${t-r*.6}Q${t} ${y1-4} ${t} ${y1-r}V${y0}Z" fill="${N1}"/>`
+   +g.map(x=>`<path d="M${x} ${y0}V${y1-r*.55}" stroke="${N0}" stroke-width="2.6" stroke-linecap="round"/>`).join('')};
+ s+=farTire(118,212,330,456,24)+farTire(644,704,340,434,18);
  s+=P([[500,388],[704,374],[704,398],[500,412]],N0,4);
  /* side wall, with the rounded roof shoulder */
  s+=P([[499,24],[788,115],[804,140],[805,340],[793,355],[760,362],[520,397],[500,397]],Y2,[4,18,4,10,6,4,4,4]);
@@ -437,9 +442,11 @@ const bus2d=(o={})=>{
  s+=`<path d="M490 300Q500 300 504 312" stroke="${Y4}" stroke-width="1.4" fill="none"/>`;
  s+=`<path d="M384.1 397A56 88 0 0 1 495.9 397Z" fill="${N0}"/><path d="M695 380A31 76 0 0 1 757 380Z" fill="${N0}"/>`;
  s+=R(486,362,494,392,2.5,N0);
- const wheel=(cx,cy,rx,ry,fx)=>E(cx,cy,rx,ry,N0)+E(cx+fx,cy-1,rx*.66,ry*.95,N1)+E(cx+fx*1.1,cy-2,rx*.4,ry*.6,'#7f95ab')+E(cx+fx*1.18,cy-2,rx*.27,ry*.42,'#5a7896')+E(cx+fx*1.22,cy-2,rx*.1,ry*.15,N2)
+ const wheel=(cx,cy,rx,ry,fx)=>E(cx,cy,rx,ry,N0)+tread(cx,cy,rx,ry,fx)+E(cx+fx,cy-1,rx*.66,ry*.95,N1)+E(cx+fx*1.1,cy-2,rx*.4,ry*.6,'#7f95ab')+E(cx+fx*1.18,cy-2,rx*.27,ry*.42,'#5a7896')+E(cx+fx*1.22,cy-2,rx*.1,ry*.15,N2)
   +[0,1,2,3,4,5].map(i=>{const t=i/6*Math.PI*2;return E(f(cx+fx*1.18+Math.cos(t)*rx*.19),f(cy-2+Math.sin(t)*ry*.3),f(rx*.035),f(ry*.05),'#c9d6e3')}).join('');
- s+=wheel(432,392,52,73,22)+wheel(722,368,26,66,9);
+ /* near tires: the tread band shows on the side toward the front, with one groove */
+ const tread=(cx,cy,rx,ry,fx)=>[.66].map(k=>E(f(cx-fx*.3),cy,f(rx*k),f(ry*.94),'none',` stroke="${N2}" stroke-width="2.4"`)).join('');
+ s+=wheel(432,392,52,73,22)+wheel(724,368,29,66,13);
  /* front cab face: cap, lamps, sign and markers */
  s+=P([[221,208],[222,30],[499,22],[500,212]],Y1,[4,40,4,4]);
  s+=`<path d="M226 92L228 66Q232 50 250 46L285 40L285 92Z" fill="${N0}"/><path d="M425 35L488 30Q500 32 500 46L500 80L425 80Z" fill="${N0}"/>`;
@@ -584,7 +591,7 @@ const ring=`<svg style="left:41.5%;top:52.5%;width:17cqw;height:17cqw;overflow:v
 const vs='<div class="eb">Pasco County Schools, Florida</div><div class="vs"><div><b class="x3w">436</b><span>Routes</span></div><div><b class="x3g">220</b><span>Drivers</span></div></div>';
 const dots=(n=34)=>`<div class="pan" style="left:31.5%;top:40.5%;width:37cqw;padding:2.6cqw"><svg viewBox="0 0 100 100" style="display:block;width:100%" aria-hidden="true">${Array.from({length:100},(_,i)=>{const x=5+(i%10)*10,y=5+Math.floor(i/10)*10;return i<n?`<circle cx="${x}" cy="${y+.9}" r="3.2" fill="none" stroke="#a36a06" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="3.2" fill="#0A3260" stroke="#FCBA30" stroke-width="1.5"/>`:`<circle cx="${x}" cy="${y+.9}" r="3.6" fill="#4f7fb5"/><circle cx="${x}" cy="${y}" r="3.6" fill="#fff"/>`}).join('')}</svg></div>`;
 const bar3=(x0,y,len,c)=>`<polygon points="${x0},${y} ${x0+18},${y-18} ${x0+len+18},${y-18} ${x0+len},${y}" fill="${c[1]}"/><polygon points="${x0+len},${y} ${x0+len+18},${y-18} ${x0+len+18},${y+46} ${x0+len},${y+64}" fill="${c[2]}"/><rect x="${x0}" y="${y}" width="${len}" height="64" fill="${c[0]}"/>`;
-const barsL=(len=680)=>`<svg style="left:10%;top:47.6%;width:80cqw" viewBox="0 0 864 220" aria-hidden="true"><text x="0" y="74" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">Before</text><text x="0" y="184" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">After</text>${bar3(150,32,473,['#3E7CB8','#7FB3E6','#1F5C99'])}${bar3(150,142,Math.round(len*10)/10,['#FCBA30','#FFD772','#D99A1E'])}</svg>`;
+const barsL=(len=680)=>`<svg style="left:10%;top:49.7%;width:80cqw" viewBox="0 0 864 220" aria-hidden="true"><text x="0" y="74" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">Before</text><text x="0" y="184" font-family="Montserrat,Arial" font-weight="700" font-size="32" fill="#fff">After</text>${bar3(150,32,473,['#3E7CB8','#7FB3E6','#1F5C99'])}${bar3(150,142,Math.round(len*10)/10,['#FCBA30','#FFD772','#D99A1E'])}</svg>`;
 const bars=barsL();
 /* ---------- one placement grid for every shot (1080 x 1920) ----------
    eyebrow at y 560, title at y 620, a line over a scene at y 560, captions ending at y 1428;
@@ -597,8 +604,8 @@ const sub=(h,top,fs)=>`<div class="sub" style="top:${top}%${fs?`;font-size:${fs}
 const shot3=(k='stops',z=1)=>eb('Stop Placement')+ttl('20 Stops, Same Neighborhood',5.6)+mon(k,42.4,55,z);
 const shot4=(z=1)=>eb('GPS Data')+mon('gps',34.6,76,z);
 const shot5=(head='<span class="x2g">17,713</span> of 51,525',n=34)=>eb('Eligible Students Not Riding')+ttl(head,7.8)+dots(n);
-const shot8=(v='111.3',len=680,up='Up From 77.5')=>eb('Average Students per Bus')+`<div class="big x3g" style="top:${GY.big}%">${v}</div>`+sub(up,41.4,5.2)+barsL(len);
-const shot9=(right='<span class="x2g">273</span>',fewer='163 Fewer Routes',z=1)=>eb('Total Routes')+ttl('436 → '+right,9)+sub(fewer,37.6)+mon('clean',44,58,z);
+const shot8=(v='111.3',len=680,up='Up From 77.5')=>eb('Average Students per Bus')+`<div class="big x3g" style="top:${GY.big}%">${v}</div>`+sub(up,43.5,5.2)+barsL(len);
+const shot9=(right='<span class="x2g">273</span>',fewer='163 Fewer Routes',z=1)=>eb('Total Routes')+ttl('436 → '+right,9)+sub(fewer,39)+mon('clean',45,58,z);
 const shot13=(z=1)=>mon('dash',32,78,z);
 const endCard=()=>depthBg()+'<div class="end"><div class="lock"><div class="lgb" role="img" aria-label="BusPlanner logo"></div><i class="sep" aria-hidden="true"></i><div class="lgq" role="img" aria-label="Pasco County Schools logo"></div></div><b>Short on Drivers?</b><span>Start With Your Data</span><em>busplanner.com</em></div>';
 
@@ -622,8 +629,17 @@ const syl=w=>{const k=w.replace(/^[^\w]+|[^\w]+$/g,'');if(SYL[k])return SYL[k];
  return Math.max(1,(k.toLowerCase().replace(/’.*$/,'').replace(/([^aeiouy])e$/,'$1').match(/[aeiouy]+/g)||[]).length)};
 function tokens(txt){const out=[];let em=false;
  txt.split(' ').forEach(w=>{let x=w,on=em,close=false;if(x.startsWith('*')){x=x.slice(1);on=em=true}if(x.includes('*')){x=x.replace('*','');close=true}out.push({w:x,em:on});if(close)em=false});return out}
-function pager(t0,t1,list,a=.1,b=.25){const W=list.reduce((s,p)=>s+p[1],0);let c=0;const lo=t0+a,hi=t1-b;
- const P=list.map(([txt,w])=>{const s=lo+(c/W)*(hi-lo);c+=w;return{s,txt}});P.forEach((p,i)=>{p.e=i+1<P.length?P[i+1].s:hi});return P}
+/* Page times follow spoken syllables, but every page holds at least MIN_PAGE seconds so it can be read:
+   short pages get the floor and the rest of the time is shared by syllables (2026-12-17, "That was" in shot 2
+   was on screen for 0.4 s). */
+const MIN_PAGE=1.0;
+function pager(t0,t1,list,a=.1,b=.25){const lo=t0+a,hi=t1-b,T=hi-lo;
+ if(list.length*MIN_PAGE>T+1e-9)throw new Error('pages cannot each hold '+MIN_PAGE+' s: '+list.map(l=>l[0]).join(' / '));
+ const fix=new Set();let d;
+ for(;;){const free=list.filter((_,i)=>!fix.has(i)),W=free.reduce((s,p)=>s+p[1],0),left=T-fix.size*MIN_PAGE;
+  d=list.map((p,i)=>fix.has(i)?MIN_PAGE:left*p[1]/W);const lowI=d.findIndex((x,i)=>!fix.has(i)&&x<MIN_PAGE-1e-9);if(lowI<0)break;
+  d.forEach((x,i)=>{if(!fix.has(i)&&x<MIN_PAGE)fix.add(i)})}
+ let c=lo;const P=list.map(([txt],i)=>{const s=c;c+=d[i];return{s,txt}});P.forEach((p,i)=>{p.e=i+1<P.length?P[i+1].s:hi});return P}
 function times(p){if(p.tm)return p.tm;const tk=tokens(p.txt),W=tk.reduce((a,k)=>a+syl(k.w),0),span=(p.e-p.s)*.85;let c=0;
  return p.tm=tk.map(k=>{const t=p.s+span*c/W;c+=syl(k.w);return t})}
 function capAt(t,P){let cur=null;for(const p of P)if(t>=p.s)cur=p;if(!cur)return'';const tm=times(cur);
@@ -640,7 +656,7 @@ const ringAt=p=>{const o=(RC*(1-clamp(p))).toFixed(1);let s=ring;
 /* caption pages: [text, spoken syllables] */
 const P2=pager(3,5.6,[['That was',2],['Pasco County Schools’ *reality*.',9]]);
 const P3=pager(5.6,11.4,[['The data showed some buses',7],['stopping *20 times*',5],['in one neighborhood,',5],['where *3 stops* would do.',5]]);
-const P4=pager(11.4,15.4,[['Then GPS showed',5],['something *bigger*.',4],['Of *51,525*',12],['eligible students,',6]]);
+const P4=pager(11.4,15.4,[['Then GPS showed something *bigger*.',9],['Of *51,525*',12],['eligible students,',6]]);
 const P5=pager(15.4,19.8,[['*17,713* weren’t riding the bus at all.',10]]);
 const P7=pager(22,25.2,[['So they rebuilt',4],['the plan around who *actually rides*.',10]]);
 const P8=pager(25.2,30,[['Average load went',5],['from 77.5',8],['to *111.3* students per bus.',13]]);
