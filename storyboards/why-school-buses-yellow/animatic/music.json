@@ -1,0 +1,15 @@
+{
+  "bpm": 120,
+  "key": "G major",
+  "mood": "bright",
+  "duration": 33.0,
+  "cuts": [1.5, 4.0, 6.0, 9.0, 11.5, 14.0, 18.0, 21.0, 22.5, 25.0, 27.0, 29.0],
+  "doors": [[18.0, 19.0]],
+  "breath_lead": 0.5,
+  "seed": 3,
+  "fps": 30,
+  "target_lufs": -14,
+  "peak_db": -1.5,
+  "fade_out": 1.5,
+  "voice_pocket": false
+}

@@ -800,8 +800,8 @@ def swatch_card(colour, gloss=False, check=False, kind="1939"):
         o.append(f'<polygon points="{x + m + 310},{y + m} {x + m + 350},{y + m} {x + m + 140},{y + top} {x + m + 100},{y + top}" fill="#FFFFFF" fill-opacity=".22"/>')
     if check:
         cx, cy = x + w - 6, y + 6
-        o.append(f'<circle cx="{cx}" cy="{cy}" r="46" fill="#FFFFFF"/><circle cx="{cx}" cy="{cy}" r="38" fill="{GREEN}"/>'
-                 f'<path d="M{cx - 17} {cy + 1}L{cx - 5} {cy + 13}L{cx + 18} {cy - 12}" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append(f'<g data-k="check" data-ox="{cx}" data-oy="{cy}"><circle cx="{cx}" cy="{cy}" r="46" fill="#FFFFFF"/><circle cx="{cx}" cy="{cy}" r="38" fill="{GREEN}"/>'
+                 f'<path d="M{cx - 17} {cy + 1}L{cx - 5} {cy + 13}L{cx + 18} {cy - 12}" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>')
     o.append(card_holder(kind))
     return "".join(o)
 
@@ -816,10 +816,10 @@ def card_label(main, sub=None):
 
 
 def stamp(cx, cy, text, rot=-6, w=430, h=200, col=NAVY):
-    return (f'<g transform="rotate({rot} {cx} {cy})">'
+    return (f'<g transform="rotate({rot} {cx} {cy})"><g data-k="stampb" data-ox="{cx}" data-oy="{cy}">'
             f'<rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" rx="14" fill="none" stroke="{col}" stroke-width="12"/>'
-            f'<rect x="{cx - w / 2 + 20}" y="{cy - h / 2 + 20}" width="{w - 40}" height="{h - 40}" rx="6" fill="none" stroke="{col}" stroke-width="4"/>'
-            f'<text x="{cx}" y="{cy + 54}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" '
+            f'<rect x="{cx - w / 2 + 20}" y="{cy - h / 2 + 20}" width="{w - 40}" height="{h - 40}" rx="6" fill="none" stroke="{col}" stroke-width="4"/></g>'
+            f'<text data-k="stampt" x="{cx}" y="{cy + 54}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" '
             f'font-size="150" letter-spacing="4" fill="{col}">{text}</text></g>')
 
 
@@ -846,6 +846,12 @@ def pin(cx, cy, s=1.0):
 
 
 # ---------------------------------------------------------------- frames
+def hook(k, body, ox=None, oy=None):
+    """A named group that animatic.py moves; ox, oy are its transform origin in frame px."""
+    org = f' data-ox="{ox}" data-oy="{oy}"' if ox is not None else ""
+    return f'<g data-k="{k}"{org}>{body}</g>'
+
+
 def frame_svg(body):
     return f'<svg class="sc" viewBox="0 0 1080 1920" aria-hidden="true">{body}</svg>'
 
@@ -900,7 +906,7 @@ def f01():
 
 def f02():
     g = POST_GROUND
-    body = (post_sky() + f'<g transform="translate(540 {g}) scale(1.25) translate(-540 {-g})">{town(g, school_x=540, school_s=1.0)}</g>' + post_ground()
+    body = (post_sky() + f'<g transform="translate(540 {g}) scale(1.25) translate(-540 {-g})">{town(g, school_x=540, school_s=1.0)}</g>'.join(['<g data-k="town">', '</g>']) + post_ground()
             + sbus(SIDE_HERO["x"], POST_GROUND, SIDE_HERO["w"]) + stamp(540, 534, "1939", w=380, h=170))
     return frame_svg(body) + logo() + cap("It was decided in one meeting in <b>1939</b>.")
 
@@ -932,9 +938,9 @@ def f03():
             f'<rect y="{fy + 28}" width="1080" height="112" fill="#E8DECB"/>',
             "".join(f'<rect x="{x}" y="{fy + 80}" width="70" height="7" rx="3" fill="#F3EDE2"/>' for x in range(10, 1080, 150)),
             f'<rect y="{fy + 140}" width="1080" height="6" fill="#D3C4AA"/>',
-            sedan(380, fy + 50 - 170, 0.85),
-            vintage_bus(-96, fy + 132 - 250, 1.25, "#8FA68F", "#E4D6C2", "wagon"),
-            vintage_bus(560, fy + 132 - 250, 1.25, "#B0685B", "#E4D6C2", "coach")]
+            hook("veh1", sedan(380, fy + 50 - 170, 0.85)),
+            hook("veh0", vintage_bus(-96, fy + 132 - 250, 1.25, "#8FA68F", "#E4D6C2", "wagon")),
+            hook("veh2", vintage_bus(560, fy + 132 - 250, 1.25, "#B0685B", "#E4D6C2", "coach"))]
     return frame_svg("".join(body)) + logo() + cap("With no <b>national standard</b>,")
 
 
@@ -970,7 +976,7 @@ def f05():
     body = [tabletop_scene(),
             paint_can(150, 990, 70, 74, "#A39C8E", "#CBC2B0", "#9AA79B"), paint_can(232, 1004, 56, 58, "#9B9486", "#C5BBA8", "#B7998C"),
             notebook(905, 1000),
-            fan_on_table(),
+            hook("fan", fan_on_table(), 540, 1128),
             flat_strip(150, 1120, -62, cols[7]), flat_strip(930, 1128, 58, cols[21], 210)]
     return frame_svg("".join(body)) + logo() + title(398, "50", 200, "tt num") + cap("They went through <b>50 paint samples</b>")
 
@@ -1007,6 +1013,7 @@ def fog_scene():
     # lamp light falls on the road ahead of the bus
     s_ = w / FRONT_VB[2]
     top = g - FRONT_VB[3] * s_
+    o.append(f'<g data-k="fogbus" data-ox="{cx}" data-oy="{g}">')
     for lx in (190, 740):
         x = cx - w / 2 + (lx - FRONT_VB[0]) * s_
         y = top + (672 - FRONT_VB[1]) * s_
@@ -1016,6 +1023,7 @@ def fog_scene():
         x = cx - w / 2 + (lx - FRONT_VB[0]) * s_
         y = top + (672 - FRONT_VB[1]) * s_
         o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{26 * s_ * 1.6:.0f}" fill="#FFF8DC" fill-opacity=".55"/>')
+    o.append('</g>')
     for y, h, a in [(700, 70, .30), (860, 40, .20), (1040, 54, .24), (1250, 80, .20)]:
         o.append(f'<rect y="{y}" width="1080" height="{h}" fill="#F4F5F3" fill-opacity="{a}"/>')
     return "".join(o)
@@ -1027,7 +1035,7 @@ def f07():
 
 
 def f08():
-    body = card_room() + swatch_card("#EB9C1A") + red_tag(690, 650)
+    body = card_room() + swatch_card("#EB9C1A") + hook("tag", red_tag(690, 650))
     return frame_svg(body) + logo() + card_label("National School Bus Chrome") + cap("was <b>lead-based paint</b>.")
 
 
@@ -1059,7 +1067,7 @@ def morning_street():
     o.append(f'<rect x="{sx - 5}" y="860" width="10" height="214" fill="#6C7580"/><rect x="{sx - 43}" y="790" width="86" height="104" rx="10" fill="#FFFFFF" stroke="#6C7580" stroke-width="5"/>'
              f'<rect x="{sx - 25}" y="810" width="50" height="40" rx="7" fill="{BV["y"]}"/><rect x="{sx - 19}" y="816" width="38" height="14" rx="2" fill="{WIN}"/>'
              f'<circle cx="{sx - 15}" cy="854" r="5" fill="{NAVY2}"/><circle cx="{sx + 15}" cy="854" r="5" fill="{NAVY2}"/><rect x="{sx - 31}" y="866" width="62" height="10" rx="4" fill="#6C7580"/>')
-    o.append(sbus(224, 1186, 940, "#B8BEC4"))
+    o.append(hook("bus", sbus(224, 1186, 940, "#B8BEC4")))
     return "".join(o)
 
 
@@ -1094,7 +1102,7 @@ def f13():
     o = [post_sky(), post_ground(g, line=False)]
     o.append(f'<rect x="{nose + 20:.0f}" y="{g}" width="{1080 - nose:.0f}" height="12" fill="{GOLD}"/>')
     o.append(f'<path d="M{nose - 18:.0f} {g + 6}H186" stroke="{GOLD}" stroke-width="12" stroke-dasharray="26 18"/>')
-    o.append(sbus(x, g, w))
+    o.append(hook("bus", sbus(x, g, w)))
     o.append(pin(150, g + 8, 1.05))
     return (frame_svg("".join(o)) + logo()
             + headline(406, 'We Didn’t Pick the<br>Colour. We Plan<br><span class="pl">Where It Goes.</span>', 86, "end")
