@@ -43,8 +43,8 @@ def caption_pages():
             t = t.replace(html.escape(mark), "<b>" + html.escape(mark).replace(" ", "&nbsp;") + "</b>", 1)
         if sub:
             t += f'<span class="cs">{html.escape(sub)}</span>'
-        # the owner's line break: "Higher chronic" on one line, "absenteeism" on the next
-        t = t.replace("<b>chronic&nbsp;absenteeism</b>", "<b>chronic</b><br><b>absenteeism</b>")
+        # the owner's line break: "More kids" on one line, "chronically absent" on the next
+        t = t.replace("More kids <b>", "More kids<br><b>")
         pages.append({"s": a, "e": b, "h": t})
     return pages
 
