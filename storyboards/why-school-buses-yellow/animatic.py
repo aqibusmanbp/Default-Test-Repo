@@ -31,7 +31,7 @@ def caption_pages():
         b = 1.5 if b == 1.4 else b
         t = html.escape(text)
         if mark:
-            t = t.replace(html.escape(mark), f"<b>{html.escape(mark)}</b>", 1)
+            t = t.replace(html.escape(mark), "<b>" + html.escape(mark).replace(" ", "&nbsp;") + "</b>", 1)
         pages.append({"s": a, "e": b, "h": t})
     return pages
 
@@ -63,7 +63,6 @@ function fadeIn(el,t,t0,frames){if(!el)return;el.style.opacity=prog(t,t0,frames/
 function push(n,s,dx){const sc=qa(n,'svg.sc');sc.style.transformOrigin='50% 60%';sc.style.transform=`translateX(${dx||0}cqw) scale(${s})`;}
 // the fan's strips open from the rivet: scale each rotate() angle
 const fan=q(5,'fan');const fanEls=[...fan.querySelectorAll('[transform^="rotate("]')].map(el=>{const m=el.getAttribute('transform').match(/rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)/);return {el,a:+m[1],cx:m[2],cy:m[3]};});
-const counter5=qa(5,'.tt.num'), counter6=qa(6,'.tt.num');
 function shotAt(t){let k=0;for(let i=0;i<STARTS.length;i++)if(t>=STARTS[i]-1e-6)k=i;return k+1;}
 function render(t){
   const n=shotAt(t), lt=t-STARTS[n-1];
@@ -78,16 +77,14 @@ function render(t){
   if(n===2){gT(q(2,'town'),0,140*(1-out3(prog(lt,0,8/FPS))),1);
     const sb=q(2,'stampb'),st=q(2,'stampt'),p=prog(lt,0.5,4/FPS);gT(sb,0,0,1.18-0.18*out3(p));sb.style.opacity=p>0?1:0;st.style.opacity=p;}
   if(n===3){[['veh0',0],['veh1',1.3],['veh2',2.6]].forEach(([k,ph])=>{gT(q(3,k),-110+110*lt,2*Math.sin(2*Math.PI*3.5*lt+ph),1);});}
-  if(n===4){textIn(qa(4,'.eb'),t,STARTS[3]);textIn(qa(4,'.tt'),t,STARTS[3]+3/FPS);}
-  if(n===5){const p=out3(prog(lt,0,12/FPS));fanEls.forEach(o=>o.el.setAttribute('transform',`rotate(${(o.a*p).toFixed(2)} ${o.cx} ${o.cy})`));
-    counter5.textContent=String(Math.round(50*out3(prog(lt,0,18/FPS))));}
-  if(n===6){counter6.textContent=String(Math.round(50-49*out3(prog(lt,0,1.5))));
-    const c=q(6,'check'),p=prog(lt,1.5,8/FPS);gT(c,0,0,p>0?backOut(p):0.001);fadeIn(qa(6,'.cl'),t,STARTS[5]+1.5,6);}
-  if(n===7){gT(q(7,'fogbus'),0,0,0.78+0.22*inOut(prog(lt,0,4)));textIn(qa(7,'.tt'),t,STARTS[6]+9/FPS);}
-  if(n>=8&&n<=10){textIn(qa(n,'.tt'),t,STARTS[n-1]+(n===10?10:3)/FPS);}
+  if(n===4){textIn(qa(4,'.eb'),t,STARTS[3]);}
+  if(n===5){const p=out3(prog(lt,0,12/FPS));fanEls.forEach(o=>o.el.setAttribute('transform',`rotate(${(o.a*p).toFixed(2)} ${o.cx} ${o.cy})`));}
+  if(n===6){
+    const c=q(6,'check'),p=prog(lt,1.0,8/FPS);gT(c,0,0,p>0?backOut(p):0.001);fadeIn(qa(6,'.cl'),t,STARTS[5]+1.0,6);}
+  if(n===7){gT(q(7,'fogbus'),0,0,0.78+0.22*inOut(prog(lt,0,4)));}
   if(n===8){const g=q(8,'tag'),p=out3(prog(lt,2.0,4/FPS));gT(g,0,-16*(1-p),1);g.style.opacity=p;}
   if(n===9){const sb=q(9,'stampb'),st=q(9,'stampt'),p=prog(lt,0,4/FPS);gT(sb,0,0,1.18-0.18*out3(p));sb.style.opacity=p>0?1:0;st.style.opacity=p;}
-  if(n===11){gT(q(11,'bus'),560*(1-out3(prog(lt,0,1.3))),0,1);textIn(qa(11,'.tt'),t,STARTS[10]+9/FPS);}
+  if(n===11){gT(q(11,'bus'),560*(1-out3(prog(lt,0,1.3))),0,1);}
   if(n===12){const p=inOut(prog(lt,0,2));push(12,1+0.04*p,-2.2*p);}
   if(n===13){textIn(qa(13,'.ph'),t,STARTS[12]);gT(q(13,'bus'),700*(1-out3(prog(lt,0.3,1.4))),0,1);
     textIn(qa(13,'.ef'),t,STARTS[12]+1.0);textIn(qa(13,'.url'),t,STARTS[12]+1.2);}

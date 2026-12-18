@@ -13,6 +13,7 @@ import json
 import math
 import os
 import random
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -751,6 +752,68 @@ def fan_on_table(cx=540, cy=1128, length=372, spread=78, n=50, squash=0.5):
             f'<ellipse cx="{cx}" cy="{cy}" rx="20" ry="12" fill="#6B5848"/><ellipse cx="{cx}" cy="{cy - 2}" rx="8" ry="5" fill="#D8CBB5"/>')
 
 
+PICK_YELLOW = "#F5A523"   # the warm orange-yellow chosen in 1939: the one strong strip in the deck
+TOP_WOOD, TOP_SEAM = "#DCC29C", "#CDB087"
+
+
+def topview_table():
+    """The 1939 table seen from directly above: light oak boards running across the frame."""
+    o = [f'<rect width="1080" height="1920" fill="{TOP_WOOD}"/>']
+    for y in range(150, 1920, 232):
+        o.append(f'<rect y="{y}" width="1080" height="4" fill="{TOP_SEAM}"/>')
+    for x0, y, ln in [(60, 330, 260), (620, 410, 300), (180, 610, 200), (760, 700, 220), (40, 900, 180),
+                      (820, 1250, 200), (90, 1520, 300), (640, 1600, 260), (300, 1760, 220)]:
+        o.append(f'<path d="M{x0} {y}H{x0 + ln}" stroke="#000000" stroke-opacity=".045" stroke-width="4" stroke-linecap="round"/>')
+    return "".join(o)
+
+
+def can_top(cx, cy, r, paint=None, body="#A39C8E"):
+    """A paint can seen from above: a flat offset shadow, the rim, and the paint or the lid."""
+    rim, inner = shade(body, 0.88), tint(body, 0.25)
+    o = [f'<circle cx="{cx + 10}" cy="{cy + 12}" r="{r}" fill="#8A6A4D" fill-opacity=".28"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{rim}"/><circle cx="{cx}" cy="{cy}" r="{r - 8}" fill="{body}"/>']
+    if paint:
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="{r - 16}" fill="{paint}"/>'
+                 f'<path d="M{cx - (r - 30)} {cy - 10}Q{cx} {cy - (r - 34)} {cx + (r - 30)} {cy - 14}" stroke="{tint(paint, 0.3)}" stroke-width="7" fill="none" stroke-linecap="round"/>')
+    else:
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="{r - 20}" fill="none" stroke="{inner}" stroke-width="5"/>'
+                 f'<circle cx="{cx}" cy="{cy}" r="{r - 40}" fill="none" stroke="{inner}" stroke-width="3"/>')
+    return "".join(o)
+
+
+def notebook_top(x, y, ang=-9):
+    """An open notebook seen from above, with a pencil across it."""
+    return (f'<g transform="rotate({ang} {x} {y})">'
+            f'<rect x="{x - 150 + 10}" y="{y - 190 + 12}" width="300" height="380" rx="8" fill="#8A6A4D" fill-opacity=".28"/>'
+            f'<rect x="{x - 150}" y="{y - 190}" width="300" height="380" rx="8" fill="#7E6B58"/>'
+            f'<rect x="{x - 142}" y="{y - 182}" width="284" height="364" rx="5" fill="#F4EFE4"/>'
+            + "".join(f'<rect x="{x - 116}" y="{y - 150 + k * 34}" width="{200 - (k % 3) * 40}" height="5" rx="2" fill="#CFC5B2"/>' for k in range(9))
+            + f'<g transform="rotate(32 {x} {y})"><rect x="{x - 14}" y="{y - 160}" width="28" height="300" rx="6" fill="#C8A35C"/>'
+            f'<rect x="{x - 14}" y="{y + 110}" width="28" height="30" fill="#BCA88A"/><path d="M{x - 14} {y - 160}L{x} {y - 206}L{x + 14} {y - 160}Z" fill="#E9D9B8"/>'
+            f'<path d="M{x - 5} {y - 192}L{x} {y - 206}L{x + 5} {y - 192}Z" fill="#3E3A36"/></g></g>')
+
+
+def fan_top(cx=540, cy=1116, length=486, spread=66, n=50, pull=48):
+    """The fan deck from directly above, so every strip faces the camera. Fifty muted strips,
+    and one, the warm orange-yellow, pulled out of the deck and lying on top of it."""
+    cols = muted_colours(n)
+    rows, shadows, pick = [], [], ""
+    for i in range(n):
+        a = -spread + i * (2 * spread / (n - 1))
+        ln = length + (pull if i == PICK else 0)
+        y_end = cy - ln + 34
+        sh = f'<rect x="{cx - 25 + 8}" y="{y_end + 10}" width="50" height="{ln}" rx="9" fill="#8A6A4D" fill-opacity=".22" transform="rotate({a:.2f} {cx} {cy})"/>'
+        g = f'<g transform="rotate({a:.2f} {cx} {cy})">{sample_strip(cx, y_end, ln, PICK_YELLOW if i == PICK else cols[i], w=50)}</g>'
+        if i == PICK:
+            pick = sh + g
+        else:
+            shadows.append(sh)
+            rows.append(g)
+    return ("".join(shadows) + "".join(rows) + pick
+            + f'<circle cx="{cx + 6}" cy="{cy + 8}" r="24" fill="#8A6A4D" fill-opacity=".3"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="24" fill="#8C6E3F"/><circle cx="{cx}" cy="{cy}" r="15" fill="#C9A867"/><circle cx="{cx}" cy="{cy}" r="6" fill="#8C6E3F"/>')
+
+
 def flat_strip(x, y, ang, col, length=230, squash=0.5):
     """A loose strip lying on the table."""
     return (f'<g transform="translate({x} {y}) scale(1 {squash}) rotate({ang})">'
@@ -838,6 +901,22 @@ def red_tag(cx, cy, rot=-7, opacity=1):
             f'</g>')
 
 
+def hazard_tag(cx, cy, rot=-8):
+    """A red tag on a string with a hazard sign and no words: the caption says lead-based paint."""
+    w, h = 176, 116
+    x0, y0 = cx - w / 2, cy - h / 2
+    tx, ty = x0 + 104, cy   # the sign's centre
+    return (f'<g transform="rotate({rot} {cx} {cy})">'
+            f'<path d="M{x0 + 30 + 8} {y0 + 10}H{x0 + w + 8}V{y0 + h + 10}H{x0 + 30 + 8}L{x0 + 8} {y0 + h - 20}V{y0 + 40}Z" fill="#000000" fill-opacity=".14"/>'
+            f'<path d="M{x0 + 30} {y0}H{x0 + w - 10}Q{x0 + w} {y0} {x0 + w} {y0 + 10}V{y0 + h - 10}Q{x0 + w} {y0 + h} {x0 + w - 10} {y0 + h}H{x0 + 30}L{x0} {y0 + h - 30}V{y0 + 30}Z" fill="{RED}"/>'
+            f'<path d="M{x0 + 30} {y0}H{x0 + w - 10}Q{x0 + w} {y0} {x0 + w} {y0 + 10}V{y0 + 18}H{x0 + 22}L{x0 + 30} {y0}Z" fill="#E86A57"/>'
+            f'<circle cx="{x0 + 32}" cy="{cy}" r="12" fill="#F4E9DA"/><circle cx="{x0 + 32}" cy="{cy}" r="5" fill="#A6301F"/>'
+            f'<path d="M{x0 + 32} {cy}C{x0 - 12} {cy - 30} {x0 - 34} {cy - 70} {x0 - 44} {cy - 112}" stroke="#C9B48F" stroke-width="4" fill="none"/>'
+            f'<path d="M{tx} {ty - 40}L{tx + 42} {ty + 34}H{tx - 42}Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>'
+            f'<rect x="{tx - 5}" y="{ty - 16}" width="10" height="30" rx="4" fill="{RED}"/><circle cx="{tx}" cy="{ty + 24}" r="6" fill="{RED}"/>'
+            f'</g>')
+
+
 def pin(cx, cy, s=1.0):
     return (f'<g transform="translate({cx} {cy}) scale({s})"><ellipse cx="0" cy="2" rx="22" ry="7" fill="#000000" fill-opacity=".14"/>'
             f'<path d="M0 0C-34 -40 -40 -58 -40 -74A40 40 0 0 1 40 -74C40 -58 34 -40 0 0Z" fill="{GOLD}"/>'
@@ -868,8 +947,13 @@ def title(y, text, size=64, cls="tt"):
     return f'<div class="{cls}" style="top:{pct_y(y)};--fs:{cq(size)}">{text}</div>'
 
 
+def keep_marks(text):
+    """A highlighted phrase never breaks over two lines: its box stays whole (round 8)."""
+    return re.sub(r"<b>(.*?)</b>", lambda m: "<b>" + m.group(1).replace(" ", "&nbsp;") + "</b>", text)
+
+
 def cap(text):
-    return f'<div class="cap">{text}</div>'
+    return f'<div class="cap">{keep_marks(text)}</div>'
 
 
 def standin():
@@ -908,7 +992,7 @@ def f02():
     g = POST_GROUND
     body = (post_sky() + f'<g transform="translate(540 {g}) scale(1.25) translate(-540 {-g})">{town(g, school_x=540, school_s=1.0)}</g>'.join(['<g data-k="town">', '</g>']) + post_ground()
             + sbus(SIDE_HERO["x"], POST_GROUND, SIDE_HERO["w"]) + stamp(540, 534, "1939", w=380, h=170))
-    return frame_svg(body) + logo() + cap("It was decided at one conference in <b>1939</b>.")
+    return frame_svg(body) + logo() + cap("It was decided at one <b>conference</b> in 1939.")
 
 
 def telegraph_pole(x, fy, h=520, col=None):
@@ -965,20 +1049,19 @@ def f04():
     body.append(f'<path d="M{nx + r} {ny}H{nx + nw - r}Q{nx + nw} {ny} {nx + nw} {ny + r}V{ny + nh - r}Q{nx + nw} {ny + nh} {nx + nw - r} {ny + nh}'
                 f'H{px + 20}L{px} {ny + nh + 18}L{px - 20} {ny + nh}H{nx + r}Q{nx} {ny + nh} {nx} {ny + nh - r}V{ny + r}Q{nx} {ny} {nx + r} {ny}Z" '
                 f'fill="#FFFDF8" stroke="#D6C7AB" stroke-width="3" stroke-linejoin="round"/>')
-    ov = (logo() + eyebrow(420, "Columbia University, 1939") + title(466, "Teachers College", 60)
+    ov = (logo() + eyebrow(512, "Teachers College, Columbia University")
           + f'<div class="nc" style="left:{pct_x(nx)};top:{pct_y(ny)};width:{pct_x(nw)};height:{pct_y(nh)}"><span class="n1">Dr. Frank Cyr</span><span class="n2">Educator from Nebraska</span></div>'
-          + cap("<b>Dr. Frank Cyr</b> brought"))
+          + cap("Dr. Frank Cyr brought"))
     return frame_svg("".join(body)) + ov
 
 
 def f05():
-    cols = muted_colours()
-    body = [tabletop_scene(),
-            paint_can(150, 990, 70, 74, "#A39C8E", "#CBC2B0", "#9AA79B"), paint_can(232, 1004, 56, 58, "#9B9486", "#C5BBA8", "#B7998C"),
-            notebook(905, 1000),
-            hook("fan", fan_on_table(), 540, 1128),
-            flat_strip(150, 1120, -62, cols[7]), flat_strip(930, 1128, 58, cols[21], 210)]
-    return frame_svg("".join(body)) + logo() + title(398, "50", 200, "tt num") + cap("They went through <b>50 paint samples</b>")
+    """Straight down on the table, so the strips face the camera (owner, round 8)."""
+    body = [topview_table(),
+            can_top(118, 600, 96, paint="#9AA79B"), can_top(286, 446, 70),
+            notebook_top(918, 520),
+            hook("fan", fan_top(), 540, 1116)]
+    return frame_svg("".join(body)) + logo() + cap("They went through <b>50 paint samples</b>")
 
 
 def card_room(kind="1939"):
@@ -993,7 +1076,7 @@ def f06():
     cols = muted_colours()
     body = [card_room(), flat_strip(120, 1114, -70, cols[3], 200, 0.32), flat_strip(965, 1112, 64, cols[41], 200, 0.32),
             swatch_card("#F5A523", check=True)]
-    return frame_svg("".join(body)) + logo() + title(398, "1", 200, "tt num") + card_label("Warm Orange-Yellow", "Chosen in 1939") + cap("that stood out <b>in any light</b>.")
+    return frame_svg("".join(body)) + logo() + card_label("Warm Orange-Yellow", "Chosen in 1939") + cap("that stood out <b>in any light</b>.")
 
 
 def fog_scene():
@@ -1030,23 +1113,23 @@ def fog_scene():
 
 
 def f07():
-    return (frame_svg(fog_scene()) + logo() + title(414, "Stands Out in Rain, Fog, Snow and Low Light", 58)
+    return (frame_svg(fog_scene()) + logo()
             + cap("Yellow is one of the <b>easiest colors</b>") + standin())
 
 
 def f08():
-    body = card_room() + swatch_card("#EB9C1A") + hook("tag", red_tag(690, 650))
-    return frame_svg(body) + logo() + title(412, "The 1939 Formula", 64) + card_label("National School Bus Chrome") + cap("was <b>lead-based paint</b>.")
+    body = card_room() + swatch_card("#EB9C1A") + hook("tag", hazard_tag(772, 652))
+    return frame_svg(body) + logo() + card_label("National School Bus Chrome") + cap("was <b>lead-based paint</b>.")
 
 
 def f09():
     body = card_room() + swatch_card("#EB9C1A") + stamp(540, 803, "1978", rot=-5, w=410, h=184)
-    return frame_svg(body) + logo() + title(412, "The Lead Comes Out", 64) + card_label("National School Bus Chrome") + cap("After the <b>1978</b> lead paint ban,")
+    return frame_svg(body) + logo() + card_label("National School Bus Chrome") + cap("After the 1978 <b>lead paint ban</b>,")
 
 
 def f10():
     body = card_room("now") + swatch_card("#FBBE1E", gloss=True, kind="now")
-    return (frame_svg(body) + logo() + title(412, "Federal Standard 595a", 64) + card_label("National School Bus Glossy Yellow", "Color 13432")
+    return (frame_svg(body) + logo() + card_label("National School Bus Glossy Yellow")
             + cap("<b>color 13432</b>."))
 
 
@@ -1072,7 +1155,7 @@ def morning_street():
 
 
 def f11():
-    return (frame_svg(morning_street()) + logo() + title(412, "Still Yellow Today", 72)
+    return (frame_svg(morning_street()) + logo()
             + cap("Today, <b>millions of kids</b>") + standin())
 
 
@@ -1089,7 +1172,7 @@ def bus_row():
 
 
 def f12():
-    return (frame_svg(bus_row()) + logo() + title(412, "Still Yellow Today", 72)
+    return (frame_svg(bus_row()) + logo()
             + cap("still ride to school in that <b>yellow</b>.") + standin())
 
 
@@ -1125,27 +1208,27 @@ FRAMES = [
          mo="The palette cross-fades to sepia in 6 frames as the first vehicle enters; the vehicles slide left to right at one steady speed, bodies bobbing on their springs."),
     dict(n=4, t="6.0 to 9.0 s", d=3.0, k="v", f=f04,
          vo="Dr. Frank Cyr brought transport officials, school leaders and paint experts to one table.",
-         on="A 1930s room at a long table. Eyebrow “Columbia University, 1939”, title “Teachers College”. A light name card over Dr. Cyr, cream with a thin rule like the post’s info card: “Dr. Frank Cyr” in navy, “Educator from Nebraska” in grey. Paint cans and a swatch deck on the table hint at who is there.",
-         mo="Cut on the beat. The labels fade in (6 frames, 12 px rise at most); his arm opens toward the table as “to one table” lands.",
-         note="Dr. Cyr is a generic figure with a name card, not a likeness (production notes). The place now splits over two lines, so the title fits on one line and the name card keeps its spot above him."),
+         on="A 1930s room at a long table. One small eyebrow, “Teachers College, Columbia University”, sits over the scene; there is no second heading. A light name card over Dr. Cyr, cream with a thin rule like the post’s info card: “Dr. Frank Cyr” in navy, “Educator from Nebraska” in grey. Paint cans and a swatch deck on the table hint at who is there.",
+         mo="Cut on the beat. The eyebrow and name card fade in (6 frames, 12 px rise at most); his arm opens toward the table as “to one table” lands.",
+         note="Dr. Cyr is a generic figure with a name card, not a likeness (production notes). The name is on his card, so the caption does not highlight it a second time."),
     dict(n=5, t="9.0 to 11.5 s", d=2.5, k="v", f=f05,
          vo="They went through 50 paint samples",
-         on="Close on the table, seen from above. Fifty muted paint strips lie fanned out on the wood from one rivet, beside paint cans and a notebook. A counter reads 50.",
-         mo="The fan opens across the table top in 12 frames; shapes may spring. The counter holds at 50.",
-         note="The samples lie on the table, not in the air."),
+         on="Straight down on the table, so every strip faces the camera. Fifty muted paint strips fan out from one brass rivet; one warm orange-yellow strip is pulled out of the deck and lies on top, the only strong color on the table. Two paint cans and an open notebook with a pencil sit at the edges of the frame.",
+         mo="The fan opens from the rivet in 12 frames (a shape, so it may spring); the yellow strip is part of the deck from the start.",
+         note="The yellow strip is the one chosen in shot 6, so the eye finds it here first. No counter: the caption carries the number."),
     dict(n=6, t="11.5 to 14.0 s", d=2.5, k="v", f=f06,
          vo="and kept the one that stood out in any light.",
-         on="The strips slide off the table and the counter ticks 50 to 1. The last one becomes a sample card standing in a wooden holder on the table: a warm orange-yellow field in a white card, a green check badge, the label “Warm Orange-Yellow” / “Chosen in 1939”. It is the only strong color in the room.",
-         mo="Strips slide away in quick groups, then slower, so the count lands on 1 with “stood out”. The card rises 16 px into its holder, its color saturates in 6 frames and the badge pops in (a shape, so it may spring); the label fades in.",
-         note="The same card and holder carry shots 8 to 10."),
+         on="Cut to eye level. The yellow strip becomes a sample card standing in a wooden holder on the table: a warm orange-yellow field in a white card, a green check badge, the label “Warm Orange-Yellow” / “Chosen in 1939”. It is the only strong color in the room.",
+         mo="The card rises 16 px into its holder and its color saturates in 6 frames; at 1 s the badge pops in (a shape, so it may spring) and the label fades in.",
+         note="One focal point: the card, then the caption. The big “1” counter is gone, so the eye has one place to land. The same card and holder carry shots 8 to 10."),
     dict(n=7, t="14.0 to 18.0 s", d=4.0, k="s", f=f07, ft=True,
          vo="Yellow is one of the easiest colors to spot, especially early morning and late afternoon.",
-         on="Stock: a real yellow school bus coming out of morning fog, headlights on. Text: “Stands Out in Rain, Fog, Snow and Low Light”.",
-         mo="The clip plays at its own speed; the line fades in 9 frames after the cut and holds.",
-         note="Drawn stand-in with the front view from your bus sheet. The title and caption are plain navy, so the clip needs bright fog or sky behind them. The final is a licensed clip with no readable lettering and no children."),
+         on="Stock: a real yellow school bus coming out of morning fog, headlights on. No text over the clip: the caption is the only line.",
+         mo="The clip plays at its own speed.",
+         note="Drawn stand-in with the front view from your bus sheet. The caption is plain navy, so the lower part of the clip needs bright fog or road behind it. The final is a licensed clip with no readable lettering and no children."),
     dict(n=8, t="18.0 to 21.0 s", d=3.0, k="v", f=f08,
          vo="The catch? The original “school bus chrome” was lead-based paint.",
-         on="Back to the card in its holder, now a deeper chrome yellow, labelled “National School Bus Chrome”. A red tag on a string: “Lead-Based Paint”.",
+         on="Back to the card in its holder, now a deeper chrome yellow, labelled “National School Bus Chrome”. A red tag on a string with a hazard sign and no words: the caption says lead-based paint.",
          mo="The label cross-fades. The tag lands on “lead-based paint”: it drops 16 px into place at its angle in 4 frames, with no overshoot and no sound."),
     dict(n=9, t="21.0 to 22.5 s", d=1.5, k="v", f=f09,
          vo="After the 1978 lead paint ban,",
@@ -1153,16 +1236,16 @@ FRAMES = [
          mo="Same stamp move as 1939, on the beat of “1978”; the tag fades out as it lands. The wipe in shot 10 clears the stamp."),
     dict(n=10, t="22.5 to 25.0 s", d=2.5, k="v", f=f10,
          vo="it became glossy yellow, color 13432.",
-         on="A diagonal wipe turns the card glossy yellow and the room into today: cream walls, a light table, a route board, your bus passing outside the window, faded back behind the glass. New label: “National School Bus Glossy Yellow” / “Color 13432”.",
+         on="A diagonal wipe turns the card glossy yellow and the room into today: cream walls, a light table, a route board, your bus passing outside the window, faded back behind the glass. New label: “National School Bus Glossy Yellow”; the number is the caption’s, so the card does not repeat it.",
          mo="One hard-edged wipe, 10 frames, crosses card and background together; the gloss bands ride in with it. The label cross-fades."),
     dict(n=11, t="25.0 to 27.0 s", d=2.0, k="s", f=f11, ft=True,
          vo="Today, millions of kids",
-         on="Stock: a yellow school bus pulling up to a stop on a bright morning. Text: “Still Yellow Today”.",
-         mo="The line fades in after the cut and holds into shot 12.",
+         on="Stock: a yellow school bus pulling up to a stop on a bright morning. No text over the clip: the caption is the only line.",
+         mo="The bus pulls in and stops on the beat.",
          note="Drawn stand-in with the side view from your bus sheet, stop arm side to camera, at a stop on the far curb. No recognizable children; no district lettering."),
     dict(n=12, t="27.0 to 29.0 s", d=2.0, k="s", f=f12, ft=True,
          vo="still ride to school in that yellow.",
-         on="Stock: a row of yellow buses outside a school. “Still Yellow Today” stays.",
+         on="Stock: a row of yellow buses outside a school. The caption is the only line.",
          mo="A slow push along the row, if the clip has one.",
          note="Drawn stand-in: three front views from your bus sheet lined up outside the school. No readable school name."),
     dict(n=13, t="29.0 to 32.0 s", d=3.0, k="v", f=f13,
@@ -1175,9 +1258,9 @@ FRAMES = [
 
 CAPTIONS = [
     ("0.0", "1.4", "It’s not random.", ""),
-    ("1.4", "4.0", "It was decided at one conference in 1939.", "1939"),
+    ("1.4", "4.0", "It was decided at one conference in 1939.", "conference"),
     ("4.0", "5.6", "With no national standard,", "national standard"),
-    ("5.6", "6.6", "Dr. Frank Cyr brought", "Dr. Frank Cyr"),
+    ("5.6", "6.6", "Dr. Frank Cyr brought", ""),
     ("6.6", "7.8", "transport officials, school leaders", ""),
     ("7.8", "9.0", "and paint experts to one table.", "paint experts"),
     ("9.0", "11.5", "They went through 50 paint samples", "50 paint samples"),
@@ -1187,10 +1270,10 @@ CAPTIONS = [
     ("15.7", "17.0", "to spot, especially early morning", "early morning"),
     ("17.0", "18.0", "and late afternoon.", "late afternoon"),
     ("18.0", "19.0", "The catch?", ""),
-    ("19.0", "20.0", "The original “school bus chrome”", "“school bus chrome”"),
+    ("19.0", "20.0", "The original “school bus chrome”", ""),
     ("20.0", "21.0", "was lead-based paint.", "lead-based paint"),
-    ("21.0", "22.5", "After the 1978 lead paint ban,", "1978"),
-    ("22.5", "23.7", "it became glossy yellow,", "glossy yellow"),
+    ("21.0", "22.5", "After the 1978 lead paint ban,", "lead paint ban"),
+    ("22.5", "23.7", "it became glossy yellow,", ""),
     ("23.7", "25.0", "color 13432.", "color 13432"),
     ("25.0", "27.0", "Today, millions of kids", "millions of kids"),
     ("27.0", "29.0", "still ride to school in that yellow.", "yellow"),
@@ -1237,16 +1320,16 @@ FACTS = [
 
 SOURCE = [
     ("Voiceover", "The eight lines below, once the wording is settled. About {sec} s at a natural pace.", "A person records it, or makes it in ElevenLabs"),
-    ("Stock A, shot 7", "A real North American yellow school bus coming out of morning fog toward camera, headlights on. At least 5 s, with room to crop to 9:16. No readable district or operator lettering, no children. Bright fog or sky behind the title, which is navy with no outline.", "Envato through its connector, or Freepik; a person downloads and registers it"),
-    ("Stock B, shot 11", "A yellow school bus pulling up to a stop on a bright morning. At least 3 s. No recognizable children, no lettering. Bright sky behind the title.", "Same"),
-    ("Stock C, shot 12", "A row of yellow buses outside a school. At least 3 s. No readable school or district name. Bright sky behind the title.", "Same"),
+    ("Stock A, shot 7", "A real North American yellow school bus coming out of morning fog toward camera, headlights on. At least 5 s, with room to crop to 9:16. No readable district or operator lettering, no children. A calm, bright lower third for the navy caption.", "Envato through its connector, or Freepik; a person downloads and registers it"),
+    ("Stock B, shot 11", "A yellow school bus pulling up to a stop on a bright morning. At least 3 s. No recognizable children, no lettering. A calm, bright lower third for the caption.", "Same"),
+    ("Stock C, shot 12", "A row of yellow buses outside a school. At least 3 s. No readable school or district name. A calm, bright lower third for the caption.", "Same"),
     ("Music", "A light, curious bed, human-made stock, sitting about 18 dB under the voice. No sound effects.", "A person auditions and picks"),
     ("Bus", "Your bus sheet (assets/bus-views.jpg): its side and front views are traced as vectors for every bus in the video. The sheet is 864 × 1152 px, so the original vector files would let the build place your exact artwork at full size.", "In hand; vector files wanted"),
     ("Logos", "In hand from busplanner.com: navy, white, and a one-color navy made from the navy file for the yellow frame.", "Done"),
 ]
 
 CHANGES = [
-    ("On-screen headings in Title Case", "House rule V108: “Why Are School Buses Yellow?”, “Stands Out in Rain, Fog, Snow and Low Light” (no full stop), “Still Yellow Today”, the swatch labels and the end card."),
+    ("One line of text per frame", "As in video 1, each frame has one picture and one caption. The script’s on-screen titles (“Stands Out in Rain, Fog, Snow and Low Light”, “Still Yellow Today”) are left out, because they competed with the caption at the same weight. Headings that stay (the cover, the swatch labels, the end card) are in Title Case, house rule V108."),
     ("Your bus, the same drawing in every frame", "The side view from your bus sheet carries shots 1, 2, 10, 11 and 13, and its front view shots 7 and 12. Both are traced as vectors from the sheet, so they stay sharp at any size. The photo-style 3/4 bus from round 2 is no longer used."),
     ("The post’s ground opens and closes the video", "Shot 1 takes the post’s white-to-cream ground, soft corner circle and gold line, with the question centred over your bus. Shot 13 closes on the same ground, the gold line turning into a route to a stop, and ends on busplanner.com."),
     ("Highlights: navy type on a BP yellow box", "Caption key words and the headline pills (“Yellow?” and “Where It Goes.”) are navy on BP yellow #FCBA30, as in your post."),
@@ -1265,10 +1348,11 @@ DECISIONS = [
 
 
 QA = [
-    ("8, 9, 10", "The card shots had about 325 px of empty wall between the logo and the card, with no heading, unlike shots 4 to 7 and 11 to 13.", "Each now has a 64 px heading where the other shots have theirs, and none repeats its caption: “The 1939 Formula”, “The Lead Comes Out” and “Federal Standard 595a” (the post’s source for color 13432)."),
-    ("10", "The route board was cut off at the right edge of the frame, which reads as a mistake.", "It is a little smaller and sits whole, 40 px from the edge and clear of the card, matching the window on the left."),
-    ("7, 10, 13", "The script spelled colour; the post and the federal standard write color.", "Color everywhere on screen and in the captions."),
-    ("2, 7", "Two lines drifted from the post: meeting for conference, dawn and dusk for early morning and late afternoon.", "Both now use the post’s words. The longer line is split over two caption pages, so each stays within two lines."),
+    ("All", "Text sat above and below every picture at the same weight and color, so the eye bounced between three things.", "The rule from video 1: one picture, then one caption. Titles over shots 7 to 12 are gone, shot 4 keeps one small eyebrow, and the caption is the only bold line in every middle frame."),
+    ("5", "Seen from the side, the strips were edge-on and none of them was yellow.", "Shot from straight above, so every strip faces the camera. The warm orange-yellow strip is pulled out of the deck and lies on top: the one strong color, and the card in shot 6."),
+    ("5, 6", "The big 50 and 1 counters were a third focal point next to the picture and the caption.", "Both are gone. The caption carries the number, and the yellow strip and the card carry the choice."),
+    ("8", "The red tag repeated “Lead-Based Paint” while the caption said it.", "The tag keeps its red shape and a hazard sign, with no words."),
+    ("2, 4, 8, 9, 10", "Captions highlighted words the picture already showed: the 1939 and 1978 stamps, the name on Dr. Cyr’s card, the chrome and glossy yellow labels.", "The highlight moves to the new information (“conference”, “lead paint ban”), or the page has none. Shot 10’s card drops its number, which the caption says."),
     ("4", "The solid navy name card was the heaviest shape in the frame and pulled the eye from the room.", "It is now a light card in the style of the post’s info card: cream, a thin warm rule, “Dr. Frank Cyr” in navy and “Educator from Nebraska” in grey, a little smaller, with no shadow. It still points to him."),
     ("13", "The three-line end line did not match your reference.", "It now follows it: “We Didn’t Pick the” / “Color. We Plan” / “Where It Goes.”, all at 86 px, the size at which the first line fits the margins, with looser spacing between the lines (1.4) and a wider pill. The bus is a little smaller and lower, so the lines keep their room."),
     ("1, 13", "The pill was tight at the sides next to your reference.", "Both pills, “Yellow?” and “Where It Goes.”, now have wider side padding and a slightly rounder corner."),
@@ -1501,7 +1585,7 @@ def build():
 <h1>Why are school buses yellow?</h1>
 <div class="meta">Storyboard for video 3 · History explainer · 9:16 · 33 s, music only, every cut on the beat of a 120 BPM track · YouTube Shorts</div>
 <p>Thirteen frames, one per shot, drawn on the real 1080 × 1920 Shorts grid in the flat vector style of your seven references. The story is the script’s, every fact matches the BusPlanner post, and captions carry it with music only. This is the final storyboard. Nothing has been searched, downloaded or spent beyond the BusPlanner logos.</p>
-<p class="round"><b>Final design pass:</b> the three card shots (8, 9 and 10) now have a heading under the logo like the rest of the video, the route board in shot 10 sits whole inside the frame, the spelling is color throughout, and two lines now match the post. What changed is under Design QA.</p>
+<p class="round"><b>Round 8, from your notes:</b> one picture and one caption in every middle frame, as in video 1. The titles over shots 7 to 12 and the big counters in shots 5 and 6 are gone, shot 5 is shot from straight above with one yellow strip in the deck, and the lead tag in shot 8 is a sign with no words. What changed is under Design QA.</p>
 <h3 style="color:#fff">Settled, and still open before publishing</h3>
 <ul class="dec">{dec_html}</ul>
 </div>
@@ -1522,17 +1606,18 @@ def build():
 <p class="lede">Each frame shows the moment the shot settles, with the caption page on screen then.</p>
 <ul class="rules">
 <li><b>Color tells the time.</b> Today is cream, soft blue and full yellow; 1939 is sepia and muted, so the chosen yellow is the one strong color in the room. The wipe in shot 10 brings the present back.</li>
-<li><b>Placement.</b> Logo top left at y 200 to 265; the first line of text from about y 430, 165 px clear of the logo; the scene from about y 660 to 1200; captions end at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons.</li>
+<li><b>Placement.</b> Logo top left at y 200 to 265; the picture from about y 600 to 1200; one caption, ending at y 1428. Middle frames carry no second line of bold text: at most one small eyebrow (shot 4). Text stays inside x 108 to 972, clear of the Shorts buttons.</li>
+<li><b>Hierarchy.</b> As in video 1: the picture first, the caption second. A caption highlights new information, never a word the picture already shows.</li>
 <li><b>Edges.</b> Flat shapes with hard edges, as in the references: no blur, glow or soft shadow. Shadows are flat shapes on the ground.</li>
-<li><b>Motion.</b> Text appears by opacity and moves 16 px at most; shapes, wipes, counters and cuts carry the punch.</li>
+<li><b>Motion.</b> Text appears by opacity and moves 16 px at most; shapes, wipes and cuts carry the punch.</li>
 <li><b>Captions.</b> At most two lines at line height 1.3, navy on the light ground and over footage, the key words in navy on a BP yellow box.</li>
 </ul>
 <div class="grid">{''.join(cards)}</div>
 </div></section>
 
 <section class="band" id="qa"><div class="wrap">
-<h2>Design QA, final pass</h2>
-<p class="lede">A senior design pass over all thirteen frames, after your round 6 notes, which are kept below it.</p>
+<h2>Design QA, round 8</h2>
+<p class="lede">Your round 8 notes and a detail pass over all thirteen frames first, then the earlier rounds.</p>
 <div class="scrollx"><table class="stack"><thead><tr><th>Shot</th><th>Found</th><th>Fixed</th></tr></thead><tbody>{qa}</tbody></table></div>
 </div></section>
 
@@ -1549,7 +1634,7 @@ def build():
 <div class="refs">{refs}</div>
 <h3>Today</h3><div class="pal">{pal(pal_now)}</div>
 <h3>1939</h3><div class="pal">{pal(pal_old)}</div>
-<p><b>Type:</b> Montserrat, the BusPlanner face. Hook 96 px 800 at line height 1.18, titles 58 to 72 px 800 at 1.2, counters 200 px, captions 72 px 800 at 1.3, labels 36 to 44 px 800 at 1.25 to 1.3, small lines 28 to 40 px 500 to 700. Headings in Title Case.</p>
+<p><b>Type:</b> Montserrat, the BusPlanner face. Hook and end line 86 to 96 px 800 at line height 1.18, captions 72 px 800 at 1.3, eyebrow 28 px 700 in spaced capitals, labels 36 to 44 px 800 at 1.25 to 1.3, small lines 28 to 40 px 500 to 700. Headings in Title Case.</p>
 </div>
 <figure class="gridf" style="margin:0">{grid_diagram()}<figcaption style="font-size:13px;color:var(--mute);margin-top:6px">The grid, to scale. Red dashes: the 108 px margins. Shaded: what YouTube covers.</figcaption></figure>
 </div>
