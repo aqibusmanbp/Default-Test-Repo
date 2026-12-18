@@ -343,7 +343,7 @@ def f02():
 
 def f03():
     body = windshield() + scrims() + stopwatch("60:00", 1)
-    return (frame_svg(body) + logo() + source_line("Study via Education Week, 2022", 2)
+    return (frame_svg(body) + logo() + source_line("Study by Sarah A. Cordes et al., via Education Week, 2022", 2)
             + cap("Rides over an hour: <b>12% absenteeism</b>", 2) + standin())
 
 
@@ -385,7 +385,7 @@ FRAMES = [
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
-         on="Stock: the road through the bus windshield in time-lapse. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study via Education Week, 2022”.",
+         on="Stock: the road through the bus windshield in time-lapse. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
          mo="The readout races to 60:00 and the arc closes as the first page lands. Each page replaces the last by opacity on a beat, at 11.5 and 14 s.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
@@ -452,8 +452,9 @@ FACTS = [
     ("“No federal limit on how long your kid rides the bus”", "Ride times post, FAQ: “There is no federal law setting a maximum school bus ride time, though some states and districts have their own guidelines.”", "y", "Matches"),
     ("“Some states and districts set their own ride-time limits”", "Same line: “some states and districts have their own guidelines.”", "y", "Matches"),
     ("12% absenteeism for rides over an hour, against rides of 30 minutes or less", "Router post: “students with exceptionally long rides, i.e., more than an hour long, experienced a 12 % absenteeism rate, significantly higher than peers with rides of 30 minutes or less.”", "y", "Matches"),
-    ("Source line “Study via Education Week, 2022”", "The router post names no study; it links an Education Week article from June 2022, “Study links longer school bus rides to chronic absenteeism”.", "c", "Researchers’ names still to read: edweek.org is not reachable from here yet"),
-    ("Rides over 45 minutes, higher chronic absenteeism, district-choice students, IES", "Ride times post: “Research supported by the Institute of Education Sciences found that bus rides over 45 minutes were linked to higher chronic absenteeism among district-choice students.”", "y", "Matches"),
+    ("Source line “Study by Sarah A. Cordes et al., via Education Week, 2022”", "The router post links Education Week, June 2022, “Study links longer school bus rides to chronic absenteeism”: “an absenteeism rate of 12 percent among students with exceptionally long rides—those that are more than an hour long”, against “shorter rides (30 minutes or less)”, said Sarah A. Cordes, of Temple University, “who conducted and co-authored the study with two other researchers”. Data: 120,000 New York City bus riders in grades 3 to 6, 2011 to 2017.", "y", "Matches; the article names Cordes only"),
+    ("Rides over 45 minutes, higher chronic absenteeism, district-choice students, IES", "Ride times post: “Research supported by the Institute of Education Sciences found that bus rides over 45 minutes were linked to higher chronic absenteeism among district-choice students.” The IES grant page (principal investigator Amy Ellen Schwartz, Syracuse University): “Bus commutes over 45 minutes are deleterious to student outcomes, increasing chronic absenteeism among students who attend district choice school” (Cordes et al., 2022).", "y", "Matches"),
+    ("Two findings, one research team", "Both numbers come from the same New York City work by Cordes, Rick and Schwartz (Temple and Syracuse), funded by the IES grant. The voice’s “In one study” and “Research supported by the Institute of Education Sciences” are both true, but a viewer may hear two separate studies.", "c", "Your call: keep as written, or say it is one team"),
     ("Goal of average rides under 30 minutes", "Router post: “many transportation leaders aim to keep average ride times under 30 minutes when possible.”", "y", "Matches, as a goal, with “average” kept"),
     ("Routes merged in driver shortages and never revisited", "Ride times post, FAQ: “routes consolidated during driver shortages that were never revisited … can all contribute to longer ride times.”", "y", "Matches; the voiceover says “can hide”, not “often hide”"),
 ]
@@ -484,7 +485,6 @@ STOCK = [
 SOURCE = [
     ("Voiceover", "The seven lines below. About {sec} s at a natural pace, which is why the cut runs 43.5 s, not 30.", "A person records it, or makes it in ElevenLabs"),
     ("Stock, shots 1, 2, 3 and 5", "The shortlist above. Native vertical or 4K, no readable district or operator lettering, no recognizable children (backs, silhouettes and hands only), a calm lower third for the caption.", "Claude searched Envato through its connector and Freepik through Magnific; a person previews, downloads and registers each clip"),
-    ("Researchers’ names", "The June 2022 Education Week article, to see whether it names the study’s researchers for the source line.", "Needs edweek.org allowed in this session, or a person reads it"),
     ("Music", "A calm, steady bed, human-made stock, about 18 dB under the voice. No sound effects.", "A person auditions and picks"),
     ("Logos", "The white BusPlanner logo from busplanner.com, in hand.", "Done"),
 ]
@@ -504,7 +504,7 @@ DECISIONS = [
     ("Voice or music only", "The script has a voiceover; videos 1 and 3 went music only. This board keeps the voice, as written. If you want music only, the captions already carry the story."),
     ("The child at the window (shot 2)", "No licensed clip found shows a child from behind on a school bus. Pick: an empty seat by the window (real stock), or one generated silhouette from Magnific, about 2,800 credits at most for 5 s. Nothing is spent until you say which; a generated clip is marked AI."),
     ("Series look", "This video is in video 1’s navy look, as the script asks (“Navy card”, “logo on navy”). Video 3 stays light."),
-    ("Researchers’ names", "The Education Week article may name them. This session cannot open edweek.org yet; allow it, or a person checks."),
+    ("One team, two findings", "The 12% and the 45-minute findings are from the same research team (Cordes, Rick and Schwartz, New York City data). Keep the voice as written, or make shot 4 say “The same team, with support from the Institute of Education Sciences, linked rides over 45 minutes …”."),
 ]
 
 
