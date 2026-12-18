@@ -737,6 +737,79 @@ def f07():
             + '<div class="endurl"><em>busplanner.com</em></div>')
 
 
+def f07b():
+    """End card, concept B: the route clock. Home and school sit side by side at the top of a ring
+    road, but the route runs the long way round it: three quarters of a 60-minute dial in gold, the
+    bus still short of school. The stopwatch idea, told as a route."""
+    cx, cy, r = 540, 1075, 165
+    pt = lambda a, rr=r: (cx + rr * math.sin(math.radians(a)), cy - rr * math.cos(math.radians(a)))
+
+    def arc(a0, a1, rr=r):
+        (x0, y0), (x1, y1) = pt(a0, rr), pt(a1, rr)
+        big = 1 if (a1 - a0) % 360 > 180 else 0
+        return f"M{x0:.1f} {y0:.1f}A{rr} {rr} 0 {big} 1 {x1:.1f} {y1:.1f}"
+
+    o = ['<rect width="1080" height="1920" fill="url(#gNavy)"/>']
+    # a faint street grid behind everything, the routing map the card comes from
+    for x in range(0, 1081, 90):
+        o.append(f'<path d="M{x} 0V1920" stroke="#4F86C6" stroke-opacity=".06" stroke-width="2"/>')
+    for y in range(0, 1921, 90):
+        o.append(f'<path d="M0 {y}H1080" stroke="#4F86C6" stroke-opacity=".06" stroke-width="2"/>')
+    for rr, a in [(330, .08), (450, .05)]:
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="#7FB3E6" stroke-opacity="{a}" stroke-width="3"/>')
+    # the ring road: a dark carriageway with light kerbs and a minute scale inside it
+    o.append(f'<circle cx="{cx}" cy="{cy + 10}" r="{r}" fill="none" stroke="{SHADOW}" stroke-width="50"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#0A2F5A" stroke-width="50"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="{r + 25}" fill="none" stroke="#2A609E" stroke-width="4"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="{r - 25}" fill="none" stroke="#2A609E" stroke-width="4"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="{r - 50}" fill="{PANEL}"/>')
+    for m in range(60):
+        a = m * 6
+        (x0, y0), (x1, y1) = pt(a, r - 58), pt(a, r - (74 if m % 5 == 0 else 65))
+        o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="#7FB3E6" stroke-opacity="{.55 if m % 5 == 0 else .3}" '
+                 f'stroke-width="{5 if m % 5 == 0 else 3}"/>')
+    # the route: gold the long way round from home to the bus, the rest still to drive
+    o.append(f'<path d="{arc(300, 350)}" fill="none" stroke="{GOLD}" stroke-opacity=".45" stroke-width="10" stroke-dasharray="18 14"/>')
+    o.append(f'<path d="{arc(40, 300)}" fill="none" stroke="{GOLD_D}" stroke-width="22" stroke-linecap="round"/>'
+             f'<path d="{arc(40, 300)}" fill="none" stroke="{GOLD}" stroke-width="14" stroke-linecap="round"/>')
+    for a in range(60, 300, 30):   # stops along the way
+        x, y = pt(a)
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="#FFFFFF" stroke="{NAVY}" stroke-width="5"/>')
+    # home and school, next door to each other at the top of the dial
+    hx, hy = pt(30, r + 6)
+    o.append(f'<rect x="{hx - 34:.1f}" y="{hy - 34:.1f}" width="68" height="68" rx="16" fill="#FFFFFF" stroke="{NAVY}" stroke-width="5"/>'
+             f'<path d="M{hx - 22:.1f} {hy + 20:.1f}V{hy - 2:.1f}L{hx:.1f} {hy - 22:.1f}L{hx + 22:.1f} {hy - 2:.1f}V{hy + 20:.1f}Z" fill="{NAVY}"/>'
+             f'<rect x="{hx - 7:.1f}" y="{hy + 4:.1f}" width="14" height="16" rx="2" fill="{GOLD}"/>')
+    sx, sy = pt(0, r + 6)   # the school: a schoolhouse with a bell tower and a gold flag
+    o.append(f'<rect x="{sx - 38:.1f}" y="{sy - 38:.1f}" width="76" height="76" rx="16" fill="#FFFFFF" stroke="{NAVY}" stroke-width="5"/>'
+             f'<rect x="{sx - 25:.1f}" y="{sy + 2:.1f}" width="50" height="22" fill="{NAVY}"/>'
+             f'<path d="M{sx - 29:.1f} {sy + 4:.1f}L{sx:.1f} {sy - 12:.1f}L{sx + 29:.1f} {sy + 4:.1f}Z" fill="{NAVY}"/>'
+             f'<rect x="{sx - 6:.1f}" y="{sy - 22:.1f}" width="12" height="14" fill="{NAVY}"/>'
+             f'<rect x="{sx - 1.5:.1f}" y="{sy - 32:.1f}" width="3" height="12" fill="{NAVY}"/>'
+             f'<path d="M{sx + 1.5:.1f} {sy - 32:.1f}H{sx + 16:.1f}L{sx + 11:.1f} {sy - 27:.1f}L{sx + 16:.1f} {sy - 22:.1f}H{sx + 1.5:.1f}Z" fill="{GOLD}"/>'
+             f'<rect x="{sx - 5:.1f}" y="{sy + 10:.1f}" width="10" height="14" fill="#FFFFFF"/>'
+             f'<rect x="{sx - 19:.1f}" y="{sy + 8:.1f}" width="8" height="8" fill="#FFFFFF"/><rect x="{sx + 11:.1f}" y="{sy + 8:.1f}" width="8" height="8" fill="#FFFFFF"/>')
+    # the bus, seen from above, on the ring and heading clockwise toward school
+    bx, by = pt(300)
+    o.append(f'<g data-k="bus" transform="translate({bx:.1f} {by:.1f}) rotate(300)">'
+             f'<rect x="-50" y="-23" width="100" height="46" rx="12" fill="{GOLD}" stroke="{NAVY}" stroke-width="5"/>'
+             f'<rect x="28" y="-17" width="14" height="34" rx="4" fill="{NAVY}"/>'
+             f'<rect x="-34" y="-12" width="18" height="24" rx="3" fill="#FFD56A"/><rect x="-6" y="-12" width="18" height="24" rx="3" fill="#FFD56A"/>'
+             f'<rect x="-48" y="-21" width="5" height="42" rx="2" fill="#E2483D"/>'
+             f'<rect x="46" y="-21" width="5" height="9" rx="2" fill="#FFFFFF"/><rect x="46" y="12" width="5" height="9" rx="2" fill="#FFFFFF"/></g>')
+    return (frame_svg("".join(o))
+            + '<div class="end b"><i class="lgb"></i><b>Does Your District Set a <span class="g">Ride&#8209;Time Limit?</span></b>'
+              '<span class="es">Some states and districts set their own.</span></div>'
+            + '<div class="endurl"><em>busplanner.com</em></div>')
+
+
+FR7B = dict(n="7, concept B", t="38 to 43.5 s", d=5.5, k="v", f=f07b,
+            vo="Does your district set a ride-time limit? Some states and districts set their own.",
+            on="A second end card to choose from. The route clock: a ring road drawn like a dial. Home and school sit next door to each other at the top, but the gold route runs the long way round, three quarters of the dial, with stops along it and the bus still short of school. The last stretch is a dashed gold line. Above it, the logo, “Does Your District Set a Ride-Time Limit?” and the small line; busplanner.com on the gold pill at the bottom.",
+            mo="The gold route draws clockwise from home on the beat while the bus rides its front edge, and the stops pop in as it passes (shapes only). The bus stops short of school. Text fades in whole, opacity only.",
+            note="Concept A, the bus on the gold route, stays as shot 7. Pick one and the other comes out.")
+
+
 FRAMES = [
     dict(n=1, t="0 to 5 s", d=5, k="s", f=f01,
          vo="There’s no federal limit on how long your kid can ride the bus.",
@@ -886,6 +959,7 @@ CSS4 = r"""
 .f.nv .ttl b{font-weight:800;color:#FCBA30}
 .f.nv .cap,.f.nv .hk,.f.nv .srcl,.f.nv .ttl{text-shadow:0 .3cqw 0 rgba(0,24,48,.8),.2cqw .2cqw 0 rgba(0,24,48,.75),-.2cqw .2cqw 0 rgba(0,24,48,.75),.2cqw -.2cqw 0 rgba(0,24,48,.75),-.2cqw -.2cqw 0 rgba(0,24,48,.75)}
 .f.nv .arw{position:static;display:inline-block;width:.95em;height:.48em;margin:0 .26em;vertical-align:.12em;overflow:visible;color:#FCBA30}
+.f.nv .end.b{top:14.5%}
 .f.nv .end{left:10%;right:10%;top:25%;text-align:center;display:grid;gap:3.2cqw;justify-items:center}
 .f.nv .end .lgb{width:51.85cqw;aspect-ratio:1000/182;background:var(--lgW) center/contain no-repeat;margin-bottom:2.4cqw}
 .f.nv .end b{font:800 7.037cqw/1.18 Montserrat,Arial,sans-serif;text-wrap:balance}
@@ -951,6 +1025,12 @@ def build():
             f'<article class="card"><div class="hd">Shot {fr["n"]}&nbsp; {fr["t"]} <span class="chip{" v" if fr["k"] == "v" else ""}" style="--c:{kind[1]}">{kind[0]}</span></div>'
             f'{frame_div(fr)}<dl><dt>Voiceover</dt><dd class="vo">{e(fr["vo"])}</dd><dt>On screen</dt><dd>{e(fr["on"])}</dd>'
             f'<dt>Motion</dt><dd>{e(fr["mo"])}</dd></dl>{note}</article>')
+        if fr is FRAMES[-1]:   # the second end card concept sits beside the first
+            fr = FR7B
+            cards.append(
+                f'<article class="card"><div class="hd">Shot {fr["n"]}&nbsp; {fr["t"]} <span class="chip v" style="--c:var(--vec)">Vector</span></div>'
+                f'{frame_div(fr)}<dl><dt>Voiceover</dt><dd class="vo">{e(fr["vo"])}</dd><dt>On screen</dt><dd>{e(fr["on"])}</dd>'
+                f'<dt>Motion</dt><dd>{e(fr["mo"])}</dd></dl><div class="flag">{e(fr["note"])}</div></article>')
 
     facts = "".join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td class="st {s}">{e(t)}</td></tr>' for a, b, s, t in FACTS)
     src = "".join(f'<tr><td><b>{e(a)}</b></td><td>{e(b.format(sec=secs))}</td><td>{e(c)}</td></tr>' for a, b, c in SOURCE)
@@ -1013,7 +1093,7 @@ def build():
 
 <section class="band alt" id="frames"><div class="wrap">
 <h2>Seven frames, one per shot</h2>
-<p class="lede">Each frame shows the moment the shot settles, with the caption page on screen then.</p>
+<p class="lede">Each frame shows the moment the shot settles, with the caption page on screen then. Shot 7 has two end card concepts side by side to choose from.</p>
 <ul class="rules">
 <li><b>The stopwatch.</b> One design throughout, top centre, from y 346 to 628: a white dial, navy ticks, a gold arc for the minutes gone and a navy readout. It runs, races to 60:00, rewinds to 45:00 and 30:00, then climbs again. It is clear of the logo by 81 px and of every caption.</li>
 <li><b>Placement.</b> Logo top left at y 200 to 265; the stopwatch; the picture from about y 680 to 1180; one caption, ending at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons and title.</li>
