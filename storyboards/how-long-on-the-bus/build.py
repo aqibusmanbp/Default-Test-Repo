@@ -118,7 +118,7 @@ def cap_top(lines, sub=False):
 def source_line(text, lines, sub=False, src_lines=1):
     # round 4, from your note: the source sits at the bottom of the frame, 24 px under the caption,
     # whatever the caption's length (lines and sub are kept so the calls read as before)
-    y = CAP_BOTTOM + GAP
+    y = CAP_BOTTOM + 32
     return f'<div class="srcl" style="top:{pct_y(y)}">{text}</div>'
 
 
@@ -200,7 +200,7 @@ def dawn_road():
         h = 14 + 110 * t
         o.append(f'<rect x="{x:.0f}" y="{y - h:.0f}" width="{3 + 9 * t:.0f}" height="{h:.0f}" fill="#1D3048"/>')
     # the bus, big and head on, with flat lamp beams on the road ahead of it
-    g, w = 1110, 360
+    g, w = 1050, 360   # round 5: raised 60 px so the title lockup has room under the bus
     s = w / v3.FRONT_VB[2]
     top = g - v3.FRONT_VB[3] * s
     lamps = []
@@ -775,12 +775,12 @@ def f07b():
         o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="#7FB3E6" stroke-opacity="{.55 if m % 5 == 0 else .3}" '
                  f'stroke-width="{5 if m % 5 == 0 else 3}"/>')
     # the route: gold the long way round from home to the bus, the rest still to drive
-    o.append(f'<path d="{arc(300, 350)}" fill="none" stroke="{GOLD}" stroke-opacity=".45" stroke-width="10" stroke-dasharray="18 14"/>')
-    o.append(f'<path d="{arc(40, 300)}" fill="none" stroke="{GOLD_D}" stroke-width="22" stroke-linecap="round"/>'
-             f'<path d="{arc(40, 300)}" fill="none" stroke="{GOLD}" stroke-width="14" stroke-linecap="round"/>')
-    for a in range(60, 300, 30):   # stops along the way
+    o.append(f'<path data-k="dashB" d="{arc(300, 350)}" fill="none" stroke="{GOLD}" stroke-opacity=".45" stroke-width="10" stroke-dasharray="18 14"/>')
+    o.append(f'<g data-k="routeB"><path d="{arc(40, 300)}" fill="none" stroke="{GOLD_D}" stroke-width="22" stroke-linecap="round"/>'
+             f'<path d="{arc(40, 300)}" fill="none" stroke="{GOLD}" stroke-width="14" stroke-linecap="round"/></g>')
+    for k, a in enumerate(range(60, 300, 30)):   # stops along the way
         x, y = pt(a)
-        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="#FFFFFF" stroke="{NAVY}" stroke-width="5"/>')
+        o.append(f'<circle data-k="stopB{k}" data-a="{a}" data-ox="{x:.1f}" data-oy="{y:.1f}" cx="{x:.1f}" cy="{y:.1f}" r="13" fill="#FFFFFF" stroke="{NAVY}" stroke-width="5"/>')
     # home and school, next door to each other at the top of the dial
     hx, hy = pt(30, r + 6)
     o.append(f'<rect x="{hx - 34:.1f}" y="{hy - 34:.1f}" width="68" height="68" rx="16" fill="#FFFFFF" stroke="{NAVY}" stroke-width="5"/>'
@@ -830,7 +830,7 @@ FRAMES = [
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
          on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror and upright wipers. BusPlanner blue rises from the bottom, covering the dash and fading out as it climbs into the lower windshield; the source line and caption sit on the solid blue. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits at the bottom of the frame, under the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
-         mo="The road ahead pushes toward the camera for the whole 9 s (scale 1 to 1.42 from the vanishing point): the truck grows, poles and fence posts pass. The cab rocks a few pixels. The readout races to 60:00 in 1.4 s and holds there. Caption pages change on a beat, at 11.5 and 14 s, each one coming in word by word, and the source line holds still at the bottom of the frame, 24 px under the caption.",
+         mo="The road ahead pushes toward the camera for the whole 9 s (scale 1 to 1.42 from the vanishing point): the truck grows, poles and fence posts pass. The cab rocks a few pixels. The readout races to 60:00 in 1.4 s and holds there. Caption pages change on a beat, at 11.5 and 14 s, each one coming in word by word, and the source line holds still at the bottom of the frame, 32 px under the caption.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 23 s", d=6, k="v", f=f04,
          vo="Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students.",
@@ -960,11 +960,11 @@ CSS4 = r"""
 .f.nv .hk{font-size:6.667cqw;line-height:1.15}
 .f.nv .hk span{display:block}
 .f.nv .hk.tl{bottom:24.479%;top:auto;display:block;height:auto;overflow:visible;transform:rotate(-2deg);text-shadow:none}
-.f.nv .hk.tl .t1{display:block;font:800 9.074cqw/1 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#00274C;white-space:nowrap;background:#FCBA30;padding:1.2cqw 0 1.5cqw;box-shadow:.926cqw .926cqw 0 #001126;text-shadow:none}
-.f.nv .hk.tl .t2{display:table;margin:0 auto;font:700 4.815cqw/1.1 Montserrat,Arial,sans-serif;letter-spacing:0;color:#FFFFFF;background:#00274C;padding:.6cqw 2.2cqw;box-shadow:.926cqw .926cqw 0 #001126;text-shadow:none}
+.f.nv .hk.tl .t1{display:block;font:800 9.074cqw/1 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#00274C;white-space:nowrap;background:#FCBA30;padding:1.2cqw 0 1.5cqw;margin-bottom:1.667cqw;box-shadow:.926cqw .926cqw 0 #001126;text-shadow:none}
+.f.nv .hk.tl .t2{display:table;margin-left:auto;margin-right:auto;font:700 4.815cqw/1.1 Montserrat,Arial,sans-serif;letter-spacing:0;color:#FFFFFF;background:#00274C;padding:.6cqw 2.6cqw;margin-top:.926cqw;box-shadow:.926cqw .926cqw 0 #001126;text-shadow:none}
 .f.nv .cap b,.f.nv .hk b{font-weight:800;color:#FCBA30;background:none;padding:0}
 .f.nv .cap .cs{display:block;margin-top:1.481cqw;font:700 4.074cqw/1.25 Montserrat,Arial,sans-serif;color:#C9D6E5}
-.f.nv .srcl{left:10%;right:10%;text-align:center;font:600 2.593cqw/1.25 Montserrat,Arial,sans-serif;color:#C9D6E5;letter-spacing:.01em}
+.f.nv .srcl{left:10%;right:10%;text-align:center;font:600 2.593cqw/1.4 Montserrat,Arial,sans-serif;color:#C9D6E5;letter-spacing:.01em}
 .f.nv .ttl{position:absolute;left:10%;right:10%;text-align:center;font:800 6.667cqw/1.15 Montserrat,Arial,sans-serif;letter-spacing:-.01em;color:#FFFFFF;white-space:nowrap}
 .f.nv .ttl b{font-weight:800;color:#FCBA30}
 .f.nv .cap,.f.nv .hk,.f.nv .srcl,.f.nv .ttl{text-shadow:0 .3cqw 0 rgba(0,24,48,.8),.2cqw .2cqw 0 rgba(0,24,48,.75),-.2cqw .2cqw 0 rgba(0,24,48,.75),.2cqw -.2cqw 0 rgba(0,24,48,.75),-.2cqw -.2cqw 0 rgba(0,24,48,.75)}
@@ -1108,7 +1108,7 @@ def build():
 <ul class="rules">
 <li><b>The stopwatch.</b> One design throughout, top centre, from y 346 to 628: a white dial, navy ticks, a gold arc for the minutes gone and a navy readout. It runs, races to 60:00, rewinds to 45:00 and 30:00, then climbs again. It is clear of the logo by 81 px and of every caption.</li>
 <li><b>Placement.</b> Logo top left at y 200 to 265; the stopwatch; the picture from about y 680 to 1180; one caption, ending at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons and title.</li>
-<li><b>Hierarchy.</b> The picture first, the caption second. A source line, small and grey, sits at the bottom of the frame, 24 px under the caption it backs. Key words in gold, as in video 1.</li>
+<li><b>Hierarchy.</b> The picture first, the caption second. A source line, small and grey, sits at the bottom of the frame, 32 px under the caption it backs. Key words in gold, as in video 1.</li>
 <li><b>Over footage.</b> White type with a hard navy outline, no blur, over light scrims: 0.45 at the top, 0.62 at the bottom.</li>
 <li><b>Motion.</b> Text appears by opacity and moves 16 px at most; the stopwatch, the calendar marks and the route carry the motion.</li>
 <li><b>No children’s faces.</b> Backs, silhouettes and hands only, in stock and in drawings.</li>

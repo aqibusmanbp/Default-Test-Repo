@@ -12,7 +12,7 @@ final place; the hook is whole from frame 0. Text moves by opacity only; shapes 
 Every shot moves for its whole length: a camera push or a forward drive, a ride's bounce, people walking, a bus
 driving the route, rings on the beat. Cuts are hard cuts on the beat, each scene settling in over 12 frames. The stopwatch is the thread: it starts in shot 1,
 runs in shot 2, races to 60:00 in shot 3, rewinds to 45:00 and 30:00, and each time lands on the script's own
-number and holds it. Shot 6 has no stopwatch: the script gives no ride time there. Shot 7 uses end card concept A until a concept is picked.
+number and holds it. Shot 6 has no stopwatch: the script gives no ride time there. Shot 7 is end card concept B, the route clock: the gold route draws the long way round the dial with the bus riding its tip toward school, each stop popping as it passes.
 """
 import html
 import json
@@ -51,7 +51,8 @@ def caption_pages():
 
 def layers():
     out = []
-    for i, fr in enumerate(sb.FRAMES):
+    # shot 7 is end card concept B, the route clock (your pick, 2026-12-18)
+    for i, fr in enumerate(list(sb.FRAMES[:6]) + [sb.FR7B]):
         body = fr["f"]()
         body = re.sub(r'<div class="cap"[^>]*>.*?</div>', "", body)   # captions come from the caption layer
         body = re.sub(r'<div class="si">.*?</div>', "", body)          # no stand-in labels in the cut
@@ -163,7 +164,21 @@ const SHOT={
       const sc=reached?(age<0.25?lerp(0.4,1.25,age/0.25):lerp(1.25,1,clamp((age-0.25)/0.2,0,1))):0.4;
       s.el.style.opacity=reached?1:0.35;gT(s.el,0,0,sc);});
     },
-  7:(lt)=>{ // the end card: the bus drives in from the right along the gold line, the route ahead keeps flowing
+  7:(lt)=>{ // end card B, the route clock: the gold route draws clockwise from home with the bus at its tip,
+    // each stop pops as the bus passes, and the bus stops short of school with the dashed road still ahead
+    const RB=q(7,'routeB');if(RB){const cx=540,cy=1075,r=165,p=inOut(prog(lt,0.3,3.0)),a=40+260*p;
+      const pt=d=>[cx+r*Math.sin(d*Math.PI/180),cy-r*Math.cos(d*Math.PI/180)];
+      [...RB.querySelectorAll('path')].forEach(el=>{const len=el.getTotalLength();el.style.strokeDasharray=`${len} ${len}`;el.style.strokeDashoffset=(len*(1-p)).toFixed(1);});
+      RB.style.opacity=p>0.005?1:0;
+      const [bx,by]=pt(a),bus=q(7,'bus');const idle=p>=1?bob(lt,0.8):0;
+      bus.setAttribute('transform',`translate(${bx.toFixed(2)} ${(by+idle).toFixed(2)}) rotate(${a.toFixed(2)})`);
+      for(let k=0;k<8;k++){const st=q(7,'stopB'+k);if(!st)continue;const sa=+st.dataset.a;
+        let tr=0;while(tr<4&&40+260*inOut(prog(tr,0.3,3.0))<sa)tr+=1/120;const age=lt-tr;
+        const sc=age<0?0.4:(age<0.25?lerp(0.4,1.25,age/0.25):lerp(1.25,1,clamp((age-0.25)/0.2,0,1)));
+        st.style.opacity=age<0?0.35:1;gT(st,0,0,sc);}
+      const d=q(7,'dashB');if(d)d.style.strokeDashoffset=(-lt*40).toFixed(1);
+      const e=qa(7,'.end');e.style.opacity=1;const lg=e.querySelector('.lgb');if(lg)lg.style.opacity=prog(lt,0.2,6/FPS);
+      wordsIn(wordify(e),lt,0.45,5);textIn(qa(7,'.endurl'),lt,3.6);return;}
     const pb=out3(prog(lt,0,1.4));gT(q(7,'bus'),620*(1-pb),pb<1?bob(lt,1.5):bob(lt,0.8),1);
     const d=q(7,'dash');if(d)d.style.strokeDashoffset=(lt*80).toFixed(1);
     const e=qa(7,'.end');e.style.opacity=1;const lg=e.querySelector('.lgb');if(lg)lg.style.opacity=prog(lt,0.2,6/FPS);
