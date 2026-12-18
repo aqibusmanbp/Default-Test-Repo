@@ -387,30 +387,36 @@ def bus_window():
 
 
 def windshield():
-    """Shot 3 (round 4): the road through the windshield, in real perspective. The bus's yellow
-    hood sits in the lower panes; the road, its centre line, poles and tree
+    """Shot 3 (round 6, after the owner's reference): the driver's view from a flat-front bus cab. The road, its centre line, poles and tree
     clumps recede to one vanishing point and fade toward the haze. Round 5 adds a farm, fences,
     reflector posts, a bus-stop-ahead sign (pictogram only), a mailbox, a pickup ahead, clouds and tree shadows.
     No readable instruments, no lettering."""
     f, HY, EYE = 900, 860, 2.0
     P = lambda X, Y, Z: (540 + f * X / Z, HY + f * Y / Z)
     Q = lambda pts, fill, extra="": _poly([P(*p) for p in pts], fill, extra)
-    HAZE = "#D6E5F1"
-    fade = lambda c, z: _mix(c, HAZE, min(.85, (z / 260) ** 0.7))
-    o = ['<rect width="1080" height="1920" fill="url(#gDay)"/>',
-         '<circle cx="260" cy="700" r="38" fill="#FFF7DD"/>',
-         f'<path d="M0 {HY - 34}Q160 {HY - 70} 330 {HY - 40}T660 {HY - 30}T1080 {HY - 52}V{HY}H0Z" fill="#BFD0DF"/>',
-         f'<path d="M560 {HY}Q700 {HY - 26} 860 {HY - 12}T1080 {HY - 22}V{HY}Z" fill="#A9C0CF"/>',
-         f'<rect y="{HY}" width="1080" height="{1920 - HY}" fill="url(#gField)"/>']
-    for cx, cy, k in [(420, 720, 1.0), (840, 690, 0.8), (130, 790, 0.6), (640, 790, 0.5)]:   # flat, hard-edged clouds
-        o.append(f'<g fill="#F6F9FC"><circle cx="{cx}" cy="{cy}" r="{26 * k:.0f}"/><circle cx="{cx + 34 * k:.0f}" cy="{cy - 12 * k:.0f}" r="{32 * k:.0f}"/>'
-                 f'<circle cx="{cx + 74 * k:.0f}" cy="{cy}" r="{24 * k:.0f}"/><rect x="{cx}" y="{cy}" width="{74 * k:.0f}" height="{24 * k:.0f}"/></g>')
-    for bx, by in [(560, 730), (584, 742), (602, 724)]:
+    HAZE = "#CFE6EC"
+    fade = lambda c, z: _mix(c, HAZE, min(.8, (z / 300) ** 0.75))
+    o = ['<rect width="1080" height="1920" fill="url(#gSky3)"/>']
+    for cx, cy, k in [(300, 800, 1.3), (620, 812, 1.0), (930, 790, 1.4), (90, 815, 0.9)]:   # cloud banks on the horizon
+        o.append(f'<g fill="#D7EAF5"><circle cx="{cx - 70 * k:.0f}" cy="{cy + 10 * k:.0f}" r="{42 * k:.0f}"/><circle cx="{cx:.0f}" cy="{cy - 14 * k:.0f}" r="{58 * k:.0f}"/>'
+                 f'<circle cx="{cx + 74 * k:.0f}" cy="{cy + 4 * k:.0f}" r="{46 * k:.0f}"/><rect x="{cx - 112 * k:.0f}" y="{cy + 10 * k:.0f}" width="{232 * k:.0f}" height="{60 * k:.0f}"/></g>'
+                 f'<g fill="#FFFFFF"><circle cx="{cx - 64 * k:.0f}" cy="{cy + 2 * k:.0f}" r="{36 * k:.0f}"/><circle cx="{cx + 4 * k:.0f}" cy="{cy - 22 * k:.0f}" r="{50 * k:.0f}"/>'
+                 f'<circle cx="{cx + 70 * k:.0f}" cy="{cy - 4 * k:.0f}" r="{38 * k:.0f}"/></g>')
+    for bx, by in [(520, 716), (544, 728), (562, 710)]:
         o.append(f'<path d="M{bx - 8} {by - 4}Q{bx - 4} {by - 6} {bx} {by}Q{bx + 4} {by - 6} {bx + 8} {by - 4}" fill="none" stroke="#3E4C5C" stroke-width="2"/>')
+    # rolling hills, striped with crops, then the fields
+    o.append(f'<path d="M0 {HY - 40}Q120 {HY - 78} 260 {HY - 46}T520 {HY - 20}V{HY}H0Z" fill="#8CC152"/>'
+             f'<path d="M0 {HY - 26}Q140 {HY - 52} 300 {HY - 26}" fill="none" stroke="#A6D16A" stroke-width="8"/>'
+             f'<path d="M560 {HY}Q680 {HY - 60} 820 {HY - 64}T1080 {HY - 92}V{HY}Z" fill="#7DB544"/>'
+             f'<path d="M640 {HY - 18}Q760 {HY - 52} 900 {HY - 52}T1080 {HY - 74}M700 {HY - 4}Q820 {HY - 32} 960 {HY - 30}T1080 {HY - 50}" fill="none" stroke="#9CCB5A" stroke-width="9"/>')
+    for x, y, h in [(70, HY - 62, 46), (96, HY - 58, 38), (720, HY - 50, 44), (746, HY - 54, 52), (772, HY - 56, 40), (980, HY - 80, 58), (1010, HY - 84, 50), (1040, HY - 86, 62)]:
+        o.append(f'<ellipse cx="{x}" cy="{y - h * 0.5:.0f}" rx="{h * 0.17:.0f}" ry="{h * 0.55:.0f}" fill="#3E7A36"/>'
+                 f'<rect x="{x - 1.5}" y="{y - 4}" width="3" height="8" fill="#5A4632"/>')
+    o.append(f'<rect y="{HY}" width="1080" height="{1920 - HY}" fill="url(#gField)"/>')
     # crop rows parallel to the road
     for X in list(range(-40, -6, 3)) + list(range(6, 44, 3)):
         (x0, y0), (x1, y1) = P(X, EYE, 400), P(X, EYE, 3)
-        o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="#7C9D68" stroke-opacity=".45" stroke-width="3"/>')
+        o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="#79AA43" stroke-opacity=".5" stroke-width="3"/>')
     # gravel shoulders, the road, its edge lines and the dashed yellow centre line
     o.append(Q([(-80, EYE, 58), (80, EYE, 58), (80, EYE, 62), (-80, EYE, 62)], "#9C9B92"))   # a side road crossing at 60 m
     o.append(Q([(-6.0, EYE, 500), (2.9, EYE, 500), (2.9, EYE, 1.5), (-6.0, EYE, 1.5)], "#B9AE97"))
@@ -437,7 +443,7 @@ def windshield():
              + [(z, "fence", x) for x in (-7.5, 6.2) for z in range(10, 200, 9)])
     for z, kind, X in sorted(items, key=lambda t: -t[0]):
         if kind == "t":
-            col, dk = fade("#4F7A45", z), fade("#3F6638", z)
+            col, dk = fade("#5E9A3E", z), fade("#467A30", z)
             (tx, ty), r = P(X, EYE - 3.2, z), f * 2.6 / z
             bx, by = P(X, EYE, z)
             if z < 60 and X < 0:   # its hard shadow reaching across the road
@@ -446,7 +452,7 @@ def windshield():
                      f'<circle cx="{tx - r * 0.55:.1f}" cy="{ty + r * 0.2:.1f}" r="{r * 0.8:.1f}" fill="{dk}"/>'
                      f'<circle cx="{tx + r * 0.6:.1f}" cy="{ty + r * 0.15:.1f}" r="{r * 0.85:.1f}" fill="{dk}"/>'
                      f'<circle cx="{tx:.1f}" cy="{ty - r * 0.35:.1f}" r="{r:.1f}" fill="{col}"/>'
-                     f'<circle cx="{tx - r * 0.3:.1f}" cy="{ty - r * 0.6:.1f}" r="{r * 0.45:.1f}" fill="{fade("#6A9459", z)}"/>')
+                     f'<circle cx="{tx - r * 0.3:.1f}" cy="{ty - r * 0.6:.1f}" r="{r * 0.45:.1f}" fill="{fade("#82B852", z)}"/>')
         elif kind == "p":
             w = 0.28
             o.append(Q([(X - w / 2, EYE - 10, z), (X + w / 2, EYE - 10, z), (X + w / 2, EYE, z), (X - w / 2, EYE, z)], fade("#5B4E40", z))
@@ -503,34 +509,70 @@ def windshield():
     for X, za, zb in [(-7.5, 30, 6), (3.6, 26, 5), (-9, 14, 3.4), (5.2, 12, 3)]:
         (x0, y0), (x1, y1) = P(X, EYE, za), P(X, EYE, zb)
         o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="#F2F5EC" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>')
-    # the bus's own yellow hood
-    HT = EYE - 1.12
-    o.append(Q([(-0.45, HT + 0.1, 3.7), (0.95, HT + 0.1, 3.7), (1.15, HT + 0.5, 3.75), (-0.65, HT + 0.5, 3.75)], "#B07D05")
-             + Q([(-0.75, HT + 0.12, 1.9), (1.25, HT + 0.12, 1.9), (0.95, HT, 3.6), (-0.45, HT, 3.6)], "#F2B000")
-             + Q([(0.18, HT - 0.005, 1.9), (0.32, HT - 0.005, 1.9), (0.27, HT - 0.005, 3.6), (0.13, HT - 0.005, 3.6)], "#FFD24A")
-             + Q([(-0.45, HT, 3.6), (0.95, HT, 3.6), (0.95, HT + 0.1, 3.7), (-0.45, HT + 0.1, 3.7)], "#D99A00"))
-    # the cab: one dark shell with two rounded panes cut out, black gaskets, a wide interior mirror,
-    # a visor, wipers at rest, the dash and the wheel
-    L, R, C = (118, 656, 640, 1168), (690, 652, 978, 1168), 30
+    # the cab, drawn after the owner's reference: a grey shell with three openings (the side window and the
+    # two windshield panes), the mirror on its stalk, wipers parked upright, the dash, the wheel and the entry rail
+    SIDE = "M0 600L150 646L150 1176L0 1262Z"
     def rr(x0, y0, x1, y1, r):
         return (f"M{x0 + r} {y0}H{x1 - r}Q{x1} {y0} {x1} {y0 + r}V{y1 - r}Q{x1} {y1} {x1 - r} {y1}"
                 f"H{x0 + r}Q{x0} {y1} {x0} {y1 - r}V{y0 + r}Q{x0} {y0} {x0 + r} {y0}Z")
-    o.append(f'<path d="M0 0H1080V1920H0Z{rr(*L, C)}{rr(*R, C)}" fill="#1B2330" fill-rule="evenodd"/>'
-             f'<path d="{rr(*L, C)}{rr(*R, C)}" fill="none" stroke="#0C1016" stroke-width="14"/>'
-             '<path d="M0 0H1080V600Q540 560 0 600Z" fill="#232D3C"/>'
-             '<path d="M140 642Q320 626 470 622V694Q320 698 160 716Z" fill="#2B3647"/>'
-             '<rect x="560" y="618" width="300" height="56" rx="14" fill="#2C3748"/><rect x="570" y="627" width="280" height="38" rx="9" fill="#9FB2C6"/>'
-             '<path d="M580 660H840M600 646H820" stroke="#7D90A6" stroke-width="4"/>'
-             '<path d="M160 1150L520 1116" stroke="#0C1016" stroke-width="9" stroke-linecap="round"/>'
-             '<path d="M712 1118L960 1150" stroke="#0C1016" stroke-width="9" stroke-linecap="round"/>'
-             '<path d="M0 1168Q540 1140 1080 1168V1920H0Z" fill="#1E2633"/>'
-             '<path d="M0 1168Q540 1140 1080 1168" fill="none" stroke="#2F3A4C" stroke-width="10"/>'
-             '<path d="M150 1196H930" stroke="#151B25" stroke-width="5" stroke-dasharray="26 10"/>'
-             '<path d="M120 1262Q120 1214 200 1214H440Q520 1214 520 1262Z" fill="#283244"/>'
-             '<ellipse cx="300" cy="1560" rx="360" ry="150" fill="none" stroke="#0F141C" stroke-width="40"/>'
-             '<ellipse cx="300" cy="1548" rx="360" ry="150" fill="none" stroke="#2A3445" stroke-width="6"/>')
+    LP, RP = rr(206, 648, 694, 1172, 20), rr(716, 648, 1038, 1172, 20)
+    o.append(f'<path d="M0 0H1080V1920H0Z{SIDE}{LP}{RP}" fill="#3F4349" fill-rule="evenodd"/>'
+             f'<path d="{SIDE}{LP}{RP}" fill="none" stroke="#1E2125" stroke-width="12" stroke-linejoin="round"/>'
+             # headliner and the two folded visors
+             '<path d="M0 0H1080V560Q540 520 0 560Z" fill="#33363B"/>'
+             '<path d="M220 572Q440 548 680 552V612Q440 606 236 628Z" fill="#4A4E55"/><path d="M730 552Q900 552 1030 566V622Q900 608 744 612Z" fill="#4A4E55"/>'
+             '<path d="M150 646L206 660V1172L150 1176Z" fill="#2E3136"/><path d="M1038 660L1080 650V1180L1038 1172Z" fill="#2E3136"/>'
+             # the mirror on its stalk, in the side window
+             '<path d="M150 760H112V786" fill="none" stroke="#1E2125" stroke-width="9" stroke-linejoin="round"/>'
+             '<rect x="44" y="782" width="86" height="236" rx="14" fill="#1E2125"/><rect x="54" y="792" width="66" height="216" rx="9" fill="#DCE0E5"/>'
+             '<path d="M60 980L112 900M60 1004L116 930" stroke="#C4CAD1" stroke-width="5"/>'
+             # wipers parked upright, with their pantograph arms
+             '<path d="M612 1170L650 980M662 1170L650 980" stroke="#1E2125" stroke-width="6" fill="none"/>'
+             '<path d="M650 1010L656 760" stroke="#1E2125" stroke-width="7" stroke-linecap="round"/>'
+             '<path d="M786 1170L818 990M832 1170L818 990" stroke="#1E2125" stroke-width="6" fill="none"/>'
+             '<path d="M818 1020L826 770" stroke="#1E2125" stroke-width="7" stroke-linecap="round"/>'
+             # the dash: a broad top shelf under the windshield, then the instrument face
+             '<path d="M0 1186Q540 1150 1080 1186V1920H0Z" fill="#43474E"/>'
+             '<path d="M0 1186Q540 1150 1080 1186" fill="none" stroke="#5C6169" stroke-width="10"/>'
+             '<path d="M0 1450Q300 1410 520 1414Q760 1418 1080 1460V1920H0Z" fill="#2E3136"/>'
+             '<path d="M0 1450Q300 1410 520 1414Q760 1418 1080 1460" fill="none" stroke="#575C63" stroke-width="8"/>'
+             # gauge cluster: two round dials with blue rims, no numbers
+             '<path d="M300 1470Q300 1440 330 1440H560Q590 1440 590 1470V1560H300Z" fill="#1F2226"/>'
+             '<circle cx="385" cy="1508" r="46" fill="#14171A" stroke="#4FB3D9" stroke-width="5"/>'
+             '<circle cx="505" cy="1508" r="46" fill="#14171A" stroke="#4FB3D9" stroke-width="5"/>'
+             '<path d="M385 1508L360 1478M505 1508L522 1474" stroke="#E7EEF3" stroke-width="4" stroke-linecap="round"/>'
+             '<rect x="425" y="1462" width="40" height="12" rx="3" fill="#4FB3D9"/>')
+    tiles = ["#6E8FA8", "#9EC5E8", "#E3D6C4", "#6E8FA8", "#E3A24A", "#4A5058", "#E3A24A", "#9EC5E8",
+             "#E3D6C4", "#6E8FA8", "#4A5058", "#E3D6C4", "#E3A24A", "#9EC5E8", "#6E8FA8", "#4A5058"]
+    o.append('<rect x="96" y="1474" width="178" height="178" rx="16" fill="#23262B"/>')
+    for k, c in enumerate(tiles):   # left switch panel
+        o.append(f'<rect x="{110 + (k % 4) * 40}" y="{1488 + (k // 4) * 40}" width="32" height="32" rx="5" fill="{c}"/>')
+    # right of the wheel: the map screen and its button row, then round controls
+    o.append('<rect x="640" y="1446" width="210" height="140" rx="14" fill="#1A1D21"/>'
+             '<rect x="652" y="1458" width="186" height="116" rx="6" fill="#E6EAE3"/>'
+             '<path d="M652 1540Q720 1520 760 1470H838V1574H652Z" fill="#B9D89B"/>'
+             '<path d="M652 1510Q740 1500 838 1530" fill="none" stroke="#7FB8E0" stroke-width="7"/>'
+             '<path d="M690 1458L740 1574M652 1488H838M780 1458L760 1574" stroke="#FFFFFF" stroke-width="6"/>'
+             '<path d="M690 1458L740 1574" stroke="#4FB3D9" stroke-width="6"/><circle cx="716" cy="1516" r="8" fill="#E2483D"/>')
+    for k, c in enumerate(["#6E8FA8", "#E3D6C4", "#9EC5E8", "#4A5058", "#E3A24A", "#D94A4A"]):
+        o.append(f'<rect x="{646 + k * 34}" y="1600" width="28" height="28" rx="5" fill="{c}"/>')
+    o.append('<rect x="872" y="1500" width="96" height="110" rx="14" fill="#1F2226"/>')
+    for cx, cy in [(898, 1528), (942, 1528), (898, 1572), (942, 1572)]:
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="16" fill="#4A5058" stroke="#2A2D32" stroke-width="3"/>')
+    # the wheel: rim, highlight, three spokes and the hub
+    o.append('<ellipse cx="445" cy="1760" rx="250" ry="226" fill="none" stroke="#202327" stroke-width="48"/>'
+             '<ellipse cx="445" cy="1748" rx="250" ry="226" fill="none" stroke="#4A4E55" stroke-width="6"/>'
+             '<path d="M210 1760H380M510 1760H680M445 1830V1980" stroke="#202327" stroke-width="40"/>'
+             '<rect x="370" y="1700" width="150" height="120" rx="30" fill="#3A3E44"/><rect x="400" y="1728" width="90" height="56" rx="14" fill="#2C2F34"/>'
+             '<circle cx="330" cy="1760" r="9" fill="#5C6169"/><circle cx="560" cy="1760" r="9" fill="#5C6169"/>')
+    # the yellow entry rail at the door, and the step-well glass below it
+    o.append('<rect x="952" y="1300" width="128" height="620" fill="#3A3E44"/>'
+             '<path d="M962 1330L1080 1270M962 1420L1080 1360" stroke="#5C6169" stroke-width="5"/>'
+             '<path d="M968 1300V1176Q968 1150 994 1150H1080" fill="none" stroke="#C98E00" stroke-width="26" stroke-linecap="round"/>'
+             '<path d="M968 1300V1176Q968 1150 994 1150H1080" fill="none" stroke="#F5B400" stroke-width="18" stroke-linecap="round"/>'
+             '<path d="M974 1290V1180Q974 1160 996 1158H1080" fill="none" stroke="#FFD44A" stroke-width="5" stroke-linecap="round"/>'
+             '<path d="M968 1230H1080" stroke="#F5B400" stroke-width="14"/>')
     return "".join(o)
-
 
 def school_arrival():
     """Shot 5: a bus pulled up at a school on a bright morning, students walking in, seen from behind."""
@@ -658,7 +700,9 @@ def f02():
 
 
 def f03():
-    body = windshield() + scrims() + stopwatch("60:00", 1)
+    # the bottom scrim stops under the caption so the dash below keeps its colour
+    body = (windshield() + '<rect width="1080" height="700" fill="url(#gTopScrim)"/>'
+            '<rect y="1040" width="1080" height="560" fill="url(#gBotScrim3)"/>' + stopwatch("60:00", 1))
     return (frame_svg(body) + logo() + source_line("Study by Sarah A. Cordes et al., via Education Week, 2022", 2)
             + cap("Rides over an hour: <b>12% absenteeism</b>", 2) + standin())
 
@@ -710,7 +754,7 @@ FRAMES = [
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
-         on="Stock: the road through the bus windshield in time-lapse, the yellow hood in the bottom of the panes; the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
+         on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror, upright wipers, a dash with two dials, a map screen, switch panels, the wheel and the yellow entry rail. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
          mo="The readout races to 60:00 and the arc closes as the first page lands. Each page replaces the last by opacity on a beat, at 11.5 and 14 s.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
@@ -861,8 +905,10 @@ CSS4 = r"""
 DEFS4 = """<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14325E"/><stop offset=".22" stop-color="#2B4D80"/><stop offset=".33" stop-color="#8A7FA0"/><stop offset=".39" stop-color="#F0AE86"/><stop offset=".43" stop-color="#F8D3A0"/></linearGradient>
 <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FBCE6"/><stop offset=".45" stop-color="#D9E9F6"/></linearGradient>
-<linearGradient id="gField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D4C2"/><stop offset=".18" stop-color="#9DBB86"/><stop offset="1" stop-color="#6F9459"/></linearGradient>
+<linearGradient id="gField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0A0"/><stop offset=".18" stop-color="#9CCB5A"/><stop offset="1" stop-color="#6E9F3E"/></linearGradient>
 <linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B4BF"/><stop offset=".08" stop-color="#7E8791"/><stop offset="1" stop-color="#4C545E"/></linearGradient>
+<linearGradient id="gSky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FB2EA"/><stop offset=".34" stop-color="#62C4F0"/><stop offset=".45" stop-color="#BDE6F7"/></linearGradient>
+<linearGradient id="gBotScrim3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity="0"/><stop offset=".3" stop-color="#001830" stop-opacity=".5"/><stop offset=".72" stop-color="#001830" stop-opacity=".55"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
 <linearGradient id="gWinSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F0"/><stop offset=".55" stop-color="#EAF2F8"/></linearGradient>
 <linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDAF2"/><stop offset=".55" stop-color="#E6F0F8"/><stop offset="1" stop-color="#FFF5E2"/></linearGradient>
 <linearGradient id="gTopScrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity=".45"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
