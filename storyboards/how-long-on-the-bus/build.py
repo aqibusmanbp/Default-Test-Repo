@@ -301,43 +301,96 @@ def bus_window():
     SEAT, SEAT_TOP, SEAT_SIDE = "#2F5C52", "#3E7366", "#264B43"
     TOP, T = 0.2, 0.14
 
-    def seat(x0, x1, z, side):
+    CB, BB = 0.78, 0.84           # cushion top, bottom of the seat back
+
+    def outline(x0, x1, rad=0.09):
+        pts = [(x0, BB)]
+        for k in range(6):
+            a = math.pi - k * math.pi / 10
+            pts.append((x0 + rad + rad * math.cos(a), TOP + rad - rad * math.sin(a)))
+        for k in range(6):
+            a = math.pi / 2 - k * math.pi / 10
+            pts.append((x1 - rad + rad * math.cos(a), TOP + rad - rad * math.sin(a)))
+        pts.append((x1, BB))
+        return pts
+
+    def seat_under(x0, x1, z, side):
+        """What stands beyond a seat back: the cushion and the steel stand (an aisle leg, a wall rail)."""
         g = []
-        if side > 0:
-            g.append(Q([(x0, TOP, z), (x0, TOP, z + T), (x0, FL, z + T), (x0, FL, z)], fade(SEAT_SIDE, z)))
-        else:
-            g.append(Q([(x1, TOP, z), (x1, TOP, z + T), (x1, FL, z + T), (x1, FL, z)], fade(SEAT_SIDE, z)))
-        g.append(Q([(x0, TOP, z), (x1, TOP, z), (x1, TOP, z + T), (x0, TOP, z + T)], fade(SEAT_TOP, z)))
-        g.append(Q([(x0, TOP + 0.03, z), (x1, TOP + 0.03, z), (x1, FL, z), (x0, FL, z)], fade(SEAT, z)))
-        g.append(Q([(x0, TOP, z), (x1, TOP, z), (x1, TOP + 0.035, z), (x0, TOP + 0.035, z)], fade("#D5DCE0", z)))
-        g.append(Q([(x0 + 0.06, 0.42, z), (x1 - 0.06, 0.42, z), (x1 - 0.06, 0.425, z), (x0 + 0.06, 0.425, z)], fade("#24463F", z)))
+        xa = x0 + 0.07 if side > 0 else x1 - 0.07       # the aisle-side leg
+        xs = x0 if side > 0 else x1
+        g.append(Q([(xa - 0.022, CB + 0.08, z + 0.34), (xa + 0.022, CB + 0.08, z + 0.34), (xa + 0.022, FL, z + 0.3), (xa - 0.022, FL, z + 0.3)], fade("#8F99A3", z)))
+        g.append(Q([(xa - 0.022, FL - 0.02, z + 0.1), (xa + 0.022, FL - 0.02, z + 0.1), (xa + 0.022, FL, z + 0.5), (xa - 0.022, FL, z + 0.5)], fade("#6F7882", z)))
+        g.append(Q([(xa - 0.02, CB + 0.08, z + 0.05), (xa + 0.02, CB + 0.08, z + 0.05), (xa + 0.02, CB + 0.11, z + 0.42), (xa - 0.02, CB + 0.11, z + 0.42)], fade("#7E8790", z)))
+        # the cushion: its aisle edge and its front lip
+        g.append(Q([(xs, CB, z), (xs, CB, z + 0.46), (xs, CB + 0.09, z + 0.46), (xs, CB + 0.09, z)], fade("#2A5249", z)))
+        g.append(Q([(x0, CB, z + 0.46), (x1, CB, z + 0.46), (x1, CB + 0.09, z + 0.46), (x0, CB + 0.09, z + 0.46)], fade("#33645A", z)))
         return "".join(g)
 
+    def seat_back(x0, x1, z):
+        g = []
+        out = outline(x0, x1)
+        g.append(_poly([P(x, y, z + T) for x, y in out], fade(SEAT_SIDE, z)))
+        for (xa, ya), (xb, yb) in zip(out, out[1:]):
+            up = ya <= TOP + 0.05 and yb <= TOP + 0.05
+            g.append(Q([(xa, ya, z), (xb, yb, z), (xb, yb, z + T), (xa, ya, z + T)], fade(SEAT_TOP if up else SEAT_SIDE, z)))
+        g.append(_poly([P(x, y, z) for x, y in out], fade(SEAT, z)))
+        # the steel frame along the bottom edge, piping, and the chrome grab rail on top
+        g.append(Q([(x0, BB - 0.03, z), (x1, BB - 0.03, z), (x1, BB, z), (x0, BB, z)], fade("#9AA4AE", z)))
+        g.append(Q([(x0 + 0.05, 0.4, z), (x1 - 0.05, 0.4, z), (x1 - 0.05, 0.406, z), (x0 + 0.05, 0.406, z)], fade("#24463F", z)))
+        top = [P(x, y - 0.012, z) for x, y in out[2:-2]]
+        g.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in top)}" fill="none" stroke="{fade("#D5DCE0", z)}" '
+                 f'stroke-width="{max(1.5, f * 0.03 / z):.1f}" stroke-linejoin="round"/>')
+        return "".join(g)
+
+    def student(X, Z, hair, top, dy=0.0, tail=False, cap=None):
+        """A child seen from behind: hair and a hoodie or jacket. No face is drawn."""
+        hx, hy = P(X, dy, Z)
+        r = f * 0.105 / Z
+        g = (f'<path d="M{hx - r * 2.1:.1f} {hy + r * 3:.1f}Q{hx - r * 2:.1f} {hy + r * 1.05:.1f} {hx - r * 0.2:.1f} {hy + r * 0.95:.1f}'
+             f'Q{hx + r * 2:.1f} {hy + r * 1.0:.1f} {hx + r * 2.1:.1f} {hy + r * 3:.1f}Z" fill="{top}"/>'
+             f'<path d="M{hx - r * 1.2:.1f} {hy + r * 1.35:.1f}Q{hx - r * 0.1:.1f} {hy + r * 0.55:.1f} {hx + r * 1.15:.1f} {hy + r * 1.3:.1f}'
+             f'Q{hx + r * 0.1:.1f} {hy + r * 2.0:.1f} {hx - r * 1.2:.1f} {hy + r * 1.35:.1f}Z" fill="{_mix(top, "#000000", .2)}"/>'
+             f'<rect x="{hx - r * 0.38:.1f}" y="{hy + r * 0.5:.1f}" width="{r * 0.76:.1f}" height="{r * 0.6:.1f}" fill="#8A6A52"/>')
+        if tail:
+            g += f'<ellipse cx="{hx - r * 0.1:.1f}" cy="{hy + r * 1.05:.1f}" rx="{r * 0.32:.1f}" ry="{r * 0.6:.1f}" fill="{hair}"/>'
+        g += f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="{r * 0.9:.1f}" ry="{r:.1f}" fill="{hair}"/>'
+        if cap:
+            g += (f'<path d="M{hx - r * 0.92:.1f} {hy - r * 0.05:.1f}Q{hx - r * 0.9:.1f} {hy - r * 1.12:.1f} {hx:.1f} {hy - r * 1.1:.1f}'
+                  f'Q{hx + r * 0.9:.1f} {hy - r * 1.12:.1f} {hx + r * 0.92:.1f} {hy - r * 0.05:.1f}Z" fill="{cap}"/>'
+                  f'<rect x="{hx - r * 0.95:.1f}" y="{hy - r * 0.2:.1f}" width="{r * 1.9:.1f}" height="{r * 0.22:.1f}" fill="{_mix(cap, "#000000", .25)}"/>')
+        else:
+            g += (f'<path d="M{hx - r * 0.55:.1f} {hy - r * 0.62:.1f}Q{hx + r * 0.1:.1f} {hy - r * 0.98:.1f} {hx + r * 0.62:.1f} {hy - r * 0.5:.1f}" '
+                  f'fill="none" stroke="{_mix(hair, "#FFFFFF", .25)}" stroke-width="{r * 0.12:.1f}" stroke-linecap="round"/>')
+        return g
+
+    # who sits where: (row, X, hair, top, dy, ponytail, cap); rows count from the nearest seat back
+    KIDS = [(0, 0.72, "#3A2A1E", "#2F5E9E", 0.0, False, None),
+            (1, -0.8, "#1C1A1A", "#B8433B", 0.02, False, None),
+            (2, 0.52, "#C9A063", "#4E7D5B", 0.05, True, None),
+            (3, -0.56, "#5A3A22", "#7A7F87", 0.0, False, "#2F4A7A"),
+            (3, 0.86, "#2A2220", "#D99A2B", 0.06, False, None),
+            (5, -0.84, "#7A3E22", "#6B4F8F", 0.03, True, None)]
+
+    # the wall rails the seats are bolted to
+    for sx in (1, -1):
+        o.append(Q([(sx * W, CB, Z0), (sx * W, CB + 0.03, Z0), (sx * W, CB + 0.03, Z1), (sx * W, CB, Z1)], "#7E8790"))
     rows = [1.1 + 0.85 * k for k in range(10)]
     for k in reversed(range(len(rows))):
         z = rows[k]
-        o.append(seat(-1.1, -0.3, z, -1))
-        o.append(seat(0.3, 1.1, z, 1))
-        if k == 1:
-            # the child, beyond row 0: hair and a blue hoodie, head turned to the window; no face is drawn
-            hx, hy = P(0.72, 0.0, 1.5)
-            r = f * 0.105 / 1.5
-            o.append(f'<path d="M{hx - r * 2.1:.1f} {hy + r * 3:.1f}Q{hx - r * 2:.1f} {hy + r * 1.05:.1f} {hx - r * 0.2:.1f} {hy + r * 0.95:.1f}'
-                     f'Q{hx + r * 2:.1f} {hy + r * 1.0:.1f} {hx + r * 2.1:.1f} {hy + r * 3:.1f}Z" fill="#2F5E9E"/>'
-                     f'<path d="M{hx - r * 1.2:.1f} {hy + r * 1.35:.1f}Q{hx - r * 0.1:.1f} {hy + r * 0.55:.1f} {hx + r * 1.15:.1f} {hy + r * 1.3:.1f}'
-                     f'Q{hx + r * 0.1:.1f} {hy + r * 2.0:.1f} {hx - r * 1.2:.1f} {hy + r * 1.35:.1f}Z" fill="#24497D"/>'
-                     f'<rect x="{hx - r * 0.38:.1f}" y="{hy + r * 0.5:.1f}" width="{r * 0.76:.1f}" height="{r * 0.6:.1f}" fill="#8A6A52"/>'
-                     f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="{r * 0.9:.1f}" ry="{r:.1f}" fill="#3A2A1E"/>'
-                     f'<ellipse cx="{hx + r * 0.78:.1f}" cy="{hy + r * 0.12:.1f}" rx="{r * 0.16:.1f}" ry="{r * 0.26:.1f}" fill="#8A6A52"/>'
-                     f'<path d="M{hx - r * 0.55:.1f} {hy - r * 0.62:.1f}Q{hx + r * 0.1:.1f} {hy - r * 0.98:.1f} {hx + r * 0.62:.1f} {hy - r * 0.5:.1f}" '
-                     f'fill="none" stroke="#6B4E36" stroke-width="{r * 0.12:.1f}" stroke-linecap="round"/>')
+        o.append(seat_under(-1.1, -0.3, z, -1) + seat_under(0.3, 1.1, z, 1))
+        for row, X, hair, top, dy, tail, cap in KIDS:
+            if row == k:
+                o.append(student(X, z + 0.4, hair, top, dy, tail, cap))
+        o.append(seat_back(-1.1, -0.3, z) + seat_back(0.3, 1.1, z))
     return "".join(o)
 
 
 def windshield():
     """Shot 3 (round 4): the road through the windshield, in real perspective. The bus's yellow
     hood sits in the lower panes; the road, its centre line, poles and tree
-    clumps recede to one vanishing point and fade toward the haze; an oncoming car adds scale.
+    clumps recede to one vanishing point and fade toward the haze. Round 5 adds a farm, fences,
+    reflector posts, a bus-stop-ahead sign (pictogram only), a mailbox, a pickup ahead, clouds and tree shadows.
     No readable instruments, no lettering."""
     f, HY, EYE = 900, 860, 2.0
     P = lambda X, Y, Z: (540 + f * X / Z, HY + f * Y / Z)
@@ -349,11 +402,17 @@ def windshield():
          f'<path d="M0 {HY - 34}Q160 {HY - 70} 330 {HY - 40}T660 {HY - 30}T1080 {HY - 52}V{HY}H0Z" fill="#BFD0DF"/>',
          f'<path d="M560 {HY}Q700 {HY - 26} 860 {HY - 12}T1080 {HY - 22}V{HY}Z" fill="#A9C0CF"/>',
          f'<rect y="{HY}" width="1080" height="{1920 - HY}" fill="url(#gField)"/>']
+    for cx, cy, k in [(420, 720, 1.0), (840, 690, 0.8), (130, 790, 0.6), (640, 790, 0.5)]:   # flat, hard-edged clouds
+        o.append(f'<g fill="#F6F9FC"><circle cx="{cx}" cy="{cy}" r="{26 * k:.0f}"/><circle cx="{cx + 34 * k:.0f}" cy="{cy - 12 * k:.0f}" r="{32 * k:.0f}"/>'
+                 f'<circle cx="{cx + 74 * k:.0f}" cy="{cy}" r="{24 * k:.0f}"/><rect x="{cx}" y="{cy}" width="{74 * k:.0f}" height="{24 * k:.0f}"/></g>')
+    for bx, by in [(560, 730), (584, 742), (602, 724)]:
+        o.append(f'<path d="M{bx - 8} {by - 4}Q{bx - 4} {by - 6} {bx} {by}Q{bx + 4} {by - 6} {bx + 8} {by - 4}" fill="none" stroke="#3E4C5C" stroke-width="2"/>')
     # crop rows parallel to the road
     for X in list(range(-40, -6, 3)) + list(range(6, 44, 3)):
         (x0, y0), (x1, y1) = P(X, EYE, 400), P(X, EYE, 3)
         o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="#7C9D68" stroke-opacity=".45" stroke-width="3"/>')
     # gravel shoulders, the road, its edge lines and the dashed yellow centre line
+    o.append(Q([(-80, EYE, 58), (80, EYE, 58), (80, EYE, 62), (-80, EYE, 62)], "#9C9B92"))   # a side road crossing at 60 m
     o.append(Q([(-6.0, EYE, 500), (2.9, EYE, 500), (2.9, EYE, 1.5), (-6.0, EYE, 1.5)], "#B9AE97"))
     o.append(Q([(-5.15, EYE, 500), (2.05, EYE, 500), (2.05, EYE, 1.5), (-5.15, EYE, 1.5)], "#6B737C"))
     o.append(Q([(-5.15, EYE, 500), (2.05, EYE, 500), (2.05, EYE, 1.5), (-5.15, EYE, 1.5)], "url(#gRoad)"))
@@ -367,26 +426,76 @@ def windshield():
     cz, cx = 70, -3.3
     o.append(Q([(cx - 0.9, EYE - 1.45, cz), (cx + 0.9, EYE - 1.45, cz), (cx + 0.9, EYE, cz), (cx - 0.9, EYE, cz)], fade("#8E3B3B", cz))
              + Q([(cx - 0.7, EYE - 1.4, cz), (cx + 0.7, EYE - 1.4, cz), (cx + 0.75, EYE - 0.95, cz), (cx - 0.75, EYE - 0.95, cz)], fade("#2E3A48", cz)))
-    # tree clumps and poles, far to near, fading into the haze
+    # roadside things, far to near, fading into the haze: tree clumps, a farm, poles, fences,
+    # reflector posts, a school bus stop ahead sign (pictogram only), a mailbox, a pickup ahead
     trees = [(-11, 260), (-14, 200), (-9.5, 150), (-12, 110), (-10, 78), (-15, 60), (-11, 42), (-13, 28),
-             (10, 240), (13, 170), (9.5, 120), (12, 80), (16, 52), (11, 34)]
+             (10, 240), (13, 170), (9.5, 120), (16, 52), (11, 34)]
     poles_z = [400 - 36 * k for k in range(11)] + [16]
-    items = [(z, "t", x) for x, z in trees] + [(z, "p", 4.2) for z in poles_z]
-    tops = []
+    items = ([(z, "t", x) for x, z in trees] + [(z, "p", 4.2) for z in poles_z]
+             + [(125, "barn", 24), (150, "house", -32), (48, "truck", 0.25), (19, "sign", 3.3), (12, "mail", 3.7)]
+             + [(z, "post", 2.9) for z in (8, 20, 45, 70, 95, 120, 150)]
+             + [(z, "fence", x) for x in (-7.5, 6.2) for z in range(10, 200, 9)])
     for z, kind, X in sorted(items, key=lambda t: -t[0]):
         if kind == "t":
             col, dk = fade("#4F7A45", z), fade("#3F6638", z)
             (tx, ty), r = P(X, EYE - 3.2, z), f * 2.6 / z
             bx, by = P(X, EYE, z)
+            if z < 60 and X < 0:   # its hard shadow reaching across the road
+                o.append(Q([(X + 2, EYE, z - 1.5), (X + 6.5, EYE, z - 3), (X + 6.5, EYE, z - 6.5), (X + 2, EYE, z - 5)], "#3E4650", ' fill-opacity=".3"'))
             o.append(f'<rect x="{bx - r * 0.12:.1f}" y="{ty:.1f}" width="{r * 0.24:.1f}" height="{by - ty:.1f}" fill="{fade("#4A3C2E", z)}"/>'
                      f'<circle cx="{tx - r * 0.55:.1f}" cy="{ty + r * 0.2:.1f}" r="{r * 0.8:.1f}" fill="{dk}"/>'
                      f'<circle cx="{tx + r * 0.6:.1f}" cy="{ty + r * 0.15:.1f}" r="{r * 0.85:.1f}" fill="{dk}"/>'
-                     f'<circle cx="{tx:.1f}" cy="{ty - r * 0.35:.1f}" r="{r:.1f}" fill="{col}"/>')
-        else:
+                     f'<circle cx="{tx:.1f}" cy="{ty - r * 0.35:.1f}" r="{r:.1f}" fill="{col}"/>'
+                     f'<circle cx="{tx - r * 0.3:.1f}" cy="{ty - r * 0.6:.1f}" r="{r * 0.45:.1f}" fill="{fade("#6A9459", z)}"/>')
+        elif kind == "p":
             w = 0.28
             o.append(Q([(X - w / 2, EYE - 10, z), (X + w / 2, EYE - 10, z), (X + w / 2, EYE, z), (X - w / 2, EYE, z)], fade("#5B4E40", z))
                      + Q([(X - 1.2, EYE - 9.4, z), (X + 1.2, EYE - 9.4, z), (X + 1.2, EYE - 9.2, z), (X - 1.2, EYE - 9.2, z)], fade("#5B4E40", z)))
-            tops.append(P(X, EYE - 9.3, z))
+        elif kind == "barn":
+            red, roof = fade("#A23B2E", z), fade("#5E6670", z)
+            o.append(Q([(X + 9, EYE - 14, z + 4), (X + 12, EYE - 14, z + 4), (X + 12, EYE, z + 4), (X + 9, EYE, z + 4)], fade("#C9CDD1", z))
+                     + Q([(X + 9, EYE - 14, z + 4), (X + 10.5, EYE - 15.2, z + 4), (X + 12, EYE - 14, z + 4)], fade("#8A939C", z))
+                     + Q([(X - 5, EYE - 5, z), (X + 5, EYE - 5, z), (X + 5, EYE, z), (X - 5, EYE, z)], red)
+                     + Q([(X - 5.6, EYE - 5, z), (X, EYE - 8.5, z), (X + 5.6, EYE - 5, z)], roof)
+                     + Q([(X - 1.6, EYE - 3.2, z), (X + 1.6, EYE - 3.2, z), (X + 1.6, EYE, z), (X - 1.6, EYE, z)], fade("#E9E4DA", z))
+                     + Q([(X - 1.3, EYE - 2.9, z), (X + 1.3, EYE - 2.9, z), (X + 1.3, EYE, z), (X - 1.3, EYE, z)], fade("#7D2C23", z)))
+        elif kind == "house":
+            o.append(Q([(X - 4, EYE - 4, z), (X + 4, EYE - 4, z), (X + 4, EYE, z), (X - 4, EYE, z)], fade("#EDE9E1", z))
+                     + Q([(X - 4.6, EYE - 4, z), (X, EYE - 7, z), (X + 4.6, EYE - 4, z)], fade("#5A6470", z))
+                     + Q([(X - 2.6, EYE - 2.8, z), (X - 1.4, EYE - 2.8, z), (X - 1.4, EYE - 1.6, z), (X - 2.6, EYE - 1.6, z)], fade("#5D7690", z))
+                     + Q([(X + 1.4, EYE - 2.8, z), (X + 2.6, EYE - 2.8, z), (X + 2.6, EYE - 1.6, z), (X + 1.4, EYE - 1.6, z)], fade("#5D7690", z)))
+        elif kind == "truck":   # a pickup ahead in our lane, from behind: no plate, no lettering
+            body, dk = fade("#2E4E72", z), fade("#22384F", z)
+            o.append(Q([(X - 1.05, EYE - 0.1, z), (X + 1.05, EYE - 0.1, z), (X + 1.05, EYE, z), (X - 1.05, EYE, z)], "#2A2F36", ' fill-opacity=".45"')
+                     + Q([(X - 0.95, EYE - 0.55, z), (X - 0.6, EYE - 0.55, z), (X - 0.6, EYE - 0.05, z), (X - 0.95, EYE - 0.05, z)], "#1C1F24")
+                     + Q([(X + 0.6, EYE - 0.55, z), (X + 0.95, EYE - 0.55, z), (X + 0.95, EYE - 0.05, z), (X + 0.6, EYE - 0.05, z)], "#1C1F24")
+                     + Q([(X - 0.85, EYE - 1.85, z + 2), (X + 0.85, EYE - 1.85, z + 2), (X + 0.85, EYE - 1.1, z + 2), (X - 0.85, EYE - 1.1, z + 2)], dk)
+                     + Q([(X - 0.62, EYE - 1.75, z + 2), (X + 0.62, EYE - 1.75, z + 2), (X + 0.62, EYE - 1.3, z + 2), (X - 0.62, EYE - 1.3, z + 2)], fade("#22303D", z))
+                     + Q([(X - 1.0, EYE - 1.15, z), (X + 1.0, EYE - 1.15, z), (X + 1.0, EYE - 0.45, z), (X - 1.0, EYE - 0.45, z)], body)
+                     + Q([(X - 1.0, EYE - 0.5, z), (X + 1.0, EYE - 0.5, z), (X + 1.0, EYE - 0.3, z), (X - 1.0, EYE - 0.3, z)], fade("#9AA3AD", z))
+                     + Q([(X - 0.95, EYE - 1.08, z), (X - 0.78, EYE - 1.08, z), (X - 0.78, EYE - 0.75, z), (X - 0.95, EYE - 0.75, z)], "#D2342B")
+                     + Q([(X + 0.78, EYE - 1.08, z), (X + 0.95, EYE - 1.08, z), (X + 0.95, EYE - 0.75, z), (X + 0.78, EYE - 0.75, z)], "#D2342B"))
+        elif kind == "sign":   # a yellow diamond with a bus pictogram, the shape the warning sign uses; no words
+            (cx, cy), s_ = P(X, EYE - 2.6, z), f * 0.55 / z
+            px, py = P(X, EYE, z)
+            o.append(f'<rect x="{px - 1.5:.1f}" y="{cy:.1f}" width="3" height="{py - cy:.1f}" fill="{fade("#7B858F", z)}"/>'
+                     f'<path d="M{cx:.1f} {cy - s_:.1f}L{cx + s_:.1f} {cy:.1f}L{cx:.1f} {cy + s_:.1f}L{cx - s_:.1f} {cy:.1f}Z" fill="#F5C518" stroke="#1E1E1E" stroke-width="1.5"/>'
+                     f'<rect x="{cx - s_ * 0.45:.1f}" y="{cy - s_ * 0.18:.1f}" width="{s_ * 0.9:.1f}" height="{s_ * 0.3:.1f}" rx="{s_ * 0.05:.1f}" fill="#1E1E1E"/>'
+                     f'<circle cx="{cx - s_ * 0.25:.1f}" cy="{cy + s_ * 0.16:.1f}" r="{s_ * 0.08:.1f}" fill="#1E1E1E"/>'
+                     f'<circle cx="{cx + s_ * 0.25:.1f}" cy="{cy + s_ * 0.16:.1f}" r="{s_ * 0.08:.1f}" fill="#1E1E1E"/>')
+        elif kind == "mail":
+            o.append(Q([(X - 0.05, EYE - 1.1, z), (X + 0.05, EYE - 1.1, z), (X + 0.05, EYE, z), (X - 0.05, EYE, z)], "#6E5A44")
+                     + Q([(X - 0.24, EYE - 1.38, z), (X + 0.24, EYE - 1.38, z), (X + 0.24, EYE - 1.1, z), (X - 0.24, EYE - 1.1, z)], "#59626C")
+                     + Q([(X + 0.24, EYE - 1.5, z), (X + 0.28, EYE - 1.5, z), (X + 0.28, EYE - 1.2, z), (X + 0.24, EYE - 1.2, z)], "#C8352B"))
+        elif kind == "post":   # white reflector posts with an amber tip
+            o.append(Q([(X - 0.05, EYE - 1.1, z), (X + 0.05, EYE - 1.1, z), (X + 0.05, EYE, z), (X - 0.05, EYE, z)], fade("#F1F1EE", z))
+                     + Q([(X - 0.05, EYE - 1.1, z), (X + 0.05, EYE - 1.1, z), (X + 0.05, EYE - 0.95, z), (X - 0.05, EYE - 0.95, z)], fade("#F0A21E", z)))
+        elif kind == "fence":
+            o.append(Q([(X - 0.06, EYE - 1.2, z), (X + 0.06, EYE - 1.2, z), (X + 0.06, EYE, z), (X - 0.06, EYE, z)], fade("#7A6650", z)))
+    for X in (-7.5, 6.2):   # the fence rails
+        for h in (1.0, 0.55):
+            pts = [P(X, EYE - h, z) for z in range(10, 200, 9)]
+            o.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#7A6650" stroke-opacity=".8" stroke-width="2"/>')
     for dx in (-1.0, 1.0):
         pts = [P(4.2 + dx, EYE - 9.3 + 0.6, z) for z in poles_z]
         o.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#4E4438" stroke-opacity=".7" stroke-width="2"/>')
@@ -596,12 +705,12 @@ FRAMES = [
          note="Viewers decide in the first second, so the first frame carries the whole hook. It says “No Federal Limit”, never “No Limit”."),
     dict(n=2, t="5 to 8 s", d=3, k="s", f=f02,
          vo="So how long is your kid on it?",
-         on="Stock: inside the bus, looking down the aisle. Rows of seats run back toward the bright windshield, sun from the windows falls across the aisle, and in the row ahead a child sits by the window, seen from behind, head turned to the fields going by. The stopwatch keeps running.",
+         on="Stock: inside the bus, looking down the aisle. Rows of seats run back toward the bright windshield, each seat on its steel stand and wall rail, sun from the windows across the aisle. Six students ride, all seen from behind; in the row ahead one sits by the window, head turned to the fields going by. The stopwatch keeps running.",
          mo="Cut on the beat. The clip plays at its own speed; the readout counts up.",
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
-         on="Stock: the road through the bus windshield in time-lapse, the yellow hood in the bottom of the panes and the road, poles and trees running to the horizon. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
+         on="Stock: the road through the bus windshield in time-lapse, the yellow hood in the bottom of the panes; the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
          mo="The readout races to 60:00 and the arc closes as the first page lands. Each page replaces the last by opacity on a beat, at 11.5 and 14 s.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
