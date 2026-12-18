@@ -694,9 +694,8 @@ def f02():
 
 def f03():
     body = (windshield() + '<rect width="1080" height="700" fill="url(#gTopScrim)"/>'
-            # round 7: the dash is covered by a solid BusPlanner blue panel that follows the dash line
-            '<path d="M0 1186Q540 1150 1080 1186V1920H0Z" fill="url(#gBPBlue)"/>'
-            '<path d="M0 1186Q540 1150 1080 1186" fill="none" stroke="#1E4C86" stroke-width="6"/>' + stopwatch("60:00", 1))
+            # round 8: the BusPlanner blue covers the dash and fades out as it rises into the windshield
+            '<rect y="960" width="1080" height="960" fill="url(#gBPFade)"/>' + stopwatch("60:00", 1))
     return (frame_svg(body) + logo() + source_line("Study by Sarah A. Cordes et al., via Education Week, 2022", 2)
             + cap("Rides over an hour: <b>12% absenteeism</b>", 2) + standin())
 
@@ -823,7 +822,7 @@ FRAMES = [
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
-         on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror and upright wipers. Below the windshield, a BusPlanner blue gradient panel covers the dash, and the source line and caption sit on it. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
+         on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror and upright wipers. BusPlanner blue rises from the bottom, covering the dash and fading out as it climbs into the lower windshield; the source line and caption sit on the solid blue. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
          mo="The readout races to 60:00 and the arc closes as the first page lands. Each page replaces the last by opacity on a beat, at 11.5 and 14 s.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
@@ -982,6 +981,7 @@ DEFS4 = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
 <linearGradient id="gSky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FB2EA"/><stop offset=".34" stop-color="#62C4F0"/><stop offset=".45" stop-color="#BDE6F7"/></linearGradient>
 <linearGradient id="gBotScrim3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity="0"/><stop offset=".3" stop-color="#001830" stop-opacity=".5"/><stop offset=".72" stop-color="#001830" stop-opacity=".55"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
 <linearGradient id="gBPBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3A6B"/><stop offset=".45" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></linearGradient>
+<linearGradient id="gBPFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3A6B" stop-opacity="0"/><stop offset=".26" stop-color="#0D3A6B"/><stop offset=".55" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></linearGradient>
 <linearGradient id="gWinSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F0"/><stop offset=".55" stop-color="#EAF2F8"/></linearGradient>
 <linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDAF2"/><stop offset=".55" stop-color="#E6F0F8"/><stop offset="1" stop-color="#FFF5E2"/></linearGradient>
 <linearGradient id="gTopScrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity=".45"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
