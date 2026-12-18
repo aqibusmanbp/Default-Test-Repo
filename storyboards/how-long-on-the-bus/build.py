@@ -701,7 +701,7 @@ def f03():
     body = ('<g data-k="scene">' + windshield() + '</g><rect width="1080" height="700" fill="url(#gTopScrim)"/>'
             # round 8: the BusPlanner blue covers the dash and fades out as it rises into the windshield
             '<rect y="720" width="1080" height="1200" fill="url(#gBPFade)"/>' + stopwatch("60:00", 1))
-    return (frame_svg(body) + logo() + source_line("Study by Sarah A. Cordes et al.<br>via Education Week, 2022", 2)
+    return (frame_svg(body) + logo()
             + cap("Rides over an hour: <b>12% absenteeism</b>", 2) + standin())
 
 
@@ -712,7 +712,6 @@ def f04():
     body = navy_field(836) + pulses + hero
     # round 7: the first line moves above the stopwatch, so text frames the clock top and bottom
     return (frame_svg(body) + logo() + f'<div class="ttl" style="top:{pct_y(420)}">Rides Over <b>45 Minutes</b></div>'
-            + source_line("Research supported by the<br>Institute of Education Sciences", 2, sub=True)
             + cap('Higher <b>chronic</b><br><b>absenteeism</b>', 2, sub="among district-choice students"))
 
 
@@ -829,12 +828,12 @@ FRAMES = [
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
-         on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror and upright wipers. BusPlanner blue rises from the bottom, covering the dash and fading out as it climbs into the lower windshield; the source line and caption sit on the solid blue. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits at the bottom of the frame, under the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
-         mo="The road ahead pushes toward the camera for the whole 9 s (scale 1 to 1.42 from the vanishing point): the truck grows, poles and fence posts pass. The cab rocks a few pixels. The readout races to 60:00 in 1.4 s and holds there. Caption pages change on a beat, at 11.5 and 14 s, each one coming in word by word, and the source line holds still at the bottom of the frame, 32 px under the caption.",
+         on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror and upright wipers. BusPlanner blue rises from the bottom, covering the dash and fading out as it climbs into the lower windshield; the caption sits on the solid blue. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” No source line on screen (round 7, your note): the study is credited in the post text.",
+         mo="The road ahead pushes toward the camera for the whole 9 s (scale 1 to 1.42 from the vanishing point): the truck grows, poles and fence posts pass. The cab rocks a few pixels. The readout races to 60:00 in 1.4 s and holds there. Caption pages change on a beat, at 11.5 and 14 s, each one coming in word by word.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 23 s", d=6, k="v", f=f04,
          vo="Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students.",
-         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Above the stopwatch, “Rides Over 45 Minutes” with “45 Minutes” in gold. At 18.5 s, a beat after the stopwatch lands, the finding comes in below it word by word in two lines, “Higher chronic” then “absenteeism”, with “among district-choice students” under it, while the stopwatch holds at 45:00. Source line at the bottom of the frame, under the caption: “Research supported by the Institute of Education Sciences”.",
+         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Above the stopwatch, “Rides Over 45 Minutes” with “45 Minutes” in gold. At 18.5 s, a beat after the stopwatch lands, the finding comes in below it word by word in two lines, “Higher chronic” then “absenteeism”, with “among district-choice students” under it, while the stopwatch holds at 45:00. No source line on screen: IES is credited in the post text.",
          mo="The stopwatch moves down and scales up in 16 frames as the arc unwinds to 45:00 (a shape, no overshoot), then holds there and pushes in slowly. A gold ring leaves the dial every bar, staggered in three, so the frame never holds still. The line above the stopwatch fades in as it settles; the finding below comes in word by word at 18.5 s, “Higher chronic” on one line and “absenteeism” on the next. Opacity only.",
          note="“District-choice students” stays on the page with the finding, and 45:00 stays on the stopwatch above it. Round 2, from your note “very cluttered”: the calendar is gone, so the frame holds one picture, the caption and its source."),
     dict(n=5, t="23 to 28 s", d=5, k="s", f=f05,
@@ -896,7 +895,7 @@ FACTS = [
     ("“No federal limit on how long your kid rides the bus”", "Ride times post, FAQ: “There is no federal law setting a maximum school bus ride time, though some states and districts have their own guidelines.”", "y", "Matches"),
     ("“Some states and districts set their own ride-time limits”", "Same line: “some states and districts have their own guidelines.”", "y", "Matches"),
     ("12% absenteeism for rides over an hour, against rides of 30 minutes or less", "Router post: “students with exceptionally long rides, i.e., more than an hour long, experienced a 12 % absenteeism rate, significantly higher than peers with rides of 30 minutes or less.”", "y", "Matches"),
-    ("Source line “Study by Sarah A. Cordes et al., via Education Week, 2022”", "The router post links Education Week, June 2022, “Study links longer school bus rides to chronic absenteeism”: “an absenteeism rate of 12 percent among students with exceptionally long rides—those that are more than an hour long”, against “shorter rides (30 minutes or less)”, said Sarah A. Cordes, of Temple University, “who conducted and co-authored the study with two other researchers”. Data: 120,000 New York City bus riders in grades 3 to 6, 2011 to 2017.", "y", "Matches; the article names Cordes only"),
+    ("Study credit in the post text “Cordes et al., via Education Week, 2022”", "The router post links Education Week, June 2022, “Study links longer school bus rides to chronic absenteeism”: “an absenteeism rate of 12 percent among students with exceptionally long rides—those that are more than an hour long”, against “shorter rides (30 minutes or less)”, said Sarah A. Cordes, of Temple University, “who conducted and co-authored the study with two other researchers”. Data: 120,000 New York City bus riders in grades 3 to 6, 2011 to 2017.", "y", "Matches; the article names Cordes only"),
     ("Rides over 45 minutes, higher chronic absenteeism, district-choice students, IES", "Ride times post: “Research supported by the Institute of Education Sciences found that bus rides over 45 minutes were linked to higher chronic absenteeism among district-choice students.” The IES grant page (principal investigator Amy Ellen Schwartz, Syracuse University): “Bus commutes over 45 minutes are deleterious to student outcomes, increasing chronic absenteeism among students who attend district choice school” (Cordes et al., 2022).", "y", "Matches"),
     ("Two findings, one research team", "Both numbers come from the same New York City work by Cordes, Rick and Schwartz (Temple and Syracuse), funded by the IES grant. The voice’s “In one study” and “Research supported by the Institute of Education Sciences” are both true, but a viewer may hear two separate studies.", "c", "Your call: keep as written, or say it is one team"),
     ("Goal of average rides under 30 minutes", "Router post: “many transportation leaders aim to keep average ride times under 30 minutes when possible.”", "y", "Matches, as a goal, with “average” kept"),
@@ -1062,7 +1061,7 @@ def build():
     vo_text = "\n".join(b for _, b in VO)
     chg = "".join(f'<div><b>{e(a)}</b>{e(b)}</div>' for a, b in CHANGES)
     post_cap = ("How long is your kid on the bus? There’s no federal limit on how long a student can ride the school bus. In one study, rides over an hour came "
-                "with a 12% absenteeism rate. Does your district set its own limit?")
+                "with a 12% absenteeism rate. Does your district set its own limit? Sources: Cordes et al., via Education Week, 2022; research supported by the Institute of Education Sciences.")
     tags = "#StudentTransportation #K12 #SchoolBus"
     ticks = "".join(f"<span>{v}</span>" for v in ["0 s", "10", "20", "30", "39 s"])
 
@@ -1108,7 +1107,7 @@ def build():
 <ul class="rules">
 <li><b>The stopwatch.</b> One design throughout, top centre, from y 346 to 628: a white dial, navy ticks, a gold arc for the minutes gone and a navy readout. It runs, races to 60:00, rewinds to 45:00 and 30:00, then climbs again. It is clear of the logo by 81 px and of every caption.</li>
 <li><b>Placement.</b> Logo top left at y 200 to 265; the stopwatch; the picture from about y 680 to 1180; one caption, ending at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons and title.</li>
-<li><b>Hierarchy.</b> The picture first, the caption second. A source line, small and grey, sits at the bottom of the frame, 32 px under the caption it backs. Key words in gold, as in video 1.</li>
+<li><b>Hierarchy.</b> The picture first, the caption second. Sources are credited in the post text, not on screen (round 7). Key words in gold, as in video 1.</li>
 <li><b>Over footage.</b> White type with a hard navy outline, no blur, over light scrims: 0.45 at the top, 0.62 at the bottom.</li>
 <li><b>Motion.</b> Text appears by opacity and moves 16 px at most; the stopwatch, the calendar marks and the route carry the motion.</li>
 <li><b>No children’s faces.</b> Backs, silhouettes and hands only, in stock and in drawings.</li>
