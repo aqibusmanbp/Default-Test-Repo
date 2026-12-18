@@ -467,13 +467,15 @@ def f07():
     for rr, a in [(260, .10), (420, .07), (600, .05), (800, .04)]:
         o.append(f'<circle cx="540" cy="780" r="{rr}" fill="none" stroke="#7FB3E6" stroke-opacity="{a}" stroke-width="3"/>')
     # round 3: the bus drives on along a gold line that turns into a dashed route ahead of it
-    g, x, w = 1420, 470, 440
+    # round 4: the pill sits at the bottom, ending on the caption line (y 1428); the bus rides 64 px above it
+    g, x, w = 1278, 470, 440
     o.append(f'<rect x="{x + 20}" y="{g}" width="{1080 - x}" height="10" fill="{GOLD}"/>'
              f'<path d="M{x - 10} {g + 5}H108" stroke="{GOLD}" stroke-width="10" stroke-dasharray="24 16"/>')
     o.append(f'<g data-k="bus">{sbus(x, g, w)}</g>')
     return (frame_svg("".join(o))
             + '<div class="end"><i class="lgb"></i><b>Does Your District Set a <span class="g">Ride&#8209;Time Limit?</span></b>'
-              '<span class="es">Some states and districts set their own.</span><em>busplanner.com</em></div>')
+              '<span class="es">Some states and districts set their own.</span></div>'
+            + '<div class="endurl"><em>busplanner.com</em></div>')
 
 
 FRAMES = [
@@ -509,7 +511,7 @@ FRAMES = [
          note="The readout climbs for effect; no ride time is claimed for the drawn route."),
     dict(n=7, t="38 to 43.5 s", d=5.5, k="v", f=f07,
          vo="Some states and districts set their own ride-time limits. Does yours?",
-         on="End card on navy: the BusPlanner logo, “Does Your District Set a Ride-Time Limit?” with “Ride-Time Limit?” in gold, the small line “Some states and districts set their own.”, and busplanner.com in navy #00274C on a solid gold pill. Below, your bus in side view on a gold line that turns into a dashed route, as in video 3’s end card.",
+         on="End card on navy: the BusPlanner logo, “Does Your District Set a Ride-Time Limit?” with “Ride-Time Limit?” in gold, the small line “Some states and districts set their own.”, Below, your bus in side view on a gold line that turns into a dashed route, as in video 3’s end card. At the bottom, on the caption line, busplanner.com in navy #00274C on a solid gold pill.",
          mo="The stopwatch stops and fades as the logo fades in; the lines appear by opacity; the bus rolls in from the right along the gold line and stops with the dashed route still ahead of it; hold to the end.",
          note="The end card is the only frame without the stopwatch, so the logo leads. No demo ask."),
 ]
@@ -628,7 +630,8 @@ CSS4 = r"""
 .f.nv .end b{font:800 7.037cqw/1.18 Montserrat,Arial,sans-serif;text-wrap:balance}
 .f.nv .end b .g{color:#FCBA30}
 .f.nv .end .es{font:600 3.704cqw/1.3 Montserrat,Arial,sans-serif;color:#C9D6E5}
-.f.nv .end em{font:700 3.704cqw/1 Montserrat,Arial,sans-serif;color:#00274C;background:#FCBA30;font-style:normal;border:.32cqw solid #FCBA30;border-radius:99cqw;padding:1.7cqw 4.4cqw;margin-top:2.4cqw}
+.f.nv .endurl{position:absolute;left:10%;right:10%;bottom:25.625%;text-align:center;line-height:0}
+.f.nv .endurl em{display:inline-block;font:700 3.704cqw/1 Montserrat,Arial,sans-serif;color:#00274C;background:#FCBA30;font-style:normal;border:.32cqw solid #FCBA30;border-radius:99cqw;padding:1.7cqw 4.4cqw}
 .stk{display:grid;gap:16px;margin-top:16px}
 .stk article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stk ol{margin:8px 0;padding-left:20px;display:grid;gap:4px;font-size:14px}
