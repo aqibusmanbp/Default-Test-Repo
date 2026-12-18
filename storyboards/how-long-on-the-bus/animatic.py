@@ -184,7 +184,6 @@ function render(t){
   if(c){if(capEl.dataset.s!==String(c.s)){capEl.innerHTML=c.h;capEl.dataset.s=String(c.s);capEl._w=null;}
     capEl.style.opacity=1;wordsIn(wordify(capEl),t,c.s,c.e-c.s);}
   else{capEl.innerHTML='';capEl.dataset.s='';}
-  placeSrc(n);
 }
 // measure the house gap once, on the page the storyboard placed shot 4's source line for
 (function(){const c=CAPS.find(c=>c.s===18.5);const s=qa(4,'.srcl');if(!c||!s)return;
