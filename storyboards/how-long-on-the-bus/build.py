@@ -1,0 +1,729 @@
+"""Builds the storyboard for video 4, "How long is your kid on the bus?".
+
+Run:  python3 build.py   (writes index.html beside this file)
+
+Every frame is drawn on the 1080 x 1920 Shorts grid in the navy look of video 1, with one
+stopwatch at the top centre as the thread of the video. The bus drawings and some scenery
+helpers come from video 3's build (storyboards/why-school-buses-yellow/build.py), which is
+final, so it is imported as it is and never edited from here.
+"""
+import base64
+import html
+import importlib.util
+import json
+import math
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+V3_PATH = os.path.join(HERE, "..", "why-school-buses-yellow", "build.py")
+_spec = importlib.util.spec_from_file_location("v3build", V3_PATH)
+v3 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(v3)
+
+fbus, sbus, school, tree, poplar, skyline, bush_row, house = (v3.fbus, v3.sbus, v3.school, v3.tree, v3.poplar,
+                                                               v3.skyline, v3.bush_row, v3.house)
+cq, pct_y, pct_x = v3.cq, v3.pct_y, v3.pct_x
+
+
+def b64(path):
+    with open(os.path.join(HERE, path), "rb") as fh:
+        return base64.b64encode(fh.read()).decode()
+
+
+# ---------------------------------------------------------------- palette (video 1's navy look)
+NAVY = "#00274C"
+NAVY_D = "#001A36"
+PANEL = "#0A3260"
+PANEL_HI = "#123F75"
+LINE = "#1E4C86"
+STEEL = "#C9D6E5"
+GOLD = "#FCBA30"
+GOLD_D = "#A36A06"
+SHADOW = "#001126"
+
+CAP_BOTTOM = 1428       # every caption and the hook end here
+CAP_LH = 72 * 1.15      # one caption line
+GAP = 24                # source line to caption block
+
+
+# ---------------------------------------------------------------- the stopwatch: one design, always top centre
+SW = dict(cx=540, cy=500, r=118)
+
+
+def stopwatch(readout, frac, goal=None):
+    """White dial, navy ticks, a gold arc for the minutes gone and a navy readout.
+    frac is the share of an hour the arc shows; goal draws a gold notch at that share."""
+    cx, cy, r = SW["cx"], SW["cy"], SW["r"]
+    tr = 92
+    circ = 2 * math.pi * tr
+    o = [f'<g data-k="sw">',
+         f'<circle cx="{cx}" cy="{cy + 10}" r="{r}" fill="{SHADOW}" fill-opacity=".45"/>',
+         # crown and side pusher
+         f'<rect x="{cx - 8}" y="{cy - r - 18}" width="16" height="22" fill="#E3EAF2"/>',
+         f'<rect x="{cx - 22}" y="{cy - r - 36}" width="44" height="22" rx="6" fill="#FFFFFF"/>',
+         f'<g transform="rotate(45 {cx} {cy})"><rect x="{cx - 7}" y="{cy - r - 14}" width="14" height="20" fill="#E3EAF2"/>'
+         f'<rect x="{cx - 16}" y="{cy - r - 26}" width="32" height="16" rx="5" fill="#FFFFFF"/></g>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r - 6}" fill="none" stroke="#E3EAF2" stroke-width="4"/>']
+    for k in range(60):
+        a = k / 60 * 2 * math.pi
+        r0 = 100 if k % 5 == 0 else 104
+        x0, y0 = cx + r0 * math.sin(a), cy - r0 * math.cos(a)
+        x1, y1 = cx + 110 * math.sin(a), cy - 110 * math.cos(a)
+        o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="{NAVY}" stroke-width="{4 if k % 5 == 0 else 2}" stroke-linecap="round"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{tr}" fill="none" stroke="#DCE6F1" stroke-width="12"/>')
+    if frac > 0:
+        cap = "butt" if frac >= 1 else "round"
+        o.append(f'<circle data-k="arc" cx="{cx}" cy="{cy}" r="{tr}" fill="none" stroke="{GOLD}" stroke-width="12" stroke-linecap="{cap}" '
+                 f'stroke-dasharray="{circ * min(frac, 1):.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})"/>')
+    if goal is not None:
+        a = goal * 2 * math.pi
+        gx, gy = cx + (r + 4) * math.sin(a), cy - (r + 4) * math.cos(a)
+        deg = goal * 360
+        o.append(f'<g transform="rotate({deg:.1f} {gx:.1f} {gy:.1f})"><polygon points="{gx - 16:.1f},{gy + 14:.1f} {gx + 16:.1f},{gy + 14:.1f} {gx:.1f},{gy - 10:.1f}" '
+                 f'fill="{GOLD}" stroke="{NAVY}" stroke-width="3" stroke-linejoin="round" transform="rotate(180 {gx:.1f} {gy:.1f})"/></g>')
+    o.append(f'<text x="{cx}" y="{cy + 2}" text-anchor="middle" dominant-baseline="central" font-family="Montserrat, Arial, sans-serif" '
+             f'font-weight="800" font-size="50" letter-spacing="-1" fill="{NAVY}">{readout}</text>')
+    o.append("</g>")
+    return "".join(o)
+
+
+SW_INK = (SW["cy"] - SW["r"] - 36, SW["cy"] + SW["r"] + 10)   # crown top to shadow bottom: y 346 to 628
+
+
+# ---------------------------------------------------------------- frame helpers
+def frame_svg(body):
+    return f'<svg class="sc" viewBox="0 0 1080 1920" aria-hidden="true">{body}</svg>'
+
+
+def logo():
+    return '<i class="lg w"></i>'
+
+
+def scrims():
+    """Light scrims over footage: top 0.45 for the logo and stopwatch, bottom 0.62 for the caption (V205)."""
+    return ('<rect width="1080" height="700" fill="url(#gTopScrim)"/>'
+            '<rect y="1040" width="1080" height="880" fill="url(#gBotScrim)"/>')
+
+
+def cap(text, lines, sub=None):
+    s = f'<span class="cs">{sub}</span>' if sub else ""
+    return f'<div class="cap" data-lines="{lines}">{text}{s}</div>'
+
+
+def cap_top(lines, sub=False):
+    return CAP_BOTTOM - lines * CAP_LH - ((16 + 44 * 1.25) if sub else 0)
+
+
+def source_line(text, lines, sub=False, src_lines=1):
+    y = cap_top(lines, sub) - GAP - 28 * 1.25 * src_lines
+    return f'<div class="srcl" style="top:{pct_y(y)}">{text}</div>'
+
+
+def standin():
+    return '<div class="si">Stock clip, drawn stand-in</div>'
+
+
+def navy_field():
+    """Video 1's field: a radial navy ground, faint rings behind the stopwatch and a route grid floor."""
+    o = ['<rect width="1080" height="1920" fill="url(#gNavy)"/>']
+    for rr, a in [(260, .10), (420, .07), (600, .05), (800, .04)]:
+        o.append(f'<circle cx="540" cy="500" r="{rr}" fill="none" stroke="#7FB3E6" stroke-opacity="{a}" stroke-width="3"/>')
+    # perspective floor below the picture
+    hz, vx = 1240, 540
+    for k in range(-7, 8):
+        o.append(f'<path d="M{vx + k * 40} {hz}L{vx + k * 260} 1920" stroke="#4F86C6" stroke-opacity=".16" stroke-width="2"/>')
+    for k, y in enumerate([1270, 1320, 1400, 1520, 1700]):
+        o.append(f'<path d="M0 {y}H1080" stroke="#4F86C6" stroke-opacity="{.10 + k * .02:.2f}" stroke-width="2"/>')
+    return "".join(o)
+
+
+def panel(x, y, w, h):
+    return (f'<rect x="{x}" y="{y + 12}" width="{w}" height="{h}" rx="24" fill="{SHADOW}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="24" fill="{PANEL}" stroke="{LINE}" stroke-width="3"/>'
+            f'<path d="M{x + 24} {y + 3}H{x + w - 24}" stroke="#7FB3E6" stroke-opacity=".35" stroke-width="3"/>')
+
+
+# ---------------------------------------------------------------- stock stand-ins
+def dawn_road():
+    """Shot 1: dawn on a long, empty rural road; the bus far off, headlights on."""
+    H = 880
+    o = ['<rect width="1080" height="1920" fill="url(#gDawn)"/>',
+         f'<circle cx="760" cy="{H}" r="86" fill="#FFE2AE"/><circle cx="760" cy="{H}" r="62" fill="#FFF1D2"/>',
+         f'<path d="M0 {H - 40}Q160 {H - 96} 330 {H - 52}T700 {H - 60}T1080 {H - 70}V{H}H0Z" fill="#53698F"/>',
+         f'<path d="M0 {H - 10}Q220 {H - 50} 460 {H - 18}T1080 {H - 26}V{H}H0Z" fill="#3E5478"/>',
+         f'<rect y="{H}" width="1080" height="{1920 - H}" fill="#2C4560"/>']
+    for k, (a, b, c) in enumerate([(-600, -60, "#30506A"), (-60, 300, "#284159"), (1260, 1700, "#30506A"), (780, 1260, "#284159")]):
+        o.append(f'<polygon points="540,{H} 540,{H} {a},1920 {b},1920" fill="{c}"/>')
+    o.append(f'<polygon points="522,{H} 558,{H} 900,1920 180,1920" fill="#3B4A5E"/>')
+    o.append(f'<polygon points="522,{H} 526,{H} 214,1920 190,1920" fill="#C9C1B4"/><polygon points="554,{H} 558,{H} 890,1920 866,1920" fill="#C9C1B4"/>')
+    for k in range(7):
+        y0 = H + 30 + k * k * 26
+        y1 = y0 + 14 + k * 9
+        o.append(f'<polygon points="{539 - k * .4:.1f},{y0} {541 + k * .4:.1f},{y0} {542 + k * 1.2:.1f},{y1} {538 - k * 1.2:.1f},{y1}" fill="#E8C46A"/>')
+    for k in range(9):   # fence posts on the left verge, shrinking to the horizon
+        t = 1 - k / 9
+        x = 520 - 520 * t * 0.95
+        y = H + (1920 - H) * t * 0.42
+        h = 18 + 70 * t
+        o.append(f'<rect x="{x:.0f}" y="{y - h:.0f}" width="{4 + 8 * t:.0f}" height="{h:.0f}" fill="#1D3048"/>')
+    o.append(f'<path d="M{520 - 494 * 0.95:.0f} {H + 1040 * .42 - 50:.0f}L520 {H - 6}" stroke="#1D3048" stroke-width="3"/>')
+    g, w = 1040, 128
+    s = w / v3.FRONT_VB[2]
+    top = g - v3.FRONT_VB[3] * s
+    o.append(f'<g data-k="bus" data-ox="540" data-oy="{g}">{fbus(540, g, w, "#22364C")}')
+    for lx in (190, 740):
+        x = 540 - w / 2 + (lx - v3.FRONT_VB[0]) * s
+        y = top + (672 - v3.FRONT_VB[1]) * s
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="#FFF6D6" fill-opacity=".8"/>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def kid_back(cx, base, h, shirt, pack, hair, skin="#B98E6E"):
+    """A child seen from behind: hair, shoulders and a backpack. No face is ever drawn."""
+    s = h / 100
+    return (f'<g transform="translate({cx} {base}) scale({s:.3f})">'
+            f'<rect x="-13" y="-36" width="10" height="36" rx="4" fill="#3C4A5E"/><rect x="3" y="-36" width="10" height="36" rx="4" fill="#3C4A5E"/>'
+            f'<path d="M-20 -40V-68Q-20 -80 -8 -80H8Q20 -80 20 -68V-40Z" fill="{shirt}"/>'
+            f'<rect x="-16" y="-78" width="32" height="34" rx="8" fill="{pack}"/><rect x="-11" y="-60" width="22" height="10" rx="3" fill="{v3.shade(pack, .85)}"/>'
+            f'<rect x="-5" y="-86" width="10" height="8" fill="{skin}"/>'
+            f'<circle cx="0" cy="-94" r="13" fill="{hair}"/></g>')
+
+
+def bus_window():
+    """Shot 2: from behind, a child's silhouette at a bus window, fields streaming past."""
+    o = ['<rect width="1080" height="1920" fill="#1E3A5F"/>',
+         '<rect x="0" y="560" width="1080" height="560" fill="#2A4A72"/>']
+    wx, wy, ww, wh = 120, 680, 840, 440
+    o.append(f'<clipPath id="cWin"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="34"/></clipPath>')
+    o.append(f'<g clip-path="url(#cWin)"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="url(#gWinSky)"/>'
+             f'<path d="M{wx} 860Q300 830 520 850T{wx + ww} 846V{wy + wh}H{wx}Z" fill="#A9C49A"/>'
+             f'<path d="M{wx} 900H{wx + ww}V{wy + wh}H{wx}Z" fill="#8FB07E"/>'
+             f'<path d="M{wx} 980H{wx + ww}V{wy + wh}H{wx}Z" fill="#7C9F6C"/>')
+    for y, x0, x1 in [(918, 180, 520), (944, 600, 930), (1004, 150, 470), (1030, 560, 900), (874, 700, 940)]:
+        o.append(f'<path d="M{x0} {y}H{x1}" stroke="#D8E6CC" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/>')
+    for x in (230, 330, 760):
+        o.append(tree(x, 850, 70, 26, "#93AF85", "#82A075", "#A9C49A", "#6E7F66"))
+    o.append('</g>')
+    o.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="34" fill="none" stroke="#C8D3DF" stroke-width="18"/>'
+             f'<rect x="{wx}" y="800" width="{ww}" height="16" fill="#C8D3DF"/><rect x="532" y="{wy}" width="16" height="{wh}" fill="#C8D3DF"/>')
+    # the child: head and shoulders in silhouette against the glass
+    o.append('<g transform="translate(0 46)">'
+             '<path d="M420 1120Q420 1010 530 996Q560 992 590 996Q700 1010 700 1120Z" fill="#0E1E33"/>'
+             '<rect x="538" y="950" width="46" height="56" rx="16" fill="#0E1E33"/>'
+             '<ellipse cx="561" cy="906" rx="70" ry="76" fill="#0E1E33"/>'
+             '<path d="M500 860Q520 812 570 818Q622 824 632 878" fill="none" stroke="#1C3352" stroke-width="10" stroke-linecap="round"/></g>')
+    # the seat back in the foreground
+    o.append('<path d="M60 1920V1220Q60 1140 150 1140H930Q1020 1140 1020 1220V1920Z" fill="#2B5C8F"/>'
+             '<path d="M60 1220Q60 1140 150 1140H930Q1020 1140 1020 1220" fill="none" stroke="#3A70A8" stroke-width="14"/>'
+             '<path d="M120 1280H960" stroke="#24507D" stroke-width="6"/>')
+    return "".join(o)
+
+
+def windshield():
+    """Shot 3: the road through the windshield, in time-lapse."""
+    H = 860
+    o = ['<rect width="1080" height="1920" fill="url(#gDay)"/>',
+         skyline(H, "#C7D7E8", "#DCE6F1"),
+         f'<rect y="{H}" width="1080" height="{1920 - H}" fill="#8FB07E"/>',
+         f'<polygon points="530,{H} 550,{H} 1060,1300 20,1300" fill="#5E6B78"/>',
+         f'<polygon points="530,{H} 533,{H} 60,1300 30,1300" fill="#E8E4DA"/><polygon points="547,{H} 550,{H} 1050,1300 1020,1300" fill="#E8E4DA"/>']
+    for k in range(5):
+        y0 = H + 16 + k * k * 22
+        y1 = y0 + 12 + k * 10
+        o.append(f'<polygon points="{539 - k:.0f},{y0} {541 + k:.0f},{y0} {542 + k * 3:.0f},{y1} {538 - k * 3:.0f},{y1}" fill="#F2D27A"/>')
+    for x, h in [(130, 120), (250, 90), (860, 110), (980, 140)]:
+        o.append(poplar(x, H + 6, h, 40, "#7E9F70", "#6E8F62", "#6E8F62"))
+    for y, x0, x1 in [(1010, 40, 300), (1060, 760, 1060), (1120, 0, 230), (1180, 850, 1080)]:   # time-lapse streaks on the verges
+        o.append(f'<path d="M{x0} {y}L{x1} {y - 40}" stroke="#E6EEDC" stroke-width="5" stroke-linecap="round" stroke-opacity=".6"/>')
+    # the cab: header, two panes split by the centre post, pillars and the dash
+    o.append('<path d="M0 0H1080V660Q540 610 0 660Z" fill="#1A2433"/>'
+             '<path d="M0 0H170L120 1300H0Z" fill="#1A2433"/><path d="M1080 0H910L960 1300H1080Z" fill="#1A2433"/>'
+             '<path d="M530 640H550L556 1180H524Z" fill="#1A2433"/>'
+             '<path d="M0 1160Q540 1110 1080 1160V1920H0Z" fill="#1C2635"/>'
+             '<path d="M0 1160Q540 1110 1080 1160" fill="none" stroke="#2C3A4E" stroke-width="10"/>'
+             '<rect x="60" y="1230" width="300" height="40" rx="12" fill="#253246"/>')
+    return "".join(o)
+
+
+def school_arrival():
+    """Shot 5: a bus pulled up at a school on a bright morning, students walking in, seen from behind."""
+    fy = 1030
+    o = ['<rect width="1080" height="1920" fill="url(#gMorn)"/>', '<circle cx="880" cy="760" r="54" fill="#FFEFC4"/>',
+         skyline(fy - 20, "#D6E2EE", "#E8EFF6"),
+         school(430, fy, 0.92, "#C9D6E6", "#EEF3F9", "#AFC0D8", "#DCE5F0"),
+         bush_row(fy, [(40, 34), (220, 30), (650, 30), (1060, 36)], "#BFD2B6", "#AFC4A6"),
+         f'<rect y="{fy}" width="1080" height="90" fill="#EEE9DF"/>',
+         f'<polygon points="380,{fy} 480,{fy} 560,{fy + 90} 300,{fy + 90}" fill="#E2DACB"/>',
+         f'<rect y="{fy + 90}" width="1080" height="10" fill="#DAD3C5"/><rect y="{fy + 100}" width="1080" height="820" fill="#7D8792"/>']
+    o.append(f'<g data-k="bus">{sbus(560, fy + 150, 500, "#B8BEC4")}</g>')
+    for cx, base, h, sh, pk, hr in [(452, fy + 44, 86, "#5B7FA8", "#D9534F", "#3B2F28"), (512, fy + 70, 94, "#7A8C6E", "#2F5D8C", "#6B4F3A"),
+                                     (395, fy + 22, 78, "#A0704D", "#3E7A5C", "#2A2622")]:
+        o.append(kid_back(cx, base, h, sh, pk, hr))
+    return "".join(o)
+
+
+# ---------------------------------------------------------------- vector scenes
+def arrow_svg():
+    return ('<svg class="arw" viewBox="0 0 100 50" aria-hidden="true"><path d="M4 25H82M62 7L86 25L62 43" fill="none" '
+            'stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def calendar():
+    """Shot 4: a school month, Monday to Friday, with a few days missed: an illustration of
+    chronic absenteeism, with no number on it."""
+    x, y, w, h = 250, 700, 580, 340
+    o = [panel(x, y, w, h)]
+    o.append(f'<rect x="{x}" y="{y}" width="{w}" height="70" rx="24" fill="{PANEL_HI}"/><rect x="{x}" y="{y + 46}" width="{w}" height="24" fill="{PANEL_HI}"/>')
+    for rx in (x + 130, x + w - 130):
+        o.append(f'<rect x="{rx - 9}" y="{y - 22}" width="18" height="50" rx="9" fill="{STEEL}"/>')
+    for k in range(5):
+        o.append(f'<rect x="{x + 50 + k * 102}" y="{y + 30}" width="76" height="10" rx="5" fill="#7FB3E6" fill-opacity=".55"/>')
+    missed = {(0, 2), (1, 4), (3, 1)}
+    cw, ch, gx, gy = 86, 50, 16, 12
+    for r in range(4):
+        for c in range(5):
+            cx0 = x + 34 + c * (cw + gx)
+            cy0 = y + 96 + r * (ch + gy)
+            if (r, c) in missed:
+                o.append(f'<g data-k="miss"><rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="10" fill="{NAVY_D}" stroke="{GOLD}" stroke-width="5"/>'
+                         f'<path d="M{cx0 + 30} {cy0 + 16}L{cx0 + 56} {cy0 + 40}M{cx0 + 56} {cy0 + 16}L{cx0 + 30} {cy0 + 40}" stroke="{GOLD}" stroke-width="6" stroke-linecap="round"/></g>')
+            else:
+                o.append(f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="10" fill="{PANEL_HI}"/>'
+                         f'<path d="M{cx0 + 30} {cy0 + 29}L{cx0 + 40} {cy0 + 38}L{cx0 + 58} {cy0 + 19}" fill="none" stroke="{STEEL}" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+    return "".join(o)
+
+
+def school_pin(x, y):
+    return (f'<rect x="{x - 34}" y="{y - 34}" width="68" height="68" rx="14" fill="#FFFFFF"/>'
+            f'<path d="M{x - 20} {y + 18}V{y - 4}L{x} {y - 20}L{x + 20} {y - 4}V{y + 18}Z" fill="{NAVY}"/>'
+            f'<rect x="{x - 6}" y="{y + 2}" width="12" height="16" fill="#FFFFFF"/>')
+
+
+def stop_dot(x, y, col="#FFFFFF"):
+    return f'<circle cx="{x}" cy="{y}" r="13" fill="{col}" stroke="{NAVY}" stroke-width="5"/>'
+
+
+def route_merge():
+    """Shot 6: two short routes fold into one long, winding route while the stopwatch climbs."""
+    x, y, w, h = 150, 690, 780, 490
+    o = [panel(x, y, w, h)]
+    for k in range(1, 7):   # faint street grid
+        o.append(f'<path d="M{x + k * w / 7:.0f} {y + 24}V{y + h - 24}" stroke="#164479" stroke-width="4"/>')
+    for k in range(1, 5):
+        o.append(f'<path d="M{x + 24} {y + k * h / 5:.0f}H{x + w - 24}" stroke="#164479" stroke-width="4"/>')
+    school_xy = (830, 790)
+    a = [(270, 790), (340, 880), (450, 850)]
+    b = [(290, 1080), (430, 1120), (580, 1060)]
+    ghost = "#6E9BD0"
+    o.append(f'<path d="M{a[0][0]} {a[0][1]}V880H{a[2][0]}V{a[2][1]}H{school_xy[0] - 40}" fill="none" stroke="{ghost}" stroke-width="7" stroke-dasharray="16 14" stroke-linecap="round"/>')
+    o.append(f'<path d="M{b[0][0]} {b[0][1]}V1120H{b[2][0]}V880H{school_xy[0]}V{school_xy[1] + 40}" fill="none" stroke="{ghost}" stroke-width="7" stroke-dasharray="16 14" stroke-linecap="round"/>')
+    merged = (f'M{b[0][0]} {b[0][1]}V1120H{b[2][0]}V1000H700V940H{a[1][0] - 70}V{a[0][1]}H{a[0][0]}'
+              f'V880H{a[2][0]}V{a[2][1]}H620V790H{school_xy[0] - 40}')
+    o.append(f'<path data-k="route" d="{merged}" fill="none" stroke="{GOLD}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>')
+    for px, py in a + b:
+        o.append(stop_dot(px, py))
+    o.append(school_pin(*school_xy))
+    return "".join(o)
+
+
+# ---------------------------------------------------------------- frames
+def f01():
+    body = dawn_road() + scrims() + stopwatch("00:00", 0)
+    return (frame_svg(body) + logo()
+            + '<div class="hk"><span><b>No Federal Limit</b></span><span>on How Long Your</span><span>Kid Rides the Bus.</span></div>'
+            + standin())
+
+
+def f02():
+    body = bus_window() + scrims() + stopwatch("24:00", 0.4)
+    return frame_svg(body) + logo() + cap("How long is your kid <b>on the bus?</b>", 2) + standin()
+
+
+def f03():
+    body = windshield() + scrims() + stopwatch("60:00", 1)
+    return (frame_svg(body) + logo() + source_line("Study via Education Week, 2022", 2)
+            + cap("Rides over an hour: <b>12% absenteeism</b>", 2) + standin())
+
+
+def f04():
+    body = navy_field() + calendar() + stopwatch("45:00", 0.75)
+    return (frame_svg(body) + logo() + source_line("Research supported by the Institute of Education Sciences", 2, sub=True)
+            + cap('Higher <b>chronic absenteeism</b>', 2, sub="among district-choice students"))
+
+
+def f05():
+    body = school_arrival() + scrims() + stopwatch("30:00", 0.5, goal=0.5)
+    return frame_svg(body) + logo() + cap("Goal: average rides <b>under 30&nbsp;minutes</b>.", 2) + standin()
+
+
+def f06():
+    body = navy_field() + route_merge() + stopwatch("50:00", 50 / 60)
+    return frame_svg(body) + logo() + cap("Merged in a <b>driver shortage</b>.", 2)
+
+
+def f07():
+    o = ['<rect width="1080" height="1920" fill="url(#gNavy)"/>']
+    for rr, a in [(260, .10), (420, .07), (600, .05), (800, .04)]:
+        o.append(f'<circle cx="540" cy="930" r="{rr}" fill="none" stroke="#7FB3E6" stroke-opacity="{a}" stroke-width="3"/>')
+    return (frame_svg("".join(o))
+            + '<div class="end"><i class="lgb"></i><b>Does Your District Set a <span class="g">Ride&#8209;Time Limit?</span></b>'
+              '<span class="es">Some states and districts set their own.</span><em>busplanner.com</em></div>')
+
+
+FRAMES = [
+    dict(n=1, t="0 to 5 s", d=5, k="s", f=f01,
+         vo="There’s no federal limit on how long your kid can ride the bus.",
+         on="Stock: a school bus at dawn on a long, empty rural road, headlights on. The stopwatch sits at the top centre at 00:00. The hook is in the caption band in three lines, with “No Federal Limit” in gold.",
+         mo="The hook is on screen and still from frame 0, so it reads before anything moves (the script’s “slams in” becomes a cut on the beat). The stopwatch starts running at 0.5 s, its gold arc growing.",
+         note="Viewers decide in the first second, so the first frame carries the whole hook. It says “No Federal Limit”, never “No Limit”."),
+    dict(n=2, t="5 to 8 s", d=3, k="s", f=f02,
+         vo="So how long is your kid on it?",
+         on="Stock: from behind, a child’s silhouette at a bus window, fields streaming past. The stopwatch keeps running.",
+         mo="Cut on the beat. The clip plays at its own speed; the readout counts up.",
+         note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
+    dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
+         vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
+         on="Stock: the road through the bus windshield in time-lapse. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study via Education Week, 2022”.",
+         mo="The readout races to 60:00 and the arc closes as the first page lands. Each page replaces the last by opacity on a beat, at 11.5 and 14 s.",
+         note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
+    dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
+         vo="Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students.",
+         on="Navy field. The stopwatch rewinds to 45:00. A school month on a navy panel, Monday to Friday, with a few days marked missed in gold. Two caption pages: “Rides over 45 minutes →”, then “Higher chronic absenteeism” with “among district-choice students” under it, while the stopwatch holds at 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
+         mo="The arc unwinds to three quarters in 16 frames. The missed days mark in one at a time (shapes). Each page appears whole; the qualifier fades in under the second page a beat later and stays.",
+         note="“District-choice students” stays on the page with the finding, and 45:00 stays on the stopwatch above it. The calendar is an illustration: it carries no count, so it claims no rate."),
+    dict(n=5, t="27.5 to 32.5 s", d=5, k="s", f=f05,
+         vo="Many transportation leaders aim to keep average rides under 30 minutes.",
+         on="Stock: a bus pulled up at a school on a bright morning, students walking in, seen from behind. The stopwatch rewinds to 30:00 and a gold notch marks the half hour.",
+         mo="The arc unwinds to the notch. The caption appears whole.",
+         note="30 minutes is a goal, not a rule, and the post says “average”, so the caption says “Goal: average rides under 30 minutes.”"),
+    dict(n=6, t="32.5 to 38 s", d=5.5, k="v", f=f06,
+         vo="Long rides can hide in routes merged during driver shortages and never revisited.",
+         on="Navy field. A simple route map: two short routes (dashed) fold into one long, winding gold route through all their stops to the school, while the stopwatch climbs past 45:00. Two caption pages: “Merged in a driver shortage.”, then “Never revisited.”",
+         mo="The two dashed routes draw on, then the gold route draws through every stop in one line (a shape, 20 frames). The readout climbs with it.",
+         note="The readout climbs for effect; no ride time is claimed for the drawn route."),
+    dict(n=7, t="38 to 43.5 s", d=5.5, k="v", f=f07,
+         vo="Some states and districts set their own ride-time limits. Does yours?",
+         on="End card on navy: the BusPlanner logo, “Does Your District Set a Ride-Time Limit?” with “Ride-Time Limit?” in gold, the small line “Some states and districts set their own.”, and busplanner.com in a gold outline pill.",
+         mo="The stopwatch stops and fades as the logo fades in; the lines appear by opacity; hold to the end.",
+         note="The end card is the only frame without the stopwatch, so the logo leads. No demo ask."),
+]
+
+CAPTIONS = [
+    ("0.0", "5.0", "No Federal Limit on How Long Your Kid Rides the Bus.", "No Federal Limit"),
+    ("5.0", "8.0", "How long is your kid on the bus?", "on the bus?"),
+    ("8.0", "11.5", "Rides over an hour: 12% absenteeism", "12% absenteeism"),
+    ("11.5", "14.0", "Significantly higher than rides of", ""),
+    ("14.0", "17.0", "30 minutes or less.", "30 minutes or less"),
+    ("17.0", "21.5", "Rides over 45 minutes →", "45 minutes"),
+    ("21.5", "27.5", "Higher chronic absenteeism / among district-choice students", "chronic absenteeism"),
+    ("27.5", "32.5", "Goal: average rides under 30 minutes.", "under 30 minutes"),
+    ("32.5", "35.5", "Merged in a driver shortage.", "driver shortage"),
+    ("35.5", "38.0", "Never revisited.", "Never revisited."),
+    ("38.0", "43.5", "Does Your District Set a Ride-Time Limit?", "Ride-Time Limit?"),
+]
+
+VO = [
+    ("0 to 5 s", "There’s no federal limit on how long your kid can ride the bus."),
+    ("5 to 8 s", "So how long is your kid on it?"),
+    ("8 to 17 s", "In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less."),
+    ("17 to 27.5 s", "Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students."),
+    ("27.5 to 32.5 s", "Many transportation leaders aim to keep average rides under 30 minutes."),
+    ("32.5 to 38 s", "Long rides can hide in routes merged during driver shortages and never revisited."),
+    ("38 to 43.5 s", "Some states and districts set their own ride-time limits. Does yours?"),
+]
+
+SPOKEN = {"12%": "twelve percent", "45": "forty five", "30": "thirty"}
+
+
+def spoken_words():
+    n = 0
+    for _, line in VO:
+        for w in line.replace("-", " ").split():
+            w = w.strip(".,?")
+            n += len(SPOKEN[w].split()) if w in SPOKEN else 1
+    return n
+
+
+RIDE = "https://busplanner.com/resources/blog/evaluate-student-ride-times/"
+ROUTER = "https://busplanner.com/resources/blog/6-things-every-router-should-know-student-transportation/"
+FACTS = [
+    ("“No federal limit on how long your kid rides the bus”", "Ride times post, FAQ: “There is no federal law setting a maximum school bus ride time, though some states and districts have their own guidelines.”", "y", "Matches"),
+    ("“Some states and districts set their own ride-time limits”", "Same line: “some states and districts have their own guidelines.”", "y", "Matches"),
+    ("12% absenteeism for rides over an hour, against rides of 30 minutes or less", "Router post: “students with exceptionally long rides, i.e., more than an hour long, experienced a 12 % absenteeism rate, significantly higher than peers with rides of 30 minutes or less.”", "y", "Matches"),
+    ("Source line “Study via Education Week, 2022”", "The router post names no study; it links an Education Week article from June 2022, “Study links longer school bus rides to chronic absenteeism”.", "c", "Researchers’ names still to read: edweek.org is not reachable from here yet"),
+    ("Rides over 45 minutes, higher chronic absenteeism, district-choice students, IES", "Ride times post: “Research supported by the Institute of Education Sciences found that bus rides over 45 minutes were linked to higher chronic absenteeism among district-choice students.”", "y", "Matches"),
+    ("Goal of average rides under 30 minutes", "Router post: “many transportation leaders aim to keep average ride times under 30 minutes when possible.”", "y", "Matches, as a goal, with “average” kept"),
+    ("Routes merged in driver shortages and never revisited", "Ride times post, FAQ: “routes consolidated during driver shortages that were never revisited … can all contribute to longer ride times.”", "y", "Matches; the voiceover says “can hide”, not “often hide”"),
+]
+
+STOCK = [
+    ("Shot 1, bus at dawn on a rural road (at least 6 s)",
+     [("Envato", "School bus drives on road through rural American countryside. Homes at winter sunrise. Aerial view.", "BlackBoxGuild", "https://elements.envato.com/school-bus-drives-on-road-through-rural-american-c-ZD2P3H9"),
+      ("Envato", "American farm with yellow school bus drive by on road. Red barn at beautiful winter sunrise. Aerial", "BlackBoxGuild", "https://elements.envato.com/american-farm-with-yellow-school-bus-drive-by-on-r-UD7D3PA"),
+      ("Envato", "School bus drives on rural country road on bright sunny morning. Aerial view.", "BlackBoxGuild", "https://elements.envato.com/school-bus-drives-on-rural-country-road-on-bright--X4ELFAT")],
+     "Strong match. All three are landscape aerials: the 9:16 crop needs the 4K file. A person checks the bus for district lettering."),
+    ("Shot 2, a child at a bus window, from behind (at least 4 s)",
+     [("Envato", "Interior Empty Schoolbus Closeup. Comfortable Rows Seats Inside Safety Public Transport.", "HeroImages", "https://elements.envato.com/interior-empty-schoolbus-closeup-comfortable-rows--PWZ7EG6"),
+      ("Freepik", "Boy Looking Out Train Window (vertical, premium)", "", ""),
+      ("Envato", "View From the Back of a Child Looking Out the Train Window", "Oleksandrworldstudio", "https://elements.envato.com/view-from-the-back-of-a-child-looking-out-the-trai-YN4GF3U")],
+     "Gap. Every school bus window clip found shows a child’s face, and the from-behind clips are trains. Options: an empty school bus seat by the window with no child, or one generated clip of a silhouette from behind (Magnific: about 2,800 credits at most for a 5 s clip; the account holds 199,144)."),
+    ("Shot 3, the road through a bus windshield, time-lapse (at least 10 s)",
+     [("Freepik", "View of Foggy Countryside From Moving Vehicle (vertical, premium)", "", ""),
+      ("Freepik", "Highway View (vertical, premium)", "", ""),
+      ("Envato", "Timelapse Bus Travel 2", "RSfilm", "https://elements.envato.com/timelapse-bus-travel-2-A4WR4EE")],
+     "Good. The Freepik clips are native vertical; each premium download is 600 Magnific credits, spent only on your yes. A person checks that the road reads as North American and that no foreign signs show."),
+    ("Shot 5, a bus at a school, students walking in from behind (at least 6 s)",
+     [("Envato", "Junior Students with Schoolbags Walk To School Building", "LightShoot", "https://elements.envato.com/junior-students-with-schoolbags-walk-to-school-bui-73X5HNY"),
+      ("Envato", "School Bus Doors Opening for School Students", "Anastasiia_Shvets", "https://elements.envato.com/school-bus-doors-opening-for-school-students-KCWQ7FW"),
+      ("Envato", "Yellow School Buses Lined Up in the Parking", "Oleksandrworldstudio", "https://elements.envato.com/yellow-school-buses-lined-up-in-the-parking-DDRR6R2")],
+     "Partial. No single clip found shows the bus and the students together from behind; a person previews the first two for faces. The bus row is the fallback with no children at all."),
+]
+
+SOURCE = [
+    ("Voiceover", "The seven lines below. About {sec} s at a natural pace, which is why the cut runs 43.5 s, not 30.", "A person records it, or makes it in ElevenLabs"),
+    ("Stock, shots 1, 2, 3 and 5", "The shortlist above. Native vertical or 4K, no readable district or operator lettering, no recognizable children (backs, silhouettes and hands only), a calm lower third for the caption.", "Claude searched Envato through its connector and Freepik through Magnific; a person previews, downloads and registers each clip"),
+    ("Researchers’ names", "The June 2022 Education Week article, to see whether it names the study’s researchers for the source line.", "Needs edweek.org allowed in this session, or a person reads it"),
+    ("Music", "A calm, steady bed, human-made stock, about 18 dB under the voice. No sound effects.", "A person auditions and picks"),
+    ("Logos", "The white BusPlanner logo from busplanner.com, in hand.", "Done"),
+]
+
+CHANGES = [
+    ("43.5 s, not 30", "The script’s 109 spoken words need about 45 s at a calm pace; at 30 s the voice runs at 4 words a second, the speed you asked to slow down in video 1. Every shot keeps its order and words; each is longer. Still well under the 58 s limit."),
+    ("One line of text per frame", "As in video 1 and video 3’s round 8: one picture, one caption. The on-screen lines are the script’s; the voice is captioned by an SRT file uploaded to YouTube and LinkedIn, so muted viewers get it without a second block of burned-in text."),
+    ("The hook is still, not slammed", "House rule: the hook reads on frame 0 and text never bounces. The punch is the cut and the stopwatch starting."),
+    ("“Rides over an hour” on screen", "The script’s “12% absenteeism” alone did not say for whom. The stopwatch shows 60:00, but the caption now says “Rides over an hour”, as the post does."),
+    ("“Goal: average rides under 30 minutes.”", "The post says leaders aim to keep average ride times under 30 minutes; the caption keeps “goal” and “average” so it reads as a goal, not a rule. “Many transportation leaders” stays in the voice."),
+    ("Long lines become two pages", "At 72 px a caption line holds about 22 characters. Lines that ran to three became two pages on the beat, so every page is two lines at most and nothing shrinks below the house size."),
+    ("“Can hide”, not “often hide”", "The post lists merged routes among causes that “can all contribute”; “often” claimed more than it says."),
+    ("The end card adds one small line", "“Some states and districts set their own.” keeps the watch-out’s point for muted viewers, who do not hear the voice’s last line."),
+]
+
+DECISIONS = [
+    ("Voice or music only", "The script has a voiceover; videos 1 and 3 went music only. This board keeps the voice, as written. If you want music only, the captions already carry the story."),
+    ("The child at the window (shot 2)", "No licensed clip found shows a child from behind on a school bus. Pick: an empty seat by the window (real stock), or one generated silhouette from Magnific, about 2,800 credits at most for 5 s. Nothing is spent until you say which; a generated clip is marked AI."),
+    ("Series look", "This video is in video 1’s navy look, as the script asks (“Navy card”, “logo on navy”). Video 3 stays light."),
+    ("Researchers’ names", "The Education Week article may name them. This session cannot open edweek.org yet; allow it, or a person checks."),
+]
+
+
+CSS4 = r"""
+.f.nv{background:#00274C;color:#FFFFFF}
+.f .lg.w{left:10%;top:10.4167%;width:33.333cqw;aspect-ratio:1000/182;background:var(--lgW) left top/contain no-repeat}
+.f.nv .cap,.f.nv .hk{left:10%;right:10%;bottom:25.625%;text-align:center;font:800 6.667cqw/1.15 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance;color:#FFFFFF}
+.f.nv .hk{font-size:6.667cqw;line-height:1.15}
+.f.nv .hk span{display:block}
+.f.nv .cap b,.f.nv .hk b{font-weight:800;color:#FCBA30;background:none;padding:0}
+.f.nv .cap .cs{display:block;margin-top:1.481cqw;font:700 4.074cqw/1.25 Montserrat,Arial,sans-serif;color:#C9D6E5}
+.f.nv .srcl{left:10%;right:10%;text-align:center;font:600 2.593cqw/1.25 Montserrat,Arial,sans-serif;color:#C9D6E5;letter-spacing:.01em}
+.f.nv .cap,.f.nv .hk,.f.nv .srcl{text-shadow:0 .3cqw 0 rgba(0,24,48,.8),.2cqw .2cqw 0 rgba(0,24,48,.75),-.2cqw .2cqw 0 rgba(0,24,48,.75),.2cqw -.2cqw 0 rgba(0,24,48,.75),-.2cqw -.2cqw 0 rgba(0,24,48,.75)}
+.f.nv .arw{position:static;display:inline-block;width:.95em;height:.48em;margin:0 .26em;vertical-align:.12em;overflow:visible;color:#FCBA30}
+.f.nv .end{left:10%;right:10%;top:34%;text-align:center;display:grid;gap:3.2cqw;justify-items:center}
+.f.nv .end .lgb{width:51.85cqw;aspect-ratio:1000/182;background:var(--lgW) center/contain no-repeat;margin-bottom:2.4cqw}
+.f.nv .end b{font:800 7.037cqw/1.18 Montserrat,Arial,sans-serif;text-wrap:balance}
+.f.nv .end b .g{color:#FCBA30}
+.f.nv .end .es{font:600 3.704cqw/1.3 Montserrat,Arial,sans-serif;color:#C9D6E5}
+.f.nv .end em{font:700 3.704cqw/1 Montserrat,Arial,sans-serif;color:#FCBA30;font-style:normal;border:.32cqw solid #FCBA30;border-radius:99cqw;padding:1.7cqw 4.4cqw;margin-top:2.4cqw}
+.stk{display:grid;gap:16px;margin-top:16px}
+.stk article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stk ol{margin:8px 0;padding-left:20px;display:grid;gap:4px;font-size:14px}
+.stk .vd{font-size:14px;border-left:3px solid var(--gold);padding:6px 10px;background:var(--soft);border-radius:0 6px 6px 0}
+.src{font-size:12px;font-weight:700;border-radius:5px;padding:1px 6px;background:var(--soft);border:1px solid var(--line);margin-right:6px}
+"""
+
+DEFS4 = """<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14325E"/><stop offset=".25" stop-color="#2B4D80"/><stop offset=".38" stop-color="#8A7FA0"/><stop offset=".46" stop-color="#F0AE86"/><stop offset=".5" stop-color="#F8D3A0"/></linearGradient>
+<linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FBCE6"/><stop offset=".45" stop-color="#D9E9F6"/></linearGradient>
+<linearGradient id="gWinSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F0"/><stop offset=".55" stop-color="#EAF2F8"/></linearGradient>
+<linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDAF2"/><stop offset=".55" stop-color="#E6F0F8"/><stop offset="1" stop-color="#FFF5E2"/></linearGradient>
+<linearGradient id="gTopScrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity=".45"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
+<linearGradient id="gBotScrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity="0"/><stop offset=".22" stop-color="#001830" stop-opacity=".5"/><stop offset="1" stop-color="#001830" stop-opacity=".62"/></linearGradient>
+<radialGradient id="gNavy" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#0D3A6B"/><stop offset=".55" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></radialGradient>
+</defs></svg>"""
+
+
+def frame_div(fr):
+    return f'<div class="f nv" role="img" aria-label="Frame {fr["n"]}, {fr["t"]}">{fr["f"]()}</div>'
+
+
+def srt():
+    """The voiceover as an SRT file, one cue per line, on the shot times."""
+    def ts(s):
+        ms = int(round(s * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    out, t = [], 0.0
+    for i, (fr, (_, line)) in enumerate(zip(FRAMES, VO), 1):
+        out.append(f"{i}\n{ts(t)} --> {ts(t + fr['d'])}\n{line}\n")
+        t += fr["d"]
+    return "\n".join(out)
+
+
+def build():
+    lg = dict(W=b64("assets/logo-white.png"), N=b64("assets/logo-navy.png"))
+    total = sum(fr["d"] for fr in FRAMES)
+    vec = sum(fr["d"] for fr in FRAMES if fr["k"] == "v")
+    words = spoken_words()
+    secs = round(words / 145 * 60)
+    e = html.escape
+
+    dec_html = "".join(f'<li><b>{e(h)}</b>{e(t)}</li>' for h, t in DECISIONS)
+    tl = "".join(f'<i class="{"v" if fr["k"] == "v" else "s"}" style="width:{fr["d"] / total * 100:.3f}%" title="Shot {fr["n"]}, {fr["t"]}">{fr["n"]}</i>' for fr in FRAMES)
+
+    cards = []
+    for fr in FRAMES:
+        kind = ("Vector", "var(--vec)") if fr["k"] == "v" else ("Stock footage", "var(--stk)")
+        note = f'<div class="flag">{e(fr["note"])}</div>' if fr.get("note") else ""
+        cards.append(
+            f'<article class="card"><div class="hd">Shot {fr["n"]}&nbsp; {fr["t"]} <span class="chip{" v" if fr["k"] == "v" else ""}" style="--c:{kind[1]}">{kind[0]}</span></div>'
+            f'{frame_div(fr)}<dl><dt>Voiceover</dt><dd class="vo">{e(fr["vo"])}</dd><dt>On screen</dt><dd>{e(fr["on"])}</dd>'
+            f'<dt>Motion</dt><dd>{e(fr["mo"])}</dd></dl>{note}</article>')
+
+    facts = "".join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td class="st {s}">{e(t)}</td></tr>' for a, b, s, t in FACTS)
+    src = "".join(f'<tr><td><b>{e(a)}</b></td><td>{e(b.format(sec=secs))}</td><td>{e(c)}</td></tr>' for a, b, c in SOURCE)
+
+    def item(site, title, author, url):
+        t = f'<a href="{e(url)}">{e(title)}</a>' if url else e(title)
+        by = f", by {e(author)}" if author else ""
+        return f'<li><span class="src">{site}</span>{t}{by}</li>'
+
+    stock = "".join(f'<article><h3>{e(h)}</h3><ol>{"".join(item(*i) for i in items)}</ol><div class="vd">{e(v)}</div></article>' for h, items, v in STOCK)
+
+    def marked(text, m):
+        t = e(text)
+        return t.replace(e(m), f"<mark>{e(m)}</mark>", 1) if m else t
+
+    caps = "".join(f'<tr><td>{a} to {b} s</td><td>{marked(t, m)}</td></tr>' for a, b, t, m in CAPTIONS)
+    vo_rows = "".join(f'<tr><td>{e(a)}</td><td>{e(b)}</td></tr>' for a, b in VO)
+    vo_text = "\n".join(b for _, b in VO)
+    chg = "".join(f'<div><b>{e(a)}</b>{e(b)}</div>' for a, b in CHANGES)
+    post_cap = ("There’s no federal limit on how long a student can ride the school bus. In one study, rides over an hour came "
+                "with a 12% absenteeism rate. Does your district set its own limit?")
+    tags = "#StudentTransportation #K12 #SchoolBus"
+    ticks = "".join(f"<span>{v}</span>" for v in ["0 s", "11", "22", "33", "43.5 s"])
+
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long is your kid on the bus? Storyboard</title>
+<meta name="claude:search" content="A storyboard for a 43-second vertical explainer on school bus ride times and absenteeism for parents and school boards. Seven 9:16 frames in a navy look with one stopwatch overlay as the thread, four stock footage shots drawn as stand-ins and three vector frames, each with its voiceover, on-screen text and motion, plus a fact check against two BusPlanner blog posts, an Envato and Freepik stock shortlist, caption pages and an SRT file. Also called a shot list or animatic plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{{--lgW:url(data:image/png;base64,{lg['W']});--lgN:url(data:image/png;base64,{lg['N']})}}{v3.CSS}{CSS4}</style>
+</head>
+<body>
+{DEFS4.replace("</defs>", v3.side_symbol() + v3.front_symbol() + "</defs>")}
+<header class="band"><div class="wrap top">
+<div>
+<div class="hlogo" role="img" aria-label="BusPlanner"></div>
+<span class="status">Storyboard, round 1</span>
+<h1>How long is your kid on the bus?</h1>
+<div class="meta">Storyboard for video 4 · Research explainer for parents and school boards · 9:16 · 43.5 s with voiceover · YouTube Shorts and LinkedIn</div>
+<p>Seven frames, one per shot, drawn on the 1080 × 1920 Shorts grid in video 1’s navy look. One stopwatch sits at the top centre of every shot but the end card, so it reads as the thread. Every number was checked against the two BusPlanner posts. The four stock shots are drawn stand-ins until clips are picked: the shortlist is under What to source. Nothing has been downloaded, generated or spent.</p>
+<h3 style="color:#fff">Open before the build</h3>
+<ul class="dec">{dec_html}</ul>
+</div>
+<figure class="hero" style="margin:0">{frame_div(FRAMES[0])}<figcaption>Frame 0: the whole hook, before anything moves</figcaption></figure>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#mix">Mix</a><a href="#frames">Frames</a><a href="#changes">Changes from the script</a><a href="#facts">Fact check</a><a href="#source">What to source</a><a href="#script">Script and captions</a><a href="#build">Build notes</a></nav>
+
+<section class="band" id="mix"><div class="wrap">
+<h2>Stock {total - vec:.0f} s, vector {vec:.1f} s: close to the plan’s 55 / 45 split</h2>
+<p class="lede">Seven shots. Stock carries the ride, vector carries the research and the route map.</p>
+<div class="tl" role="img" aria-label="Timeline of seven shots, stock in blue, vector in navy">{tl}</div>
+<div class="ticks">{ticks}</div>
+<div class="split"><span style="--c:var(--stk)">Stock footage {total - vec:.0f} s ({(total - vec) / total * 100:.0f}%)</span><span style="--c:var(--vec)">Vector {vec:.1f} s ({vec / total * 100:.0f}%)</span></div>
+</div></section>
+
+<section class="band alt" id="frames"><div class="wrap">
+<h2>Seven frames, one per shot</h2>
+<p class="lede">Each frame shows the moment the shot settles, with the caption page on screen then.</p>
+<ul class="rules">
+<li><b>The stopwatch.</b> One design throughout, top centre, from y 346 to 628: a white dial, navy ticks, a gold arc for the minutes gone and a navy readout. It runs, races to 60:00, rewinds to 45:00 and 30:00, then climbs again. It is clear of the logo by 81 px and of every caption.</li>
+<li><b>Placement.</b> Logo top left at y 200 to 265; the stopwatch; the picture from about y 680 to 1180; one caption, ending at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons and title.</li>
+<li><b>Hierarchy.</b> The picture first, the caption second. A source line, small and grey, sits 24 px above the caption it backs. Key words in gold, as in video 1.</li>
+<li><b>Over footage.</b> White type with a hard navy outline, no blur, over light scrims: 0.45 at the top, 0.62 at the bottom.</li>
+<li><b>Motion.</b> Text appears by opacity and moves 16 px at most; the stopwatch, the calendar marks and the route carry the motion.</li>
+<li><b>No children’s faces.</b> Backs, silhouettes and hands only, in stock and in drawings.</li>
+</ul>
+<div class="grid">{''.join(cards)}</div>
+</div></section>
+
+<section class="band" id="changes"><div class="wrap">
+<h2>What changed from the script, and why</h2>
+<p class="lede">The story, order and numbers are the script’s. These are the only changes.</p>
+<div class="chg">{chg}</div>
+</div></section>
+
+<section class="band alt" id="facts"><div class="wrap">
+<h2>Every number matches the posts</h2>
+<p class="lede">Sources: <a href="{RIDE}">“How to evaluate ride times”</a> and <a href="{ROUTER}">“6 things every router should know”</a> on busplanner.com, read December 18, 2026.</p>
+<div class="scrollx"><table class="stack"><thead><tr><th>In the video</th><th>What the post says</th><th>Status</th></tr></thead><tbody>{facts}</tbody></table></div>
+</div></section>
+
+<section class="band" id="source"><div class="wrap">
+<h2>What to source before the build</h2>
+<p class="lede">Claude searched Envato through its connector and Freepik through Magnific. Nothing was previewed, downloaded or licensed: a person previews each clip for faces and lettering, then downloads and registers it.</p>
+<div class="stk">{stock}</div>
+<h3 style="margin-top:24px">Also needed</h3>
+<div class="scrollx"><table class="stack"><thead><tr><th>Item</th><th>What it needs</th><th>Who</th></tr></thead><tbody>{src}</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="script"><div class="wrap two">
+<div>
+<h2>Voiceover</h2>
+<p class="lede">Seven lines, {words} spoken words, about {secs} s at a calm pace.</p>
+<button class="copy" id="copyVo" type="button">Copy voiceover</button>
+<div class="scrollx"><table class="vo" style="margin-top:12px"><tbody>{vo_rows}</tbody></table></div>
+<h3 style="margin-top:22px">Post caption</h3>
+<div class="box"><p id="postCap">{e(post_cap)}</p><p>{tags}</p></div>
+<button class="copy" id="copyCap" type="button">Copy post caption</button>
+<button class="copy" id="copySrt" type="button" style="margin-left:8px">Copy captions file (SRT)</button>
+</div>
+<div>
+<h2>On-screen pages</h2>
+<p class="lede">Eleven pages, each two lines at most besides the hook, the marked words in gold.</p>
+<div class="scrollx"><table><thead><tr><th>Time</th><th>Page</th></tr></thead><tbody>{caps}</tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+<h2>Build notes</h2>
+<ul class="notes">
+<li>Built in Remotion at 1080 × 1920, 30 fps, like the launch film: one component for the stopwatch, reused in every shot, and one per vector scene. Stock clips conformed to 9:16 with <code>prep_clip.py</code>.</li>
+<li>Every cut lands on a beat of a 120 BPM bed: 0, 5, 8, 17, 27.5, 32.5 and 38 s.</li>
+<li>No sound effects: the stopwatch has no tick and no chime.</li>
+<li>Captions at line height 1.15, as in video 1. A picture stays above y 1198 over a two-line page, 64 px clear of the caption.</li>
+<li>The voice leads; the music sits about 18 dB under it; the mix lands at -14 LUFS.</li>
+<li>Any generated clip is marked AI in the episode file, and a person ticks YouTube’s altered or synthetic content box at upload.</li>
+<li>Next step, once you approve this: a low-res animatic (540 × 960) with the drawn stand-ins, so the pacing can be judged in motion.</li>
+</ul>
+<footer>Storyboard for video 4. Scenes and stock stand-ins are drawn illustrations. The BusPlanner logo is from busplanner.com. Facts are checked against the posts linked in the fact check.</footer>
+</div></section>
+<script>
+{{
+const vo={json.dumps(vo_text)};
+const srt={json.dumps(srt())};
+const cap=document.getElementById('postCap').textContent+'\\n\\n{tags}';
+function wire(id,text,label){{const b=document.getElementById(id);if(!b)return;b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(text);b.textContent='Copied';}}catch(e){{b.textContent='Copy blocked: select the text';}}setTimeout(()=>{{b.textContent=label}},1800);}});}}
+wire('copyVo',vo,'Copy voiceover');
+wire('copyCap',cap,'Copy post caption');
+wire('copySrt',srt,'Copy captions file (SRT)');
+}}
+</script>
+</body>
+</html>
+"""
+    out = os.path.join(HERE, "index.html")
+    with open(out, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(doc)
+    with open(os.path.join(HERE, "voiceover.srt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(srt())
+    print(f"wrote {out}: {len(doc) / 1024:.0f} KB; spoken words {words}, about {secs} s at 145 wpm; vector {vec:.1f} s of {total:.1f} s")
+
+
+if __name__ == "__main__":
+    build()
