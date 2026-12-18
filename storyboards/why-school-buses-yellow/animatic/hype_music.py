@@ -7,8 +7,14 @@ to the house script: the beat check on every cut, the breath before the door, th
 
     python3 hype_music.py --config music.json --out bed.wav [--mux silent.mp4 --mux-out with-music.mp4]
 
-Sections at 120 BPM (see the --plan-only table): 0 to 4 s hook, 4 to 9 s 1930s, 9 to 14 s the samples, 14 to 19 s
-fog (the drums drop for the breath under "The catch?"), 19 to 25 s the paint, 25 to 29 s today, 29 to 33 s end card.
+For the 52 s draft the bed was muxed at AAC 192k with a 0.8 dB trim, because the AAC encode pushed the true peak
+over -1 dBTP (the bed itself is -1.6): the file measures -15.0 LUFS and -1.9 dBTP.
+    ffmpeg -i why-school-buses-yellow_draft_540x960.mp4 -i bed.wav -map 0:v -map 1:a -c:v copy -af volume=-0.8dB \
+        -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart why-school-buses-yellow_draft_540x960_music.mp4
+
+Sections at 120 BPM for the 52 s cut (see the --plan-only table): 0 to 6 s hook, 6 to 15 s 1930s, 15 to 23 s the
+samples, 23 to 32 s fog (the drums drop for the breath from 30 s under "The catch?"), 32 to 36 s the paint, 36 to 43 s
+1978, 43 to 48 s today, 48 to 52 s end card.
 """
 import os
 import sys

@@ -6,13 +6,13 @@ four on the floor, 16th arpeggio) and puts it on a copy of the silent draft. Cla
 placeholder until a person auditions it or a licensed track replaces it; no sound effects, risers or booms.
 
 The form follows the story, every section starting on a picture cut:
-    0 to 3 s       the hook: the groove is already running on frame 0 (level 1)
-    3 s            the story starts: the lift (16th hats, extra kick) comes in and stays (level 2)
-    11.5 s         "Then GPS showed something bigger": new chords
-    20 to 22 s     the silent beat, "Routes Planned for Students Not Riding": a breath, a held chord, no drums
-    22 s           "So they rebuilt": the drop, new chords
-    30 s           "Routes dropped": new chords
-    41 s           "Short on drivers?" to the end card: new chords, landing on the tonic under a 1.5 s fade
+    0 to 3.5 s     the hook: the groove is already running on frame 0 (level 1)
+    3.5 s          the story starts: the lift (16th hats, extra kick) comes in and stays (level 2)
+    13.5 s         "Then GPS showed something bigger": new chords
+    23.5 to 26 s   the silent beat, "Routes Planned for Students Not Riding": a breath, a held chord, no drums
+    26 s           "So they rebuilt": the drop, new chords
+    35.5 s         "Routes dropped": new chords
+    48 s           "Short on drivers?" to the end card: new chords, landing on the tonic under a 1.5 s fade
 
     python music.py --silent pasco-436-routes_draft_540x960.mp4 --out pasco-436-routes_draft_540x960_music.mp4
 """
@@ -26,8 +26,9 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 GRID = json.loads((HERE / "beat_grid.json").read_text(encoding="utf-8"))
-SECTION_CUTS = [3.0, 11.5, 30.0, 41.0]       # where the chords turn; the door below adds 22.0
-DOOR = [21.0, 22.0]                          # with a 1 s breath lead: no drums from 20.0 until the drop at 22.0
+SECTION_CUTS = [3.5, 13.5, 35.5, 48.0]       # where the chords turn; the door below adds 26.0
+DOOR = [25.0, 26.0]                          # with a 1.5 s breath lead: no drums from 23.5 until the drop at 26.0
+BREATH_LEAD = 1.5
 
 
 def load_synth():
@@ -73,7 +74,7 @@ def main():
     cuts = check_grid()
     sm, path = load_synth()
     cfg = {"bpm": GRID["bpm"], "key": "A minor", "mood": "bright", "duration": GRID["dur"], "cuts": SECTION_CUTS,
-           "doors": [DOOR], "breath_lead": 1.0, "seed": a.seed, "fps": GRID["fps"], "snap": "beat",
+           "doors": [DOOR], "breath_lead": BREATH_LEAD, "seed": a.seed, "fps": GRID["fps"], "snap": "beat",
            "target_lufs": -14.0, "peak_db": -1.5, "fade_out": 1.5, "voice_pocket": False,   # no voice to make room for
            "out": str(work / "bed.wav")}
     cfg_path = work / "music.json"

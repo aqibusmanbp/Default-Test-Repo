@@ -34,11 +34,11 @@ function pager(shot,list){const [t0,t1]=S(shot),N=Math.round((t1-t0)/BEAT),W=lis
  let b=0;return list.map(([txt,,at],i)=>{const s=t0+b*BEAT;b+=d[i];return{txt,s,e:t0+b*BEAT,at}})}
 function times(p){if(p.tm)return p.tm;const n=tokens(p.txt).length;
  if(p.at){if(p.at.length!==n)throw new Error('word times do not match: '+p.txt);return p.tm=p.at.map(x=>p.s+x*BEAT)}
- const step=(n-1)*2*STEP<=.5*(p.e-p.s)+1e-9?2*STEP:STEP;
+ const step=(n-1)*2*STEP<=.6*(p.e-p.s)+1e-9?2*STEP:STEP;   /* 8th notes; 16ths only when a page is short */
  return p.tm=Array.from({length:n},(_,i)=>p.s+i*step)}
 function capAt(t,P){let cur=null;for(const p of P)if(t>=p.s)cur=p;if(!cur)return'';const tm=times(cur);
  return `<div class="cap">${tokens(cur.txt).map((k,i)=>{const o=op(fade(t,tm[i]));return k.em?`<b style="opacity:${o}">${k.w}</b>`:`<span style="opacity:${o}">${k.w}</span>`}).join(' ')}</div>`}
-const wordsAt=(t,t0,txt,per=STEP)=>tokens(txt).map((k,i)=>{const o=op(fade(t,t0+i*per));return `<span${k.em?' class="g"':''} style="opacity:${o}">${k.w}</span>`}).join(' ');
+const wordsAt=(t,t0,txt,per=2*STEP)=>tokens(txt).map((k,i)=>{const o=op(fade(t,t0+i*per));return `<span${k.em?' class="g"':''} style="opacity:${o}">${k.w}</span>`}).join(' ');
 
 const zoom=(html,s,ox,oy,tx=0,ty=0)=>rep(html,'<svg class="sc"',`<svg class="sc" style="transform:translate(${tx.toFixed(3)}%,${ty.toFixed(3)}%) scale(${s.toFixed(4)});transform-origin:${ox}% ${oy}%"`);
 const RC=263.9;
@@ -49,11 +49,11 @@ const ringAt=p=>{const o=(RC*(1-clamp(p))).toFixed(1);let s=ring;
 
 /* caption pages: [text, spoken syllables] */
 const P2=pager(2,[['That *was*',2],['Pasco County Schools’ *reality*.',9]]);
-const P3=pager(3,[['The *data* showed some buses',7],['stopping *20 times*',5],['in *one neighborhood*,',5],['where *3 stops* would do.',5]]);
-const P4=pager(4,[['Then GPS showed something *bigger*.',9],['Of *51,525*',12],['*eligible students*,',6]]);
+const P3=pager(3,[['The *data* showed some buses',5],['stopping *20 times*',4],['in *one neighborhood*,',4],['where *3 stops* would do.',5]]);   /* weights by reading time, not syllables */
+const P4=pager(4,[['Then GPS showed something *bigger*.',6],['Of *51,525*',5],['*eligible students*,',4]]);
 const P5=pager(5,[['*17,713* weren’t riding the bus at all.',10]]);
-const P7=pager(7,[['So they *rebuilt*',4],['the plan around who *actually rides*.',10]]);
-const P8=pager(8,[['*Average load* went',5],['from *77.5*',8],['to *111.3* students per bus.',13,[0,2,2.5,3,3.5]]]);
+const P7=pager(7,[['So they *rebuilt*',5],['the plan around who *actually rides*.',10]]);
+const P8=pager(8,[['*Average load* went',7],['from *77.5*',8],['to *111.3* students per bus.',13,[0,2,2.5,3,3.5]]]);
 const P9=pager(9,[['Routes *dropped*',2],['from 436 to *273*.',15,[0,1,2,3]],['That’s *163 fewer*.',10]]);
 const P10=pager(10,[['They did it *mid-year*,',5],['over *winter break*.',5]]);
 const P11=pager(11,[['When *students* came back,',5],['it *worked*.',2]]);   /* "January" is in the line over the scene, so the caption no longer repeats it */
@@ -73,7 +73,7 @@ const SEG=[
  {t:S(4),f:(lt,t)=>{ANIM.drift=.05*lt;const n=Math.round(L(4)/BEAT)-1;ANIM.gps=.15+.85*Math.min(1,Math.floor(lt/BEAT+1e-6)/n);
    return gfx(shot4(1+.02*glide(lt/L(4)))+capAt(t,P4))}},
  {t:S(5),f:(lt,t)=>{ANIM.drift=.05*lt;
-   const head=`<span class="x2g" style="opacity:${op(fade(lt,BEAT))}">17,713</span> <span style="opacity:${op(fade(lt,BEAT+STEP))}">of</span> <span style="opacity:${op(fade(lt,BEAT+2*STEP))}">51,525</span>`;
+   const head=`<span class="x2g" style="opacity:${op(fade(lt,BEAT))}">17,713</span> <span style="opacity:${op(fade(lt,BEAT+2*STEP))}">of</span> <span style="opacity:${op(fade(lt,BEAT+4*STEP))}">51,525</span>`;
    return gfx(shot5(head,Math.round(34*ease((lt-BEAT)/(2*BEAT))))+capAt(t,P5))}},
  {t:S(6),f:(lt,t)=>{ANIM.dolly=.3*glide(lt/L(6));
    return foot(interior(false),`<div class="cap">${wordsAt(t,S(6)[0]+2*STEP,'Routes Planned for Students *Not Riding*')}</div>`)}},

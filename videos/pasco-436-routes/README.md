@@ -4,7 +4,7 @@
 storyboard (`storyboards/pasco-436-routes/`) cut to music, with no voiceover
 (approver, 2026-12-17).
 
-- 540 × 960 at 30 fps, 47.5 s, 1,425 frames, H.264, AAC 192k at 48 kHz.
+- 540 × 960 at 30 fps, 57 s (paced for reading, about 2 words a second at most 2.5; the limit is 58 s), 1,710 frames, H.264, AAC 192k at 48 kHz.
 - The cut is the 47.4 s version the approver sent back. Every shot cut has moved to the
   nearest beat of a 120 BPM track (a 0.5 s beat, 15 frames), so the timing changed by
   0.2 s at most. `beat_grid.json` holds the tempo and the shot times.
@@ -19,11 +19,11 @@ storyboard (`storyboards/pasco-436-routes/`) cut to music, with no voiceover
 - The music:
   - The groove is already running on frame 0.
   - The lift (16th hats, a second kick) comes in at 3 s.
-  - On the silent beat (20 to 22 s), the drums drop out under a held chord.
+  - On the silent beat (23.5 to 26 s), the drums drop out under a held chord.
   - The drop lands on "So they rebuilt" at 22 s.
   - New chords come in at 11.5, 30 and 41 s.
   - It lands on the home chord and fades under the end card.
-  - The mix is -14.2 LUFS, with a true peak of -1.4 dBTP. There are no sound effects,
+  - The mix is -14.1 LUFS, with a true peak of -1.6 dBTP. There are no sound effects,
     risers or booms.
 
 `pasco-436-routes_draft_540x960.mp4` is the same picture with a silent track.

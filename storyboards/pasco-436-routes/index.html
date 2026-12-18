@@ -135,7 +135,7 @@ footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
    <div class="hlogo" role="img" aria-label="BusPlanner"></div>
    <div class="status">Final storyboard</div>
    <h1>436 routes. 220 drivers.</h1>
-   <div class="meta">Storyboard for video 1 of the short-form plan · Pasco County Schools · 9:16 · 47.5 s, music only, every cut on the beat of a 120 BPM track, with a 2 s end card · LinkedIn and YouTube Shorts</div>
+   <div class="meta">Storyboard for video 1 of the short-form plan · Pasco County Schools · 9:16 · 57 s, paced for reading (under the 58 s limit), music only, every cut on the beat of a 120 BPM track, with a 2 s end card · LinkedIn and YouTube Shorts</div>
    <p style="color:#e6edf5">The story holds as the plan wrote it. I changed the frames and lines that break a house rule or a source, and each change is listed below. This is the final storyboard: the navy look with depth, the real BusPlanner logo, vector scenes in the brand palette, music only and every cut on the beat. The low-res draft follows it frame for frame. Nothing has been searched, downloaded or spent beyond the two logos.</p>
    <h3 style="margin-top:22px;color:#fff">Settled, and still open before publishing</h3>
    <ul class="dec" id="dec"></ul>
@@ -148,7 +148,7 @@ footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 </nav>
 
 <section class="band" id="mix"><div class="wrap">
- <h2>Filmed, the scenes put footage and screens at 73%; drawn, at 41%</h2>
+ <h2>Filmed, the scenes put footage and screens at 74%; drawn, at 39%</h2>
  <p class="lede">The house rule is at least 70% real footage and BusPlanner screens, set after the first Short read as too animated. The six scene frames are drawn here in the brand palette. Filmed or licensed as real footage, they pass. Kept as illustrations, the video lands where the plan's script did and needs the owner's sign-off on that rule.</p>
  <div class="mix" id="mixbars"></div>
  <div class="key"><span style="--c:var(--kF)">Footage</span><span style="--c:var(--kP)">BusPlanner screen</span><span style="--c:var(--kG)">Graphic or illustration</span><span>Black line: the 70% minimum</span></div>
@@ -722,39 +722,39 @@ const endCard=()=>depthBg()+'<div class="end"><div class="lock"><div class="lgb"
 
 const C={G:['Graphic','var(--kG)'],P:['BusPlanner screen','var(--kP)'],F:['Footage','var(--kF)'],E:['End card','var(--kG)']};
 const B=[
-{id:1,t:[0,3],k:'G',fr:()=>gfxCo(vs+ring+'<div class="hk"><span>Not Enough Drivers</span><span>What Would You Do?</span></div>'),
+{id:1,t:[0,3.5],k:'G',fr:()=>gfxCo(vs+ring+'<div class="hk"><span>Not Enough Drivers</span><span>What Would You Do?</span></div>'),
  vo:'(None: the numbers and the hook are on screen from frame 0.)',mu:'The groove is already running on frame 0, so the hook never plays in silence.',scr:'Eyebrow "Pasco County Schools, Florida". 436 in white beside 220 in gold, both with a solid extrusion, labelled Routes and Drivers. Hook in the caption band: "Not Enough Drivers / What Would You Do?" Pasco County Schools’ logo sits beside ours with a thin rule between them, the two centred as one lockup on x 540 (approver, 2026-12-17), on this first frame and, side by side, on the end card only.',
  mo:'All of it is on screen and still on frame 0. On beat 3 (1.5 s) a gold ring draws around a "?" (a shape, so it may move). The route-map floor drifts slowly toward the camera. The hook fades out in place as the beat ends.',src:'"With 436 routes planned and only 220 drivers available."'},
-{id:2,t:[3,5.5],k:'F',mu:'The story starts on the cut: the lift comes in (16th hats, a second kick) and stays.',fr:()=>foot(aerial(),cap("Pasco County Schools’ *reality*.")),
+{id:2,t:[3.5,6.5],k:'F',mu:'The story starts on the cut: the lift comes in (16th hats, a second kick) and stays.',fr:()=>foot(aerial(),cap("Pasco County Schools’ *reality*.")),
  vo:"That was Pasco County Schools' reality.",scr:'Aerial of a Pasco County neighborhood in morning light, a school bus on the main road. The road bends away before the caption, which sits over a dark retention pond, so the line reads cleanly. Two caption pages, “That was” then “Pasco County Schools’ reality.”, and “That was” holds a full second.',mo:'Hard cut in, small punch-in, slow drift.',src:'Scene F1. Pasco b-roll first, else Envato with location proof (Wesley Chapel, Land O’ Lakes, New Port Richey).'},
-{id:3,t:[5.5,11.5],k:'P',fr:()=>gfx(shot3()+cap('stopping *20 times*')),
+{id:3,t:[6.5,13.5],k:'P',fr:()=>gfx(shot3()+cap('stopping *20 times*')),
  vo:'The data showed some buses stopping 20 times in one neighborhood, where 3 stops would do.',scr:'Header above the monitor, never on it. BusPlanner map: one route with 20 stops in a few blocks. On "where 3 stops", the monitor cuts to the same blocks with 3 stops.',
  mo:'The monitor pushes in slowly; the second capture replaces the first.',src:'"buses were stopping 20 times in the same neighborhood, where 3 stops would have sufficed."',fl:'Sandbox data, not Pasco’s map: a real district’s routes count as customer data.'},
-{id:4,t:[11.5,15.5],k:'P',mu:'New chords on the cut. The GPS markers step once a beat.',fr:()=>gfx(shot4()+cap('Then GPS showed something *bigger*.')),
+{id:4,t:[13.5,18.5],k:'P',mu:'New chords on the cut. The GPS markers step once a beat.',fr:()=>gfx(shot4()+cap('Then GPS showed something *bigger*.')),
  vo:'Then GPS showed something bigger. Of 51,525 eligible students,',scr:'BusPlanner GPS view: buses moving along their routes, a list of runs beside the map.',mo:'Slow push; bus markers step along their trails.',src:'"Using GPS data, [the district’s] team tracked which eligible students used bus services."'},
-{id:5,t:[15.5,20],k:'G',fr:()=>gfx(shot5()+cap('*17,713* weren’t riding the bus at all.')),
+{id:5,t:[18.5,23.5],k:'G',fr:()=>gfx(shot5()+cap('*17,713* weren’t riding the bus at all.')),
  vo:"17,713 weren't riding the bus at all.",scr:'"17,713 of 51,525" with 17,713 in gold, over a raised panel holding a 10 × 10 grid of dots where 34 turn to gold rings.',
  mo:'Opens on 51,525 alone, which was just said. On "17,713" the gold rings sweep in and "17,713 of" appears word by word.',src:'"Of the 51,525 eligible students, 17,713 had not been using student transportation services." 34 dots = 34.4%, rounded down.'},
-{id:6,t:[20,22],k:'F',fr:()=>foot(interior(false),cap('Routes Planned for Students *Not Riding*')),
- vo:'(None: the line over the scene carries it.)',mu:'The drums drop out: one held chord for the two seconds before the turn.',scr:'Bus interior from the aisle: rows of empty high-back seats, split-sash windows, the roof hatch and the windshield ahead, with low sunrise light falling across the seat backs. One line in the caption band at the bottom, where all the other text sits, with a hard outline.',mo:'The line appears word by word, holds, cut.',src:'Scene F2. The post: the GPS data "helped avoid unnecessary bus assignments and route planning".',fl:'Was "Buses planned for kids who never got on". The post says some hadn’t requested service, so "never got on" overstates it.'},
-{id:7,t:[22,25],k:'F',mu:'The drop: drums back and new chords on the cut, on “So they rebuilt”.',fr:()=>foot(interior(true),cap('the plan around who *actually rides*.')),
+{id:6,t:[23.5,26],k:'F',fr:()=>foot(interior(false),cap('Routes Planned for Students *Not Riding*')),
+ vo:'(None: the line over the scene carries it.)',mu:'The drums drop out: one held chord for the two and a half seconds before the turn.',scr:'Bus interior from the aisle: rows of empty high-back seats, split-sash windows, the roof hatch and the windshield ahead, with low sunrise light falling across the seat backs. One line in the caption band at the bottom, where all the other text sits, with a hard outline.',mo:'The line appears word by word, holds, cut.',src:'Scene F2. The post: the GPS data "helped avoid unnecessary bus assignments and route planning".',fl:'Was "Buses planned for kids who never got on". The post says some hadn’t requested service, so "never got on" overstates it.'},
+{id:7,t:[26,30],k:'F',mu:'The drop: drums back and new chords on the cut, on “So they rebuilt”.',fr:()=>foot(interior(true),cap('the plan around who *actually rides*.')),
  vo:'So they rebuilt the plan around who actually rides.',scr:'The same kind of interior in daylight, now with riders seen from behind. It answers the empty seats on purpose.',mo:'Hard cut, slow drift.',src:'Scene F3. No faces; students from behind only.',fl:'The audit may warn that two beats show bus interiors. The pairing is deliberate; say so in the handover.'},
-{id:8,t:[25,30],k:'G',mu:'The count runs two beats and lands on the downbeat with “111.3” in the caption.',fr:()=>gfx(shot8()+cap('to *111.3* students per bus.')),
+{id:8,t:[30,35.5],k:'G',mu:'The count runs two beats and lands on the downbeat with “111.3” in the caption.',fr:()=>gfx(shot8()+cap('to *111.3* students per bus.')),
  vo:'Average load went from 77.5 to 111.3 students per bus.',scr:'A counter that ticks from 77.5 up to 111.3 in gold, "Up From 77.5" under it, and two solid bars, Before and After.',
  mo:'The counter ticks up from “to” and lands as “111.3” appears in the caption; the gold bar grows to full length (a shape). "Up From 77.5" appears word by word a beat later.',src:'"increased average bus occupancy from 77.5 to 111.3 students per bus."',fl:'Not a bus filling with dots: a school bus seats about 72 to 77, so 111 riders inside one would look wrong to any director. The figure is per bus, most likely over its daily runs; Pasco can confirm.'},
-{id:9,t:[30,35.5],k:'P',mu:'New chords on the cut. The caption here moves a word a beat, and the count lands with “273”.',fr:()=>gfx(shot9()+cap('from 436 to *273*.')),
+{id:9,t:[35.5,41],k:'P',mu:'New chords on the cut. The caption here moves a word a beat, and the count lands with “273”.',fr:()=>gfx(shot9()+cap('from 436 to *273*.')),
  vo:"Routes dropped from 436 to 273. That's 163 fewer.",scr:'Header counter above the monitor: 436 → 273, then "163 Fewer Routes". BusPlanner map with a few clean, separate routes.',
  mo:'The counter ticks down to 273 on the word; "163 Fewer Routes" appears word by word on "fewer". No stamp.',src:'"reduce total routes from 436 to 273". 163 is 436 minus 273.',fl:'The plan stamped "−35%" here. 436 to 273 is a 37.4% drop, so the percentage is held back until Pasco says which base its 35% uses.'},
-{id:10,t:[35.5,38],k:'F',fr:()=>foot(sunrise(),ovl('Planned in <span class="g">4 Months</span>')+cap('over *winter break*.')),
+{id:10,t:[41,44.5],k:'F',fr:()=>foot(sunrise(),ovl('Planned in <span class="g">4 Months</span>')+cap('over *winter break*.')),
  vo:'They did it mid-year, over winter break.',scr:'The Type C school bus from the approver’s reference (rounded roof cap, black rub rails, black bumper), seen from the side, driving past palms at sunrise, no lettering. Label "Planned in 4 Months", with "4 Months" in gold like "January" in shot 11, on the deep blue upper sky, with the sunrise glow kept lower down, so no band is needed behind it.',mo:'Tracking shot; the label appears word by word.',src:'Scene F4. "implemented midway through the school year, during a tight four-month window over winter break."',fl:'Florida, not snow: the plan’s "winter morning" would read as the wrong state.'},
-{id:11,t:[38,41],k:'F',fr:()=>foot(busStop(),ovl('Live in <span class="g">January</span>')+cap('it *worked*.')),
+{id:11,t:[44.5,48],k:'F',fr:()=>foot(busStop(),ovl('Live in <span class="g">January</span>')+cap('it *worked*.')),
  vo:'When students came back, it worked.',scr:'The same Type C bus as shot 10, drawn after the approver’s reference, at a stop on a quiet street, seen from the curb: red roof lamps on, a clean front with nothing sticking out of the bumper or over the glass, students waiting by the door seen from behind. Tires traced from the reference, with its shapes and colours: dark slate tires, a dark steel dish wheel at the front with eight oval holes and a raised hub, the far front tire a rounded shape under the bumper, and a dual pair at the rear under a light yellow arch lip. Label "Live in January" on a deep morning-blue sky that lightens toward the horizon, so no band is needed behind it.',mo:'Hard cut, slow push; the label appears word by word.',src:'Scene F5. "And when students returned in January, the plan worked well!"'},
-{id:12,t:[41,42.5],k:'F',mu:'New chords on the cut for the question.',fr:()=>foot(depot(),cap('Short on *drivers*?')),
+{id:12,t:[48,50.5],k:'F',mu:'New chords on the cut for the question.',fr:()=>foot(depot(),cap('Short on *drivers*?')),
  vo:'Short on drivers?',scr:'Depot at dawn: rows of parked buses and one driver walking away from the camera.',mo:'Hard cut, slow push toward the driver.',src:'Scene F6.'},
-{id:13,t:[42.5,45.5],k:'P',fr:()=>gfx(shot13()+cap('in *your data*.')),
+{id:13,t:[50.5,54.5],k:'P',fr:()=>gfx(shot13()+cap('in *your data*.')),
  vo:'The answer might already be in your data.',scr:'A BusPlanner ridership report, no header.',mo:'Slow push; the last bars fill in.',src:'"might" keeps it a suggestion, not a promise.'},
-{id:14,t:[45.5,47.5],k:'E',fr:()=>endCard(),
- vo:'(End card.)',mu:'The track lands on its home chord and fades out under the card.',scr:'The navy field with depth, the BusPlanner and Pasco County Schools logos side by side with a thin rule between them, "Short on Drivers?", "Start With Your Data", and busplanner.com in a gold outlined pill.',mo:'Starts on the beat at 45.5 s, after the last caption has held a full second, and holds 2 s.',src:'House end card.'}
+{id:14,t:[54.5,57],k:'E',fr:()=>endCard(),
+ vo:'(End card.)',mu:'The track lands on its home chord and fades out under the card.',scr:'The navy field with depth, the BusPlanner and Pasco County Schools logos side by side with a thin rule between them, "Short on Drivers?", "Start With Your Data", and busplanner.com in a gold outlined pill.',mo:'Starts on the beat at 54.5 s, after the last caption has held a full second, and holds 2.5 s.',src:'House end card.'}
 ];
 const card=b=>`<article class="card"><div class="hd"><span>Shot ${b.id}</span><span>${b.t[0].toFixed(1)} to ${b.t[1].toFixed(1)} s</span><span class="br"></span><span class="chip" style="--c:${C[b.k][1]}">${C[b.k][0]}</span></div><div class="f" role="img" aria-label="Frame ${b.id}">${b.fr()}</div><dl><dt>Captions</dt><dd class="vo">${b.vo}</dd>${b.mu?`<dt>Music</dt><dd>${b.mu}</dd>`:''}<dt>On screen</dt><dd>${b.scr}</dd><dt>Motion</dt><dd>${b.mo}</dd><dt>Source</dt><dd>${b.src}</dd></dl>${b.fl?`<div class="flag"><b>Note:</b> ${b.fl}</div>`:''}</article>`;
 document.getElementById('grid').innerHTML=B.map(card).join('');
@@ -762,7 +762,7 @@ document.getElementById('hero').innerHTML=`<div class="f" role="img" aria-label=
 
 /* mix bars */
 const sum=k=>B.filter(b=>b.k===k).reduce((a,b)=>a+b.t[1]-b.t[0],0);
-const T=45.5,f=sum('F'),p=sum('P'),g=sum('G'),pc=x=>Math.round(x/T*100);
+const T=54.5,f=sum('F'),p=sum('P'),g=sum('G'),pc=x=>Math.round(x/T*100);
 const row=(name,segs,note)=>`<div class="mrow"><b>${name}</b><div class="track">${segs.map(([w,c,l])=>`<i${w<15?' class="sm"':''} style="width:${w}%;background:${c}">${l}</i>`).join('')}<i class="line" aria-hidden="true"></i></div><small>${note}</small></div>`;
 document.getElementById('mixbars').innerHTML=
  row('Scenes filmed',[[f/T*100,'var(--kF)',pc(f)+'%'],[p/T*100,'var(--kP)',pc(p)+'%'],[g/T*100,'var(--kG)',pc(g)+'%']],`Footage ${f.toFixed(1)} s, screens ${p.toFixed(1)} s, graphics ${g.toFixed(1)} s. Footage plus screens: ${pc(f+p)}%, which passes.`)+
@@ -778,7 +778,7 @@ document.getElementById('hookgrid').innerHTML=H.map(h=>`<article class="card"><d
 
 /* decisions */
 const D=[
- ['Settled: illustration','The approver signed off on the illustrated scenes (screens alone are 41% of the runtime, under the house 70% rule, accepted on purpose). Filmed or licensed footage would take it to 73% if that changes later.'],
+ ['Settled: illustration','The approver signed off on the illustrated scenes (screens alone are 39% of the runtime, under the house 70% rule, accepted on purpose). Filmed or licensed footage would take it to 74% if that changes later.'],
  ['Settled: hook A','“Not Enough Drivers / What Would You Do?”, whole and still on frame 0.'],
  ['The percentage','Show "163 Fewer Routes" (recommended), or "35%" once Pasco confirms what it is measured against.'],
  ['Music','The track in this draft is a placeholder made here, on the beat of the cut, with no voiceover. Keep it, or pick a licensed hype track that a person auditions and downloads; if its tempo is not 120 BPM, the cuts move to its beat.'],
@@ -792,7 +792,7 @@ const CH=[
  ['The red "?" is a gold ring','The navy look has no red. Gold is the one emphasis colour.'],
  ['"−35%" is now "163 Fewer Routes"','436 to 273 is a 37.4% drop, not 35%. The post says 35% and the fleet-costs post says "nearly 50 percent", so the only safe figures are the two route counts and their difference until Pasco settles it.'],
  ['The bus no longer fills with dots','111.3 students can’t ride one bus at once. A counter and two bars show the same figure without implying it.'],
- ['Six scenes, not one stock shot','Filmed, they take footage and screens from 41% to 73% to meet the 70% rule. Each scene is tied to its line (empty seats, then riders, then an empty yard), so it reads as the story, not as an ad.'],
+ ['Six scenes, not one stock shot','Filmed, they take footage and screens from 39% to 74% to meet the 70% rule. Each scene is tied to its line (empty seats, then riders, then an empty yard), so it reads as the story, not as an ad.'],
  ['BusPlanner screens use sandbox data','Pasco’s real routes are customer data, which the house rules keep off screen. A person captures them from a sandbox, unlabelled and never presented as Pasco’s map.'],
  ['Neighborhood, not neighbourhood','US spelling, matching the post and a US audience.'],
  ['Florida light, not a winter morning','Pasco County is north of Tampa. Snow or frost would put the story in the wrong state.'],
@@ -836,7 +836,7 @@ const BL=[
  ['Where it gets built','The house Remotion template is on the owner’s Windows machine, and this cloud session can’t reach it. Build in Claude Code desktop on that machine, or put the template in a GitHub repository I can attach.'],
  ['No speaker chip','No person appears, so the chip row stays empty. Graphics still start at y 560, so the grid matches the other Shorts.'],
  ['Template additions (owner’s OK first)','Captions that appear word by word (the template’s caption page appears whole today); the depth backdrop; a Florida value for region (the list is Texas-only today); new graphics: versus (shot 1), share (shot 5) and a header counter on a product shot (shot 9); a text line over footage (shots 6, 10 and 11) if the template doesn’t have one.'],
- ['Audit expectations','With filmed scenes the footage share passes at 73%; illustrated, it is 41% and needs the owner’s sign-off. Captions are checked word for word against the script above. Expect one warning for the two bus interiors (shots 6 and 7). Every label is in Title Case with no dashes.'],
+ ['Audit expectations','With filmed scenes the footage share passes at 74%; illustrated, it is 39% and needs the owner’s sign-off. Captions are checked word for word against the script above. Expect one warning for the two bus interiors (shots 6 and 7). Every label is in Title Case with no dashes.'],
  ['Approval steps that follow','Each download, any credit spend, the screen captures and the music pick get their own yes. A person uploads to LinkedIn and YouTube after Pasco signs off.']];
 document.getElementById('bld').innerHTML=BL.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
 }

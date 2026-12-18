@@ -6,7 +6,8 @@
 
 The page shows one shot at a time on a 540 x 960 stage and exposes render(t), which draws the frame at t seconds.
 Captions carry the story in place of the voice. Every shot starts on a beat of a 120 BPM bed (the half-second grid),
-so shot 2 starts at 1.5 s, not the script's 1.4 s, and the end card holds to 33 s for the music's fade.
+paced for reading: each caption page holds 0.6 s plus about 0.33 s a word, rounded up to the beat, so the cut runs
+52 s (the limit is 58 s), and the end card holds 4 s for the music's fade.
 Motion follows each shot's Motion note: text fades by opacity and rises 12 px at most; shapes may move.
 """
 import html
@@ -18,17 +19,15 @@ import build as sb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
-END = 33.0
-# shot starts on the 0.5 s beat grid (script times, with 1.4 moved to 1.5)
-STARTS = [0.0, 1.5, 4.0, 6.0, 9.0, 11.5, 14.0, 18.0, 21.0, 22.5, 25.0, 27.0, 29.0]
+END = 52.0
+# shot starts on the 0.5 s beat grid: each shot starts with its first caption page (build.CAPTIONS)
+STARTS = [0.0, 2.5, 6.0, 8.0, 15.0, 18.0, 23.0, 30.5, 36.0, 39.0, 43.0, 45.0, 48.0]
 
 
 def caption_pages():
     pages = []
     for a, b, text, mark in sb.CAPTIONS:
         a, b = float(a), float(b)
-        a = 1.5 if a == 1.4 else a
-        b = 1.5 if b == 1.4 else b
         t = html.escape(text)
         if mark:
             t = t.replace(html.escape(mark), "<b>" + html.escape(mark).replace(" ", "&nbsp;") + "</b>", 1)
@@ -73,19 +72,19 @@ function render(t){
   if(n===10&&lt<10/FPS){L[8].classList.add('on');const p=inOut(lt/(10/FPS));const top=(p*1.6-0.3)*100,bot=top-30;
     L[9].style.clipPath=`polygon(0 0, ${top}% 0, ${bot}% 100%, 0 100%)`;L[9].style.zIndex=2;}
   // shot 1 and 2: a slow push on the scene, continuous across the cross-fade
-  if(n<=2){const s=1+0.04*clamp(t/4,0,1);push(1,s);push(2,s);}
+  if(n<=2){const s=1+0.04*clamp(t/6,0,1);push(1,s);push(2,s);}
   if(n===2){gT(q(2,'town'),0,140*(1-out3(prog(lt,0,8/FPS))),1);
     const sb=q(2,'stampb'),st=q(2,'stampt'),p=prog(lt,0.5,4/FPS);gT(sb,0,0,1.18-0.18*out3(p));sb.style.opacity=p>0?1:0;st.style.opacity=p;}
   if(n===3){[['veh0',0],['veh1',1.3],['veh2',2.6]].forEach(([k,ph])=>{gT(q(3,k),-110+110*lt,2*Math.sin(2*Math.PI*3.5*lt+ph),1);});}
   if(n===4){textIn(qa(4,'.eb'),t,STARTS[3]);}
   if(n===5){const p=out3(prog(lt,0,12/FPS));fanEls.forEach(o=>o.el.setAttribute('transform',`rotate(${(o.a*p).toFixed(2)} ${o.cx} ${o.cy})`));}
   if(n===6){
-    const c=q(6,'check'),p=prog(lt,1.0,8/FPS);gT(c,0,0,p>0?backOut(p):0.001);fadeIn(qa(6,'.cl'),t,STARTS[5]+1.0,6);}
-  if(n===7){gT(q(7,'fogbus'),0,0,0.78+0.22*inOut(prog(lt,0,4)));}
-  if(n===8){const g=q(8,'tag'),p=out3(prog(lt,2.0,4/FPS));gT(g,0,-16*(1-p),1);g.style.opacity=p;}
+    const c=q(6,'check'),p=prog(lt,2.0,8/FPS);gT(c,0,0,p>0?backOut(p):0.001);fadeIn(qa(6,'.cl'),t,STARTS[5]+2.0,6);}
+  if(n===7){gT(q(7,'fogbus'),0,0,0.78+0.22*inOut(prog(lt,0,7.5)));}
+  if(n===8){const g=q(8,'tag'),p=out3(prog(lt,3.5,4/FPS));gT(g,0,-16*(1-p),1);g.style.opacity=p;}
   if(n===9){const sb=q(9,'stampb'),st=q(9,'stampt'),p=prog(lt,0,4/FPS);gT(sb,0,0,1.18-0.18*out3(p));sb.style.opacity=p>0?1:0;st.style.opacity=p;}
   if(n===11){gT(q(11,'bus'),560*(1-out3(prog(lt,0,1.3))),0,1);}
-  if(n===12){const p=inOut(prog(lt,0,2));push(12,1+0.04*p,-2.2*p);}
+  if(n===12){const p=inOut(prog(lt,0,3));push(12,1+0.04*p,-2.2*p);}
   if(n===13){textIn(qa(13,'.ph'),t,STARTS[12]);gT(q(13,'bus'),700*(1-out3(prog(lt,0.3,1.4))),0,1);
     textIn(qa(13,'.ef'),t,STARTS[12]+1.0);textIn(qa(13,'.url'),t,STARTS[12]+1.2);}
   // captions: a page appears whole with a 4-frame fade and never moves
