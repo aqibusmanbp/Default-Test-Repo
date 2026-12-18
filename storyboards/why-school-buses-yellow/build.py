@@ -908,7 +908,7 @@ def f02():
     g = POST_GROUND
     body = (post_sky() + f'<g transform="translate(540 {g}) scale(1.25) translate(-540 {-g})">{town(g, school_x=540, school_s=1.0)}</g>'.join(['<g data-k="town">', '</g>']) + post_ground()
             + sbus(SIDE_HERO["x"], POST_GROUND, SIDE_HERO["w"]) + stamp(540, 534, "1939", w=380, h=170))
-    return frame_svg(body) + logo() + cap("It was decided in one meeting in <b>1939</b>.")
+    return frame_svg(body) + logo() + cap("It was decided at one conference in <b>1939</b>.")
 
 
 def telegraph_pole(x, fy, h=520, col=None):
@@ -985,7 +985,7 @@ def card_room(kind="1939"):
     if kind == "1939":
         return (room_wall("1939", rail=930, win=(40, 660, 170, 250), board=(870, 680, 220, 220), clock=None, bottom=TABLE["top"])
                 + boards(TABLE["top"], 1920) + table_front(**{"y_top": TABLE["top"], "y_front": TABLE["front"], "y_base": TABLE["base"]}))
-    return (room_wall("now", rail=930, win=(40, 660, 170, 250), board=(870, 680, 220, 220), clock=None, bottom=TABLE["top"])
+    return (room_wall("now", rail=930, win=(40, 660, 170, 250), board=(860, 700, 180, 180), clock=None, bottom=TABLE["top"])
             + boards(TABLE["top"], 1920, "now") + table_front(TABLE["top"], TABLE["front"], TABLE["base"], "now"))
 
 
@@ -1031,23 +1031,23 @@ def fog_scene():
 
 def f07():
     return (frame_svg(fog_scene()) + logo() + title(414, "Stands Out in Rain, Fog, Snow and Low Light", 58)
-            + cap("Yellow is one of the <b>easiest colours</b>") + standin())
+            + cap("Yellow is one of the <b>easiest colors</b>") + standin())
 
 
 def f08():
     body = card_room() + swatch_card("#EB9C1A") + hook("tag", red_tag(690, 650))
-    return frame_svg(body) + logo() + card_label("National School Bus Chrome") + cap("was <b>lead-based paint</b>.")
+    return frame_svg(body) + logo() + title(412, "The 1939 Formula", 64) + card_label("National School Bus Chrome") + cap("was <b>lead-based paint</b>.")
 
 
 def f09():
     body = card_room() + swatch_card("#EB9C1A") + stamp(540, 803, "1978", rot=-5, w=410, h=184)
-    return frame_svg(body) + logo() + card_label("National School Bus Chrome") + cap("After the <b>1978</b> lead paint ban,")
+    return frame_svg(body) + logo() + title(412, "The Lead Comes Out", 64) + card_label("National School Bus Chrome") + cap("After the <b>1978</b> lead paint ban,")
 
 
 def f10():
     body = card_room("now") + swatch_card("#FBBE1E", gloss=True, kind="now")
-    return (frame_svg(body) + logo() + card_label("National School Bus Glossy Yellow", "Colour 13432")
-            + cap("<b>colour 13432</b>."))
+    return (frame_svg(body) + logo() + title(412, "Federal Standard 595a", 64) + card_label("National School Bus Glossy Yellow", "Color 13432")
+            + cap("<b>color 13432</b>."))
 
 
 def morning_street():
@@ -1105,7 +1105,7 @@ def f13():
     o.append(hook("bus", sbus(x, g, w)))
     o.append(pin(150, g + 8, 1.05))
     return (frame_svg("".join(o)) + logo()
-            + headline(406, 'We Didn’t Pick the<br>Colour. We Plan<br><span class="pl">Where It Goes.</span>', 86, "end")
+            + headline(406, 'We Didn’t Pick the<br>Color. We Plan<br><span class="pl">Where It Goes.</span>', 86, "end")
             + f'<div class="ef p" style="top:{pct_y(g + 44)}">Follow for more school bus stories.</div>'
             + f'<div class="url" style="top:{pct_y(g + 126)}">busplanner.com</div>')
 
@@ -1116,12 +1116,12 @@ FRAMES = [
          on="The ground of the BusPlanner post: white to cream, a soft circle in the top corner and the navy logo. The question is centred in navy, with “Yellow?” in navy on a BP yellow pill, as in the post. Your bus, in side view, stands whole on the gold line, centred under it.",
          mo="Still from frame 0, so the question reads before anything moves."),
     dict(n=2, t="1.4 to 4.0 s", d=2.6, k="v", f=f02,
-         vo="It was decided in one meeting in 1939.",
+         vo="It was decided at one conference in 1939.",
          on="The question fades; a soft-blue town and the school’s clock tower rise behind the bus, which keeps its place on the gold line. “1939” stamps in at the centre, where the question was, above the school’s roof.",
          mo="On the beat at 1.4 s the headline fades in place and the town rises behind the bus in 8 frames; the bus does not move. The stamp’s border presses down with no overshoot; the year appears with it by opacity."),
     dict(n=3, t="4.0 to 6.0 s", d=2.0, k="v", f=f03,
          vo="With no national standard,",
-         on="A 1930s street in archival tones, with telegraph wires and gas lamps. A green school wagon with a planked body, a blue sedan and a red coach with a roof rack, each a different colour, roll past on long hoods and black fenders.",
+         on="A 1930s street in archival tones, with telegraph wires and gas lamps. A green school wagon with a planked body, a blue sedan and a red coach with a roof rack, each a different color, roll past on long hoods and black fenders.",
          mo="The palette cross-fades to sepia in 6 frames as the first vehicle enters; the vehicles slide left to right at one steady speed, bodies bobbing on their springs."),
     dict(n=4, t="6.0 to 9.0 s", d=3.0, k="v", f=f04,
          vo="Dr. Frank Cyr brought transport officials, school leaders and paint experts to one table.",
@@ -1135,11 +1135,11 @@ FRAMES = [
          note="The samples lie on the table, not in the air."),
     dict(n=6, t="11.5 to 14.0 s", d=2.5, k="v", f=f06,
          vo="and kept the one that stood out in any light.",
-         on="The strips slide off the table and the counter ticks 50 to 1. The last one becomes a sample card standing in a wooden holder on the table: a warm orange-yellow field in a white card, a green check badge, the label “Warm Orange-Yellow” / “Chosen in 1939”. It is the only strong colour in the room.",
-         mo="Strips slide away in quick groups, then slower, so the count lands on 1 with “stood out”. The card rises 16 px into its holder, its colour saturates in 6 frames and the badge pops in (a shape, so it may spring); the label fades in.",
+         on="The strips slide off the table and the counter ticks 50 to 1. The last one becomes a sample card standing in a wooden holder on the table: a warm orange-yellow field in a white card, a green check badge, the label “Warm Orange-Yellow” / “Chosen in 1939”. It is the only strong color in the room.",
+         mo="Strips slide away in quick groups, then slower, so the count lands on 1 with “stood out”. The card rises 16 px into its holder, its color saturates in 6 frames and the badge pops in (a shape, so it may spring); the label fades in.",
          note="The same card and holder carry shots 8 to 10."),
     dict(n=7, t="14.0 to 18.0 s", d=4.0, k="s", f=f07, ft=True,
-         vo="Yellow is one of the easiest colours to spot, especially at dawn and dusk.",
+         vo="Yellow is one of the easiest colors to spot, especially early morning and late afternoon.",
          on="Stock: a real yellow school bus coming out of morning fog, headlights on. Text: “Stands Out in Rain, Fog, Snow and Low Light”.",
          mo="The clip plays at its own speed; the line fades in 9 frames after the cut and holds.",
          note="Drawn stand-in with the front view from your bus sheet. The title and caption are plain navy, so the clip needs bright fog or sky behind them. The final is a licensed clip with no readable lettering and no children."),
@@ -1152,8 +1152,8 @@ FRAMES = [
          on="“1978” stamps onto the card’s chrome field. The red tag is gone.",
          mo="Same stamp move as 1939, on the beat of “1978”; the tag fades out as it lands. The wipe in shot 10 clears the stamp."),
     dict(n=10, t="22.5 to 25.0 s", d=2.5, k="v", f=f10,
-         vo="it became glossy yellow, colour 13432.",
-         on="A diagonal wipe turns the card glossy yellow and the room into today: cream walls, a light table, a route board, your bus passing outside the window, faded back behind the glass. New label: “National School Bus Glossy Yellow” / “Colour 13432”.",
+         vo="it became glossy yellow, color 13432.",
+         on="A diagonal wipe turns the card glossy yellow and the room into today: cream walls, a light table, a route board, your bus passing outside the window, faded back behind the glass. New label: “National School Bus Glossy Yellow” / “Color 13432”.",
          mo="One hard-edged wipe, 10 frames, crosses card and background together; the gloss bands ride in with it. The label cross-fades."),
     dict(n=11, t="25.0 to 27.0 s", d=2.0, k="s", f=f11, ft=True,
          vo="Today, millions of kids",
@@ -1166,8 +1166,8 @@ FRAMES = [
          mo="A slow push along the row, if the clip has one.",
          note="Drawn stand-in: three front views from your bus sheet lined up outside the school. No readable school name."),
     dict(n=13, t="29.0 to 32.0 s", d=3.0, k="v", f=f13,
-         vo="We didn’t pick the colour. We plan where it goes.",
-         on="A bookend of shot 1: the same ground and corner circle, the navy logo, and three centred lines at one size, as in your reference: “We Didn’t Pick the” / “Colour. We Plan” in navy / “Where It Goes.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits centred under the road, with busplanner.com in a navy pill below it.",
+         vo="We didn’t pick the color. We plan where it goes.",
+         on="A bookend of shot 1: the same ground and corner circle, the navy logo, and three centred lines at one size, as in your reference: “We Didn’t Pick the” / “Color. We Plan” in navy / “Where It Goes.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits centred under the road, with busplanner.com in a navy pill below it.",
          mo="The lines fade in; the bus rolls in from the right along the line and stops short of the pin, the dashes still ahead of it; hold to the end.",
          note="The line is the voiceover, so the end card carries no caption under it. No demo ask."),
 ]
@@ -1175,7 +1175,7 @@ FRAMES = [
 
 CAPTIONS = [
     ("0.0", "1.4", "It’s not random.", ""),
-    ("1.4", "4.0", "It was decided in one meeting in 1939.", "1939"),
+    ("1.4", "4.0", "It was decided at one conference in 1939.", "1939"),
     ("4.0", "5.6", "With no national standard,", "national standard"),
     ("5.6", "6.6", "Dr. Frank Cyr brought", "Dr. Frank Cyr"),
     ("6.6", "7.8", "transport officials, school leaders", ""),
@@ -1183,27 +1183,28 @@ CAPTIONS = [
     ("9.0", "11.5", "They went through 50 paint samples", "50 paint samples"),
     ("11.5", "12.9", "and kept the one", ""),
     ("12.9", "14.0", "that stood out in any light.", "in any light"),
-    ("14.0", "15.7", "Yellow is one of the easiest colours", "easiest colours"),
-    ("15.7", "18.0", "to spot, especially at dawn and dusk.", "dawn and dusk"),
+    ("14.0", "15.7", "Yellow is one of the easiest colors", "easiest colors"),
+    ("15.7", "17.0", "to spot, especially early morning", "early morning"),
+    ("17.0", "18.0", "and late afternoon.", "late afternoon"),
     ("18.0", "19.0", "The catch?", ""),
     ("19.0", "20.0", "The original “school bus chrome”", "“school bus chrome”"),
     ("20.0", "21.0", "was lead-based paint.", "lead-based paint"),
     ("21.0", "22.5", "After the 1978 lead paint ban,", "1978"),
     ("22.5", "23.7", "it became glossy yellow,", "glossy yellow"),
-    ("23.7", "25.0", "colour 13432.", "colour 13432"),
+    ("23.7", "25.0", "color 13432.", "color 13432"),
     ("25.0", "27.0", "Today, millions of kids", "millions of kids"),
     ("27.0", "29.0", "still ride to school in that yellow.", "yellow"),
 ]
 
 VO = [
-    ("0 to 4 s", "It’s not random. It was decided in one meeting in 1939."),
+    ("0 to 4 s", "It’s not random. It was decided at one conference in 1939."),
     ("4 to 9 s", "With no national standard, Dr. Frank Cyr brought transport officials, school leaders and paint experts to one table."),
     ("9 to 14 s", "They went through 50 paint samples and kept the one that stood out in any light."),
-    ("14 to 18 s", "Yellow is one of the easiest colours to spot, especially at dawn and dusk."),
+    ("14 to 18 s", "Yellow is one of the easiest colors to spot, especially early morning and late afternoon."),
     ("18 to 21 s", "The catch? The original “school bus chrome” was lead-based paint."),
-    ("21 to 25 s", "After the 1978 lead paint ban, it became glossy yellow, colour 13432."),
+    ("21 to 25 s", "After the 1978 lead paint ban, it became glossy yellow, color 13432."),
     ("25 to 29 s", "Today, millions of kids still ride to school in that yellow."),
-    ("29 to 32 s", "We didn’t pick the colour. We plan where it goes."),
+    ("29 to 32 s", "We didn’t pick the color. We plan where it goes."),
 ]
 
 SPOKEN = {"1939": "nineteen thirty nine", "50": "fifty", "1978": "nineteen seventy eight", "13432": "thirteen four thirty two"}
@@ -1219,7 +1220,7 @@ def spoken_words():
 
 
 FACTS = [
-    ("“Decided in one meeting in 1939”", "“In 1939, Dr. Frank Cyr … brought together transportation officials, school administrators, and paint specialists” at “the historic conference at the Teachers College of Columbia University.”", "c", "Close: the post says conference"),
+    ("“Decided at one conference in 1939”", "“In 1939, Dr. Frank Cyr … brought together transportation officials, school administrators, and paint specialists” at “the historic conference at the Teachers College of Columbia University.”", "y", "Matches"),
     ("Dr. Frank Cyr, educator from Nebraska", "“Dr. Frank Cyr, an educator from Nebraska”", "y", "Matches"),
     ("1939 conference, Teachers College, Columbia University", "“the historic conference at the Teachers College of Columbia University”", "y", "Matches"),
     ("“With no national standard”", "“School transportation lacked universal safety standards and consistent colors.”", "y", "Matches"),
@@ -1227,9 +1228,9 @@ FACTS = [
     ("50 paint samples, the one that stood out in any light", "“participants reviewed 50 paint samples before selecting one that stood out under all lighting conditions”", "y", "Matches"),
     ("Warm orange-yellow", "“a warm orange-yellow hue”", "y", "Matches"),
     ("Stands out in rain, fog, snow and low light", "“School buses stand out clearly in rain, fog, snow, or low light.”", "y", "Matches"),
-    ("“One of the easiest colours to spot, especially at dawn and dusk”", "“one of the easiest colors for the human eye to notice, especially in early morning and late afternoon”", "c", "Close: the post says early morning and late afternoon"),
+    ("“One of the easiest colors to spot, especially early morning and late afternoon”", "“one of the easiest colors for the human eye to notice, especially in early morning and late afternoon”", "y", "Matches"),
     ("School bus chrome was lead-based paint", "“Originally, the color was called national school bus chrome; it contained lead-based paint with hexavalent chromium.”", "y", "Matches"),
-    ("1978 ban, glossy yellow, colour 13432", "“After the 1978 lead paint ban, it became the national school bus glossy yellow, also known as color 13432 in the federal standard 595a.”", "y", "Matches"),
+    ("1978 ban, glossy yellow, color 13432", "“After the 1978 lead paint ban, it became the national school bus glossy yellow, also known as color 13432 in the federal standard 595a.”", "y", "Matches"),
     ("Millions of kids still ride", "“shaping how millions of children travel each day”", "y", "Matches"),
     ("Left out on purpose", "The post’s claims that federal standards require yellow paint, and that yellow is “the most visible color”.", "y", "Left out, as the script notes ask"),
 ]
@@ -1241,7 +1242,7 @@ SOURCE = [
     ("Stock C, shot 12", "A row of yellow buses outside a school. At least 3 s. No readable school or district name. Bright sky behind the title.", "Same"),
     ("Music", "A light, curious bed, human-made stock, sitting about 18 dB under the voice. No sound effects.", "A person auditions and picks"),
     ("Bus", "Your bus sheet (assets/bus-views.jpg): its side and front views are traced as vectors for every bus in the video. The sheet is 864 × 1152 px, so the original vector files would let the build place your exact artwork at full size.", "In hand; vector files wanted"),
-    ("Logos", "In hand from busplanner.com: navy, white, and a one-colour navy made from the navy file for the yellow frame.", "Done"),
+    ("Logos", "In hand from busplanner.com: navy, white, and a one-color navy made from the navy file for the yellow frame.", "Done"),
 ]
 
 CHANGES = [
@@ -1254,16 +1255,22 @@ CHANGES = [
 ]
 
 DECISIONS = [
-    ("Voice timing", "The {w} spoken words fit 32 s only at about {need} words a minute. At a natural Shorts pace, about 165, they run about {sec} s. I recommend the timeline follows the recorded voice, as the Pasco Short did; the other way is to cut about {cut} words."),
-    ("A new look for the series?", "Video 1 is in the navy look; this one follows your light references. The house rule keeps one look per series, so confirm video 3 starts this light look, or that the history explainers are a series of their own."),
-    ("Two lines against the post", "The post says conference, not meeting, and early morning and late afternoon, not dawn and dusk. Keep the script, or say “at one conference in 1939” and “especially early and late in the day”."),
-    ("Colour or color", "The script writes colour; the post and the federal standard’s name write color (color 13432). I would use color on screen and in the captions."),
+    ("Settled: music only", "Your last request was a music-only cut, so the voice timing question is closed. Captions carry the story, the cut runs 33 s and every cut lands on the beat of a 120 BPM track. The voiceover below is kept for a voiced version later; at a natural pace its {w} words need about {sec} s."),
+    ("Settled: the post’s wording", "The two lines that drifted now say what the post says: “one conference in 1939” and “especially early morning and late afternoon”."),
+    ("Settled: color", "Color on screen and in the captions, as in the post and the federal standard’s name (color 13432), for a US audience."),
+    ("Series look", "Video 1 is navy; this one is light, from your references. I recommend the history explainers become their own series in this light look. If you want one look for every BusPlanner Short, say so and video 3 moves to navy."),
+    ("Music", "The bed in the draft is a placeholder made here. Keep it, or pick a licensed hype track that a person auditions and downloads."),
+    ("Stock clips, shots 7, 11 and 12", "These frames are drawn stand-ins for three short stock clips (the brief is under What to source). Keep the drawings and the video is all vector; or a person downloads the three clips."),
 ]
 
 
 QA = [
+    ("8, 9, 10", "The card shots had about 325 px of empty wall between the logo and the card, with no heading, unlike shots 4 to 7 and 11 to 13.", "Each now has a 64 px heading where the other shots have theirs, and none repeats its caption: “The 1939 Formula”, “The Lead Comes Out” and “Federal Standard 595a” (the post’s source for color 13432)."),
+    ("10", "The route board was cut off at the right edge of the frame, which reads as a mistake.", "It is a little smaller and sits whole, 40 px from the edge and clear of the card, matching the window on the left."),
+    ("7, 10, 13", "The script spelled colour; the post and the federal standard write color.", "Color everywhere on screen and in the captions."),
+    ("2, 7", "Two lines drifted from the post: meeting for conference, dawn and dusk for early morning and late afternoon.", "Both now use the post’s words. The longer line is split over two caption pages, so each stays within two lines."),
     ("4", "The solid navy name card was the heaviest shape in the frame and pulled the eye from the room.", "It is now a light card in the style of the post’s info card: cream, a thin warm rule, “Dr. Frank Cyr” in navy and “Educator from Nebraska” in grey, a little smaller, with no shadow. It still points to him."),
-    ("13", "The three-line end line did not match your reference.", "It now follows it: “We Didn’t Pick the” / “Colour. We Plan” / “Where It Goes.”, all at 86 px, the size at which the first line fits the margins, with looser spacing between the lines (1.4) and a wider pill. The bus is a little smaller and lower, so the lines keep their room."),
+    ("13", "The three-line end line did not match your reference.", "It now follows it: “We Didn’t Pick the” / “Color. We Plan” / “Where It Goes.”, all at 86 px, the size at which the first line fits the margins, with looser spacing between the lines (1.4) and a wider pill. The bus is a little smaller and lower, so the lines keep their room."),
     ("1, 13", "The pill was tight at the sides next to your reference.", "Both pills, “Yellow?” and “Where It Goes.”, now have wider side padding and a slightly rounder corner."),
     ("All", "Every frame was rechecked after the changes.", "All text sits inside x 108 to 972 and y 192 to 1440, every caption page is two lines or fewer, and no picture comes within 64 px of a caption."),
 ]
@@ -1490,12 +1497,12 @@ def build():
 <header class="band"><div class="wrap top">
 <div>
 <div class="hlogo" role="img" aria-label="BusPlanner"></div>
-<span class="status">Draft for review: storyboard, round 6</span>
+<span class="status">Final storyboard</span>
 <h1>Why are school buses yellow?</h1>
-<div class="meta">Storyboard for video 3 · History explainer · 9:16 · 32 s in the script · voiceover · YouTube Shorts</div>
-<p>Thirteen frames, one per shot, drawn on the real 1080 × 1920 Shorts grid in the flat vector style of your seven references. The story and every line are the script’s, and every fact matches the BusPlanner post; two lines drift from its wording. Nothing has been searched, downloaded or spent beyond the BusPlanner logos.</p>
-<p class="round"><b>Round 6, from your notes:</b> the name card in shot 4 is now a light card that sits back in the room, and the end line in shot 13 follows your three-line reference. What changed is under Design QA.</p>
-<h3 style="color:#fff">Decide before the build</h3>
+<div class="meta">Storyboard for video 3 · History explainer · 9:16 · 33 s, music only, every cut on the beat of a 120 BPM track · YouTube Shorts</div>
+<p>Thirteen frames, one per shot, drawn on the real 1080 × 1920 Shorts grid in the flat vector style of your seven references. The story is the script’s, every fact matches the BusPlanner post, and captions carry it with music only. This is the final storyboard. Nothing has been searched, downloaded or spent beyond the BusPlanner logos.</p>
+<p class="round"><b>Final design pass:</b> the three card shots (8, 9 and 10) now have a heading under the logo like the rest of the video, the route board in shot 10 sits whole inside the frame, the spelling is color throughout, and two lines now match the post. What changed is under Design QA.</p>
+<h3 style="color:#fff">Settled, and still open before publishing</h3>
 <ul class="dec">{dec_html}</ul>
 </div>
 <figure class="hero" style="margin:0">{hero}<figcaption>Frame 0: the question, centred over your bus</figcaption></figure>
@@ -1514,7 +1521,7 @@ def build():
 <h2>Thirteen frames, one per shot</h2>
 <p class="lede">Each frame shows the moment the shot settles, with the caption page on screen then.</p>
 <ul class="rules">
-<li><b>Colour tells the time.</b> Today is cream, soft blue and full yellow; 1939 is sepia and muted, so the chosen yellow is the one strong colour in the room. The wipe in shot 10 brings the present back.</li>
+<li><b>Color tells the time.</b> Today is cream, soft blue and full yellow; 1939 is sepia and muted, so the chosen yellow is the one strong color in the room. The wipe in shot 10 brings the present back.</li>
 <li><b>Placement.</b> Logo top left at y 200 to 265; the first line of text from about y 430, 165 px clear of the logo; the scene from about y 660 to 1200; captions end at y 1428. Text stays inside x 108 to 972, clear of the Shorts buttons.</li>
 <li><b>Edges.</b> Flat shapes with hard edges, as in the references: no blur, glow or soft shadow. Shadows are flat shapes on the ground.</li>
 <li><b>Motion.</b> Text appears by opacity and moves 16 px at most; shapes, wipes, counters and cuts carry the punch.</li>
@@ -1524,8 +1531,8 @@ def build():
 </div></section>
 
 <section class="band" id="qa"><div class="wrap">
-<h2>Design QA, round 6</h2>
-<p class="lede">Your round 6 notes, and what a second pass over all thirteen frames found.</p>
+<h2>Design QA, final pass</h2>
+<p class="lede">A senior design pass over all thirteen frames, after your round 6 notes, which are kept below it.</p>
 <div class="scrollx"><table class="stack"><thead><tr><th>Shot</th><th>Found</th><th>Fixed</th></tr></thead><tbody>{qa}</tbody></table></div>
 </div></section>
 
@@ -1549,7 +1556,7 @@ def build():
 </div></section>
 
 <section class="band alt" id="facts"><div class="wrap">
-<h2>Every fact matches the post; two lines drift from its wording</h2>
+<h2>Every fact and line matches the post</h2>
 <p class="lede">Source: <a href="https://busplanner.com/resources/blog/why-school-buses-yellow/">“Why Are School Buses Yellow?”</a> on busplanner.com, by Team BusPlanner, January 13, 2026, read December 17, 2026.</p>
 <div class="scrollx"><table class="stack"><thead><tr><th>In the video</th><th>What the post says</th><th>Status</th></tr></thead><tbody>{facts}</tbody></table></div>
 </div></section>
@@ -1563,11 +1570,11 @@ def build():
 <section class="band alt" id="script"><div class="wrap two">
 <div>
 <h2>Voiceover</h2>
-<p class="lede">As the script has it; the decisions above may change two lines.</p>
+<p class="lede">This cut is music only. The lines are kept for a voiced version later, with the two lines that now match the post.</p>
 <button class="copy" id="copyVo" type="button">Copy voiceover</button>
 <div class="scrollx"><table class="vo" style="margin-top:12px"><tbody>{vo_rows}</tbody></table></div>
 <h3 style="margin-top:22px">Post caption</h3>
-<div class="box"><p id="postCap">Why are school buses yellow? One meeting in 1939, 50 paint samples, and a paint that once contained lead.</p><p>#SchoolBus #History #Shorts</p></div>
+<div class="box"><p id="postCap">Why are school buses yellow? One conference in 1939, 50 paint samples, and a paint that once contained lead.</p><p>#SchoolBus #History #Shorts</p></div>
 <button class="copy" id="copyCap" type="button">Copy post caption</button>
 </div>
 <div>

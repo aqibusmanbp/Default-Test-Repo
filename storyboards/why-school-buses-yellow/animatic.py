@@ -84,6 +84,7 @@ function render(t){
   if(n===6){counter6.textContent=String(Math.round(50-49*out3(prog(lt,0,1.5))));
     const c=q(6,'check'),p=prog(lt,1.5,8/FPS);gT(c,0,0,p>0?backOut(p):0.001);fadeIn(qa(6,'.cl'),t,STARTS[5]+1.5,6);}
   if(n===7){gT(q(7,'fogbus'),0,0,0.78+0.22*inOut(prog(lt,0,4)));textIn(qa(7,'.tt'),t,STARTS[6]+9/FPS);}
+  if(n>=8&&n<=10){textIn(qa(n,'.tt'),t,STARTS[n-1]+(n===10?10:3)/FPS);}
   if(n===8){const g=q(8,'tag'),p=out3(prog(lt,2.0,4/FPS));gT(g,0,-16*(1-p),1);g.style.opacity=p;}
   if(n===9){const sb=q(9,'stampb'),st=q(9,'stampt'),p=prog(lt,0,4/FPS);gT(sb,0,0,1.18-0.18*out3(p));sb.style.opacity=p>0?1:0;st.style.opacity=p;}
   if(n===11){gT(q(11,'bus'),560*(1-out3(prog(lt,0,1.3))),0,1);textIn(qa(11,'.tt'),t,STARTS[10]+9/FPS);}
