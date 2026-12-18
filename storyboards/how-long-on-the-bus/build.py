@@ -225,91 +225,201 @@ def kid_back(cx, base, h, shirt, pack, hair, skin="#B98E6E"):
             f'<circle cx="0" cy="-94" r="13" fill="{hair}"/></g>')
 
 
+def _mix(a, b, t):
+    a, b = a.lstrip("#"), b.lstrip("#")
+    c = [round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t) for i in (0, 2, 4)]
+    return "#%02X%02X%02X" % tuple(c)
+
+
+def _poly(pts, fill, extra=""):
+    return f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="{fill}"{extra}/>'
+
+
 def bus_window():
-    """Shot 2 (round 3): from behind, a child's silhouette at a bus window, fields streaming past.
-    Ribbed walls with rivets, a split window with latches, the seat's grab bar and stitching."""
-    o = ['<rect width="1080" height="1920" fill="#1B355A"/>',
-         '<path d="M0 0H1080V300Q540 250 0 300Z" fill="#284A75"/><path d="M0 300Q540 250 1080 300" fill="none" stroke="#33598A" stroke-width="10"/>',
-         '<rect x="0" y="640" width="1080" height="520" fill="#24456E"/>']
-    for x in (60, 1020):   # wall ribs and rivets
-        o.append(f'<rect x="{x - 10}" y="300" width="20" height="900" fill="#1F3D63"/>')
-    for y in range(660, 1150, 40):
-        o.append(f'<circle cx="92" cy="{y}" r="4" fill="#33598A"/><circle cx="988" cy="{y}" r="4" fill="#33598A"/>')
-    wx, wy, ww, wh = 120, 680, 840, 440
-    o.append(f'<clipPath id="cWin"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="34"/></clipPath>')
-    o.append(f'<g clip-path="url(#cWin)"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="url(#gWinSky)"/>'
-             '<circle cx="820" cy="780" r="46" fill="#FFF3D6"/>'
-             f'<path d="M{wx} 860Q260 800 420 850T760 830T{wx + ww} 840V{wy + wh}H{wx}Z" fill="#B9CFB0"/>'
-             f'<path d="M{wx} 880Q300 850 520 872T{wx + ww} 866V{wy + wh}H{wx}Z" fill="#A9C49A"/>'
-             f'<path d="M{wx} 930H{wx + ww}V{wy + wh}H{wx}Z" fill="#8FB07E"/>'
-             f'<path d="M{wx} 1010H{wx + ww}V{wy + wh}H{wx}Z" fill="#7C9F6C"/>')
-    for x in (200, 250, 300, 640, 700, 900):
-        o.append(tree(x, 878, 54, 20, "#93AF85", "#82A075", "#A9C49A", "#6E7F66"))
-    for y, x0, x1 in [(950, 180, 560), (976, 620, 940), (1036, 150, 500), (1066, 560, 930), (1098, 200, 700)]:
-        o.append(f'<path d="M{x0} {y}H{x1}" stroke="#D8E6CC" stroke-width="6" stroke-linecap="round" stroke-opacity=".75"/>')
-    for k in range(6):   # fence posts smeared by speed
-        x = 160 + k * 150
-        o.append(f'<rect x="{x}" y="1000" width="36" height="50" fill="#6B5B4A" fill-opacity=".55"/><rect x="{x}" y="1012" width="120" height="6" fill="#6B5B4A" fill-opacity=".35"/>')
-    o.append('</g>')
-    o.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="34" fill="none" stroke="#C8D3DF" stroke-width="20"/>'
-             f'<rect x="{wx}" y="800" width="{ww}" height="18" fill="#C8D3DF"/><rect x="531" y="{wy}" width="18" height="{wh}" fill="#C8D3DF"/>'
-             f'<rect x="{wx}" y="818" width="{ww}" height="5" fill="#A9B8C9"/>')
-    for x in (300, 760):   # window latches
-        o.append(f'<rect x="{x - 22}" y="792" width="44" height="22" rx="6" fill="#9DAFC3"/><rect x="{x - 10}" y="784" width="20" height="10" rx="3" fill="#7F93AB"/>')
-    # the child: head and shoulders, two tones, a hood at the collar
-    o.append('<g transform="translate(0 46)">'
-             '<path d="M410 1120Q410 1004 530 992Q561 988 592 992Q712 1004 712 1120Z" fill="#0E1E33"/>'
-             '<path d="M470 1010Q561 1048 652 1010Q640 1060 561 1066Q482 1060 470 1010Z" fill="#16294A"/>'
-             '<rect x="538" y="950" width="46" height="56" rx="16" fill="#0E1E33"/>'
-             '<ellipse cx="561" cy="906" rx="70" ry="76" fill="#0E1E33"/>'
-             '<path d="M496 866Q516 812 570 818Q626 826 636 884" fill="none" stroke="#1C3352" stroke-width="10" stroke-linecap="round"/>'
-             '<path d="M628 904Q640 916 632 932" fill="none" stroke="#1C3352" stroke-width="8" stroke-linecap="round"/></g>')
-    # the seat back in the foreground: grab bar, piping and stitching
-    o.append('<path d="M60 1920V1220Q60 1140 150 1140H930Q1020 1140 1020 1220V1920Z" fill="#2B5C8F"/>'
-             '<path d="M60 1220Q60 1140 150 1140H930Q1020 1140 1020 1220" fill="none" stroke="#3A70A8" stroke-width="14"/>'
-             '<rect x="150" y="1112" width="780" height="22" rx="11" fill="#C8D3DF"/><rect x="150" y="1112" width="780" height="7" rx="3.5" fill="#E6EDF4"/>'
-             '<rect x="170" y="1132" width="16" height="30" fill="#9DAFC3"/><rect x="894" y="1132" width="16" height="30" fill="#9DAFC3"/>'
-             '<path d="M120 1280H960" stroke="#24507D" stroke-width="6"/>'
-             '<path d="M130 1300H950" stroke="#3A70A8" stroke-width="3" stroke-dasharray="14 10"/>'
-             '<path d="M1040 1920V1320Q1040 1270 1080 1262V1920Z" fill="#244F7C"/>')
+    """Shot 2 (round 4): a real one-point perspective down the bus aisle. Seat rows recede to the
+    bright windshield, split-sash windows run down both walls, ceiling ribs converge, sun from the
+    right lays hard-edged patches on the aisle. A child sits in the row ahead, seen from behind,
+    head turned to the window. Depth comes from projection, overlap and colour fading to the light."""
+    f, Xc, HY = 760, 0.1, 860
+    P = lambda X, Y, Z: (540 + f * (X - Xc) / Z, HY + f * Y / Z)
+    Q = lambda pts, fill, extra="": _poly([P(*p) for p in pts], fill, extra)
+    HAZE = "#EDE6D3"
+    fade = lambda c, z: _mix(_mix(c, "#2C3440", max(0, (2.4 - z) / 2.4) * .6), HAZE, min(.62, max(0, (z - 1.0) / 13)))
+    SL = [0.35, 0.8, 1.4, 2.2, 3.4, 5.0, 10.0]   # depth slices for the big surfaces
+    W, FL, WT, WB, CE = 1.15, 1.2, -0.5, 0.1, -0.8      # wall x, floor, window top, sill, ceiling
+    Z0, Z1 = 0.35, 10.0
+    o = ['<rect width="1080" height="1920" fill="url(#gWinSky)"/>',
+         '<rect y="840" width="1080" height="1080" fill="#A9C493"/>',
+         '<path d="M0 846Q200 826 380 842T760 836T1080 844V880H0Z" fill="#B8CBB0"/>',
+         '<rect y="874" width="1080" height="1046" fill="#94B67E"/>',
+         '<circle cx="1000" cy="690" r="60" fill="#FFF3D6"/>']
+    # the front bulkhead with the windshield opening, a driver's seat and the entry stanchion
+    fz = Z1
+    o.append(Q([(-W, CE, fz), (W, CE, fz), (W, -0.62, fz), (-W, -0.62, fz)], "#CFC6B2")
+             + Q([(-W, 0.18, fz), (W, 0.18, fz), (W, FL, fz), (-W, FL, fz)], "#8E8A80")
+             + Q([(-W, -0.62, fz), (-1.0, -0.62, fz), (-1.0, 0.18, fz), (-W, 0.18, fz)], "#CFC6B2")
+             + Q([(1.0, -0.62, fz), (W, -0.62, fz), (W, 0.18, fz), (1.0, 0.18, fz)], "#CFC6B2")
+             + Q([(-0.06, -0.62, fz), (0.06, -0.62, fz), (0.06, 0.18, fz), (-0.06, 0.18, fz)], "#57606B")
+             + Q([(-0.95, -0.05, 9.4), (-0.35, -0.05, 9.4), (-0.35, FL, 9.4), (-0.95, FL, 9.4)], "#5C6A63")
+             + Q([(0.55, -0.6, 9.0), (0.6, -0.6, 9.0), (0.6, FL, 9.0), (0.55, FL, 9.0)], "#B8B2A2"))
+    # floor, with the ribbed rubber aisle strip
+    o.append(Q([(-W, FL, Z0), (W, FL, Z0), (W, FL, Z1), (-W, FL, Z1)], fade("#4A4F57", 3)))
+    o.append(Q([(-0.3, FL, Z0), (0.3, FL, Z0), (0.3, FL, Z1), (-0.3, FL, Z1)], fade("#3A3F47", 3)))
+    # sun through the right windows: hard-edged patches on the aisle floor
+    zs = [0.9 + 0.85 * k for k in range(11)]
+    for za in zs[1:9]:
+        o.append(Q([(0.3, FL, za + 0.35), (-0.3, FL, za + 0.6), (-0.3, FL, za + 1.12), (0.3, FL, za + 0.87)],
+                   fade("#8C8576", za)))
+    for z in [1.0 + 0.3 * k for k in range(31)]:
+        o.append(Q([(-0.3, FL, z), (0.3, FL, z), (0.3, FL, z + 0.03), (-0.3, FL, z + 0.03)], fade("#2E333A", z)))
+    # walls: the panel above the windows, the cove into the ceiling, the lower panel under the sills
+    for s in (1, -1):
+        x = s * W
+        for za, zb in zip(SL, SL[1:]):
+            zm = (za + zb) / 2
+            o.append(Q([(x, -0.62, za), (x, WT, za), (x, WT, zb), (x, -0.62, zb)], fade("#D9D2C1" if s > 0 else "#CFC7B4", zm)))
+            o.append(Q([(x, -0.62, za), (s * 0.95, CE, za), (s * 0.95, CE, zb), (x, -0.62, zb)], fade("#E4DDCC" if s > 0 else "#D6CEBB", zm)))
+            o.append(Q([(x, WB, za), (x, FL, za), (x, FL, zb), (x, WB, zb)], fade("#9A9688" if s > 0 else "#8E8A7D", zm)))
+            o.append(Q([(x, WT, za), (x, WB, za), (x, WB, zb), (x, WT, zb)], "#FFFFFF", ' fill-opacity=".14"'))
+        o.append(Q([(x, WB - 0.03, Z0), (x, WB + 0.02, Z0), (x, WB + 0.02, Z1), (x, WB - 0.03, Z1)], "#7D7A70"))
+        # split sash: the horizontal bar halfway up every window, and its latches
+        o.append(Q([(x, -0.2, Z0), (x, -0.16, Z0), (x, -0.16, Z1), (x, -0.2, Z1)], "#B9B5A9"))
+        for z in zs:
+            o.append(Q([(x, WT, z), (x, WB, z), (x, WB, z + 0.12), (x, WT, z + 0.12)], fade("#C9C2B0", z)))
+            for zl in (z + 0.3, z + 0.62):
+                o.append(Q([(x, -0.22, zl), (x, -0.15, zl), (x, -0.15, zl + 0.06), (x, -0.22, zl + 0.06)], fade("#7E8790", zl)))
+    # ceiling, its ribs and a roof hatch
+    for za, zb in zip(SL, SL[1:]):
+        o.append(Q([(-0.95, CE, za), (0.95, CE, za), (0.95, CE, zb), (-0.95, CE, zb)], fade("#EFE9DA", (za + zb) / 2)))
+    o.append(Q([(-0.4, CE, 4.6), (0.4, CE, 4.6), (0.4, CE, 5.4), (-0.4, CE, 5.4)], "#DCD4C2")
+             + Q([(-0.32, CE, 4.7), (0.32, CE, 4.7), (0.32, CE, 5.3), (-0.32, CE, 5.3)], "#E8E1CF"))
+    for z in zs:
+        pts = [P(W, -0.62, z), P(0.95, CE, z), P(-0.95, CE, z), P(-W, -0.62, z)]
+        o.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" '
+                 f'stroke="{fade("#C4BBA6", z)}" stroke-width="{max(2, 26 / z):.1f}"/>')
+    # seat rows, far to near; the child sits just beyond the nearest right-hand seat back
+    SEAT, SEAT_TOP, SEAT_SIDE = "#2F5C52", "#3E7366", "#264B43"
+    TOP, T = 0.2, 0.14
+
+    def seat(x0, x1, z, side):
+        g = []
+        if side > 0:
+            g.append(Q([(x0, TOP, z), (x0, TOP, z + T), (x0, FL, z + T), (x0, FL, z)], fade(SEAT_SIDE, z)))
+        else:
+            g.append(Q([(x1, TOP, z), (x1, TOP, z + T), (x1, FL, z + T), (x1, FL, z)], fade(SEAT_SIDE, z)))
+        g.append(Q([(x0, TOP, z), (x1, TOP, z), (x1, TOP, z + T), (x0, TOP, z + T)], fade(SEAT_TOP, z)))
+        g.append(Q([(x0, TOP + 0.03, z), (x1, TOP + 0.03, z), (x1, FL, z), (x0, FL, z)], fade(SEAT, z)))
+        g.append(Q([(x0, TOP, z), (x1, TOP, z), (x1, TOP + 0.035, z), (x0, TOP + 0.035, z)], fade("#D5DCE0", z)))
+        g.append(Q([(x0 + 0.06, 0.42, z), (x1 - 0.06, 0.42, z), (x1 - 0.06, 0.425, z), (x0 + 0.06, 0.425, z)], fade("#24463F", z)))
+        return "".join(g)
+
+    rows = [1.1 + 0.85 * k for k in range(10)]
+    for k in reversed(range(len(rows))):
+        z = rows[k]
+        o.append(seat(-1.1, -0.3, z, -1))
+        o.append(seat(0.3, 1.1, z, 1))
+        if k == 1:
+            # the child, beyond row 0: hair and a blue hoodie, head turned to the window; no face is drawn
+            hx, hy = P(0.72, 0.0, 1.5)
+            r = f * 0.105 / 1.5
+            o.append(f'<path d="M{hx - r * 2.1:.1f} {hy + r * 3:.1f}Q{hx - r * 2:.1f} {hy + r * 1.05:.1f} {hx - r * 0.2:.1f} {hy + r * 0.95:.1f}'
+                     f'Q{hx + r * 2:.1f} {hy + r * 1.0:.1f} {hx + r * 2.1:.1f} {hy + r * 3:.1f}Z" fill="#2F5E9E"/>'
+                     f'<path d="M{hx - r * 1.2:.1f} {hy + r * 1.35:.1f}Q{hx - r * 0.1:.1f} {hy + r * 0.55:.1f} {hx + r * 1.15:.1f} {hy + r * 1.3:.1f}'
+                     f'Q{hx + r * 0.1:.1f} {hy + r * 2.0:.1f} {hx - r * 1.2:.1f} {hy + r * 1.35:.1f}Z" fill="#24497D"/>'
+                     f'<rect x="{hx - r * 0.38:.1f}" y="{hy + r * 0.5:.1f}" width="{r * 0.76:.1f}" height="{r * 0.6:.1f}" fill="#8A6A52"/>'
+                     f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="{r * 0.9:.1f}" ry="{r:.1f}" fill="#3A2A1E"/>'
+                     f'<ellipse cx="{hx + r * 0.78:.1f}" cy="{hy + r * 0.12:.1f}" rx="{r * 0.16:.1f}" ry="{r * 0.26:.1f}" fill="#8A6A52"/>'
+                     f'<path d="M{hx - r * 0.55:.1f} {hy - r * 0.62:.1f}Q{hx + r * 0.1:.1f} {hy - r * 0.98:.1f} {hx + r * 0.62:.1f} {hy - r * 0.5:.1f}" '
+                     f'fill="none" stroke="#6B4E36" stroke-width="{r * 0.12:.1f}" stroke-linecap="round"/>')
     return "".join(o)
 
 
 def windshield():
-    """Shot 3 (round 3): the road through the windshield, in time-lapse. Layered land, poles,
-    a visor, a mirror, wipers and a dash with the wheel's rim; no readable instruments."""
-    H = 860
+    """Shot 3 (round 4): the road through the windshield, in real perspective. The bus's yellow
+    hood sits in the lower panes; the road, its centre line, poles and tree
+    clumps recede to one vanishing point and fade toward the haze; an oncoming car adds scale.
+    No readable instruments, no lettering."""
+    f, HY, EYE = 900, 860, 2.0
+    P = lambda X, Y, Z: (540 + f * X / Z, HY + f * Y / Z)
+    Q = lambda pts, fill, extra="": _poly([P(*p) for p in pts], fill, extra)
+    HAZE = "#D6E5F1"
+    fade = lambda c, z: _mix(c, HAZE, min(.85, (z / 260) ** 0.7))
     o = ['<rect width="1080" height="1920" fill="url(#gDay)"/>',
-         '<circle cx="250" cy="720" r="40" fill="#FFF7DD"/>',
-         f'<path d="M0 {H - 50}Q200 {H - 100} 420 {H - 56}T860 {H - 70}T1080 {H - 60}V{H}H0Z" fill="#B8CBDD"/>',
-         tree_line(H, "#7E9F70", [20, 80, 140, 190, 860, 920, 980, 1050], [20, 26, 18, 24, 22, 28, 20, 26]),
-         f'<rect y="{H}" width="1080" height="{1920 - H}" fill="#8FB07E"/>']
-    for k in range(-8, 9):
-        if k == 0:
-            continue
-        x0, x1 = 540 + k * 150, 540 + (k + (1 if k > 0 else -1)) * 150
-        o.append(f'<polygon points="540,{H} 540,{H} {x0 * 1.6 - 324:.0f},1300 {(x0 + x1) / 2 * 1.6 - 324:.0f},1300" fill="{"#97B886" if k % 2 else "#88A977"}"/>')
-    o.append(f'<polygon points="528,{H} 552,{H} 1120,1300 -40,1300" fill="#5E6B78"/>'
-             f'<polygon points="528,{H} 531,{H} 10,1300 -30,1300" fill="#E8E4DA"/><polygon points="549,{H} 552,{H} 1110,1300 1070,1300" fill="#E8E4DA"/>')
-    for k in range(5):
-        y0 = H + 16 + k * k * 22
-        y1 = y0 + 12 + k * 10
-        o.append(f'<polygon points="{539 - k:.0f},{y0} {541 + k:.0f},{y0} {542 + k * 3:.0f},{y1} {538 - k * 3:.0f},{y1}" fill="#F2D27A"/>')
-    o.append(poles(1, H, n=6, col="#5D6E5A"))
-    for y, x0, x1 in [(1010, 40, 300), (1060, 760, 1060), (1120, 0, 230), (1180, 850, 1080)]:   # time-lapse streaks on the verges
-        o.append(f'<path d="M{x0} {y}L{x1} {y - 40}" stroke="#E6EEDC" stroke-width="5" stroke-linecap="round" stroke-opacity=".6"/>')
-    # the cab: header and visor, mirror, two panes split by the centre post, pillars, wipers and dash
-    o.append('<path d="M0 0H1080V660Q540 610 0 660Z" fill="#1A2433"/>'
-             '<path d="M130 636Q330 618 470 614V686Q330 690 150 708Z" fill="#283548"/>'
-             '<rect x="490" y="640" width="100" height="44" rx="12" fill="#2C3A4E"/><rect x="498" y="648" width="84" height="28" rx="8" fill="#A9BCCF"/>'
-             '<path d="M0 0H170L120 1300H0Z" fill="#1A2433"/><path d="M1080 0H910L960 1300H1080Z" fill="#1A2433"/>'
-             '<path d="M530 640H550L556 1180H524Z" fill="#1A2433"/>'
-             '<path d="M190 1150L470 1112" stroke="#111A26" stroke-width="10" stroke-linecap="round"/><path d="M610 1112L890 1150" stroke="#111A26" stroke-width="10" stroke-linecap="round"/>'
-             '<path d="M0 1160Q540 1110 1080 1160V1920H0Z" fill="#1C2635"/>'
-             '<path d="M0 1160Q540 1110 1080 1160" fill="none" stroke="#2C3A4E" stroke-width="10"/>'
-             '<path d="M120 1250Q120 1200 200 1200H420Q500 1200 500 1250Z" fill="#253246"/>'
-             '<circle cx="230" cy="1236" r="22" fill="#1A2433"/><circle cx="310" cy="1236" r="22" fill="#1A2433"/><circle cx="390" cy="1236" r="22" fill="#1A2433"/>'
-             '<path d="M40 1520Q300 1290 560 1520" fill="none" stroke="#111A26" stroke-width="34" stroke-linecap="round"/>')
+         '<circle cx="260" cy="700" r="38" fill="#FFF7DD"/>',
+         f'<path d="M0 {HY - 34}Q160 {HY - 70} 330 {HY - 40}T660 {HY - 30}T1080 {HY - 52}V{HY}H0Z" fill="#BFD0DF"/>',
+         f'<path d="M560 {HY}Q700 {HY - 26} 860 {HY - 12}T1080 {HY - 22}V{HY}Z" fill="#A9C0CF"/>',
+         f'<rect y="{HY}" width="1080" height="{1920 - HY}" fill="url(#gField)"/>']
+    # crop rows parallel to the road
+    for X in list(range(-40, -6, 3)) + list(range(6, 44, 3)):
+        (x0, y0), (x1, y1) = P(X, EYE, 400), P(X, EYE, 3)
+        o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="#7C9D68" stroke-opacity=".45" stroke-width="3"/>')
+    # gravel shoulders, the road, its edge lines and the dashed yellow centre line
+    o.append(Q([(-6.0, EYE, 500), (2.9, EYE, 500), (2.9, EYE, 1.5), (-6.0, EYE, 1.5)], "#B9AE97"))
+    o.append(Q([(-5.15, EYE, 500), (2.05, EYE, 500), (2.05, EYE, 1.5), (-5.15, EYE, 1.5)], "#6B737C"))
+    o.append(Q([(-5.15, EYE, 500), (2.05, EYE, 500), (2.05, EYE, 1.5), (-5.15, EYE, 1.5)], "url(#gRoad)"))
+    for xa in (1.9, -5.0):
+        o.append(Q([(xa, EYE, 500), (xa + 0.12, EYE, 500), (xa + 0.12, EYE, 1.5), (xa, EYE, 1.5)], "#ECE9E0"))
+    z = 4.0
+    while z < 400:
+        o.append(Q([(-1.62, EYE, z), (-1.5, EYE, z), (-1.5, EYE, z + 3), (-1.62, EYE, z + 3)], fade("#F2C94C", z)))
+        z += 12
+    # the oncoming car, for scale
+    cz, cx = 70, -3.3
+    o.append(Q([(cx - 0.9, EYE - 1.45, cz), (cx + 0.9, EYE - 1.45, cz), (cx + 0.9, EYE, cz), (cx - 0.9, EYE, cz)], fade("#8E3B3B", cz))
+             + Q([(cx - 0.7, EYE - 1.4, cz), (cx + 0.7, EYE - 1.4, cz), (cx + 0.75, EYE - 0.95, cz), (cx - 0.75, EYE - 0.95, cz)], fade("#2E3A48", cz)))
+    # tree clumps and poles, far to near, fading into the haze
+    trees = [(-11, 260), (-14, 200), (-9.5, 150), (-12, 110), (-10, 78), (-15, 60), (-11, 42), (-13, 28),
+             (10, 240), (13, 170), (9.5, 120), (12, 80), (16, 52), (11, 34)]
+    poles_z = [400 - 36 * k for k in range(11)] + [16]
+    items = [(z, "t", x) for x, z in trees] + [(z, "p", 4.2) for z in poles_z]
+    tops = []
+    for z, kind, X in sorted(items, key=lambda t: -t[0]):
+        if kind == "t":
+            col, dk = fade("#4F7A45", z), fade("#3F6638", z)
+            (tx, ty), r = P(X, EYE - 3.2, z), f * 2.6 / z
+            bx, by = P(X, EYE, z)
+            o.append(f'<rect x="{bx - r * 0.12:.1f}" y="{ty:.1f}" width="{r * 0.24:.1f}" height="{by - ty:.1f}" fill="{fade("#4A3C2E", z)}"/>'
+                     f'<circle cx="{tx - r * 0.55:.1f}" cy="{ty + r * 0.2:.1f}" r="{r * 0.8:.1f}" fill="{dk}"/>'
+                     f'<circle cx="{tx + r * 0.6:.1f}" cy="{ty + r * 0.15:.1f}" r="{r * 0.85:.1f}" fill="{dk}"/>'
+                     f'<circle cx="{tx:.1f}" cy="{ty - r * 0.35:.1f}" r="{r:.1f}" fill="{col}"/>')
+        else:
+            w = 0.28
+            o.append(Q([(X - w / 2, EYE - 10, z), (X + w / 2, EYE - 10, z), (X + w / 2, EYE, z), (X - w / 2, EYE, z)], fade("#5B4E40", z))
+                     + Q([(X - 1.2, EYE - 9.4, z), (X + 1.2, EYE - 9.4, z), (X + 1.2, EYE - 9.2, z), (X - 1.2, EYE - 9.2, z)], fade("#5B4E40", z)))
+            tops.append(P(X, EYE - 9.3, z))
+    for dx in (-1.0, 1.0):
+        pts = [P(4.2 + dx, EYE - 9.3 + 0.6, z) for z in poles_z]
+        o.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#4E4438" stroke-opacity=".7" stroke-width="2"/>')
+    # time-lapse streaks along the verges
+    for X, za, zb in [(-7.5, 30, 6), (3.6, 26, 5), (-9, 14, 3.4), (5.2, 12, 3)]:
+        (x0, y0), (x1, y1) = P(X, EYE, za), P(X, EYE, zb)
+        o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="#F2F5EC" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>')
+    # the bus's own yellow hood
+    HT = EYE - 1.12
+    o.append(Q([(-0.45, HT + 0.1, 3.7), (0.95, HT + 0.1, 3.7), (1.15, HT + 0.5, 3.75), (-0.65, HT + 0.5, 3.75)], "#B07D05")
+             + Q([(-0.75, HT + 0.12, 1.9), (1.25, HT + 0.12, 1.9), (0.95, HT, 3.6), (-0.45, HT, 3.6)], "#F2B000")
+             + Q([(0.18, HT - 0.005, 1.9), (0.32, HT - 0.005, 1.9), (0.27, HT - 0.005, 3.6), (0.13, HT - 0.005, 3.6)], "#FFD24A")
+             + Q([(-0.45, HT, 3.6), (0.95, HT, 3.6), (0.95, HT + 0.1, 3.7), (-0.45, HT + 0.1, 3.7)], "#D99A00"))
+    # the cab: one dark shell with two rounded panes cut out, black gaskets, a wide interior mirror,
+    # a visor, wipers at rest, the dash and the wheel
+    L, R, C = (118, 656, 640, 1168), (690, 652, 978, 1168), 30
+    def rr(x0, y0, x1, y1, r):
+        return (f"M{x0 + r} {y0}H{x1 - r}Q{x1} {y0} {x1} {y0 + r}V{y1 - r}Q{x1} {y1} {x1 - r} {y1}"
+                f"H{x0 + r}Q{x0} {y1} {x0} {y1 - r}V{y0 + r}Q{x0} {y0} {x0 + r} {y0}Z")
+    o.append(f'<path d="M0 0H1080V1920H0Z{rr(*L, C)}{rr(*R, C)}" fill="#1B2330" fill-rule="evenodd"/>'
+             f'<path d="{rr(*L, C)}{rr(*R, C)}" fill="none" stroke="#0C1016" stroke-width="14"/>'
+             '<path d="M0 0H1080V600Q540 560 0 600Z" fill="#232D3C"/>'
+             '<path d="M140 642Q320 626 470 622V694Q320 698 160 716Z" fill="#2B3647"/>'
+             '<rect x="560" y="618" width="300" height="56" rx="14" fill="#2C3748"/><rect x="570" y="627" width="280" height="38" rx="9" fill="#9FB2C6"/>'
+             '<path d="M580 660H840M600 646H820" stroke="#7D90A6" stroke-width="4"/>'
+             '<path d="M160 1150L520 1116" stroke="#0C1016" stroke-width="9" stroke-linecap="round"/>'
+             '<path d="M712 1118L960 1150" stroke="#0C1016" stroke-width="9" stroke-linecap="round"/>'
+             '<path d="M0 1168Q540 1140 1080 1168V1920H0Z" fill="#1E2633"/>'
+             '<path d="M0 1168Q540 1140 1080 1168" fill="none" stroke="#2F3A4C" stroke-width="10"/>'
+             '<path d="M150 1196H930" stroke="#151B25" stroke-width="5" stroke-dasharray="26 10"/>'
+             '<path d="M120 1262Q120 1214 200 1214H440Q520 1214 520 1262Z" fill="#283244"/>'
+             '<ellipse cx="300" cy="1560" rx="360" ry="150" fill="none" stroke="#0F141C" stroke-width="40"/>'
+             '<ellipse cx="300" cy="1548" rx="360" ry="150" fill="none" stroke="#2A3445" stroke-width="6"/>')
     return "".join(o)
 
 
@@ -486,12 +596,12 @@ FRAMES = [
          note="Viewers decide in the first second, so the first frame carries the whole hook. It says “No Federal Limit”, never “No Limit”."),
     dict(n=2, t="5 to 8 s", d=3, k="s", f=f02,
          vo="So how long is your kid on it?",
-         on="Stock: from behind, a child’s silhouette at a bus window, fields streaming past. The stopwatch keeps running.",
+         on="Stock: inside the bus, looking down the aisle. Rows of seats run back toward the bright windshield, sun from the windows falls across the aisle, and in the row ahead a child sits by the window, seen from behind, head turned to the fields going by. The stopwatch keeps running.",
          mo="Cut on the beat. The clip plays at its own speed; the readout counts up.",
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
-         on="Stock: the road through the bus windshield in time-lapse. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
+         on="Stock: the road through the bus windshield in time-lapse, the yellow hood in the bottom of the panes and the road, poles and trees running to the horizon. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
          mo="The readout races to 60:00 and the arc closes as the first page lands. Each page replaces the last by opacity on a beat, at 11.5 and 14 s.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
@@ -642,6 +752,8 @@ CSS4 = r"""
 DEFS4 = """<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14325E"/><stop offset=".22" stop-color="#2B4D80"/><stop offset=".33" stop-color="#8A7FA0"/><stop offset=".39" stop-color="#F0AE86"/><stop offset=".43" stop-color="#F8D3A0"/></linearGradient>
 <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FBCE6"/><stop offset=".45" stop-color="#D9E9F6"/></linearGradient>
+<linearGradient id="gField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D4C2"/><stop offset=".18" stop-color="#9DBB86"/><stop offset="1" stop-color="#6F9459"/></linearGradient>
+<linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B4BF"/><stop offset=".08" stop-color="#7E8791"/><stop offset="1" stop-color="#4C545E"/></linearGradient>
 <linearGradient id="gWinSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F0"/><stop offset=".55" stop-color="#EAF2F8"/></linearGradient>
 <linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDAF2"/><stop offset=".55" stop-color="#E6F0F8"/><stop offset="1" stop-color="#FFF5E2"/></linearGradient>
 <linearGradient id="gTopScrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity=".45"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
