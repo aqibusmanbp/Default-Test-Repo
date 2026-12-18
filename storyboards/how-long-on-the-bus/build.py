@@ -124,11 +124,11 @@ def standin():
     return '<div class="si">Stock clip, drawn stand-in</div>'
 
 
-def navy_field():
+def navy_field(ring_y=500):
     """Video 1's field: a radial navy ground, faint rings behind the stopwatch and a route grid floor."""
     o = ['<rect width="1080" height="1920" fill="url(#gNavy)"/>']
     for rr, a in [(260, .10), (420, .07), (600, .05), (800, .04)]:
-        o.append(f'<circle cx="540" cy="500" r="{rr}" fill="none" stroke="#7FB3E6" stroke-opacity="{a}" stroke-width="3"/>')
+        o.append(f'<circle cx="540" cy="{ring_y}" r="{rr}" fill="none" stroke="#7FB3E6" stroke-opacity="{a}" stroke-width="3"/>')
     # perspective floor below the picture
     hz, vx = 1240, 540
     for k in range(-7, 8):
@@ -306,25 +306,56 @@ def stop_dot(x, y, col="#FFFFFF"):
 
 
 def route_merge():
-    """Shot 6: two short routes fold into one long, winding route while the stopwatch climbs."""
-    x, y, w, h = 150, 690, 780, 490
-    o = [panel(x, y, w, h)]
-    for k in range(1, 7):   # faint street grid
-        o.append(f'<path d="M{x + k * w / 7:.0f} {y + 24}V{y + h - 24}" stroke="#164479" stroke-width="4"/>')
-    for k in range(1, 5):
-        o.append(f'<path d="M{x + 24} {y + k * h / 5:.0f}H{x + w - 24}" stroke="#164479" stroke-width="4"/>')
-    school_xy = (830, 790)
-    a = [(270, 790), (340, 880), (450, 850)]
-    b = [(290, 1080), (430, 1120), (580, 1060)]
-    ghost = "#6E9BD0"
-    o.append(f'<path d="M{a[0][0]} {a[0][1]}V880H{a[2][0]}V{a[2][1]}H{school_xy[0] - 40}" fill="none" stroke="{ghost}" stroke-width="7" stroke-dasharray="16 14" stroke-linecap="round"/>')
-    o.append(f'<path d="M{b[0][0]} {b[0][1]}V1120H{b[2][0]}V880H{school_xy[0]}V{school_xy[1] + 40}" fill="none" stroke="{ghost}" stroke-width="7" stroke-dasharray="16 14" stroke-linecap="round"/>')
-    merged = (f'M{b[0][0]} {b[0][1]}V1120H{b[2][0]}V1000H700V940H{a[1][0] - 70}V{a[0][1]}H{a[0][0]}'
-              f'V880H{a[2][0]}V{a[2][1]}H620V790H{school_xy[0] - 40}')
-    o.append(f'<path data-k="route" d="{merged}" fill="none" stroke="{GOLD}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>')
-    for px, py in a + b:
-        o.append(stop_dot(px, py))
-    o.append(school_pin(*school_xy))
+    """Shot 6 (round 2): a town map, not a diagram. Blocks, a main road, a park and a creek; two
+    short routes in their own colours; the merged route in gold, cased, with the bus on it."""
+    x0, y0, w, h = 112, 676, 856, 508
+    o = [f'<rect x="{x0}" y="{y0 + 14}" width="{w}" height="{h}" rx="28" fill="{SHADOW}"/>',
+         f'<clipPath id="cMap"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="28"/></clipPath>',
+         f'<g clip-path="url(#cMap)"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="#0C3566"/>']
+    xs, ys = [270, 450, 640, 820], [790, 930, 1060]
+    # city blocks between the streets, two tones
+    edges_x = [x0 - 20] + xs + [x0 + w + 20]
+    edges_y = [y0 - 20] + ys + [y0 + h + 20]
+    for i in range(len(edges_x) - 1):
+        for j in range(len(edges_y) - 1):
+            bx, by = edges_x[i] + 20, edges_y[j] + 20
+            bw, bh = edges_x[i + 1] - edges_x[i] - 40, edges_y[j + 1] - edges_y[j] - 40
+            if bw > 20 and bh > 20:
+                tone = "#123F75" if (i + j) % 2 else "#0F3A6C"
+                o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10" fill="{tone}"/>')
+                for k in range(int(bw // 46)):   # house footprints along the block's top edge
+                    o.append(f'<rect x="{bx + 12 + k * 46}" y="{by + 10}" width="30" height="22" rx="4" fill="#1A4C86"/>')
+    # a park with trees, and a creek across the lower left
+    o.append('<rect x="660" y="950" width="140" height="90" rx="10" fill="#14555E"/>')
+    for tx, ty in [(690, 975), (730, 1000), (770, 972), (700, 1018), (765, 1020)]:
+        o.append(f'<circle cx="{tx}" cy="{ty}" r="13" fill="#1B6D73"/>')
+    o.append(f'<path d="M{x0} 1120Q220 1080 300 1140T{x0 + 330} 1200" fill="none" stroke="#1C5FA6" stroke-width="26"/>')
+    # streets: the main road wider and lighter
+    for x in xs:
+        o.append(f'<path d="M{x} {y0}V{y0 + h}" stroke="{"#2A609E" if x == 640 else "#1E5592"}" stroke-width="{34 if x == 640 else 22}"/>')
+    for y in ys:
+        o.append(f'<path d="M{x0} {y}H{x0 + w}" stroke="#1E5592" stroke-width="22"/>')
+    # the two short routes, faded once they merge
+    o.append('<g data-k="before" opacity=".8">'
+             '<path d="M252 930V772H780" fill="none" stroke="#7FB8EA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+             '<path d="M450 1078H838V830" fill="none" stroke="#6CD0C2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    merged = "M450 1060H640V930H270V790H780"
+    o.append(f'<g data-k="route"><path d="{merged}" fill="none" stroke="{GOLD_D}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>'
+             f'<path d="{merged}" fill="none" stroke="{GOLD}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    for px, py in [(450, 1060), (640, 1060), (270, 930), (450, 790)]:
+        o.append(f'<circle cx="{px}" cy="{py}" r="15" fill="#FFFFFF" stroke="{NAVY}" stroke-width="6"/>')
+    # the bus, seen from above, heading west on the long leg
+    bx, by = 520, 930
+    o.append(f'<g data-k="bus"><rect x="{bx - 34}" y="{by - 17}" width="68" height="34" rx="9" fill="{GOLD}" stroke="{NAVY}" stroke-width="4"/>'
+             f'<rect x="{bx - 22}" y="{by - 9}" width="42" height="18" rx="4" fill="{NAVY}"/><rect x="{bx - 33}" y="{by - 9}" width="6" height="18" rx="2" fill="#FFFFFF"/></g>')
+    o.append('</g>')
+    o.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="28" fill="none" stroke="{LINE}" stroke-width="4"/>')
+    # the school at the end of every route
+    sx, sy = 820, 790
+    o.append(f'<rect x="{sx - 40}" y="{sy - 40}" width="80" height="80" rx="16" fill="#FFFFFF" stroke="{NAVY}" stroke-width="5"/>'
+             f'<path d="M{sx - 24} {sy + 22}V{sy - 4}L{sx} {sy - 24}L{sx + 24} {sy - 4}V{sy + 22}Z" fill="{NAVY}"/>'
+             f'<rect x="{sx - 7}" y="{sy + 4}" width="14" height="18" fill="#FFFFFF"/>'
+             f'<rect x="{sx + 30}" y="{sy - 74}" width="5" height="40" fill="#FFFFFF"/><path d="M{sx + 35} {sy - 74}H{sx + 62}L{sx + 54} {sy - 64}L{sx + 62} {sy - 54}H{sx + 35}Z" fill="{GOLD}"/>')
     return "".join(o)
 
 
@@ -348,7 +379,9 @@ def f03():
 
 
 def f04():
-    body = navy_field() + calendar() + stopwatch("45:00", 0.75)
+    # round 2: the stopwatch is the only picture, moved down and enlarged; no calendar
+    hero = f'<g transform="translate(540 836) scale(1.7) translate(-540 -500)">{stopwatch("45:00", 0.75)}</g>'
+    body = navy_field(836) + hero
     return (frame_svg(body) + logo() + source_line("Research supported by the Institute of Education Sciences", 2, sub=True)
             + cap('Higher <b>chronic absenteeism</b>', 2, sub="among district-choice students"))
 
@@ -390,9 +423,9 @@ FRAMES = [
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
          vo="Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students.",
-         on="Navy field. The stopwatch rewinds to 45:00. A school month on a navy panel, Monday to Friday, with a few days marked missed in gold. Two caption pages: “Rides over 45 minutes →”, then “Higher chronic absenteeism” with “among district-choice students” under it, while the stopwatch holds at 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
-         mo="The arc unwinds to three quarters in 16 frames. The missed days mark in one at a time (shapes). Each page appears whole; the qualifier fades in under the second page a beat later and stays.",
-         note="“District-choice students” stays on the page with the finding, and 45:00 stays on the stopwatch above it. The calendar is an illustration: it carries no count, so it claims no rate."),
+         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Two caption pages: “Rides over 45 minutes →”, then “Higher chronic absenteeism” with “among district-choice students” under it, while the stopwatch holds at 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
+         mo="The stopwatch moves down and scales up in 16 frames as the arc unwinds to three quarters (a shape, no overshoot). Each page appears whole; the qualifier fades in under the second page a beat later and stays.",
+         note="“District-choice students” stays on the page with the finding, and 45:00 stays on the stopwatch above it. Round 2, from your note “very cluttered”: the calendar is gone, so the frame holds one picture, the caption and its source."),
     dict(n=5, t="27.5 to 32.5 s", d=5, k="s", f=f05,
          vo="Many transportation leaders aim to keep average rides under 30 minutes.",
          on="Stock: a bus pulled up at a school on a bright morning, students walking in, seen from behind. The stopwatch rewinds to 30:00 and a gold notch marks the half hour.",
@@ -400,12 +433,12 @@ FRAMES = [
          note="30 minutes is a goal, not a rule, and the post says “average”, so the caption says “Goal: average rides under 30 minutes.”"),
     dict(n=6, t="32.5 to 38 s", d=5.5, k="v", f=f06,
          vo="Long rides can hide in routes merged during driver shortages and never revisited.",
-         on="Navy field. A simple route map: two short routes (dashed) fold into one long, winding gold route through all their stops to the school, while the stopwatch climbs past 45:00. Two caption pages: “Merged in a driver shortage.”, then “Never revisited.”",
-         mo="The two dashed routes draw on, then the gold route draws through every stop in one line (a shape, 20 frames). The readout climbs with it.",
+         on="Navy field. A town map: blocks with house footprints, a wider main road, a park and a creek. Two short routes, light blue and teal, fold into one long, winding gold route through all their stops to the school, with the bus on it, while the stopwatch climbs past 45:00. Two caption pages: “Merged in a driver shortage.”, then “Never revisited.”",
+         mo="The two short routes draw on and a bus runs each; then they fade back and the gold route draws through every stop in one line (a shape, 20 frames), one bus riding it. The readout climbs with it.",
          note="The readout climbs for effect; no ride time is claimed for the drawn route."),
     dict(n=7, t="38 to 43.5 s", d=5.5, k="v", f=f07,
          vo="Some states and districts set their own ride-time limits. Does yours?",
-         on="End card on navy: the BusPlanner logo, “Does Your District Set a Ride-Time Limit?” with “Ride-Time Limit?” in gold, the small line “Some states and districts set their own.”, and busplanner.com in a gold outline pill.",
+         on="End card on navy: the BusPlanner logo, “Does Your District Set a Ride-Time Limit?” with “Ride-Time Limit?” in gold, the small line “Some states and districts set their own.”, and busplanner.com in navy #00274C on a solid gold pill.",
          mo="The stopwatch stops and fades as the logo fades in; the lines appear by opacity; hold to the end.",
          note="The end card is the only frame without the stopwatch, so the logo leads. No demo ask."),
 ]
@@ -524,7 +557,7 @@ CSS4 = r"""
 .f.nv .end b{font:800 7.037cqw/1.18 Montserrat,Arial,sans-serif;text-wrap:balance}
 .f.nv .end b .g{color:#FCBA30}
 .f.nv .end .es{font:600 3.704cqw/1.3 Montserrat,Arial,sans-serif;color:#C9D6E5}
-.f.nv .end em{font:700 3.704cqw/1 Montserrat,Arial,sans-serif;color:#FCBA30;font-style:normal;border:.32cqw solid #FCBA30;border-radius:99cqw;padding:1.7cqw 4.4cqw;margin-top:2.4cqw}
+.f.nv .end em{font:700 3.704cqw/1 Montserrat,Arial,sans-serif;color:#00274C;background:#FCBA30;font-style:normal;border:.32cqw solid #FCBA30;border-radius:99cqw;padding:1.7cqw 4.4cqw;margin-top:2.4cqw}
 .stk{display:grid;gap:16px;margin-top:16px}
 .stk article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stk ol{margin:8px 0;padding-left:20px;display:grid;gap:4px;font-size:14px}
