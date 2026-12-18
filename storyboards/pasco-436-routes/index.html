@@ -133,11 +133,11 @@ footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
  <div class="wrap top">
   <div>
    <div class="hlogo" role="img" aria-label="BusPlanner"></div>
-   <div class="status">Draft for review: hook and shot list</div>
+   <div class="status">Final storyboard</div>
    <h1>436 routes. 220 drivers.</h1>
    <div class="meta">Storyboard for video 1 of the short-form plan · Pasco County Schools · 9:16 · 47.5 s, music only, every cut on the beat of a 120 BPM track, with a 2 s end card · LinkedIn and YouTube Shorts</div>
-   <p style="color:#e6edf5">The story holds as the plan wrote it. I changed the frames and lines that break a house rule or a source, and each change is listed below. This version adds depth to the navy field, the real BusPlanner logo and vector scenes in the brand palette. Nothing has been searched, downloaded or spent beyond the two logos.</p>
-   <h3 style="margin-top:22px;color:#fff">Decide before the build</h3>
+   <p style="color:#e6edf5">The story holds as the plan wrote it. I changed the frames and lines that break a house rule or a source, and each change is listed below. This is the final storyboard: the navy look with depth, the real BusPlanner logo, vector scenes in the brand palette, music only and every cut on the beat. The low-res draft follows it frame for frame. Nothing has been searched, downloaded or spent beyond the two logos.</p>
+   <h3 style="margin-top:22px;color:#fff">Settled, and still open before publishing</h3>
    <ul class="dec" id="dec"></ul>
   </div>
   <div class="hero" id="hero"></div>
@@ -747,8 +747,8 @@ const B=[
  mo:'The counter ticks down to 273 on the word; "163 Fewer Routes" appears word by word on "fewer". No stamp.',src:'"reduce total routes from 436 to 273". 163 is 436 minus 273.',fl:'The plan stamped "−35%" here. 436 to 273 is a 37.4% drop, so the percentage is held back until Pasco says which base its 35% uses.'},
 {id:10,t:[35.5,38],k:'F',fr:()=>foot(sunrise(),ovl('Planned in <span class="g">4 Months</span>')+cap('over *winter break*.')),
  vo:'They did it mid-year, over winter break.',scr:'The Type C school bus from the approver’s reference (rounded roof cap, black rub rails, black bumper), seen from the side, driving past palms at sunrise, no lettering. Label "Planned in 4 Months", with "4 Months" in gold like "January" in shot 11, on the deep blue upper sky, with the sunrise glow kept lower down, so no band is needed behind it.',mo:'Tracking shot; the label appears word by word.',src:'Scene F4. "implemented midway through the school year, during a tight four-month window over winter break."',fl:'Florida, not snow: the plan’s "winter morning" would read as the wrong state.'},
-{id:11,t:[38,41],k:'F',fr:()=>foot(busStop(),ovl('Live in <span class="g">January</span>')+cap('came back in January, it *worked*.')),
- vo:'When students came back in January, it worked.',scr:'The same Type C bus as shot 10, drawn after the approver’s reference, at a stop on a quiet street, seen from the curb: red roof lamps on, a clean front with nothing sticking out of the bumper or over the glass, students waiting by the door seen from behind. Tires traced from the reference, with its shapes and colours: dark slate tires, a dark steel dish wheel at the front with eight oval holes and a raised hub, the far front tire a rounded shape under the bumper, and a dual pair at the rear under a light yellow arch lip. Label "Live in January" on a deep morning-blue sky that lightens toward the horizon, so no band is needed behind it.',mo:'Hard cut, slow push; the label appears word by word.',src:'Scene F5. "And when students returned in January, the plan worked well!"'},
+{id:11,t:[38,41],k:'F',fr:()=>foot(busStop(),ovl('Live in <span class="g">January</span>')+cap('it *worked*.')),
+ vo:'When students came back, it worked.',scr:'The same Type C bus as shot 10, drawn after the approver’s reference, at a stop on a quiet street, seen from the curb: red roof lamps on, a clean front with nothing sticking out of the bumper or over the glass, students waiting by the door seen from behind. Tires traced from the reference, with its shapes and colours: dark slate tires, a dark steel dish wheel at the front with eight oval holes and a raised hub, the far front tire a rounded shape under the bumper, and a dual pair at the rear under a light yellow arch lip. Label "Live in January" on a deep morning-blue sky that lightens toward the horizon, so no band is needed behind it.',mo:'Hard cut, slow push; the label appears word by word.',src:'Scene F5. "And when students returned in January, the plan worked well!"'},
 {id:12,t:[41,42.5],k:'F',mu:'New chords on the cut for the question.',fr:()=>foot(depot(),cap('Short on *drivers*?')),
  vo:'Short on drivers?',scr:'Depot at dawn: rows of parked buses and one driver walking away from the camera.',mo:'Hard cut, slow push toward the driver.',src:'Scene F6.'},
 {id:13,t:[42.5,45.5],k:'P',fr:()=>gfx(shot13()+cap('in *your data*.')),
@@ -778,8 +778,8 @@ document.getElementById('hookgrid').innerHTML=H.map(h=>`<article class="card"><d
 
 /* decisions */
 const D=[
- ['Footage or illustration','The six scene frames are drawn in the brand palette. Film or license them as real footage (73% footage and screens, which passes the rule), or keep the illustrations as the final style (41%, which needs the owner’s sign-off).'],
- ['Hook','A, B or C. I recommend A.'],
+ ['Settled: illustration','The approver signed off on the illustrated scenes (screens alone are 41% of the runtime, under the house 70% rule, accepted on purpose). Filmed or licensed footage would take it to 73% if that changes later.'],
+ ['Settled: hook A','“Not Enough Drivers / What Would You Do?”, whole and still on frame 0.'],
  ['The percentage','Show "163 Fewer Routes" (recommended), or "35%" once Pasco confirms what it is measured against.'],
  ['Music','The track in this draft is a placeholder made here, on the beat of the cut, with no voiceover. Keep it, or pick a licensed hype track that a person auditions and downloads; if its tempo is not 120 BPM, the cuts move to its beat.'],
  ['Pasco','Sign-off on the script and numbers; their written OK to put their logo beside ours (first frame and end card) and a logo file at least 500 px tall; their own bus b-roll if they have any; and what covered the 53 routes still above 220 drivers.'],
@@ -824,7 +824,7 @@ document.getElementById('ast').innerHTML=A.map(([h,l,n])=>`<div><h3>${h}</h3><ul
 
 /* script */
 document.getElementById('vo').textContent=B.map(b=>b.vo).filter(v=>!v.startsWith('(')).join('\n');
-document.getElementById('tts').textContent="Four hundred thirty-six bus routes. Two hundred twenty drivers.\nThat was Pasco County Schools' reality.\nThe data showed some buses stopping twenty times in one neighborhood, where three stops would do.\nThen GPS showed something bigger. Of fifty-one thousand, five hundred twenty-five eligible students,\nseventeen thousand, seven hundred thirteen weren't riding the bus at all.\n[pause, 3 seconds]\nSo they rebuilt the plan around who actually rides.\nAverage load went from seventy-seven point five to one hundred eleven point three students per bus.\nRoutes dropped from four hundred thirty-six to two hundred seventy-three. That's one hundred sixty-three fewer.\nThey did it mid-year, over winter break.\nWhen students came back in January, it worked.\nShort on drivers?\nThe answer might already be in your data.";
+document.getElementById('tts').textContent="Four hundred thirty-six bus routes. Two hundred twenty drivers.\nThat was Pasco County Schools' reality.\nThe data showed some buses stopping twenty times in one neighborhood, where three stops would do.\nThen GPS showed something bigger. Of fifty-one thousand, five hundred twenty-five eligible students,\nseventeen thousand, seven hundred thirteen weren't riding the bus at all.\n[pause, 3 seconds]\nSo they rebuilt the plan around who actually rides.\nAverage load went from seventy-seven point five to one hundred eleven point three students per bus.\nRoutes dropped from four hundred thirty-six to two hundred seventy-three. That's one hundred sixty-three fewer.\nThey did it mid-year, over winter break.\nWhen students came back, it worked.\nShort on drivers?\nThe answer might already be in your data.";
 document.getElementById('cap').textContent="Pasco County Schools had 436 bus routes planned and 220 drivers. Their GPS data showed 17,713 eligible students weren't using the bus, so they rebuilt the plan mid-year: 163 fewer routes, live in January.\n#StudentTransportation #K12 #SchoolBus";
 for(const btn of document.querySelectorAll('button[data-copy]'))btn.addEventListener('click',async()=>{const t=document.getElementById(btn.dataset.copy).textContent,o=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch(e){btn.textContent='Select the text to copy'}setTimeout(()=>{btn.textContent=o},1800)});
 
