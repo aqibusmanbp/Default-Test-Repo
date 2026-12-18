@@ -72,10 +72,10 @@ def stopwatch(readout, frac, goal=None):
         x1, y1 = cx + 110 * math.sin(a), cy - 110 * math.cos(a)
         o.append(f'<path d="M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}" stroke="{NAVY}" stroke-width="{4 if k % 5 == 0 else 2}" stroke-linecap="round"/>')
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{tr}" fill="none" stroke="#DCE6F1" stroke-width="12"/>')
-    if frac > 0:
-        cap = "butt" if frac >= 1 else "round"
-        o.append(f'<circle data-k="arc" cx="{cx}" cy="{cy}" r="{tr}" fill="none" stroke="{GOLD}" stroke-width="12" stroke-linecap="{cap}" '
-                 f'stroke-dasharray="{circ * min(frac, 1):.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})"/>')
+    # the arc is always drawn (hidden at zero) so the animatic can grow it from 00:00
+    cap = "butt" if frac >= 1 else "round"
+    o.append(f'<circle data-k="arc" cx="{cx}" cy="{cy}" r="{tr}" fill="none" stroke="{GOLD}" stroke-width="12" stroke-linecap="{cap}" '
+             f'stroke-dasharray="{circ * min(frac, 1):.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})"{"" if frac > 0 else " opacity=\"0\""}/>')
     if goal is not None:
         a = goal * 2 * math.pi
         gx, gy = cx + (r + 4) * math.sin(a), cy - (r + 4) * math.cos(a)
@@ -253,6 +253,7 @@ def bus_window():
          '<path d="M0 846Q200 826 380 842T760 836T1080 844V880H0Z" fill="#B8CBB0"/>',
          '<rect y="874" width="1080" height="1046" fill="#94B67E"/>',
          '<circle cx="1000" cy="690" r="60" fill="#FFF3D6"/>']
+    o = ['<g data-k="outside" data-ox="540" data-oy="860">'] + o + ['</g>']
     # the front bulkhead with the windshield opening, a driver's seat and the entry stanchion
     fz = Z1
     o.append(Q([(-W, CE, fz), (W, CE, fz), (W, -0.62, fz), (-W, -0.62, fz)], "#CFC6B2")
@@ -379,9 +380,9 @@ def bus_window():
     for k in reversed(range(len(rows))):
         z = rows[k]
         o.append(seat_under(-1.1, -0.3, z, -1) + seat_under(0.3, 1.1, z, 1))
-        for row, X, hair, top, dy, tail, cap in KIDS:
+        for i, (row, X, hair, top, dy, tail, cap) in enumerate(KIDS):
             if row == k:
-                o.append(student(X, z + 0.4, hair, top, dy, tail, cap))
+                o.append(f'<g data-k="kid{i}">' + student(X, z + 0.4, hair, top, dy, tail, cap) + '</g>')
         o.append(seat_back(-1.1, -0.3, z) + seat_back(0.3, 1.1, z))
     return "".join(o)
 
@@ -396,7 +397,7 @@ def windshield():
     Q = lambda pts, fill, extra="": _poly([P(*p) for p in pts], fill, extra)
     HAZE = "#CFE6EC"
     fade = lambda c, z: _mix(c, HAZE, min(.8, (z / 300) ** 0.75))
-    o = ['<rect width="1080" height="1920" fill="url(#gSky3)"/>']
+    o = ['<g data-k="outside" data-ox="540" data-oy="860"><rect width="1080" height="1920" fill="url(#gSky3)"/>']
     for cx, cy, k in [(300, 800, 1.3), (620, 812, 1.0), (930, 790, 1.4), (90, 815, 0.9)]:   # cloud banks on the horizon
         o.append(f'<g fill="#D7EAF5"><circle cx="{cx - 70 * k:.0f}" cy="{cy + 10 * k:.0f}" r="{42 * k:.0f}"/><circle cx="{cx:.0f}" cy="{cy - 14 * k:.0f}" r="{58 * k:.0f}"/>'
                  f'<circle cx="{cx + 74 * k:.0f}" cy="{cy + 4 * k:.0f}" r="{46 * k:.0f}"/><rect x="{cx - 112 * k:.0f}" y="{cy + 10 * k:.0f}" width="{232 * k:.0f}" height="{60 * k:.0f}"/></g>'
@@ -516,6 +517,7 @@ def windshield():
         return (f"M{x0 + r} {y0}H{x1 - r}Q{x1} {y0} {x1} {y0 + r}V{y1 - r}Q{x1} {y1} {x1 - r} {y1}"
                 f"H{x0 + r}Q{x0} {y1} {x0} {y1 - r}V{y0 + r}Q{x0} {y0} {x0 + r} {y0}Z")
     LP, RP = rr(206, 648, 694, 1172, 20), rr(716, 648, 1038, 1172, 20)
+    o.append('</g><g data-k="cab">')
     o.append(f'<path d="M0 0H1080V1920H0Z{SIDE}{LP}{RP}" fill="#3F4349" fill-rule="evenodd"/>'
              f'<path d="{SIDE}{LP}{RP}" fill="none" stroke="#1E2125" stroke-width="12" stroke-linejoin="round"/>'
              # headliner and the two folded visors
@@ -565,6 +567,7 @@ def windshield():
              '<path d="M210 1760H380M510 1760H680M445 1830V1980" stroke="#202327" stroke-width="40"/>'
              '<rect x="370" y="1700" width="150" height="120" rx="30" fill="#3A3E44"/><rect x="400" y="1728" width="90" height="56" rx="14" fill="#2C2F34"/>'
              '<circle cx="330" cy="1760" r="9" fill="#5C6169"/><circle cx="560" cy="1760" r="9" fill="#5C6169"/>')
+    o.append('</g>')
     return "".join(o)
 
 def school_arrival():
@@ -580,7 +583,7 @@ def school_arrival():
     o.append(f'<g data-k="bus">{sbus(560, fy + 150, 500, "#B8BEC4")}</g>')
     for cx, base, h, sh, pk, hr in [(452, fy + 44, 86, "#5B7FA8", "#D9534F", "#3B2F28"), (512, fy + 70, 94, "#7A8C6E", "#2F5D8C", "#6B4F3A"),
                                      (395, fy + 22, 78, "#A0704D", "#3E7A5C", "#2A2622")]:
-        o.append(kid_back(cx, base, h, sh, pk, hr))
+        o.append(f'<g data-k="walk{len([x for x in o if 'data-k="walk' in x])}" data-ox="{cx}" data-oy="{base}">' + kid_back(cx, base, h, sh, pk, hr) + '</g>')
     return "".join(o)
 
 
@@ -662,8 +665,8 @@ def route_merge():
     merged = "M450 1060H640V930H270V790H780"
     o.append(f'<g data-k="route"><path d="{merged}" fill="none" stroke="{GOLD_D}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>'
              f'<path d="{merged}" fill="none" stroke="{GOLD}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>')
-    for px, py in [(450, 1060), (640, 1060), (270, 930), (450, 790)]:
-        o.append(f'<circle cx="{px}" cy="{py}" r="15" fill="#FFFFFF" stroke="{NAVY}" stroke-width="6"/>')
+    for k, (px, py) in enumerate([(450, 1060), (640, 1060), (270, 930), (450, 790)]):
+        o.append(f'<circle data-k="stop{k}" data-ox="{px}" data-oy="{py}" cx="{px}" cy="{py}" r="15" fill="#FFFFFF" stroke="{NAVY}" stroke-width="6"/>')
     # the bus, seen from above, heading west on the long leg
     bx, by = 520, 930
     o.append(f'<g data-k="bus"><rect x="{bx - 34}" y="{by - 17}" width="68" height="34" rx="9" fill="{GOLD}" stroke="{NAVY}" stroke-width="4"/>'
@@ -681,19 +684,19 @@ def route_merge():
 
 # ---------------------------------------------------------------- frames
 def f01():
-    body = dawn_road() + scrims() + stopwatch("00:00", 0)
+    body = '<g data-k="scene" data-ox="540" data-oy="820">' + dawn_road() + '</g>' + scrims() + stopwatch("00:00", 0)
     return (frame_svg(body) + logo()
             + '<div class="hk"><span><b>No Federal Limit</b></span><span>on How Long Your</span><span>Kid Rides the Bus.</span></div>'
             + standin())
 
 
 def f02():
-    body = bus_window() + scrims() + stopwatch("24:00", 0.4)
+    body = '<g data-k="scene" data-ox="540" data-oy="860">' + bus_window() + '</g>' + scrims() + stopwatch("24:00", 0.4)
     return frame_svg(body) + logo() + cap("How long is your kid <b>on the bus?</b>", 2) + standin()
 
 
 def f03():
-    body = (windshield() + '<rect width="1080" height="700" fill="url(#gTopScrim)"/>'
+    body = ('<g data-k="scene">' + windshield() + '</g><rect width="1080" height="700" fill="url(#gTopScrim)"/>'
             # round 8: the BusPlanner blue covers the dash and fades out as it rises into the windshield
             '<rect y="960" width="1080" height="960" fill="url(#gBPFade)"/>' + stopwatch("60:00", 1))
     return (frame_svg(body) + logo() + source_line("Study by Sarah A. Cordes et al., via Education Week, 2022", 2)
@@ -703,15 +706,16 @@ def f03():
 def f04():
     # round 2: the stopwatch is the only picture, moved down and enlarged; no calendar
     hero = f'<g transform="translate(540 836) scale(1.7) translate(-540 -500)">{stopwatch("45:00", 0.75)}</g>'
-    body = navy_field(836) + hero
+    pulses = "".join(f'<circle data-k="pulse{k}" cx="540" cy="836" r="210" fill="none" stroke="{GOLD}" stroke-width="4" opacity="0"/>' for k in range(3))
+    body = navy_field(836) + pulses + hero
     # round 7: the first line moves above the stopwatch, so text frames the clock top and bottom
     return (frame_svg(body) + logo() + f'<div class="ttl" style="top:{pct_y(420)}">Rides Over <b>45 Minutes</b></div>'
             + source_line("Research supported by the Institute of Education Sciences", 2, sub=True)
-            + cap('Higher <b>chronic absenteeism</b>', 2, sub="among district-choice students"))
+            + cap('Higher <b>chronic</b><br><b>absenteeism</b>', 2, sub="among district-choice students"))
 
 
 def f05():
-    body = school_arrival() + scrims() + stopwatch("30:00", 0.5, goal=0.5)
+    body = '<g data-k="scene" data-ox="540" data-oy="1030">' + school_arrival() + '</g>' + scrims() + stopwatch("30:00", 0.5, goal=0.5)
     return frame_svg(body) + logo() + cap("Goal: average rides <b>under 30&nbsp;minutes</b>.", 2) + standin()
 
 
@@ -728,7 +732,7 @@ def f07():
     # round 4: the pill sits at the bottom, ending on the caption line (y 1428); the bus rides 64 px above it
     g, x, w = 1278, 470, 440
     o.append(f'<rect x="{x + 20}" y="{g}" width="{1080 - x}" height="10" fill="{GOLD}"/>'
-             f'<path d="M{x - 10} {g + 5}H108" stroke="{GOLD}" stroke-width="10" stroke-dasharray="24 16"/>')
+             f'<path data-k="dash" d="M{x - 10} {g + 5}H108" stroke="{GOLD}" stroke-width="10" stroke-dasharray="24 16"/>')
     o.append(f'<g data-k="bus">{sbus(x, g, w)}</g>')
     return (frame_svg("".join(o))
             + '<div class="end"><i class="lgb"></i><b>Does Your District Set a <span class="g">Ride&#8209;Time Limit?</span></b>'
@@ -813,37 +817,37 @@ FRAMES = [
     dict(n=1, t="0 to 5 s", d=5, k="s", f=f01,
          vo="There’s no federal limit on how long your kid can ride the bus.",
          on="Stock: a school bus at dawn on a long, empty rural road, coming head on and filling the middle of the frame, headlights on. The stopwatch sits at the top centre at 00:00. The hook is in the caption band in three lines, with “No Federal Limit” in gold.",
-         mo="The hook is on screen and still from frame 0, so it reads before anything moves (the script’s “slams in” becomes a cut on the beat). The stopwatch starts running at 0.5 s, its gold arc growing.",
+         mo="The hook is on screen and still from frame 0. Behind it the camera pushes in 7% on the dawn road for the whole shot while the bus comes on from 78% to full size with a small road bounce. The stopwatch runs from 00:00, its gold arc growing.",
          note="Viewers decide in the first second, so the first frame carries the whole hook. It says “No Federal Limit”, never “No Limit”."),
     dict(n=2, t="5 to 8 s", d=3, k="s", f=f02,
          vo="So how long is your kid on it?",
          on="Stock: inside the bus, looking down the aisle. Rows of seats run back toward the bright windshield, each seat on its steel stand and wall rail, sun from the windows across the aisle. Six students ride, all seen from behind; in the row ahead one sits by the window, head turned to the fields going by. The stopwatch keeps running.",
-         mo="Cut on the beat. The clip plays at its own speed; the readout counts up.",
+         mo="Hard cut on the beat; the cabin settles in from 3.5% large over 12 frames. The view outside streams back from the vanishing point (scale 1 to 1.22) so the bus reads as moving, the cabin rocks a few pixels and each rider sways on their own rhythm. The readout counts up to 24:00.",
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
          on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror and upright wipers. BusPlanner blue rises from the bottom, covering the dash and fading out as it climbs into the lower windshield; the source line and caption sit on the solid blue. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
-         mo="The readout races to 60:00 and the arc closes as the first page lands. Each page replaces the last by opacity on a beat, at 11.5 and 14 s.",
+         mo="The road ahead pushes toward the camera for the whole 9 s (scale 1 to 1.42 from the vanishing point): the truck grows, poles and fence posts pass. The cab rocks a few pixels. The readout races to 60:00 in 1.4 s and then keeps running in real time. Each caption page replaces the last by opacity on a beat, at 11.5 and 14 s, and the source line keeps its 24 px gap above whichever page is up.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
          vo="Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students.",
-         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Above the stopwatch, “Rides Over 45 Minutes” with “45 Minutes” in gold. At 21.5 s the finding lands below it: “Higher chronic absenteeism” with “among district-choice students” under it, while the stopwatch holds at 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
-         mo="The stopwatch moves down and scales up in 16 frames as the arc unwinds to three quarters (a shape, no overshoot). The line above the stopwatch fades in as the stopwatch settles; the finding below fades in at 21.5 s, and the qualifier a beat later. Opacity only.",
+         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Above the stopwatch, “Rides Over 45 Minutes” with “45 Minutes” in gold. At 21.5 s the finding lands below it in two lines, “Higher chronic” then “absenteeism”, with “among district-choice students” under it, while the stopwatch runs on from 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
+         mo="The stopwatch moves down and scales up in 16 frames as the arc unwinds to 45:00 (a shape, no overshoot), then keeps running and pushes in slowly. A gold ring leaves the dial every bar, staggered in three, so the frame never holds still. The line above the stopwatch fades in as it settles; the finding below fades in at 21.5 s, “Higher chronic” on one line and “absenteeism” on the next. Opacity only.",
          note="“District-choice students” stays on the page with the finding, and 45:00 stays on the stopwatch above it. Round 2, from your note “very cluttered”: the calendar is gone, so the frame holds one picture, the caption and its source."),
     dict(n=5, t="27.5 to 32.5 s", d=5, k="s", f=f05,
          vo="Many transportation leaders aim to keep average rides under 30 minutes.",
          on="Stock: a bus pulled up at a school on a bright morning, students walking in, seen from behind. The stopwatch rewinds to 30:00 and a gold notch marks the half hour.",
-         mo="The arc unwinds to the notch. The caption appears whole.",
+         mo="The arc unwinds to the 30:00 notch and keeps running. The bus pulls in from the right, driving forward (front first, right to left), and stops at the school; the three students walk up toward the door with a small step in each stride, staggered. The scene pushes in 5%. The caption appears whole.",
          note="30 minutes is a goal, not a rule, and the post says “average”, so the caption says “Goal: average rides under 30 minutes.”"),
     dict(n=6, t="32.5 to 38 s", d=5.5, k="v", f=f06,
          vo="Long rides can hide in routes merged during driver shortages and never revisited.",
          on="Navy field. A town map: blocks with house footprints, a wider main road, a park and a creek. Two short routes, light blue and teal, fold into one long, winding gold route through all their stops to the school, with the bus on it, while the stopwatch climbs past 45:00. Two caption pages: “Merged in a driver shortage.”, then “Never revisited.”",
-         mo="The two short routes draw on and a bus runs each; then they fade back and the gold route draws through every stop in one line (a shape, 20 frames), one bus riding it. The readout climbs with it.",
+         mo="The two short routes dim while the bus drives the merged route from its first stop, turning at each corner and drawing the gold line behind it over 4.4 s; each stop pops (scale 0.4 to 1.25 to 1, a shape) as the bus reaches it. The readout climbs from 30:00 to 50:00 with it.",
          note="The readout climbs for effect; no ride time is claimed for the drawn route."),
     dict(n=7, t="38 to 43.5 s", d=5.5, k="v", f=f07,
          vo="Some states and districts set their own ride-time limits. Does yours?",
          on="End card on navy: the BusPlanner logo, “Does Your District Set a Ride-Time Limit?” with “Ride-Time Limit?” in gold, the small line “Some states and districts set their own.”, Below, your bus in side view on a gold line that turns into a dashed route, as in video 3’s end card. At the bottom, on the caption line, busplanner.com in navy #00274C on a solid gold pill.",
-         mo="The stopwatch stops and fades as the logo fades in; the lines appear by opacity; the bus rolls in from the right along the gold line and stops with the dashed route still ahead of it; hold to the end.",
+         mo="The logo and lines appear by opacity; the bus rolls in from the right along the gold line and stops with the dashed route still ahead of it, idling with a small bounce while the dashes keep flowing left to the end.",
          note="The end card is the only frame without the stopwatch, so the logo leads. No demo ask."),
 ]
 
