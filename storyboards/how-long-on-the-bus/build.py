@@ -705,7 +705,9 @@ def f04():
     # round 2: the stopwatch is the only picture, moved down and enlarged; no calendar
     hero = f'<g transform="translate(540 836) scale(1.7) translate(-540 -500)">{stopwatch("45:00", 0.75)}</g>'
     body = navy_field(836) + hero
-    return (frame_svg(body) + logo() + source_line("Research supported by the Institute of Education Sciences", 2, sub=True)
+    # round 7: the first line moves above the stopwatch, so text frames the clock top and bottom
+    return (frame_svg(body) + logo() + f'<div class="ttl" style="top:{pct_y(420)}">Rides Over <b>45 Minutes</b></div>'
+            + source_line("Research supported by the Institute of Education Sciences", 2, sub=True)
             + cap('Higher <b>chronic absenteeism</b>', 2, sub="among district-choice students"))
 
 
@@ -753,8 +755,8 @@ FRAMES = [
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
          vo="Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students.",
-         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Two caption pages: “Rides over 45 minutes →”, then “Higher chronic absenteeism” with “among district-choice students” under it, while the stopwatch holds at 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
-         mo="The stopwatch moves down and scales up in 16 frames as the arc unwinds to three quarters (a shape, no overshoot). Each page appears whole; the qualifier fades in under the second page a beat later and stays.",
+         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Above the stopwatch, “Rides Over 45 Minutes” with “45 Minutes” in gold. At 21.5 s the finding lands below it: “Higher chronic absenteeism” with “among district-choice students” under it, while the stopwatch holds at 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
+         mo="The stopwatch moves down and scales up in 16 frames as the arc unwinds to three quarters (a shape, no overshoot). The line above the stopwatch fades in as the stopwatch settles; the finding below fades in at 21.5 s, and the qualifier a beat later. Opacity only.",
          note="“District-choice students” stays on the page with the finding, and 45:00 stays on the stopwatch above it. Round 2, from your note “very cluttered”: the calendar is gone, so the frame holds one picture, the caption and its source."),
     dict(n=5, t="27.5 to 32.5 s", d=5, k="s", f=f05,
          vo="Many transportation leaders aim to keep average rides under 30 minutes.",
@@ -779,7 +781,7 @@ CAPTIONS = [
     ("8.0", "11.5", "Rides over an hour: 12% absenteeism", "12% absenteeism"),
     ("11.5", "14.0", "Significantly higher than rides of", ""),
     ("14.0", "17.0", "30 minutes or less.", "30 minutes or less"),
-    ("17.0", "21.5", "Rides over 45 minutes →", "45 minutes"),
+    ("17.0", "27.5", "Above the stopwatch: Rides Over 45 Minutes", "45 Minutes"),
     ("21.5", "27.5", "Higher chronic absenteeism / among district-choice students", "chronic absenteeism"),
     ("27.5", "32.5", "Goal: average rides under 30 minutes.", "under 30 minutes"),
     ("32.5", "35.5", "Merged in a driver shortage.", "driver shortage"),
@@ -880,7 +882,9 @@ CSS4 = r"""
 .f.nv .cap b,.f.nv .hk b{font-weight:800;color:#FCBA30;background:none;padding:0}
 .f.nv .cap .cs{display:block;margin-top:1.481cqw;font:700 4.074cqw/1.25 Montserrat,Arial,sans-serif;color:#C9D6E5}
 .f.nv .srcl{left:10%;right:10%;text-align:center;font:600 2.593cqw/1.25 Montserrat,Arial,sans-serif;color:#C9D6E5;letter-spacing:.01em}
-.f.nv .cap,.f.nv .hk,.f.nv .srcl{text-shadow:0 .3cqw 0 rgba(0,24,48,.8),.2cqw .2cqw 0 rgba(0,24,48,.75),-.2cqw .2cqw 0 rgba(0,24,48,.75),.2cqw -.2cqw 0 rgba(0,24,48,.75),-.2cqw -.2cqw 0 rgba(0,24,48,.75)}
+.f.nv .ttl{position:absolute;left:10%;right:10%;text-align:center;font:800 6.667cqw/1.15 Montserrat,Arial,sans-serif;letter-spacing:-.01em;color:#FFFFFF;white-space:nowrap}
+.f.nv .ttl b{font-weight:800;color:#FCBA30}
+.f.nv .cap,.f.nv .hk,.f.nv .srcl,.f.nv .ttl{text-shadow:0 .3cqw 0 rgba(0,24,48,.8),.2cqw .2cqw 0 rgba(0,24,48,.75),-.2cqw .2cqw 0 rgba(0,24,48,.75),.2cqw -.2cqw 0 rgba(0,24,48,.75),-.2cqw -.2cqw 0 rgba(0,24,48,.75)}
 .f.nv .arw{position:static;display:inline-block;width:.95em;height:.48em;margin:0 .26em;vertical-align:.12em;overflow:visible;color:#FCBA30}
 .f.nv .end{left:10%;right:10%;top:25%;text-align:center;display:grid;gap:3.2cqw;justify-items:center}
 .f.nv .end .lgb{width:51.85cqw;aspect-ratio:1000/182;background:var(--lgW) center/contain no-repeat;margin-bottom:2.4cqw}
