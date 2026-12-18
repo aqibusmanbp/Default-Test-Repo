@@ -2,9 +2,9 @@
 """Video 4's placeholder bed: the house synth_music.py, unchanged, with a hype arrangement (as video 3's draft).
 
 The draft is music only, so the bed carries energy from frame 0; Claude cannot hear it, and a person picks the real
-track. Sections at 120 BPM follow the cuts: 0 to 5 s hook, 5 to 8 s the question, 8 to 17 s the study, 17 to 27.5 s
-45 minutes, 27.5 to 32.5 s the goal, 32.5 to 38 s merged routes (the drums drop for the breath from 35.5 s under
-"Never revisited."), 38 to 43.5 s end card.
+track. Sections at 120 BPM follow the cuts: 0 to 5 s hook, 5 to 8 s the question, 8 to 17 s the study, 17 to 23 s
+45 minutes, 23 to 28 s the goal, 28 to 33.5 s merged routes (the drums drop for the breath from 31 s under
+"Never revisited."), 33.5 to 39 s end card.
 
     python3 hype_music.py --config music.json --out bed.wav [--mux silent.mp4 --mux-out with-music.mp4]
 """

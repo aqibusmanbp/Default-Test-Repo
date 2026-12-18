@@ -698,7 +698,7 @@ def f02():
 def f03():
     body = ('<g data-k="scene">' + windshield() + '</g><rect width="1080" height="700" fill="url(#gTopScrim)"/>'
             # round 8: the BusPlanner blue covers the dash and fades out as it rises into the windshield
-            '<rect y="960" width="1080" height="960" fill="url(#gBPFade)"/>' + stopwatch("60:00", 1))
+            '<rect y="720" width="1080" height="1200" fill="url(#gBPFade)"/>' + stopwatch("60:00", 1))
     return (frame_svg(body) + logo() + source_line("Study by Sarah A. Cordes et al., via Education Week, 2022", 2)
             + cap("Rides over an hour: <b>12% absenteeism</b>", 2) + standin())
 
@@ -720,7 +720,8 @@ def f05():
 
 
 def f06():
-    body = navy_field() + route_merge() + stopwatch("50:00", 50 / 60)
+    # no stopwatch here: the script gives no ride time for the merged route, so the map takes the frame
+    body = navy_field(757) + '<g transform="translate(0 -170)">' + route_merge() + '</g>'
     return frame_svg(body) + logo() + cap("Merged in a <b>driver shortage</b>.", 2)
 
 
@@ -806,7 +807,7 @@ def f07b():
             + '<div class="endurl"><em>busplanner.com</em></div>')
 
 
-FR7B = dict(n="7, concept B", t="38 to 43.5 s", d=5.5, k="v", f=f07b,
+FR7B = dict(n="7, concept B", t="33.5 to 39 s", d=5.5, k="v", f=f07b,
             vo="Does your district set a ride-time limit? Some states and districts set their own.",
             on="A second end card to choose from. The route clock: a ring road drawn like a dial. Home and school sit next door to each other at the top, but the gold route runs the long way round, three quarters of the dial, with stops along it and the bus still short of school. The last stretch is a dashed gold line. Above it, the logo, “Does Your District Set a Ride-Time Limit?” and the small line; busplanner.com on the gold pill at the bottom.",
             mo="The gold route draws clockwise from home on the beat while the bus rides its front edge, and the stops pop in as it passes (shapes only). The bus stops short of school. Text fades in whole, opacity only.",
@@ -827,24 +828,24 @@ FRAMES = [
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
          on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror and upright wipers. BusPlanner blue rises from the bottom, covering the dash and fading out as it climbs into the lower windshield; the source line and caption sit on the solid blue. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
-         mo="The road ahead pushes toward the camera for the whole 9 s (scale 1 to 1.42 from the vanishing point): the truck grows, poles and fence posts pass. The cab rocks a few pixels. The readout races to 60:00 in 1.4 s and then keeps running in real time. Each caption page replaces the last by opacity on a beat, at 11.5 and 14 s, and the source line keeps its 24 px gap above whichever page is up.",
+         mo="The road ahead pushes toward the camera for the whole 9 s (scale 1 to 1.42 from the vanishing point): the truck grows, poles and fence posts pass. The cab rocks a few pixels. The readout races to 60:00 in 1.4 s and holds there. Caption pages change on a beat, at 11.5 and 14 s, each one coming in word by word, and the source line keeps its 24 px gap above whichever page is up.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
-    dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
+    dict(n=4, t="17 to 23 s", d=6, k="v", f=f04,
          vo="Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students.",
-         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Above the stopwatch, “Rides Over 45 Minutes” with “45 Minutes” in gold. At 21.5 s the finding lands below it in two lines, “Higher chronic” then “absenteeism”, with “among district-choice students” under it, while the stopwatch runs on from 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
-         mo="The stopwatch moves down and scales up in 16 frames as the arc unwinds to 45:00 (a shape, no overshoot), then keeps running and pushes in slowly. A gold ring leaves the dial every bar, staggered in three, so the frame never holds still. The line above the stopwatch fades in as it settles; the finding below fades in at 21.5 s, “Higher chronic” on one line and “absenteeism” on the next. Opacity only.",
+         on="Navy field, and nothing else in the picture: the stopwatch drops from the top and grows to fill the middle of the frame, rewinding to 45:00. Above the stopwatch, “Rides Over 45 Minutes” with “45 Minutes” in gold. At 18.5 s, a beat after the stopwatch lands, the finding comes in below it word by word in two lines, “Higher chronic” then “absenteeism”, with “among district-choice students” under it, while the stopwatch holds at 45:00. Source line: “Research supported by the Institute of Education Sciences”.",
+         mo="The stopwatch moves down and scales up in 16 frames as the arc unwinds to 45:00 (a shape, no overshoot), then holds there and pushes in slowly. A gold ring leaves the dial every bar, staggered in three, so the frame never holds still. The line above the stopwatch fades in as it settles; the finding below comes in word by word at 18.5 s, “Higher chronic” on one line and “absenteeism” on the next. Opacity only.",
          note="“District-choice students” stays on the page with the finding, and 45:00 stays on the stopwatch above it. Round 2, from your note “very cluttered”: the calendar is gone, so the frame holds one picture, the caption and its source."),
-    dict(n=5, t="27.5 to 32.5 s", d=5, k="s", f=f05,
+    dict(n=5, t="23 to 28 s", d=5, k="s", f=f05,
          vo="Many transportation leaders aim to keep average rides under 30 minutes.",
          on="Stock: a bus pulled up at a school on a bright morning, students walking in, seen from behind. The stopwatch rewinds to 30:00 and a gold notch marks the half hour.",
-         mo="The arc unwinds to the 30:00 notch and keeps running. The bus pulls in from the right, driving forward (front first, right to left), and stops at the school; the three students walk up toward the door with a small step in each stride, staggered. The scene pushes in 5%. The caption appears whole.",
+         mo="The arc unwinds to the 30:00 notch and holds there. The bus pulls in from the right, driving forward (front first, right to left), and stops at the school; the three students walk up toward the door with a small step in each stride, staggered. The scene pushes in 5%. The caption comes in word by word, one word every 8th note.",
          note="30 minutes is a goal, not a rule, and the post says “average”, so the caption says “Goal: average rides under 30 minutes.”"),
-    dict(n=6, t="32.5 to 38 s", d=5.5, k="v", f=f06,
+    dict(n=6, t="28 to 33.5 s", d=5.5, k="v", f=f06,
          vo="Long rides can hide in routes merged during driver shortages and never revisited.",
-         on="Navy field. A town map: blocks with house footprints, a wider main road, a park and a creek. Two short routes, light blue and teal, fold into one long, winding gold route through all their stops to the school, with the bus on it, while the stopwatch climbs past 45:00. Two caption pages: “Merged in a driver shortage.”, then “Never revisited.”",
-         mo="The two short routes dim while the bus drives the merged route from its first stop, turning at each corner and drawing the gold line behind it over 4.4 s; each stop pops (scale 0.4 to 1.25 to 1, a shape) as the bus reaches it. The readout climbs from 30:00 to 50:00 with it.",
-         note="The readout climbs for effect; no ride time is claimed for the drawn route."),
-    dict(n=7, t="38 to 43.5 s", d=5.5, k="v", f=f07,
+         on="Navy field. A town map: blocks with house footprints, a wider main road, a park and a creek. Two short routes, light blue and teal, fold into one long, winding gold route through all their stops to the school, with the bus on it. No stopwatch: the map fills the frame. Two caption pages: “Merged in a driver shortage.”, then “Never revisited.”",
+         mo="The two short routes dim while the bus drives the merged route from its first stop, turning at each corner and drawing the gold line behind it over 4.4 s; each stop pops (scale 0.4 to 1.25 to 1, a shape) as the bus reaches it. Caption words come in one by one.",
+         note="Round 3: no stopwatch in this shot. Its old 50:00 was not a number from the script, so the map now takes the frame."),
+    dict(n=7, t="33.5 to 39 s", d=5.5, k="v", f=f07,
          vo="Some states and districts set their own ride-time limits. Does yours?",
          on="End card on navy: the BusPlanner logo, “Does Your District Set a Ride-Time Limit?” with “Ride-Time Limit?” in gold, the small line “Some states and districts set their own.”, Below, your bus in side view on a gold line that turns into a dashed route, as in video 3’s end card. At the bottom, on the caption line, busplanner.com in navy #00274C on a solid gold pill.",
          mo="The logo and lines appear by opacity; the bus rolls in from the right along the gold line and stops with the dashed route still ahead of it, idling with a small bounce while the dashes keep flowing left to the end.",
@@ -855,24 +856,24 @@ CAPTIONS = [
     ("0.0", "5.0", "No Federal Limit on How Long Your Kid Rides the Bus.", "No Federal Limit"),
     ("5.0", "8.0", "How long is your kid on the bus?", "on the bus?"),
     ("8.0", "11.5", "Rides over an hour: 12% absenteeism", "12% absenteeism"),
-    ("11.5", "14.0", "Significantly higher than rides of", ""),
-    ("14.0", "17.0", "30 minutes or less.", "30 minutes or less"),
-    ("17.0", "27.5", "Above the stopwatch: Rides Over 45 Minutes", "45 Minutes"),
-    ("21.5", "27.5", "Higher chronic absenteeism / among district-choice students", "chronic absenteeism"),
-    ("27.5", "32.5", "Goal: average rides under 30 minutes.", "under 30 minutes"),
-    ("32.5", "35.5", "Merged in a driver shortage.", "driver shortage"),
-    ("35.5", "38.0", "Never revisited.", "Never revisited."),
-    ("38.0", "43.5", "Does Your District Set a Ride-Time Limit?", "Ride-Time Limit?"),
+    ("11.5", "14.0", "Significantly higher than rides of", "Significantly higher"),
+    ("14.0", "17.0", "30 minutes or less.", "30 minutes"),
+    ("17.0", "23.0", "Above the stopwatch: Rides Over 45 Minutes", "45 Minutes"),
+    ("18.5", "23.0", "Higher chronic absenteeism / among district-choice students", "chronic absenteeism"),
+    ("23.0", "28.0", "Goal: average rides under 30 minutes.", "under 30 minutes"),
+    ("28.0", "31.0", "Merged in a driver shortage.", "driver shortage"),
+    ("31.0", "33.5", "Never revisited.", "Never revisited."),
+    ("33.5", "39.0", "Does Your District Set a Ride-Time Limit?", "Ride-Time Limit?"),
 ]
 
 VO = [
     ("0 to 5 s", "There’s no federal limit on how long your kid can ride the bus."),
     ("5 to 8 s", "So how long is your kid on it?"),
     ("8 to 17 s", "In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less."),
-    ("17 to 27.5 s", "Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students."),
-    ("27.5 to 32.5 s", "Many transportation leaders aim to keep average rides under 30 minutes."),
-    ("32.5 to 38 s", "Long rides can hide in routes merged during driver shortages and never revisited."),
-    ("38 to 43.5 s", "Some states and districts set their own ride-time limits. Does yours?"),
+    ("17 to 23 s", "Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students."),
+    ("23 to 28 s", "Many transportation leaders aim to keep average rides under 30 minutes."),
+    ("28 to 33.5 s", "Long rides can hide in routes merged during driver shortages and never revisited."),
+    ("33.5 to 39 s", "Some states and districts set their own ride-time limits. Does yours?"),
 ]
 
 SPOKEN = {"12%": "twelve percent", "45": "forty five", "30": "thirty"}
@@ -924,15 +925,16 @@ STOCK = [
 ]
 
 SOURCE = [
-    ("Voiceover", "The seven lines below. About {sec} s at a natural pace, which is why the cut runs 43.5 s, not 30.", "A person records it, or makes it in ElevenLabs"),
+    ("Voiceover", "The seven lines below. About {sec} s at a natural pace, which is why the cut runs 39 s, not 30. With shot 4 at 6 s, its line would need trimming to about 14 words if a voice is added.", "A person records it, or makes it in ElevenLabs"),
     ("Stock, shots 1, 2, 3 and 5", "The shortlist above. Native vertical or 4K, no readable district or operator lettering, no recognizable children (backs, silhouettes and hands only), a calm lower third for the caption.", "Claude searched Envato through its connector and Freepik through Magnific; a person previews, downloads and registers each clip"),
     ("Music", "A calm, steady bed, human-made stock, about 18 dB under the voice. No sound effects.", "A person auditions and picks"),
     ("Logos", "The white BusPlanner logo from busplanner.com, in hand.", "Done"),
 ]
 
 CHANGES = [
-    ("43.5 s, not 30", "The script’s 109 spoken words need about 45 s at a calm pace; at 30 s the voice runs at 4 words a second, the speed you asked to slow down in video 1. Every shot keeps its order and words; each is longer. Still well under the 58 s limit."),
+    ("39 s, not 30", "Round 3, from your note: shot 4 is 6 s, not 10.5, and the finding lands 1.5 s after the cut, not 4.5. At 30 s the script’s words would race, the speed you asked to slow down in video 1, so every other shot keeps its length. Well under the 58 s limit."),
     ("One line of text per frame", "As in video 1 and video 3’s round 8: one picture, one caption. The on-screen lines are the script’s; the voice is captioned by an SRT file uploaded to YouTube and LinkedIn, so muted viewers get it without a second block of burned-in text."),
+    ("Captions word by word", "As in video 1: every caption page comes in one word at a time, one every 8th note of the 120 BPM bed, each word fading in over 3 frames in its final place, so nothing reflows. The hook is the exception (next line), and the end card question builds the same way."),
     ("The hook is still, not slammed", "House rule: the hook reads on frame 0 and text never bounces. The punch is the cut and the stopwatch starting."),
     ("“Rides over an hour” on screen", "The script’s “12% absenteeism” alone did not say for whom. The stopwatch shows 60:00, but the caption now says “Rides over an hour”, as the post does."),
     ("“Goal: average rides under 30 minutes.”", "The post says leaders aim to keep average ride times under 30 minutes; the caption keeps “goal” and “average” so it reads as a goal, not a rule. “Many transportation leaders” stays in the voice."),
@@ -985,7 +987,7 @@ DEFS4 = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
 <linearGradient id="gSky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FB2EA"/><stop offset=".34" stop-color="#62C4F0"/><stop offset=".45" stop-color="#BDE6F7"/></linearGradient>
 <linearGradient id="gBotScrim3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity="0"/><stop offset=".3" stop-color="#001830" stop-opacity=".5"/><stop offset=".72" stop-color="#001830" stop-opacity=".55"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
 <linearGradient id="gBPBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3A6B"/><stop offset=".45" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></linearGradient>
-<linearGradient id="gBPFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3A6B" stop-opacity="0"/><stop offset=".26" stop-color="#0D3A6B"/><stop offset=".55" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></linearGradient>
+<linearGradient id="gBPFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3A6B" stop-opacity="0"/><stop offset="0.033" stop-color="#0D3A6B" stop-opacity="0"/><stop offset="0.1" stop-color="#0D3A6B" stop-opacity="0.1"/><stop offset="0.167" stop-color="#0D3A6B" stop-opacity="0.28"/><stop offset="0.233" stop-color="#0D3A6B" stop-opacity="0.52"/><stop offset="0.283" stop-color="#0D3A6B" stop-opacity="0.74"/><stop offset="0.325" stop-color="#0D3A6B" stop-opacity="0.9"/><stop offset="0.358" stop-color="#0D3A6B" stop-opacity="1"/><stop offset=".65" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></linearGradient>
 <linearGradient id="gWinSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F0"/><stop offset=".55" stop-color="#EAF2F8"/></linearGradient>
 <linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDAF2"/><stop offset=".55" stop-color="#E6F0F8"/><stop offset="1" stop-color="#FFF5E2"/></linearGradient>
 <linearGradient id="gTopScrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity=".45"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
@@ -1057,7 +1059,7 @@ def build():
     post_cap = ("There’s no federal limit on how long a student can ride the school bus. In one study, rides over an hour came "
                 "with a 12% absenteeism rate. Does your district set its own limit?")
     tags = "#StudentTransportation #K12 #SchoolBus"
-    ticks = "".join(f"<span>{v}</span>" for v in ["0 s", "11", "22", "33", "43.5 s"])
+    ticks = "".join(f"<span>{v}</span>" for v in ["0 s", "10", "20", "30", "39 s"])
 
     doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -1078,7 +1080,7 @@ def build():
 <div class="hlogo" role="img" aria-label="BusPlanner"></div>
 <span class="status">Storyboard, round 1</span>
 <h1>How long is your kid on the bus?</h1>
-<div class="meta">Storyboard for video 4 · Research explainer for parents and school boards · 9:16 · 43.5 s with voiceover · YouTube Shorts and LinkedIn</div>
+<div class="meta">Storyboard for video 4 · Research explainer for parents and school boards · 9:16 · 39 s · YouTube Shorts and LinkedIn</div>
 <p>Seven frames, one per shot, drawn on the 1080 × 1920 Shorts grid in video 1’s navy look. One stopwatch sits at the top centre of every shot but the end card, so it reads as the thread. Every number was checked against the two BusPlanner posts. The four stock shots are drawn stand-ins until clips are picked: the shortlist is under What to source. Nothing has been downloaded, generated or spent.</p>
 <h3 style="color:#fff">Open before the build</h3>
 <ul class="dec">{dec_html}</ul>
@@ -1151,7 +1153,7 @@ def build():
 <h2>Build notes</h2>
 <ul class="notes">
 <li>Built in Remotion at 1080 × 1920, 30 fps, like the launch film: one component for the stopwatch, reused in every shot, and one per vector scene. Stock clips conformed to 9:16 with <code>prep_clip.py</code>.</li>
-<li>Every cut lands on a beat of a 120 BPM bed: 0, 5, 8, 17, 27.5, 32.5 and 38 s.</li>
+<li>Every cut lands on a beat of a 120 BPM bed: 0, 5, 8, 17, 23, 28 and 33.5 s; 39 s in all.</li>
 <li>No sound effects: the stopwatch has no tick and no chime.</li>
 <li>Captions at line height 1.15, as in video 1. A picture stays above y 1198 over a two-line page, 64 px clear of the caption.</li>
 <li>The voice leads; the music sits about 18 dB under it; the mix lands at -14 LUFS.</li>

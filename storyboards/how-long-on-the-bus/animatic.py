@@ -5,12 +5,14 @@
     node ../why-school-buses-yellow/render_animatic.js animatic/animatic.html <frames dir>   one JPEG per frame, 540 x 960, 30 fps
 
 The page shows one shot at a time on a 540 x 960 stage and exposes render(t), which draws the frame at t seconds.
-Every cut sits on the 120 BPM half-second grid of the storyboard (0, 5, 8, 17, 27.5, 32.5 and 38 s; 43.5 s in all).
-Captions carry the story in place of the voice. Text fades by opacity and rises 12 px at most; shapes may move.
+Every cut sits on the 120 BPM half-second grid of the storyboard (0, 5, 8, 17, 23, 28 and 33.5 s; 39 s in all).
+Captions carry the story in place of the voice. As in video 1, every caption page, shot 4's title and the end card
+question come in word by word, one word every 8th note (16ths on a short page), each fading in over 3 frames in its
+final place; the hook is whole from frame 0. Text moves by opacity only; shapes may move.
 Every shot moves for its whole length: a camera push or a forward drive, a ride's bounce, people walking, a bus
 driving the route, rings on the beat. Cuts are hard cuts on the beat, each scene settling in over 12 frames. The stopwatch is the thread: it starts in shot 1,
-runs in shot 2, races to 60:00 in shot 3, rewinds to 45:00 and 30:00 and keeps running after each rewind, then
-climbs to 50:00 in shot 6. Shot 7 uses end card concept A until a concept is picked.
+runs in shot 2, races to 60:00 in shot 3, rewinds to 45:00 and 30:00, and each time lands on the script's own
+number and holds it. Shot 6 has no stopwatch: the script gives no ride time there. Shot 7 uses end card concept A until a concept is picked.
 """
 import html
 import json
@@ -23,8 +25,8 @@ import build as sb  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
-END = 43.5
-STARTS = [0.0, 5.0, 8.0, 17.0, 27.5, 32.5, 38.0]
+END = 39.0
+STARTS = [0.0, 5.0, 8.0, 17.0, 23.0, 28.0, 33.5]
 
 
 def caption_pages():
@@ -33,7 +35,7 @@ def caption_pages():
     pages = []
     for a, b, text, mark in sb.CAPTIONS:
         a, b = float(a), float(b)
-        if a == 0 or a >= 38 or text.startswith("Above the stopwatch"):
+        if a == 0 or a >= 33.5 or text.startswith("Above the stopwatch"):
             continue
         main, _, sub = text.partition(" / ")
         t = html.escape(main)
@@ -78,6 +80,19 @@ function zoomAt(el,ox,oy,s,dy){if(!el)return;el.setAttribute('transform',`transl
 // text: opacity, and 12 px of rise at most
 function textIn(el,lt,t0){if(!el)return;const p=out3(prog(lt,t0,6/FPS));el.style.opacity=p;el.style.transform=`translateY(${((1-p)*12/10.8).toFixed(3)}cqw)`;}
 function hide(el){if(el)el.style.opacity=0;}
+// words: every text node is split into one span a word, in place, so nothing reflows as they appear
+function wordify(el){if(!el)return[];if(el._w)return el._w;const out=[];
+  (function walk(n){[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const parts=c.textContent.split(/([ \u00a0]+)/);const fr=document.createDocumentFragment();
+      parts.forEach(x=>{if(!x)return;if(/^[ \u00a0]+$/.test(x)){fr.appendChild(document.createTextNode(x));return;}
+        const sp=document.createElement('span');sp.className='w';sp.textContent=x;sp.style.opacity=0;fr.appendChild(sp);out.push(sp);});
+      c.replaceWith(fr);}
+    else if(c.nodeType===1&&c.tagName!=='BR'&&c.tagName!=='I')walk(c);});})(el);
+  return el._w=out;}
+// one word every 8th note; 16ths when the 8ths would take more than 60% of the page
+const STEP8=0.25;
+function wordsIn(ws,lt,t0,len){const n=ws.length;const step=(n-1)*STEP8<=0.6*(len||99)?STEP8:STEP8/2;
+  ws.forEach((w,i)=>{w.style.opacity=prog(lt,t0+i*step,3/FPS).toFixed(3);});}
 // the stopwatch: readout as mm:ss and the gold arc as the share of an hour
 const CIRC=2*Math.PI*92;
 function sw(n,min){const g=q(n,'sw');if(!g)return;const tx=g.querySelector('text');
@@ -117,24 +132,24 @@ const SHOT={
     zoomAt(q(3,'scene'),540,860,settle(lt),0);
     zoomAt(q(3,'outside'),540,860,1+0.42*prog(lt,0,9),0);
     const cab=q(3,'cab');if(cab)cab.setAttribute('transform',`translate(0 ${bob(lt,2.5).toFixed(2)})`);
-    sw(3,lt<1.4?lerp(24,60,inOut(prog(lt,0,1.4))):run(60,lt,1.4));
+    sw(3,lerp(24,60,inOut(prog(lt,0,1.4))));
     textIn(qa(3,'.srcl'),lt,0.2);},
   4:(lt)=>{ // the finding: the stopwatch grows into the hero, rewinds to 45, runs on and sends out a ring each bar
-    const g=q(4,'sw').parentNode;const p=out3(prog(lt,0,16/FPS));const push=0.04*prog(lt,0.6,9.9);
+    const g=q(4,'sw').parentNode;const p=out3(prog(lt,0,16/FPS));const push=0.04*prog(lt,0.6,5.4);
     g.setAttribute('transform',`translate(540 ${lerp(500,836,p).toFixed(1)}) scale(${(lerp(1,1.7,p)+push).toFixed(4)}) translate(-540 -500)`);
-    sw(4,lt<1.2?lerp(60,45,inOut(prog(lt,0,1.2))):run(45,lt,1.2));
+    sw(4,lerp(60,45,inOut(prog(lt,0,1.2))));
     for(let k=0;k<3;k++){const c=q(4,'pulse'+k);if(!c)continue;const ph=((lt-1.2)/2+k/3);
       if(lt<1.2){c.setAttribute('opacity',0);continue;}const f=ph-Math.floor(ph);
       c.setAttribute('r',(215+170*out3(f)).toFixed(1));c.setAttribute('opacity',(0.55*(1-f)).toFixed(3));c.setAttribute('stroke-width',(5-3*f).toFixed(2));}
-    textIn(qa(4,'.ttl'),lt,0.5);
-    const src=qa(4,'.srcl');if(lt<4.5)hide(src);else textIn(src,lt,4.5);},
+    const tt=qa(4,'.ttl');tt.style.opacity=1;wordsIn(wordify(tt),lt,0.5,1.0);
+    const src=qa(4,'.srcl');if(lt<1.5)hide(src);else textIn(src,lt,1.5);},
   5:(lt)=>{ // arrival: the bus pulls in from the right and stops, the students walk up to the school
     gT(q(5,'scene'),0,0,settle(lt)+0.05*inOut(prog(lt,0,5)));
     const pb=out3(prog(lt,0,1.8));gT(q(5,'bus'),340*(1-pb),pb<1?bob(lt,1.5):0,1);
     for(let i=0;i<3;i++){const k=q(5,'walk'+i);if(!k)continue;const w=prog(lt,0.6+0.35*i,4.6-0.35*i);
       const step=Math.abs(Math.sin(TAU*1.0*(lt+i*0.33)))*4*(w>0&&w<1?1:0);
       gT(k,(i-1)*-8*w,-70*w-step,1-0.16*w);}
-    sw(5,lt<1.0?lerp(45,30,inOut(prog(lt,0,1.0))):run(30,lt,1.0));},
+    sw(5,lerp(45,30,inOut(prog(lt,0,1.0))));},
   6:(lt)=>{ // the merged route: the bus drives it, drawing gold behind it; the old short routes dim
     const p=inOut(prog(lt,0.3,4.4));
     routePaths.forEach(el=>{el.style.strokeDashoffset=(+el.dataset.len*(1-p)).toFixed(1);});
@@ -147,11 +162,12 @@ const SHOT={
     STOPS.forEach(s=>{if(!s)return;const age=lt-s.t;const reached=age>=0;
       const sc=reached?(age<0.25?lerp(0.4,1.25,age/0.25):lerp(1.25,1,clamp((age-0.25)/0.2,0,1))):0.4;
       s.el.style.opacity=reached?1:0.35;gT(s.el,0,0,sc);});
-    sw(6,lt<0.6?30:lerp(30,50,prog(lt,0.6,4.6)));},
+    },
   7:(lt)=>{ // the end card: the bus drives in from the right along the gold line, the route ahead keeps flowing
     const pb=out3(prog(lt,0,1.4));gT(q(7,'bus'),620*(1-pb),pb<1?bob(lt,1.5):bob(lt,0.8),1);
     const d=q(7,'dash');if(d)d.style.strokeDashoffset=(lt*80).toFixed(1);
-    textIn(qa(7,'.end'),lt,0.2);textIn(qa(7,'.endurl'),lt,1.0);}
+    const e=qa(7,'.end');e.style.opacity=1;const lg=e.querySelector('.lgb');if(lg)lg.style.opacity=prog(lt,0.2,6/FPS);
+    wordsIn(wordify(e),lt,0.45,5);textIn(qa(7,'.endurl'),lt,3.6);}
 };
 function shotAt(t){let k=0;for(let i=0;i<STARTS.length;i++)if(t>=STARTS[i]-1e-6)k=i;return k+1;}
 function placeSrc(n){ // keep the source line its gap above the caption page that is up now
@@ -163,14 +179,15 @@ function render(t){
   // hard cuts on the beat; the stopwatch holds its place across them
   L.forEach((el,i)=>{el.style.visibility=i+1===n?'visible':'hidden';});
   SHOT[n](lt);
-  // captions: a page appears whole with a 4-frame fade and never moves
+  // captions: a page builds word by word on the beat and never moves
   const c=CAPS.find(c=>t>=c.s-1e-6&&t<c.e-1e-6);
-  if(c){if(capEl.dataset.s!==String(c.s)){capEl.innerHTML=c.h;capEl.dataset.s=String(c.s);}capEl.style.opacity=prog(t,c.s,4/FPS);}
+  if(c){if(capEl.dataset.s!==String(c.s)){capEl.innerHTML=c.h;capEl.dataset.s=String(c.s);capEl._w=null;}
+    capEl.style.opacity=1;wordsIn(wordify(capEl),t,c.s,c.e-c.s);}
   else{capEl.innerHTML='';capEl.dataset.s='';}
   placeSrc(n);
 }
 // measure the house gap once, on the page the storyboard placed shot 4's source line for
-(function(){const c=CAPS.find(c=>c.s===21.5);const s=qa(4,'.srcl');if(!c||!s)return;
+(function(){const c=CAPS.find(c=>c.s===18.5);const s=qa(4,'.srcl');if(!c||!s)return;
   capEl.innerHTML=c.h;const st=document.getElementById('stage').getBoundingClientRect();
   SRC_GAP=capEl.getBoundingClientRect().top-st.top-(s.getBoundingClientRect().bottom-st.top);
   capEl.innerHTML='';})();
