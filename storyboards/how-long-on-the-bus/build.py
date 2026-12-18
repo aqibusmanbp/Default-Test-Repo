@@ -565,13 +565,6 @@ def windshield():
              '<path d="M210 1760H380M510 1760H680M445 1830V1980" stroke="#202327" stroke-width="40"/>'
              '<rect x="370" y="1700" width="150" height="120" rx="30" fill="#3A3E44"/><rect x="400" y="1728" width="90" height="56" rx="14" fill="#2C2F34"/>'
              '<circle cx="330" cy="1760" r="9" fill="#5C6169"/><circle cx="560" cy="1760" r="9" fill="#5C6169"/>')
-    # the yellow entry rail at the door, and the step-well glass below it
-    o.append('<rect x="952" y="1300" width="128" height="620" fill="#3A3E44"/>'
-             '<path d="M962 1330L1080 1270M962 1420L1080 1360" stroke="#5C6169" stroke-width="5"/>'
-             '<path d="M968 1300V1176Q968 1150 994 1150H1080" fill="none" stroke="#C98E00" stroke-width="26" stroke-linecap="round"/>'
-             '<path d="M968 1300V1176Q968 1150 994 1150H1080" fill="none" stroke="#F5B400" stroke-width="18" stroke-linecap="round"/>'
-             '<path d="M974 1290V1180Q974 1160 996 1158H1080" fill="none" stroke="#FFD44A" stroke-width="5" stroke-linecap="round"/>'
-             '<path d="M968 1230H1080" stroke="#F5B400" stroke-width="14"/>')
     return "".join(o)
 
 def school_arrival():
@@ -700,9 +693,10 @@ def f02():
 
 
 def f03():
-    # the bottom scrim stops under the caption so the dash below keeps its colour
     body = (windshield() + '<rect width="1080" height="700" fill="url(#gTopScrim)"/>'
-            '<rect y="1040" width="1080" height="560" fill="url(#gBotScrim3)"/>' + stopwatch("60:00", 1))
+            # round 7: the dash is covered by a solid BusPlanner blue panel that follows the dash line
+            '<path d="M0 1186Q540 1150 1080 1186V1920H0Z" fill="url(#gBPBlue)"/>'
+            '<path d="M0 1186Q540 1150 1080 1186" fill="none" stroke="#1E4C86" stroke-width="6"/>' + stopwatch("60:00", 1))
     return (frame_svg(body) + logo() + source_line("Study by Sarah A. Cordes et al., via Education Week, 2022", 2)
             + cap("Rides over an hour: <b>12% absenteeism</b>", 2) + standin())
 
@@ -754,7 +748,7 @@ FRAMES = [
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
     dict(n=3, t="8 to 17 s", d=9, k="s", f=f03,
          vo="In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less.",
-         on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror, upright wipers, a dash with two dials, a map screen, switch panels, the wheel and the yellow entry rail. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
+         on="Stock: the road through the bus windshield in time-lapse, drawn after your reference: the driver’s cab with the side window and its mirror and upright wipers. Below the windshield, a BusPlanner blue gradient panel covers the dash, and the source line and caption sit on it. Outside, the road, poles, fences, trees and a farm running to the horizon, a pickup ahead, a bus-stop-ahead sign and a mailbox on the verge. The stopwatch completes its circle at 60:00. Three caption pages: “Rides over an hour: 12% absenteeism”, “Significantly higher than rides of”, “30 minutes or less.” The source line sits above the caption: “Study by Sarah A. Cordes et al., via Education Week, 2022”.",
          mo="The readout races to 60:00 and the arc closes as the first page lands. Each page replaces the last by opacity on a beat, at 11.5 and 14 s.",
          note="The numbers are not rounded: 12%, over an hour, 30 minutes or less."),
     dict(n=4, t="17 to 27.5 s", d=10.5, k="v", f=f04,
@@ -909,6 +903,7 @@ DEFS4 = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
 <linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B4BF"/><stop offset=".08" stop-color="#7E8791"/><stop offset="1" stop-color="#4C545E"/></linearGradient>
 <linearGradient id="gSky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FB2EA"/><stop offset=".34" stop-color="#62C4F0"/><stop offset=".45" stop-color="#BDE6F7"/></linearGradient>
 <linearGradient id="gBotScrim3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity="0"/><stop offset=".3" stop-color="#001830" stop-opacity=".5"/><stop offset=".72" stop-color="#001830" stop-opacity=".55"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
+<linearGradient id="gBPBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D3A6B"/><stop offset=".45" stop-color="#00274C"/><stop offset="1" stop-color="#001A36"/></linearGradient>
 <linearGradient id="gWinSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F0"/><stop offset=".55" stop-color="#EAF2F8"/></linearGradient>
 <linearGradient id="gMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDAF2"/><stop offset=".55" stop-color="#E6F0F8"/><stop offset="1" stop-color="#FFF5E2"/></linearGradient>
 <linearGradient id="gTopScrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001830" stop-opacity=".45"/><stop offset="1" stop-color="#001830" stop-opacity="0"/></linearGradient>
