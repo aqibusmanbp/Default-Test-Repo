@@ -688,13 +688,13 @@ def route_merge():
 def f01():
     body = '<g data-k="scene" data-ox="540" data-oy="820">' + dawn_road() + '</g>' + scrims() + stopwatch("00:00", 0)
     return (frame_svg(body) + logo()
-            + '<div class="hk tl"><span class="t1">No Federal Limit</span><span class="t2">on How Long Your Kid</span><span class="t2">Rides the Bus.</span></div>'
+            + '<div class="hk tl"><span class="t2">How Long Is Your Kid</span><span class="t1">on the Bus?</span></div>'
             + standin())
 
 
 def f02():
     body = '<g data-k="scene" data-ox="540" data-oy="860">' + bus_window() + '</g>' + scrims() + stopwatch("24:00", 0.4)
-    return frame_svg(body) + logo() + cap("How long is your kid <b>on the bus?</b>", 2) + standin()
+    return frame_svg(body) + logo() + cap("There’s <b>no federal limit</b>.", 2) + standin()
 
 
 def f03():
@@ -818,12 +818,12 @@ FR7B = dict(n="7, concept B", t="33.5 to 39 s", d=5.5, k="v", f=f07b,
 
 FRAMES = [
     dict(n=1, t="0 to 5 s", d=5, k="s", f=f01,
-         vo="There’s no federal limit on how long your kid can ride the bus.",
-         on="Stock: a school bus at dawn on a long, empty rural road, coming head on and filling the middle of the frame, headlights on. The stopwatch sits at the top centre at 00:00. The hook is a title lockup in the caption band, tilted 2 degrees: “No Federal Limit” at 98 px in navy on a solid gold bar the width of the safe zone, and “on How Long Your Kid / Rides the Bus.” at 52 px in white on two navy tabs hanging under it, each with a hard navy offset (no blur). It reads as the video’s title, not a caption.",
+         vo="How long is your kid on the bus?",
+         on="Stock: a school bus at dawn on a long, empty rural road, coming head on and filling the middle of the frame, headlights on. The stopwatch sits at the top centre at 00:00. The hook is the question, as a title lockup in the caption band, tilted 2 degrees: “How Long Is Your Kid” at 52 px in white on a navy tab, and “on the Bus?” at 98 px in navy on a solid gold bar under it, each with a hard navy offset (no blur). It reads as the video’s title, not a caption.",
          mo="The hook is on screen and still from frame 0. Behind it the camera pushes in 7% on the dawn road for the whole shot while the bus comes on from 78% to full size with a small road bounce. The stopwatch runs from 00:00, its gold arc growing.",
-         note="Viewers decide in the first second, so the first frame carries the whole hook. It says “No Federal Limit”, never “No Limit”."),
+         note="Round 6, from your note: the video opens on the question, not the answer. Viewers decide in the first second, so the first frame carries the whole question, and the clock starts running under it."),
     dict(n=2, t="5 to 8 s", d=3, k="s", f=f02,
-         vo="So how long is your kid on it?",
+         vo="There’s no federal limit on how long they can ride.",
          on="Stock: inside the bus, looking down the aisle. Rows of seats run back toward the bright windshield, each seat on its steel stand and wall rail, sun from the windows across the aisle. Six students ride, all seen from behind; in the row ahead one sits by the window, head turned to the fields going by. The stopwatch keeps running.",
          mo="Hard cut on the beat; the cabin settles in from 3.5% large over 12 frames. The view outside streams back from the vanishing point (scale 1 to 1.22) so the bus reads as moving, the cabin rocks a few pixels and each rider sways on their own rhythm. The readout counts up to 24:00.",
          note="Backs and silhouettes only: no face, no readable lettering. The Envato and Freepik clips found so far show faces, so this shot may need a generated clip (see What to source)."),
@@ -855,8 +855,8 @@ FRAMES = [
 ]
 
 CAPTIONS = [
-    ("0.0", "5.0", "No Federal Limit on How Long Your Kid Rides the Bus.", "No Federal Limit"),
-    ("5.0", "8.0", "How long is your kid on the bus?", "on the bus?"),
+    ("0.0", "5.0", "How Long Is Your Kid on the Bus?", "on the Bus?"),
+    ("5.0", "8.0", "There’s no federal limit.", "no federal limit"),
     ("8.0", "11.5", "Rides over an hour: 12% absenteeism", "12% absenteeism"),
     ("11.5", "14.0", "Significantly higher than rides of", "Significantly higher"),
     ("14.0", "17.0", "30 minutes or less.", "30 minutes"),
@@ -869,8 +869,8 @@ CAPTIONS = [
 ]
 
 VO = [
-    ("0 to 5 s", "There’s no federal limit on how long your kid can ride the bus."),
-    ("5 to 8 s", "So how long is your kid on it?"),
+    ("0 to 5 s", "How long is your kid on the bus?"),
+    ("5 to 8 s", "There’s no federal limit on how long they can ride."),
     ("8 to 17 s", "In one study, kids riding over an hour had 12% absenteeism, much higher than kids riding 30 minutes or less."),
     ("17 to 23 s", "Research supported by the Institute of Education Sciences linked rides over 45 minutes to more chronic absenteeism among district-choice students."),
     ("23 to 28 s", "Many transportation leaders aim to keep average rides under 30 minutes."),
@@ -960,7 +960,7 @@ CSS4 = r"""
 .f.nv .hk{font-size:6.667cqw;line-height:1.15}
 .f.nv .hk span{display:block}
 .f.nv .hk.tl{bottom:24.479%;top:auto;display:block;height:auto;overflow:visible;transform:rotate(-2deg);text-shadow:none}
-.f.nv .hk.tl .t1{display:block;font:800 9.074cqw/1 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#00274C;white-space:nowrap;background:#FCBA30;padding:1.2cqw 0 1.5cqw;margin-bottom:1.667cqw;box-shadow:.926cqw .926cqw 0 #001126;text-shadow:none}
+.f.nv .hk.tl .t1{display:table;font:800 9.074cqw/1 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#00274C;white-space:nowrap;background:#FCBA30;padding:1.2cqw 3.3cqw 1.5cqw;margin:1.667cqw auto 0;box-shadow:.926cqw .926cqw 0 #001126;text-shadow:none}
 .f.nv .hk.tl .t2{display:table;margin-left:auto;margin-right:auto;font:700 4.815cqw/1.1 Montserrat,Arial,sans-serif;letter-spacing:0;color:#FFFFFF;background:#00274C;padding:.6cqw 2.6cqw;margin-top:.926cqw;box-shadow:.926cqw .926cqw 0 #001126;text-shadow:none}
 .f.nv .cap b,.f.nv .hk b{font-weight:800;color:#FCBA30;background:none;padding:0}
 .f.nv .cap .cs{display:block;margin-top:1.481cqw;font:700 4.074cqw/1.25 Montserrat,Arial,sans-serif;color:#C9D6E5}
@@ -1061,7 +1061,7 @@ def build():
     vo_rows = "".join(f'<tr><td>{e(a)}</td><td>{e(b)}</td></tr>' for a, b in VO)
     vo_text = "\n".join(b for _, b in VO)
     chg = "".join(f'<div><b>{e(a)}</b>{e(b)}</div>' for a, b in CHANGES)
-    post_cap = ("There’s no federal limit on how long a student can ride the school bus. In one study, rides over an hour came "
+    post_cap = ("How long is your kid on the bus? There’s no federal limit on how long a student can ride the school bus. In one study, rides over an hour came "
                 "with a 12% absenteeism rate. Does your district set its own limit?")
     tags = "#StudentTransportation #K12 #SchoolBus"
     ticks = "".join(f"<span>{v}</span>" for v in ["0 s", "10", "20", "30", "39 s"])
