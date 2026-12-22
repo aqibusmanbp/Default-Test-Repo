@@ -38,7 +38,7 @@ window.render=t=>{const k=shotAt(t),lay=D.lay[k];document.body.className=lay;
   const logo=LOGO[D.scene[k]]||'navy';if(logo!==tabLogo){tabLogo=logo;for(const n in TAB)TAB[n].style.display=n===logo?'':'none'}
   const W=D.pages.flatMap(p=>p.w),g={y1939:['1939',10],fan:['50',32],y1978:['1978',72],spray:['13432',81]}[D.scene[k]];show($('#tag'),g&&t>=W[g[1]][1]-.05);if(g)$('#tag').textContent=g[0];
   show($('#band'),lay==='panel');
-  const cap=(lay==='panel'||lay==='full')&&p;show($('#cap'),!!cap);
+  const at=D.pages.indexOf(p),cap=(lay==='panel'||lay==='full')&&p&&!(at>2&&at<6);show($('#cap'),!!cap);
   $('#cap').innerHTML=cap?'<div>'+line(p,0,p.f,t)+(p.f<p.w.length?line(p,p.f,p.w.length,t):'')+'</div>':'';
   show($('#type'),lay==='type');
   $('#type').innerHTML=lay==='type'?D.pages.slice(3,6).map(q=>q.w.length>2?line(q,0,3,t)+line(q,3,4,t):line(q,0,1,t)+line(q,1,2,t)).join('')

@@ -2,24 +2,34 @@
 """Video 3: stock vectors in motion, the ElevenLabs voice, captions on the spoken words.
 
     python3 prep.py <vectors dir>                      once, cuts the Freepik vectors into art/
-    python3 cut.py <work dir> <out.mp4> [--scale 0.5]
+    python3 cut.py <work dir> <out.mp4> [--scale 0.5] [--song tutorial|pop] [--audio-only]
 
 Everything is laid out at 1080 x 1920; --scale 0.5 gives the 540 x 960 draft.
 """
 import json
+import math
 import os
 import subprocess
 import sys
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
 
-# voice pieces: source in, source out, silence added before (cuts fall inside the recorded pauses, which are kept as spoken)
-VOICE = [(0.0, 1.30, 1.6), (1.36, 4.95, 0), (5.10, 12.75, 0), (12.90, 17.55, 0), (17.70, 23.20, 0), (23.27, 24.15, 0),
-         (24.25, 28.25, 0), (28.40, 35.05, 0), (35.20, 39.10, 0), (39.20, 40.60, 0.10), (40.70, 42.90, 0)]
-TAIL = 2.0
-# music: put one licensed track at audio/music.mp3 (or .wav). It plays from MUSIC_IN, about 17 dB under the voice, up in the gaps and on the end card, and fades out.
-MUSIC_IN, MUSIC_OPEN, DUCK = 0.0, -24, 0.94      # start in the track, level in the clear, how much of the duck is used
+# voice pieces: source in, source out, index of the first word (cuts fall inside the recorded pauses)
+VOICE = [(0.0, 1.30, 0), (1.36, 4.95, 3), (5.10, 12.75, 11), (12.90, 17.55, 29), (17.70, 23.20, 45), (23.27, 24.15, 60),
+         (24.25, 28.25, 62), (28.40, 35.05, 70), (35.20, 39.10, 82), (39.20, 40.60, 93), (40.70, 42.90, 97)]
+# the picture is cut on the beat of a 125 BPM track that starts on frame 0; its last hit lands on "up to you"
+BEAT, FIRST, HIT, END = 0.48, 1.55, 88 * 0.48, 93 * 0.48
+EARLY, LATE = -0.30, 0.18            # how far a cut may sit from its word to reach a beat
+
+# licensed tracks, kept out of git. parts: (track second, video second); tempo brings a track to 125 BPM
+SONGS = {
+    "tutorial": {"file": "music-tutorial.wav", "tempo": 1, "parts": [(0, 0), (68 * 1.92, 12 * 1.92)], "fade": 0.4},   # Upbeat Tutorial, MrOrangeAudio: bars 1 to 12, then 69 to its real ending
+    "pop": {"file": "music-pop.wav", "tempo": 125 / 122, "parts": [(0.963, 0)], "fade": 2.2},             # Energetic Pop, BackgroundAudios
+}
+UNDER, CLEAR = -15, -8               # the bed against the voice, in LU: under speech, and in the opening and the ending
 
 # caption pages: words on the page, words marked yellow, words on the first line
 PAGES = [(3, None, 3), (8, (5, 6), 5), (4, (2, 4), 2), (4, None, 4), (2, None, 2), (2, None, 2), (3, (1, 3), 3), (3, (1, 3), 3),
@@ -43,21 +53,39 @@ def run(*a):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
 
 
+def on_beat(x):
+    """the beat between EARLY and LATE of x"""
+    return math.floor((x + LATE) / BEAT) * BEAT
+
+
 def timeline():
     words = json.load(open(os.path.join(HERE, "audio", "vo_words.json")))
-    t, place = 0.0, []
-    for a, b, gap in VOICE:
-        t += gap
+    cuts = {sh[0] for sh in SHOTS if sh[0] is not None}
+    t, place, gaps = 0.0, [], []
+    for a, b, w in VOICE:
+        g = 0.0
+        if w == 0:
+            g = FIRST
+        elif w in cuts:
+            x = t + words[w][1] - a - 0.10
+            g = on_beat(x) - x
+        elif w == 62:
+            g = 0.20                                    # a held breath after "The catch?"
+        elif w == 97:
+            g = HIT - (t + words[100][1] - a)
+        gaps.append(round(g, 2))
+        t += g
         place.append((a, b, t))
         t += b - a
-    end = round((t + TAIL) * FPS) / FPS
+    print("pauses changed by", gaps, "s")
+    assert all(EARLY - 0.01 <= g <= LATE + 0.15 for g in gaps[1:]), gaps
 
     def out(x):
         for a, b, s in place:
             if a - 0.06 <= x <= b:
                 return s + x - a
         raise SystemExit(f"word at {x} falls in a cut")
-    return [[w, round(out(a), 3), round(out(b), 3)] for w, a, b in words], place, end
+    return [[w, round(out(a), 3), round(out(b), 3)] for w, a, b in words], place, round(END * FPS) / FPS
 
 
 def loudness(path):
@@ -65,22 +93,51 @@ def loudness(path):
     return float(e[e.rindex("I:") + 2:].split()[0])
 
 
-def mix(work, end):
-    """voice alone, or voice over the music bed when a track is there"""
-    voice = os.path.join(work, "voice.wav")
-    song = next((p for p in (os.path.join(HERE, "audio", "music" + x) for x in (".mp3", ".wav")) if os.path.exists(p)), None)
-    if not song:
-        print("no music track in audio/, voice only")
-        return voice
+def pcm(path, af="anull"):
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-af", af, "-ar", "48000", "-ac", "2", "-f", "f32le", "-"], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, "f4").reshape(-1, 2).astype(float)
+
+
+def save(path, x):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", path], input=x.astype("f4").tobytes(), check=True)
+
+
+def mix(work, end, words, name):
+    """voice over the bed: the level follows the script, so the music never pumps between words"""
+    voice, song = os.path.join(work, "voice.wav"), SONGS[name]
+    n, sr = round(end * 48000), 48000
+    raw = pcm(os.path.join(HERE, "audio", song["file"]), f"atempo={song['tempo']},equalizer=f=2500:t=o:w=2:g=-3")
+    bed, x = np.zeros((n, 2)), round(0.012 * sr)
+    for k, (src, at) in enumerate(song["parts"]):
+        stop = song["parts"][k + 1][1] if k + 1 < len(song["parts"]) else end
+        a, m0 = round(at * sr), round(src * sr)
+        lead = x if k else 0                                     # 12 ms crossfade just before the bar line
+        m = raw[m0 - lead:m0 + round(stop * sr) - a]
+        m = m[:n - a + lead].copy()
+        if k:
+            m[:x] *= np.linspace(0, 1, x)[:, None]
+        if k + 1 < len(song["parts"]):
+            m[-x:] *= np.linspace(1, 0, x)[:, None]
+        bed[a - lead:a - lead + len(m)] += m
+    tmp = os.path.join(work, "bed.wav")
+    save(tmp, bed)
+    v, lv, lb = pcm(voice)[:n], loudness(voice), loudness(tmp)
+    a, z = words[0][1], words[-1][2]
+    t = np.arange(n) / sr
+    db = np.interp(t, [a - 0.30, a - 0.02, HIT - 0.10, HIT, z, z + 0.35], [CLEAR, UNDER, UNDER, UNDER + 3, UNDER + 3, CLEAR]) + lv - lb
+    fade = np.interp(t, [end - song["fade"], end - 0.02], [1, 0])
     out = os.path.join(work, "mix.wav")
-    bed, vo = MUSIC_OPEN - loudness(song), -14 - loudness(voice)
-    # the voice opens the duck: fast down, slow back up, so the bed does not pump between words
-    run("-i", voice, "-ss", str(MUSIC_IN), "-i", song, "-filter_complex",
-        f"[0:a]volume={vo:.2f}dB,asplit[v][k];[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{end},volume={bed:.2f}dB,"
-        f"afade=t=in:d=0.05,afade=t=out:st={end - 1.6:.2f}:d=1.6,apad=whole_dur={end}[m];"
-        f"[m][k]sidechaincompress=threshold=0.02:ratio=20:attack=40:release=700:knee=2:makeup=1:mix={DUCK}[b];"
-        "[v][b]amix=inputs=2:normalize=0[o]", "-map", "[o]", "-ar", "48000", out)
+    save(out, v + bed * (10 ** (db / 20) * fade)[:, None])
     return out
+
+
+def master(src, dst):
+    """to -14 LUFS with one steady gain and a peak limiter"""
+    g = -14 - loudness(src)
+    for _ in range(3):
+        run("-i", src, "-af", f"volume={g:.2f}dB,aresample=192000,alimiter=limit=0.72:attack=2:release=60:level=0,aresample=48000", "-c:a", "pcm_s24le", dst)
+        g += -14 - loudness(dst)
+    return dst
 
 
 def frame(x):
@@ -90,10 +147,12 @@ def frame(x):
 def main():
     work, out = sys.argv[1:3]
     scale = float(sys.argv[sys.argv.index("--scale") + 1]) if "--scale" in sys.argv else 1.0
+    song = sys.argv[sys.argv.index("--song") + 1] if "--song" in sys.argv else "tutorial"
     os.makedirs(work, exist_ok=True)
     words, place, end = timeline()
     assert sum(p[0] for p in PAGES) == len(words), (sum(p[0] for p in PAGES), len(words))
-    starts = [0.0 if s[0] is None else max(0, words[s[0]][1] - 0.10) for s in SHOTS]
+    starts = [0.0 if s[0] is None else on_beat(words[s[0]][1] - 0.10 + 1e-6) for s in SHOTS]
+    words[15][1] = min(words[15][1], starts[3] + 0.05)          # the words-only screen never opens empty
     f = [frame(x) for x in starts] + [frame(end)]
 
     # voice with the added pauses
@@ -118,13 +177,13 @@ def main():
     os.makedirs(fr, exist_ok=True)
     total, jobs = f[-1], 4
     cutp = [total * k // jobs for k in range(jobs + 1)]
-    ps = [subprocess.Popen(["node", os.path.join(HERE, "overlay.js"), ov, fr, str(cutp[k]), str(cutp[k + 1]), str(scale)])
+    ps = [] if "--audio-only" in sys.argv else [subprocess.Popen(["node", os.path.join(HERE, "overlay.js"), ov, fr, str(cutp[k]), str(cutp[k + 1]), str(scale)])
           for k in range(jobs)]
     if any(p.wait() for p in ps):
         raise SystemExit("overlay render failed")
     os.replace(ov, os.path.join(work, "overlay_used.html"))
-    run("-framerate", str(FPS), "-i", os.path.join(fr, "o%04d.png"), "-i", mix(work, end), "-filter_complex",
-        f"[0:v]format=gbrp,{TO709}[v];[1:a]loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]",
+    run("-framerate", str(FPS), "-i", os.path.join(fr, "o%04d.png"), "-i", master(mix(work, end, words, song), os.path.join(work, "master.wav")), "-filter_complex",
+        f"[0:v]format=gbrp,{TO709}[v];[1:a]anull[a]",
         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", *TAGS, "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", "-frames:v", str(total), out)
     print(f"{total} frames, {end:.2f} s; shots at", [round(s, 2) for s in starts])

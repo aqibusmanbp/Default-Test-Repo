@@ -20,7 +20,7 @@ function bus(side, x, ground, w, travel, css = '', skin = 'bus_' + side) {
     (R ? [[.2332, .797], [.9058, .797]] : [[.0905, .788], [.763, .788]]).map(([a, b]) => im('hub', w * a - d / 2, h * b - d / 2, d, {r: deg})).join('') + '</div>';
 }
 const SCENES = {
-  hook: t => town('town_day', 690 + 170 * t) + bus('right', 108 + 6 * t, 1152, 850, 176 * t, '', t < .4 ? 'bus_right' : t < .7 ? 'bus_navy' : t < 1 ? 'bus_blank' : t < 1.3 ? 'bus_cream' : 'bus_right'),
+  hook: t => town('town_day', 690 + 170 * t) + bus('right', 108 + 6 * t, 1152, 850, 176 * t, '', t < .47 ? 'bus_right' : t < .71 ? 'bus_navy' : t < .95 ? 'bus_blank' : t < 1.43 ? 'bus_cream' : 'bus_right'),
   y1939: (t, d) => { const x = 1080 - 1010 * out(t / 1.5) - 14 * Math.max(0, t - 1.5); return fill(SAND) + road() + im('car7', x, 688, 960); },
   nostandard: (t, d) => fill(SAND) + ['car9', 'car3', 'car5', 'car2', 'car7', 'car1'].map((c, i) =>
     im(c, (i % 2 ? 540 : 34) + 640 * (1 - out((t - i * .11) / .55)) + (t < i * .11 ? 2000 : 0) - 8 * t, 335 + Math.floor(i / 2) * 272, 545)).join(''),
