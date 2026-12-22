@@ -1187,8 +1187,8 @@ def f13():
     o.append(f'<path d="M{nose - 18:.0f} {g + 6}H186" stroke="{GOLD}" stroke-width="12" stroke-dasharray="26 18"/>')
     o.append(hook("bus", sbus(x, g, w)))
     o.append(pin(150, g + 8, 1.05))
-    return (frame_svg("".join(o)) + logo()
-            + headline(406, 'We Didn’t Pick the<br>Color. We Plan<br><span class="pl">Where It Goes.</span>', 86, "end")
+    return (frame_svg("".join(o)) + logo("n ct")
+            + headline(406, 'The Color Is Set.<br>Your Routes Are<br><span class="pl">Up to You.</span>', 86, "end")
             + f'<div class="ef p" style="top:{pct_y(g + 44)}">Follow for more school bus stories.</div>'
             + f'<div class="url" style="top:{pct_y(g + 126)}">busplanner.com</div>')
 
@@ -1249,8 +1249,8 @@ FRAMES = [
          mo="A slow push along the row, if the clip has one.",
          note="Drawn stand-in: three front views from your bus sheet lined up outside the school. No readable school name."),
     dict(n=13, t="48.0 to 52.0 s", d=4, k="v", f=f13,
-         vo="We didn’t pick the color. We plan where it goes.",
-         on="A bookend of shot 1: the same ground and corner circle, the navy logo, and three centred lines at one size, as in your reference: “We Didn’t Pick the” / “Color. We Plan” in navy / “Where It Goes.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits centred under the road, with busplanner.com in a navy pill below it.",
+         vo="The color is set. Your routes are up to you.",
+         on="A bookend of shot 1: the same ground and corner circle, the navy logo centred at the top, and three centred lines at one size: “The Color Is Set.” / “Your Routes Are” in navy / “Up to You.” in navy on a BP yellow pill. Your bus, in side view, rolls along the gold line, which turns into a dashed route ahead of it to a stop pin. “Follow for more school bus stories.” sits centred under the road, with busplanner.com in a navy pill below it.",
          mo="The lines fade in; the bus rolls in from the right along the line and stops short of the pin, the dashes still ahead of it; hold to the end.",
          note="The line is the voiceover, so the end card carries no caption under it. No demo ask."),
 ]
@@ -1287,7 +1287,7 @@ VO = [
     ("30.5 to 36 s", "The catch? The original “school bus chrome” was lead-based paint."),
     ("36 to 43 s", "After the 1978 lead paint ban, it became glossy yellow, color 13432."),
     ("43 to 48 s", "Today, millions of kids still ride to school in that yellow."),
-    ("48 to 52 s", "We didn’t pick the color. We plan where it goes."),
+    ("48 to 52 s", "The color is set. Your routes are up to you."),
 ]
 
 SPOKEN = {"1939": "nineteen thirty nine", "50": "fifty", "1978": "nineteen seventy eight", "13432": "thirteen four thirty two"}
@@ -1332,7 +1332,7 @@ CHANGES = [
     ("One line of text per frame", "As in video 1, each frame has one picture and one caption. The script’s on-screen titles (“Stands Out in Rain, Fog, Snow and Low Light”, “Still Yellow Today”) are left out, because they competed with the caption at the same weight. Headings that stay (the cover, the swatch labels, the end card) are in Title Case, house rule V108."),
     ("Your bus, the same drawing in every frame", "The side view from your bus sheet carries shots 1, 2, 10, 11 and 13, and its front view shots 7 and 12. Both are traced as vectors from the sheet, so they stay sharp at any size. The photo-style 3/4 bus from round 2 is no longer used."),
     ("The post’s ground opens and closes the video", "Shot 1 takes the post’s white-to-cream ground, soft corner circle and gold line, with the question centred over your bus. Shot 13 closes on the same ground, the gold line turning into a route to a stop, and ends on busplanner.com."),
-    ("Highlights: navy type on a BP yellow box", "Caption key words and the headline pills (“Yellow?” and “Where It Goes.”) are navy on BP yellow #FCBA30, as in your post."),
+    ("Highlights: navy type on a BP yellow box", "Caption key words and the headline pills (“Yellow?” and “Up to You.”) are navy on BP yellow #FCBA30, as in your post."),
     ("Looser line spacing", "Captions are set at line height 1.3, against the house default of 1.15; headings at 1.18 to 1.2; labels at 1.3."),
     ("No caption on the end card", "Its line is the voiceover word for word; showing both says it twice."),
 ]
@@ -1418,6 +1418,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px
 .f .lg{left:10%;top:10.4167%;width:33.333cqw;aspect-ratio:1024/186;background:var(--lgN) left top/contain no-repeat}
 .f .lg.m{background-image:var(--lgM)}
 .f .lg.w{background-image:var(--lgW);aspect-ratio:1000/182}
+.f .lg.ct{left:27.5%;top:10.2%;width:45cqw}
 .f .lg.c{left:24.07%;top:27.08%;width:51.85cqw}
 .f .eb{left:10%;right:10%;text-align:center;font:700 2.593cqw/1.3 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2C5A8C}
 .f .tt{left:10%;right:10%;text-align:center;font:800 var(--fs)/1.2 Montserrat,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}

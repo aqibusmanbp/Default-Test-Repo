@@ -62,6 +62,16 @@ function fadeIn(el,t,t0,frames){if(!el)return;el.style.opacity=prog(t,t0,frames/
 function push(n,s,dx){const sc=qa(n,'svg.sc');sc.style.transformOrigin='50% 60%';sc.style.transform=`translateX(${dx||0}cqw) scale(${s})`;}
 // the fan's strips open from the rivet: scale each rotate() angle
 const fan=q(5,'fan');const fanEls=[...fan.querySelectorAll('[transform^="rotate("]')].map(el=>{const m=el.getAttribute('transform').match(/rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)/);return {el,a:+m[1],cx:m[2],cy:m[3]};});
+function wordify(el){[...el.childNodes].forEach(n=>{
+  if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/([ \u00a0]+)/).forEach(w=>{
+    if(!w)return;if(/^[ \u00a0]+$/.test(w)){f.append(w);return;}const s=document.createElement('span');s.className='w';s.textContent=w;f.append(s);});n.replaceWith(f);}
+  else if(n.nodeType===1)wordify(n);});}
+function wordsIn(el,t,c){const ws=[...el.querySelectorAll('.w')];const step=ws.length*0.25>(c.e-c.s)-0.75?0.125:0.25;
+  ws.forEach((w,i)=>{w.style.opacity=prog(t,c.s+i*step,3/FPS);});
+  el.querySelectorAll('b').forEach(b=>{const bw=[...b.querySelectorAll('.w')],n=bw.filter(w=>+w.style.opacity>0).length;   // the yellow box grows with its words
+    b.style.background='none';if(!n)return;const r=b.getBoundingClientRect(),x=bw[n-1].getBoundingClientRect();
+    const pc=n===bw.length?100:(x.right-r.left+(bw[0].getBoundingClientRect().left-r.left))/r.width*100;
+    b.style.background=`linear-gradient(#FCBA30,#FCBA30) left/${pc.toFixed(2)}% 100% no-repeat`;});}
 function shotAt(t){let k=0;for(let i=0;i<STARTS.length;i++)if(t>=STARTS[i]-1e-6)k=i;return k+1;}
 function render(t){
   const n=shotAt(t), lt=t-STARTS[n-1];
@@ -87,9 +97,9 @@ function render(t){
   if(n===12){const p=inOut(prog(lt,0,3));push(12,1+0.04*p,-2.2*p);}
   if(n===13){textIn(qa(13,'.ph'),t,STARTS[12]);gT(q(13,'bus'),700*(1-out3(prog(lt,0.3,1.4))),0,1);
     textIn(qa(13,'.ef'),t,STARTS[12]+1.0);textIn(qa(13,'.url'),t,STARTS[12]+1.2);}
-  // captions: a page appears whole with a 4-frame fade and never moves
+  // captions: word by word, as in video 1: one word per 8th note of the 120 BPM bed, 3-frame fade, nothing moves
   const c=CAPS.find(c=>t>=c.s-1e-6&&t<c.e-1e-6);
-  if(c){if(capEl.dataset.s!==String(c.s)){capEl.innerHTML=c.h;capEl.dataset.s=String(c.s);}capEl.style.opacity=prog(t,c.s,4/FPS);}
+  if(c){if(capEl.dataset.s!==String(c.s)){capEl.innerHTML=c.h;wordify(capEl);capEl.dataset.s=String(c.s);}wordsIn(capEl,t,c);}
   else{capEl.innerHTML='';capEl.dataset.s='';}
 }
 window.render=render;window.FRAMES_TOTAL=Math.round(END*FPS);
