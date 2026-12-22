@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# licensed music stays out of the public repo
+storyboards/why-school-buses-yellow/cut*/audio/music.*

@@ -70,6 +70,16 @@ for n, stops in {"car9": [(0, NAVY), (.25, NAVY), (.45, NAVY * .55 + N100 * .45)
     Image.fromarray(a).save(p)
 
 
+mix_ = lambda t: NAVY * (1 - t) + N100 * t
+# the opening: the same bus in the colours it could have been
+for n, stops in {"bus_navy": [(0, NAVY * .55), (.12, NAVY * .55), (.5, mix_(.55)), (.72, mix_(.16)), (.9, mix_(.22)), (1, N100)],
+                 "bus_cream": [(0, NAVY), (.12, NAVY), (.5, N100 * .72 + NAVY * .28), (.72, Y200 * .93), (.9, Y200), (1, WHITE)]}.items():
+    m = Image.open(os.path.join(ART, "bus_blank.png")).convert("RGBA")
+    a = np.asarray(m).copy()
+    a[..., :3] = ramp(a[..., :3] @ np.array([.299, .587, .114]) / 255, stops).astype("uint8")
+    Image.fromarray(a).save(os.path.join(ART, n + ".png"))
+
+
 def disc(src, out, cx, cy, r):
     m = Image.open(os.path.join(ART, src)).convert("RGBA").crop((round(cx - r), round(cy - r), round(cx + r), round(cy + r)))
     k = Image.new("L", (m.width * 4, m.height * 4))

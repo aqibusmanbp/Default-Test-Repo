@@ -1,6 +1,6 @@
 // The pictures. Every shape is Freepik stock cut up by prep.py; this file only moves it. x, y and sizes are in 1080 x 1920 pixels.
 const SKY = '#E2ECF4', SAND = '#FEEBC0', NAVY = '#00274C', GOLD = '#FCBA30';
-const NAMES = ['bus_right.png', 'bus_left.png', 'bus_front.png', 'hub.png', 'bus_blank.png', 'fan.png', 'roller.png', 'brush.png', 'bucket.png', 'bucket_y.png', 
+const NAMES = ['bus_right.png', 'bus_left.png', 'bus_front.png', 'hub.png', 'bus_blank.png', 'bus_navy.png', 'bus_cream.png', 'fan.png', 'roller.png', 'brush.png', 'bucket.png', 'bucket_y.png', 
   'can.png', 'gun.png', 'spray.png', 'road.jpg', 'town_day.jpg', 'town_grey.jpg', 'town_dawn.jpg', 'town_dusk.jpg', ...[1, 2, 3, 5, 7, 9].map(i => `car${i}.png`)];
 const IM = {};
 window.ready = Promise.all(NAMES.map(n => { const m = new Image(); m.src = 'art/' + n; IM[n.split('.')[0]] = m; return m.decode(); }));
@@ -14,13 +14,13 @@ const fill = c => `<div style="inset:0;background:${c}"></div>`;
 const town = (n, off, y = 0) => `<img src="${IM[n].src}" style="left:0;top:0;height:1180px;transform:translate(${px(-off)},${px(y)})">`;
 const road = () => im('road', 0, 940, 1157);
 // a bus standing on y = ground; travel turns the hubs
-function bus(side, x, ground, w, travel, css = '') {
+function bus(side, x, ground, w, travel, css = '', skin = 'bus_' + side) {
   const h = hOf('bus_' + side, w), R = side === 'right', y = ground - h * (R ? .967 : .958), d = w * .0637, deg = travel / (w * .0511) * 57.3;
-  return `<div style="left:0;top:0;transform:translate(${px(x)},${px(y)});${css}">` + im('bus_' + side, 0, 0, w) +
+  return `<div style="left:0;top:0;transform:translate(${px(x)},${px(y)});${css}">` + im(skin, 0, 0, w) +
     (R ? [[.2332, .797], [.9058, .797]] : [[.0905, .788], [.763, .788]]).map(([a, b]) => im('hub', w * a - d / 2, h * b - d / 2, d, {r: deg})).join('') + '</div>';
 }
 const SCENES = {
-  hook: t => town('town_day', 690 + 170 * t) + bus('right', 108 + 6 * t, 1152, 850, 176 * t),
+  hook: t => town('town_day', 690 + 170 * t) + bus('right', 108 + 6 * t, 1152, 850, 176 * t, '', t < .4 ? 'bus_right' : t < .7 ? 'bus_navy' : t < 1 ? 'bus_blank' : t < 1.3 ? 'bus_cream' : 'bus_right'),
   y1939: (t, d) => { const x = 1080 - 1010 * out(t / 1.5) - 14 * Math.max(0, t - 1.5); return fill(SAND) + road() + im('car7', x, 688, 960); },
   nostandard: (t, d) => fill(SAND) + ['car9', 'car3', 'car5', 'car2', 'car7', 'car1'].map((c, i) =>
     im(c, (i % 2 ? 540 : 34) + 640 * (1 - out((t - i * .11) / .55)) + (t < i * .11 ? 2000 : 0) - 8 * t, 335 + Math.floor(i / 2) * 272, 545)).join(''),

@@ -14,11 +14,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
 
-# voice pieces: source in, source out, silence added before (cuts fall inside the recorded pauses)
-VOICE = [(0.0, 1.30, 1.9), (1.36, 4.95, 0.30), (5.10, 12.75, 0.40), (12.90, 17.55, 0.40), (17.70, 23.20, 0.45),
-         (23.27, 24.15, 0.40), (24.25, 28.25, 0.40), (28.40, 35.05, 0.45), (35.20, 39.10, 0.45),
-         (39.20, 40.60, 0.50), (40.70, 42.90, 0.35)]
-TAIL = 2.2
+# voice pieces: source in, source out, silence added before (cuts fall inside the recorded pauses, which are kept as spoken)
+VOICE = [(0.0, 1.30, 1.6), (1.36, 4.95, 0), (5.10, 12.75, 0), (12.90, 17.55, 0), (17.70, 23.20, 0), (23.27, 24.15, 0),
+         (24.25, 28.25, 0), (28.40, 35.05, 0), (35.20, 39.10, 0), (39.20, 40.60, 0.10), (40.70, 42.90, 0)]
+TAIL = 2.0
+# music: put one licensed track at audio/music.mp3 (or .wav). It plays from MUSIC_IN, about 17 dB under the voice, up in the gaps and on the end card, and fades out.
+MUSIC_IN, MUSIC_OPEN, DUCK = 0.0, -24, 0.94      # start in the track, level in the clear, how much of the duck is used
 
 # caption pages: words on the page, words marked yellow, words on the first line
 PAGES = [(3, None, 3), (8, (5, 6), 5), (4, (2, 4), 2), (4, None, 4), (2, None, 2), (2, None, 2), (3, (1, 3), 3), (3, (1, 3), 3),
@@ -57,6 +58,29 @@ def timeline():
                 return s + x - a
         raise SystemExit(f"word at {x} falls in a cut")
     return [[w, round(out(a), 3), round(out(b), 3)] for w, a, b in words], place, end
+
+
+def loudness(path):
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(e[e.rindex("I:") + 2:].split()[0])
+
+
+def mix(work, end):
+    """voice alone, or voice over the music bed when a track is there"""
+    voice = os.path.join(work, "voice.wav")
+    song = next((p for p in (os.path.join(HERE, "audio", "music" + x) for x in (".mp3", ".wav")) if os.path.exists(p)), None)
+    if not song:
+        print("no music track in audio/, voice only")
+        return voice
+    out = os.path.join(work, "mix.wav")
+    bed, vo = MUSIC_OPEN - loudness(song), -14 - loudness(voice)
+    # the voice opens the duck: fast down, slow back up, so the bed does not pump between words
+    run("-i", voice, "-ss", str(MUSIC_IN), "-i", song, "-filter_complex",
+        f"[0:a]volume={vo:.2f}dB,asplit[v][k];[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{end},volume={bed:.2f}dB,"
+        f"afade=t=in:d=0.05,afade=t=out:st={end - 1.6:.2f}:d=1.6,apad=whole_dur={end}[m];"
+        f"[m][k]sidechaincompress=threshold=0.02:ratio=20:attack=40:release=700:knee=2:makeup=1:mix={DUCK}[b];"
+        "[v][b]amix=inputs=2:normalize=0[o]", "-map", "[o]", "-ar", "48000", out)
+    return out
 
 
 def frame(x):
@@ -99,7 +123,7 @@ def main():
     if any(p.wait() for p in ps):
         raise SystemExit("overlay render failed")
     os.replace(ov, os.path.join(work, "overlay_used.html"))
-    run("-framerate", str(FPS), "-i", os.path.join(fr, "o%04d.png"), "-i", os.path.join(work, "voice.wav"), "-filter_complex",
+    run("-framerate", str(FPS), "-i", os.path.join(fr, "o%04d.png"), "-i", mix(work, end), "-filter_complex",
         f"[0:v]format=gbrp,{TO709}[v];[1:a]loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]",
         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", *TAGS, "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", "-frames:v", str(total), out)
