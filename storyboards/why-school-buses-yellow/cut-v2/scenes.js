@@ -1,6 +1,6 @@
 // The pictures. Every shape is Freepik stock cut up by prep.py; this file only moves it. x, y and sizes are in 1080 x 1920 pixels.
-const SKY = '#A9DEF2', SAND = '#F1D7A1', NAVY = '#00274C', GOLD = '#FCBA30';
-const NAMES = ['bus_right.png', 'bus_left.png', 'bus_front.png', 'hub.png', 'fan.png', 'roller.png', 'brush.png', 'bucket.png', 'bucket_y.png', 'tube.png',
+const SKY = '#E2ECF4', SAND = '#FEEBC0', NAVY = '#00274C', GOLD = '#FCBA30';
+const NAMES = ['bus_right.png', 'bus_left.png', 'bus_front.png', 'hub.png', 'bus_blank.png', 'fan.png', 'roller.png', 'brush.png', 'bucket.png', 'bucket_y.png', 
   'can.png', 'gun.png', 'spray.png', 'road.jpg', 'town_day.jpg', 'town_grey.jpg', 'town_dawn.jpg', 'town_dusk.jpg', ...[1, 2, 3, 5, 7, 9].map(i => `car${i}.png`)];
 const IM = {};
 window.ready = Promise.all(NAMES.map(n => { const m = new Image(); m.src = 'art/' + n; IM[n.split('.')[0]] = m; return m.decode(); }));
@@ -36,7 +36,7 @@ const SCENES = {
   can2: (t, d) => { const w = 736 + 8 * t; return fill(GOLD) + im('can', 560 - w * .56, 1130 - hOf('can', w), w); },
   y1978: (t, d) => { const k = io((t - .55) / .8); return fill(SKY) + im('can', 200 - 1100 * k, 570, 540) + im('bucket_y', 210 + 1100 * (1 - k) - 12 * Math.max(0, t - 1.35), 640, 660); },
   spray: (t, d) => { const k = io((t - .2) / 3), nx = 150 + 1180 * k, cut = cl((nx - 130 - 50) / 980, 0, 1), dr = Math.max(0, t - 3.1) * 16;
-    return fill(SKY) + road() + bus('right', 50 + dr, 1130, 980, dr, 'filter:grayscale(1) brightness(1.12)') +
+    return fill(SKY) + road() + im('bus_blank', 50 + dr, 1130 - hOf('bus_blank', 980) * .967, 980) +
       `<div style="left:0;top:0;width:${px(50 + dr + 980 * cut)};height:1180px;overflow:hidden">` + bus('right', 50 + dr, 1130, 980, dr) + '</div>' +
       (k < .99 ? im('spray', nx - 178, 800 - 6, 150, {css: `opacity:${Math.floor(t * 10) % 2 ? 1 : .55}`}) : '') + im('gun', nx, 800, 470); },
   row: (t, d) => { const s = i => out((t - i * .14) / .5); return town('town_day', 1960 + 10 * t) + [0, 2, 1].map((c, i) => { const w = (c === 1 ? 420 : 330) * (.9 + .1 * s(i)) + 8 * t, cx = [205, 540, 875][c];

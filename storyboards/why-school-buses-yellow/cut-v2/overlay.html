@@ -1,10 +1,10 @@
 <!doctype html><meta charset="utf-8"><title>words</title><style>
 @font-face{font-family:Montserrat;font-weight:600 900;src:url(montserrat.woff2) format('woff2')}
-*{box-sizing:border-box}html,body{margin:0;background:#FFF8EA}
+*{box-sizing:border-box}html,body{margin:0;background:#FFFFFF}
 body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Montserrat;font-weight:800;color:#00274C;text-align:center}
 #tab{position:absolute;left:0;top:196px;background:#fff;padding:24px 36px 24px 108px;line-height:0}#tab img{height:62px}
 #cap{position:absolute;left:0;right:0;top:1186px;height:284px;display:flex;align-items:center;justify-content:center;font-size:77px;line-height:1.24;letter-spacing:-.5px}
-.full #cap{top:1180px;height:248px;left:72px;right:72px;background:#FFF8EA;font-size:74px}
+.full #cap{top:1180px;height:248px;left:72px;right:72px;background:#FFFFFF;font-size:74px}
 .ln{white-space:nowrap}.w{display:inline-block;padding:0 .115em}.m{background:#FCBA30}
 .m:not(.m1){margin-left:-2px;padding-left:calc(.115em + 2px)}.m1{padding-left:.2em}.m2{padding-right:.2em}
 #hook{position:absolute;left:0;right:0;top:1186px;height:284px;display:flex;align-items:center;justify-content:center;font-size:92px;line-height:1.2;letter-spacing:-1.5px}
@@ -43,6 +43,6 @@ window.render=t=>{const k=shotAt(t),lay=D.lay[k];document.body.className=lay;
   $('#end .t').innerHTML=lay==='end'?(()=>{const a=D.pages[22],b=D.pages[23],T=['The','Color','Is','Set.','Your','Routes','Are','Up','to','You.'];
     const q={w:a.w.concat(b.w).map((w,i)=>[T[i],w[1],w[2]]),m:[7,10]};return line(q,0,4,t)+line(q,4,7,t)+line(q,7,10,t)})():'';
   $('#end .u').style.opacity=lay==='end'?op(t,D.pages[23].w[5][1]+.5).toFixed(2):0;
-  const pk=picture(D.scene[k],t-D.starts[k],(D.starts[k+1]||D.end)-D.starts[k]);document.body.style.background=lay==='type'?'#FCBA30':'#FFF8EA';
+  const pk=picture(D.scene[k],t-D.starts[k],(D.starts[k+1]||D.end)-D.starts[k]);document.body.style.background=lay==='type'?'#FCBA30':'#FFFFFF';
   return pk+document.body.className+k+$('#tag').textContent+$('#hook').style.visibility+$('#tag').style.visibility+$('#cap').innerHTML+$('#type').innerHTML+$('#end').innerHTML};
 </script>
