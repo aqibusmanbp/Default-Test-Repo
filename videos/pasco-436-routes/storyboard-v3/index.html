@@ -24,7 +24,7 @@ p{margin:0 0 12px;max-width:68ch}
 .shot:first-child{border-top:0}
 .fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
 .fr figure{margin:0}.fr figcaption{font-size:14px;font-weight:600;color:var(--soft);padding-top:6px;font-variant-numeric:tabular-nums}
-.fr img{outline:1px solid var(--line)}
+.fr img{outline:1px solid var(--line)}.strip img{outline:2px solid #00274C}
 .when{font-weight:700;color:var(--soft);margin-bottom:18px;font-variant-numeric:tabular-nums}
 blockquote{margin:0 0 20px;font-size:21px;line-height:1.4;font-weight:700}
 dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:0;color:var(--soft)}
@@ -37,36 +37,38 @@ dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:0;color:var(--soft)}
 </style></head><body>
 <header class="top"><div class="in"><img class="logo" src="logo-navy-mono.png" alt="BusPlanner">
 <h1>436 routes, 220 drivers</h1>
-<p>Video 1 storyboard. 13 shots, 47 seconds, vertical, with voice and music. The full-quality render waits for your approval.</p>
+<p>Video 1 storyboard, round 2. 13 shots, 47 seconds, vertical, with voice and music. Nothing gets rendered until you approve this.</p>
 <nav class="strip" id="strip" aria-label="Jump to a shot"></nav></div></header>
 <main class="in" id="shots"></main>
 <section class="end"><div class="in two"><div><h2>Runs through the whole video</h2><ul>
-<li>One full-screen picture per shot, in its own colours. A grey bus means no driver, or not riding.</li>
+<li>One thing to look at in each shot, on navy, white, pale blue or yellow.</li>
+<li>Brand circles follow the booth video: one to a scene, and a pair in opposite corners on the closing screen.</li>
+<li>Grey on the bus means there is no driver.</li>
 <li>Captions appear word by word as they are said. The opening question is there whole from the first frame.</li>
-<li>Two hand-overs only: a yellow bar sweeps across into a street, a circle opens into a brand screen. Each lands on the music beat.</li>
+<li>Two hand-overs: a yellow bar sweeps across, or a circle opens. Each lands on the music beat. Shots 7 and 8 run on without a cut.</li>
 <li>Voice: ElevenLabs, Jace Thornton Bradford. Music: Product Launch, from Envato.</li>
 <li>No sound effects, blur, glow or shadows on type.</li></ul></div>
 <div><h2>Before it can be posted</h2><ul>
 <li>Written OK from Pasco County Schools to use its name.</li>
-<li>Someone confirms the map on the laptop in shot 3 is not customer data. It comes from the booth video storyboard.</li>
+<li>Someone confirms the map on the laptop in shots 3 and 12 is not customer data. It is the screen from the brand guide.</li>
 <li>Someone listens to the voice level, and to the music join at about 0:37.</li></ul></div></div></section>
 <script>{
 const S=[
-["The question",0,5.5,"What would you do with 436 routes and only 220 drivers?","A yard full of school buses in front of a school. The whole question is on screen from the first frame.","The buses bounce to the beat and the camera moves in slowly. On “220”, half the buses turn grey.",[0,3.8,4.8]],
-["Pasco County Schools",5.5,8.7,"That was the reality at Pasco County Schools.","A school street in full colour, filling the screen.","A yellow bar sweeps in. The bus drives in from the left and stops at the school.",[5.75,6.45,8.2]],
-["The team’s data",8.7,12,"So the team turned to their data in BusPlanner.","The real BusPlanner stop-planning screen on a laptop, on BusPlanner yellow with white rings and the logo lines.","A circle opens into the yellow screen. The laptop rises and moves closer.",[9.2,10,11.3]],
-["20 stops",12,16.9,"In some areas, buses were stopping 20 times in one neighborhood.","The bus passes stop after stop, each with a number.","The street scrolls and the numbers count up. The bus reaches stop 20 on the words “20 times”.",[12.9,14.9,16.3]],
-["3 stops",16.9,19.1,"Three stops would have been enough.","A new street with just three large stop markers.","The markers pop up one per beat while the bus pulls in.",[17.25,17.8,18.7]],
-["Something bigger",19.1,21.8,"Then GPS showed something bigger.","The one navy screen. Large type, with a bus sending out GPS rings.","A circle opens into navy. The rings pulse outward the whole time.",[19.5,20.55,21.4]],
-["17K of 51K",21.8,27.8,"Out of 51,000 eligible students, more than 17,000 weren’t riding.","Three buses on pale blue with white rings. One in three is grey, which matches 17K of 51K.","The buses pop in one by one. On “17,000”, the third bus turns grey and the big number lands.",[22.6,24,27.2]],
-["The new plan",27.8,31.6,"So they rebuilt the plan around the students who do.","A row of homes leading to the school.","The bus drives the other way this time, from the homes toward the school.",[28.6,29.6,31.2]],
-["436 to 273",31.6,35.5,"436 routes became 273.","The yard from shot 1 again, with one large number.","On “273”, the number counts down and seven of the 18 buses leave the yard.",[32.6,33.9,35]],
-["Mid-year",35.5,37.6,"And they did it mid-year.","Large type on yellow, with a bus inside a white circle.","A circle opens into yellow and the bus drives through the middle.",[35.95,36.4,37.2]],
-["Short on drivers?",37.6,39.3,"Short on drivers?","One bus, close up, facing the viewer.","It turns grey on the word “drivers?”.",[38.1,38.4,38.9]],
-["The answer",39.3,42.5,"The answer may already be in your data.","Large type on white, with BusPlanner rings and logo lines.","The words land one at a time. “your data” gets the yellow highlight.",[40,41.1,42.1]],
-["Book a Demo",42.5,46.9,"","Logo, “Start With Your Data.”, the Book a Demo button and busplanner.com.","The bus drives in, then the button and the web address land on the beat. The music lifts and ends on a downbeat.",[42.95,43.5,46]]];
+["The question",0,5.5,"What would you do with 436 routes and only 220 drivers?","One school bus, face on, in front of the soft yellow brand circle. The whole question is there from the first frame.","The bus comes forward. On “220”, half of it loses its colour: 220 drivers for 436 routes is about half.","The yard of 18 buses is gone. One bus now tells the same story.",[0,3.8,4.9]],
+["Pasco County Schools",5.5,8.7,"That was the reality at Pasco County Schools.","The school street you liked, unchanged above the kerb.","A yellow bar sweeps in. The bus drives in and stops at the school.","The grass and bushes at the bottom are gone. The road runs to the edge and carries the caption.",[5.75,6.5,8.2]],
+["The team’s data",8.7,12,"So the team turned to their data in BusPlanner.","The brand guide’s laptop with the real BusPlanner Pro screen, on plain white, with the full-colour logo.","The laptop rises into place, then moves slowly closer.","White background, original logo, a proper laptop. No rings, no logo lines.",[9.2,10.1,11.3]],
+["20 stops",12,16.9,"In some areas, buses were stopping 20 times in one neighborhood.","One number, one bus and one line crowded with 20 stops, on pale blue.","The bus drives along the line. Each stop it reaches turns yellow and the number counts up, to 20 on “20 times”.","The street, trees, houses and signs are gone. The number sits behind the bus, which gives the frame its depth.",[12.9,13.9,16.3]],
+["3 stops",16.9,19.1,"Three stops would have been enough.","The same frame with only three stops, so the difference is easy to see.","The bus covers the same line in three stops.","Rebuilt to match shot 4.",[17.5,18,18.7]],
+["Something bigger",19.1,21.8,"Then GPS showed something bigger.","Large type on navy with one yellow brand ring in the corner.","The ring grows on the word “bigger”.","Navy stays. The logo outline, the bus and the pulsing rings are gone.",[19.6,20.8,21.5]],
+["17K of 51K",21.8,27.8,"Out of 51,000 eligible students, more than 17,000 weren’t riding.","The brand ring as a chart, the way the booth video shows its results. The full ring is all eligible students.","On “17,000”, a third of the ring fills with navy and 51K changes to 17K.","Pale blue stays. The three buses, white rings and logo lines are gone.",[22.7,24.4,27.2]],
+["The new plan",27.8,31.6,"So they rebuilt the plan around the students who do.","The same ring, now closed in yellow around one bus.","No cut from shot 7. The navy part slides away, then the yellow ring draws itself around the bus.","Replaces the street of houses.",[28.2,29.1,31.2]],
+["436 to 273",31.6,35.5,"436 routes became 273.","One large yellow number on navy, with a bar under it.","The number counts down from 436 to 273 and the bar shortens by the same share.","The second yard of buses is gone.",[32.6,33.75,35]],
+["Mid-year",35.5,37.6,"And they did it mid-year.","Large type on yellow. The ring stands for the school year.","The ring fills and stops halfway, on “mid-year”.","Yellow stays. The bus, white circle and logo lines are gone.",[35.95,36.9,37.2]],
+["Short on drivers?",37.6,39.3,"Short on drivers?","The bus from shot 1 returns, so the question comes back to the viewer.","It starts half grey and loses the rest of its colour on “drivers?”.","The street behind it is gone.",[38.05,38.35,38.9]],
+["The answer",39.3,42.5,"The answer may already be in your data.","Large type, with the BusPlanner laptop rising below it and a quiet ring behind.","The words land one at a time. “your data” gets the yellow highlight above the real screen.","The stacked rings are gone. The product now sits under the promise.",[40,41.1,42.1]],
+["Book a Demo",42.5,46.9,"","Logo, “Start With Your Data.”, the Book a Demo button and busplanner.com, with a brand ring in two corners.","The text appears as before. The button and the web address land on the beat, and the music ends on a downbeat.","The bus is gone. The two corner rings match the booth video’s closing screen.",[42.95,43.5,46]]];
 const t=s=>{const r=Math.round(s*10)/10;return "0:"+(r<10?"0":"")+r.toFixed(1)},n=i=>String(i+1).padStart(2,"0");
 document.querySelector("#strip").innerHTML=S.map((s,i)=>`<a href="#shot-${i+1}"><img src="frames/s${n(i)}c.jpg" alt="">${i+1}</a>`).join("");
-document.querySelector("#shots").innerHTML=S.map(([h,a,b,v,p,m,f],i)=>`<section class="shot" id="shot-${i+1}"><div class="fr">${f.map((x,k)=>`<figure><img src="frames/s${n(i)}${"abc"[k]}.jpg" alt="Shot ${i+1}, ${h}, at ${t(x)}"><figcaption>${t(x)}</figcaption></figure>`).join("")}</div>
-<div><h3>Shot ${i+1}: ${h}</h3><div class="when">${t(a)} to ${t(b)}, ${(b-a).toFixed(1)} seconds</div><blockquote>${v?"“"+v+"”":"No voice, music only"}</blockquote><dl><dt>Picture</dt><dd>${p}</dd><dt>Movement</dt><dd>${m}</dd></dl></div></section>`).join("");
+document.querySelector("#shots").innerHTML=S.map(([h,a,b,v,p,m,c,f],i)=>`<section class="shot" id="shot-${i+1}"><div class="fr">${f.map((x,k)=>`<figure><img src="frames/s${n(i)}${"abc"[k]}.jpg" alt="Shot ${i+1}, ${h}, at ${t(x)}"><figcaption>${t(x)}</figcaption></figure>`).join("")}</div>
+<div><h3>Shot ${i+1}: ${h}</h3><div class="when">${t(a)} to ${t(b)}, ${(b-a).toFixed(1)} seconds</div><blockquote>${v?"“"+v+"”":"No voice, music only"}</blockquote><dl><dt>Picture</dt><dd>${p}</dd><dt>Movement</dt><dd>${m}</dd><dt>Changed in round 2</dt><dd>${c}</dd></dl></div></section>`).join("");
 }</script></body></html>

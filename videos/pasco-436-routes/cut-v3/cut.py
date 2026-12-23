@@ -154,7 +154,7 @@ def main():
     said = {}
     for s in shots:                                             # moments the picture waits for
         m = [w for p in s["pages"] for row in p for w in row]
-        key = {"hook": "220", "twenty": "20", "third": "17,000", "routes": "273.", "short": "drivers?"}.get(s["scene"])
+        key = {"hook": "220", "twenty": "20", "third": "17,000", "routes": "273.", "short": "drivers?", "gps": "bigger.", "mid": "mid-year."}.get(s["scene"])
         if key:
             said[s["scene"]] = round(next(w[1] for w in m if w[0] == key) - s["t"], 3)
     el, n = [], 0

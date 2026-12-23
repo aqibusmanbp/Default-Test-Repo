@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Pasco version 3 art, in its own colours.   python3 prep.py <vectors dir> <booth storyboard frame 08.png>   writes art/ (git-ignored)
+"""Pasco version 3 art, in its own colours.   python3 prep.py <vectors dir> <brand storyboard r1 frame 07.png>   writes art/ (git-ignored)
 
-Freepik ids: 10600688 school bus set (bus/a.svg), 1531425 town (town/a.jpg). The laptop is BusPlanner's own booth-video frame.
+Freepik ids: 10600688 school bus set (bus/a.svg), 1531425 town (town/a.jpg). The laptop is the brand guide's, from BusPlanner's own storyboard.
 """
 import os
 import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, SCREEN = map(os.path.abspath, sys.argv[1:3])
@@ -46,31 +46,21 @@ Image.fromarray(a).save(A("bus_idle.png"))
 # the streets, from the top of the picture to the kerb; 2.1 output pixels to a pixel of the 1575 px preview
 T = Image.open(os.path.join(SRC, "town/a.jpg")).convert("RGB")
 u = T.width / 1575
-for name, (x0, y0, x1, y1) in {"street_a": (0, 0, 1575, 530.5), "street_b": (331, 625, 862, 1038)}.items():
+for name, (x0, y0, x1, y1) in {"street_a": (0, 0, 1575, 530.5)}.items():
     c = T.crop([round(v * u) for v in (x0, y0, x1, y1)])
     c.resize((round((x1 - x0) * 2.1), round((y1 - y0) * 2.1)), Image.LANCZOS).save(A(name + ".jpg"), quality=95)
 
-# the bushes of the same street, cut out for the near verge
-for name, (x0, y0, x1, y1) in {"bush": (1124, 976, 1201, 1020), "shrub": (1299, 974, 1327, 1021)}.items():
-    c = T.crop([round(v * u) for v in (x0, y0, x1, y1)])
-    q = np.asarray(c).astype(int)
-    green = (q[..., 1] - q[..., 2] > 45) & (q[..., 1] > q[..., 0]) & (np.abs(q - (179, 210, 70)).max(-1) > 9)
-    k = Image.fromarray((green * 255).astype("uint8")).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(9))
-    out = Image.new("L", (c.width + 2, c.height + 2))                       # solid: everything the outside cannot reach
-    out.paste(k, (1, 1))
-    ImageDraw.floodfill(out, (0, 0), 128)
-    k = out.point(lambda v: 0 if v == 128 else 255).crop((1, 1, c.width + 1, c.height + 1))
-    k = k.filter(ImageFilter.MinFilter(15)).filter(ImageFilter.MaxFilter(15)).resize((c.width * 2, c.height * 2), Image.LANCZOS)
-    c = c.resize(k.size, Image.LANCZOS)
-    c.putalpha(k)
-    c.crop(k.getbbox()).save(A(name + ".png"))
-
-# the real BusPlanner screen on its laptop, off the flat background
-L = Image.open(SCREEN).convert("RGB").crop((806, 217, 1894, 863))
-p = L.copy()
-for xy in ((0, 0), (L.width - 1, 0), (0, L.height - 1), (L.width - 1, L.height - 1)):
-    ImageDraw.floodfill(p, xy, (255, 0, 255), thresh=12)
+# the brand guide's laptop with the real BusPlanner Pro screen, off its plain white page
+L = Image.open(SCREEN).convert("RGB")
+keep = Image.new("L", L.size, 0)
+ImageDraw.Draw(keep).rectangle((500, 338, 1418, 908), fill=255)             # the lid; the page's yellow line stops at its sides
+ImageDraw.Draw(keep).rectangle((338, 908, 1581, 966), fill=255)             # the base
+W = Image.new("RGB", L.size, "white")
+W.paste(L, (0, 0), keep)
+p = W.copy()
+ImageDraw.floodfill(p, (0, 0), (255, 0, 255), thresh=40)
 q = np.asarray(p)
-al = (~((q[..., 0] == 255) & (q[..., 1] == 0) & (q[..., 2] == 255)) * 255).astype("uint8")
-L.putalpha(Image.fromarray(al))
-L.save(A("laptop.png"))
+out = Image.fromarray((((q == (255, 0, 255)).all(-1)) * 255).astype("uint8"))
+al = Image.eval(out, lambda v: 255 - v)
+W.putalpha(al)
+W.crop(al.getbbox()).save(A("laptop.png"))
