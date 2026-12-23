@@ -8,7 +8,8 @@
 - `cut.py` puts every sentence and cut on the beat, mixes, renders: `python3 cut.py <work dir> <out.mp4> [--scale 0.5]`
 
 Not in this public repository (git-ignored): `art/` (Freepik vectors 10600688 and 1531425, and the brand guide's laptop from the
-brand-video storyboard r1, frame 07) and `audio/music*` (Envato, "Product Launch" by blacktrendmusic, licensed by a person).
+brand-video storyboard r1, frame 07, and the three product screens from BusPlanner's own screenshot
+library: stop sets, planned against actual GPS, eligibility chart) and `audio/music*` (Envato, "Product Launch" by blacktrendmusic, licensed by a person).
 The voice is ElevenLabs, Jace Thornton Bradford.
 
 Before posting: Pasco County Schools' written OK, a check that the map on the laptop holds no customer data, and a listen by a person.

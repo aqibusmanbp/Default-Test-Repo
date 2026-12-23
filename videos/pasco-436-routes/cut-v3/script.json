@@ -5,7 +5,7 @@
     {"scene": "data",   "pages": ["So the team turned | to their data", "in *BusPlanner.*"]},
     {"scene": "twenty", "pages": ["In some areas, | buses were stopping", "*20 times* in one | neighborhood."]},
     {"scene": "three",  "pages": ["*Three stops* would | have been enough."]},
-    {"scene": "gps",    "pages": ["Then GPS | showed | something | *bigger.*"]},
+    {"scene": "gps",    "pages": ["Then GPS showed | something *bigger.*"]},
     {"scene": "third",  "pages": ["Out of 51,000 | eligible students,", "more than *17,000* | weren’t riding."]},
     {"scene": "school", "pages": ["So they rebuilt | the plan around", "the students | *who do.*"]},
     {"scene": "routes", "pages": ["436 routes became 273."]},

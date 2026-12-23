@@ -11,14 +11,16 @@ body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Mo
 .ln{white-space:nowrap}.w{display:inline-block;padding:0 .12em}.big .w{padding:0 .24em 0 0}
 .m{background:#FCBA30;color:#00274C;padding:0 .12em}.m:not(.m1){margin-left:-1px}.m1{padding-left:.14em}.m2{padding-right:.14em}
 .w:not(.m)+.m1{margin-left:.08em}.m2+.w:not(.m){margin-left:.08em}.big .m1:first-child{margin-left:-.14em}.big .w:not(.m)+.m1{margin-left:-.06em}
-.mid .m{background:#FFFFFF}.gps{color:#FFFFFF}.gps .m{background:none;color:#FCBA30;margin-left:0;padding:0}
+.mid .m{background:#FFFFFF}
+.po{width:900px;white-space:nowrap;font-size:67px;line-height:1.1;letter-spacing:-1.6px}.po b,.po i{position:static!important;font-style:normal}.po b{display:block;font-weight:900;font-size:232px;line-height:.98;letter-spacing:-9px}.po i{font-weight:800;font-size:104px;letter-spacing:-3px;margin-left:-38px}
+.short .m{background:#FFFFFF}
 .n{text-align:center;font-weight:900;line-height:1;letter-spacing:-24px}
 .lft *{position:static!important;display:block;font-style:normal;line-height:1}.lft b{font-weight:900;font-size:390px;letter-spacing:-6px;color:#FCBA30;line-height:.86}.lft i{font-weight:800;font-size:112px;letter-spacing:-3px;color:#FFFFFF;margin:34px 0 0 0}
-.endc{width:1080px;height:1100px;transform:translate(0,270px);text-align:center}.endc *{position:absolute}.endc .t *{position:static}
+.endc{width:1080px;height:1100px;transform:translate(0,235px);text-align:center}.endc *{position:absolute}.endc .t *{position:static}
 .endc img{left:270px;top:250px;width:540px}.endc .t{left:0;right:0;top:450px;font-size:128px;line-height:1.14;letter-spacing:-3.5px}.endc .w{padding-right:0;margin-right:.24em}.endc .w:last-child{margin-right:0}.endc .m1:first-child{margin-left:0}.endc .m{padding:0 .12em;margin-right:0!important}
-.endc .b{left:280px;width:520px;top:800px;height:124px;line-height:122px;border-radius:62px;background:#FCBA30;font-size:50px}.endc .b svg{position:static;display:inline-block;margin-left:18px;vertical-align:-3px}
-.endc .u{left:0;right:0;top:960px;font-size:46px;font-weight:700}
-.big .m1{padding-left:.14em}.big .m2{padding-right:.14em}.gps .m1.m2,.gps .m1:first-child{margin-left:0;padding:0}
+.endc .b{left:280px;width:520px;top:872px;height:124px;line-height:122px;border-radius:62px;background:#FCBA30;font-size:50px}.endc .b svg{position:static;display:inline-block;margin-left:18px;vertical-align:-3px}
+.endc .u{left:0;right:0;top:1052px;font-size:46px;font-weight:700}
+.big .m1{padding-left:.14em}.big .m2{padding-right:.14em}
 .endc .w:not(.m){padding:0}
 </style><body><div id="stage"></div>
 <script>const D=__DATA__,B=D.beat,SAID=D.said;</script><script src="scenes.js"></script><script>
@@ -29,7 +31,7 @@ function stage(k,t,css){const S=D.shots[k],n=S.scene,u=Math.max(0,t-S.t),pg=S.pa
   const pic=SCENES[n](t-S.t<0?0:u,0);let txt='';
   if(n==='end'){const L=D.end_line.map(l=>line(l.map(([w,b,m])=>[w,S.t+b*B+.1,m]),t)).join('');
     txt=`<div class="endc"><img src="${IM.navy.src}"><div class="t">${L}</div><div class="b" style="opacity:${op(t,D.hit).toFixed(2)}">Book a Demo<svg width="44" height="34" viewBox="0 0 44 34" fill="none" stroke="#00274C" stroke-width="6"><path d="M2 17H38M24 3L38 17L24 31"/></svg></div><div class="u" style="opacity:${op(t,D.hit+B).toFixed(2)}">busplanner.com</div></div>`}
-  else txt=`<img class="logo" src="${IM[LOGO[n]||'navy'].src}">`+(n==='routes'?'':`<div class="cap">${pg.map(l=>line(l,n==='hook'?99:t)).join('')}</div>`);
+  else txt=`<img class="logo" src="${IM[LOGO[n]||'navy'].src}">`+(n==='routes'||n==='hook'?'':`<div class="cap">${pg.map(l=>line(l,n==='hook'?99:t)).join('')}</div>`);
   return `<div class="st ${n} ${TYPE[n]?'big':''}" style="${css}"><div class="pic">${pic}</div>${txt}</div>`}
 // a hand-over takes 16 frames with its middle on the beat: a gold-edged circle into a brand field, a gold bar into a picture
 const HALF=8/30;let last='';

@@ -64,3 +64,65 @@ out = Image.fromarray((((q == (255, 0, 255)).all(-1)) * 255).astype("uint8"))
 al = Image.eval(out, lambda v: 255 - v)
 W.putalpha(al)
 W.crop(al.getbbox()).save(A("laptop.png"))
+
+# version 3, round 3: the laptop's screen is live, so its picture is cut out, and the driverless bus from the side
+fx, fy = al.getbbox()[:2]
+lap = np.asarray(Image.open(A("laptop.png"))).copy()
+sx, sy, sw, sh = 517 - fx, 359 - fy, 884, 544
+lap[sy:sy + sh, sx:sx + sw] = (255, 255, 255, 255)
+Image.fromarray(lap).save(A("laptop.png"))
+print("laptop", lap.shape[1], lap.shape[0], "screen", sx, sy, sw, sh)
+
+
+def idle(src, out):
+    m = np.asarray(Image.open(A(src)).convert("RGBA")).copy()
+    g = m[..., :3].astype(float) @ np.array([.299, .587, .114])
+    n = np.stack([np.clip(g * .84 + 34, 0, 255)] * 3, -1).round()
+    m[..., :3] = np.where((m[..., :3].max(-1) < 70)[..., None], m[..., :3], n)
+    Image.fromarray(m).save(A(out))
+
+
+idle("bus_right.png", "bus_right_idle.png")
+
+# three real screens from BusPlanner's own screenshot library (<vectors dir>/../ui). Each keeps its product labels; a school's name is taken off whole.
+UI = os.path.join(SRC, "..", "ui")
+shot = lambda n: Image.open(os.path.join(UI, n)).convert("RGB")
+near = lambda a, c, d: (np.abs(a.astype(int) - np.array(c)).max(-1) <= d)
+
+
+def grow(k, n):
+    for _ in range(n):
+        q = k.copy()
+        q[1:] |= k[:-1]; q[:-1] |= k[1:]; q[:, 1:] |= k[:, :-1]; q[:, :-1] |= k[:, 1:]
+        k = q
+    return k
+
+
+shot("stops.png").save(A("ui_stops.png"))
+g = shot("gps.png")
+g.save(A("ui_gps.png"))
+a = np.asarray(g).copy()                                                    # the same screen before the actual path is drawn
+r_, g_, b_ = (a[..., i].astype(int) for i in range(3))
+pur = (b_ > 110) & (g_ < 110) & (b_ - g_ > 60) & (r_ < 190) & (b_ - r_ > 30)
+yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
+pur &= (xx > 100) & ~((xx < 100) & (yy < 460)) & ~((xx < 380) & (yy < 366))
+k = grow(pur, 2) & ~((xx < 380) & (yy < 366)) & (xx > 98)
+green = (g_ > 180) & (r_ < 90) & (b_ < 90)
+solid = grow(green, 5) & k & ~((xx > 500) & (yy > 236)) & ~((xx > 452) & (yy > 400))
+a[k & ~solid] = (255, 255, 255)
+a[solid] = (0, 214, 0)
+dots = Image.new("L", g.size, 0)
+ImageDraw.Draw(dots).line([(500, 236), (530, 244), (590, 262), (640, 284), (680, 309), (723, 345), (775, 373), (806, 388), (808, 402), (750, 416), (700, 440), (650, 476),
+                           (622, 496), (570, 491), (510, 476), (454, 463)], fill=255, width=17, joint="curve")
+a[(np.asarray(dots) > 0) & (a.max(-1) < 95)] = (255, 255, 255)
+for x0, y0 in ((706, 27), (793, 31)):                                       # the two stop pins are blue, not the path
+    a[y0:y0 + 19, x0:x0 + 25] = np.asarray(g)[y0:y0 + 19, x0:x0 + 25]
+Image.fromarray(a).save(A("ui_gps0.png"))
+
+c = shot("chart.png").crop((0, 0, 1176, 723))
+d = np.asarray(c).copy()
+d[66:92, 480:1140] = 255
+Image.fromarray(d).save(A("ui_chart.png"))
+d[100:383, 480:855] = 255
+d[182:266, 868:1102] = 255
+Image.fromarray(d).save(A("ui_chart0.png"))
