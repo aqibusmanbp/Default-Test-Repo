@@ -60,7 +60,7 @@ const SCENES = {
   three: t => { const x = 1080 * out(t / 1.5); return street('street_b', 18) + [0, 1, 2].map(i => { const s = out((t + .05 - i * B) / .25); return s > 0 ? pin(200 + i * 340, 640, i + 1, 200, s) : ''; }).join('') + bus('right', -1000 + x + 12 * t, GROUND, 930, x + 12 * t); },
   gps: t => fill(NAVY) + lines('rgba(255,255,255,.14)', -420 - 10 * t, -260, 1.75) +
     [0, 1, 2, 3].map(i => { const p = ((t + .6) / (4 * B) + i / 4) % 1; return ring(540, 1430, 130 + 400 * p, 26 * (1 - p) + 3, GOLD).replace('border:', `opacity:${(1 - p).toFixed(3)};border:`); }).join('') +
-    `<div style="width:300px;height:300px;border-radius:50%;background:${GOLD};transform:translate(390px,1280px)"></div>` + im('bus_front', 440, 1328 + 6 * hop(t), 200),
+    `<div style="width:300px;height:300px;border-radius:50%;background:#FFFFFF;transform:translate(390px,1280px)"></div>` + im('bus_front', 440, 1328 + 6 * hop(t), 200),
   third: t => { const no = t > SAID.third; return fill(PALE) + rings(540, 890, t, ['#FFFFFF', '#FFFFFF', '#FFFFFF'], 230, 150, 66) + lines('rgba(0,39,76,.10)', -420 - 8 * t, -260, 1.75) +
     (no ? `<div class="huge" style="width:1080px;transform:translate(0,330px)">17K</div><div class="of" style="width:1080px;transform:translate(0,676px)">of 51K Eligible Students</div>` : '') +
     [0, 1, 2].map(i => { const s = out((t + .1 - i * B / 2) / .4); return s > 0 ? im(i === 2 && no ? 'bus_idle' : 'bus_front', 42 + i * 338, 820 + (i === 2 && no ? 0 : 12 * hop(t)), 320, {s, o: '50% 98%'}) : ''; }).join(''); },
