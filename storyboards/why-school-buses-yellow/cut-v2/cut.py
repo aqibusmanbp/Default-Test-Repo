@@ -27,10 +27,10 @@ EARLY, LATE = -0.30, 0.18            # how far a cut may sit from its word to re
 
 # licensed tracks, kept out of git. parts: (track second, video second); tempo brings a track to 125 BPM
 SONGS = {
-    "tutorial": {"file": "music-tutorial.wav", "tempo": 1, "parts": [(0, 0), (0, 0.96), (68 * 1.92, 0.96 + 12 * 1.92)], "fade": 0.4},   # Upbeat Tutorial, MrOrangeAudio: half a bar for the question, bars 1 to 12, then 69 to its real ending
+    "tutorial": {"file": "music-tutorial.wav", "tempo": 1, "parts": [(16 * 1.92, 0)], "fade": 0.03},   # Upbeat Tutorial, MrOrangeAudio: bars 17 to 40 in one piece, all at full strength
     "pop": {"file": "music-pop.wav", "tempo": 125 / 122, "parts": [(0.963, 0)], "fade": 2.2},             # Energetic Pop, BackgroundAudios
 }
-UNDER, CLEAR = -15, -8               # the bed against the voice, in LU: under speech, and in the opening and the ending
+UNDER = -14                          # the bed against the voice, in LU: one level from the first frame to the last, it never drops or dims
 
 # caption pages: words on the page, words marked yellow, words on the first line
 PAGES = [(3, None, 3), (8, (5, 6), 5), (4, (2, 4), 2), (4, None, 4), (2, None, 2), (2, None, 2), (3, (1, 3), 3), (3, (1, 3), 3),
@@ -104,7 +104,7 @@ def save(path, x):
 
 
 def mix(work, end, words, name):
-    """voice over the bed: the level follows the script, so the music never pumps between words"""
+    """voice over the bed, which stays at one level throughout"""
     voice, song = os.path.join(work, "voice.wav"), SONGS[name]
     n, sr = round(end * 48000), 48000
     raw = pcm(os.path.join(HERE, "audio", song["file"]), f"atempo={song['tempo']},equalizer=f=2500:t=o:w=2:g=-3")
@@ -122,13 +122,14 @@ def mix(work, end, words, name):
         bed[a - lead:a - lead + len(m)] += m
     tmp = os.path.join(work, "bed.wav")
     save(tmp, bed)
-    v, lv, lb = pcm(voice)[:n], loudness(voice), loudness(tmp)
-    a, z = HOOK[3], words[-1][2]
+    lv, lb = loudness(voice), loudness(tmp)
+    top = 0.44 * 10 ** ((lv + 14) / 20)                          # peaks are held on the voice alone, so the last limiter never pulls the music down
+    v = pcm(voice, f"aresample=192000,alimiter=limit={top:.4f}:attack=2:release=60:level=0,aresample=48000")[:n]
     t = np.arange(n) / sr
-    db = np.interp(t, [a - 0.30, a - 0.02, HIT - 0.10, HIT, z, z + 0.35], [CLEAR, UNDER, UNDER, UNDER + 3, UNDER + 3, CLEAR]) + lv - lb
+    db = UNDER + lv - lb
     fade = np.interp(t, [end - song["fade"], end - 0.02], [1, 0])
     out = os.path.join(work, "mix.wav")
-    save(out, v + bed * (10 ** (db / 20) * fade)[:, None])
+    save(out, v + bed * 10 ** (db / 20) * fade[:, None])
     return out
 
 
