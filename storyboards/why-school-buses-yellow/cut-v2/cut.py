@@ -21,12 +21,13 @@ FPS = 30
 VOICE = [(0.0, 1.30, 0), (1.36, 4.95, 3), (5.10, 12.75, 11), (12.90, 17.55, 29), (17.70, 23.20, 45), (23.27, 24.15, 60),
          (24.25, 28.25, 62), (28.40, 35.05, 70), (35.20, 39.10, 82), (39.20, 40.60, 93), (40.70, 42.90, 97)]
 # the picture is cut on the beat of a 125 BPM track that starts on frame 0; its last hit lands on "up to you"
-BEAT, FIRST, HIT, END = 0.48, 1.55, 88 * 0.48, 93 * 0.48
+BEAT, FIRST, HIT, END = 0.48, 1.55 + 0.96, 90 * 0.48, 95 * 0.48
+HOOK = ("vo_hook.mp3", 0.0, 1.82, 0.20, 1.9)            # the question, spoken while it is on screen: source in and out, when, gain in dB to match vo.mp3
 EARLY, LATE = -0.30, 0.18            # how far a cut may sit from its word to reach a beat
 
 # licensed tracks, kept out of git. parts: (track second, video second); tempo brings a track to 125 BPM
 SONGS = {
-    "tutorial": {"file": "music-tutorial.wav", "tempo": 1, "parts": [(0, 0), (68 * 1.92, 12 * 1.92)], "fade": 0.4},   # Upbeat Tutorial, MrOrangeAudio: bars 1 to 12, then 69 to its real ending
+    "tutorial": {"file": "music-tutorial.wav", "tempo": 1, "parts": [(0, 0), (0, 0.96), (68 * 1.92, 0.96 + 12 * 1.92)], "fade": 0.4},   # Upbeat Tutorial, MrOrangeAudio: half a bar for the question, bars 1 to 12, then 69 to its real ending
     "pop": {"file": "music-pop.wav", "tempo": 125 / 122, "parts": [(0.963, 0)], "fade": 2.2},             # Energetic Pop, BackgroundAudios
 }
 UNDER, CLEAR = -15, -8               # the bed against the voice, in LU: under speech, and in the opening and the ending
@@ -111,10 +112,10 @@ def mix(work, end, words, name):
     for k, (src, at) in enumerate(song["parts"]):
         stop = song["parts"][k + 1][1] if k + 1 < len(song["parts"]) else end
         a, m0 = round(at * sr), round(src * sr)
-        lead = x if k else 0                                     # 12 ms crossfade just before the bar line
+        lead = x if k and m0 >= x else 0                         # 12 ms crossfade just before the bar line; a part from the track's own start needs none
         m = raw[m0 - lead:m0 + round(stop * sr) - a]
         m = m[:n - a + lead].copy()
-        if k:
+        if lead:
             m[:x] *= np.linspace(0, 1, x)[:, None]
         if k + 1 < len(song["parts"]):
             m[-x:] *= np.linspace(1, 0, x)[:, None]
@@ -122,7 +123,7 @@ def mix(work, end, words, name):
     tmp = os.path.join(work, "bed.wav")
     save(tmp, bed)
     v, lv, lb = pcm(voice)[:n], loudness(voice), loudness(tmp)
-    a, z = words[0][1], words[-1][2]
+    a, z = HOOK[3], words[-1][2]
     t = np.arange(n) / sr
     db = np.interp(t, [a - 0.30, a - 0.02, HIT - 0.10, HIT, z, z + 0.35], [CLEAR, UNDER, UNDER, UNDER + 3, UNDER + 3, CLEAR]) + lv - lb
     fade = np.interp(t, [end - song["fade"], end - 0.02], [1, 0])
@@ -161,8 +162,12 @@ def main():
         fc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={b - a - 0.012:.3f}:d=0.012,"
                   f"aformat=sample_rates=48000:channel_layouts=stereo,adelay={round(s * 1000)}:all=1[a{k}]")
         lab.append(f"[a{k}]")
+    src, a, b, at, g = HOOK
+    fc.append(f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.005,afade=t=out:st={b - a - 0.06:.3f}:d=0.06,volume={g}dB,"
+              f"aformat=sample_rates=48000:channel_layouts=stereo,adelay={round(at * 1000)}:all=1[ah]")
+    lab.append("[ah]")
     fc.append("".join(lab) + f"amix=inputs={len(lab)}:normalize=0,apad=whole_dur={end},atrim=0:{end}[v]")
-    run("-i", os.path.join(HERE, "audio", "vo.mp3"), "-filter_complex", ";".join(fc), "-map", "[v]", os.path.join(work, "voice.wav"))
+    run("-i", os.path.join(HERE, "audio", "vo.mp3"), "-i", os.path.join(HERE, "audio", src), "-filter_complex", ";".join(fc), "-map", "[v]", os.path.join(work, "voice.wav"))
 
     # picture and words, one page
     pages, i = [], 0
