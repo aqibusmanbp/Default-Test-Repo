@@ -1,0 +1,19 @@
+{
+  "hook": {"scene": "drivers", "seconds": 2.0},
+  "end_line": ["Start With", "*Your Data.*"],
+  "lines": [
+    {"lay": "panel", "scene": "drivers2",  "pages": ["What would | *you do?*"]},
+    {"lay": "panel", "scene": "pasco",     "pages": ["That was the | reality at", "*Pasco County | Schools.*"]},
+    {"lay": "type",  "scene": "gold",      "pages": ["So the team | turned to | their data in | BusPlanner."]},
+    {"lay": "panel", "scene": "twenty",    "tag": ["20 Stops", 6], "pages": ["In some areas, | buses were stopping", "*20 times* in | one neighborhood."]},
+    {"lay": "panel", "scene": "three",     "tag": ["3 Stops", 0], "pages": ["*Three stops* would | have been enough."]},
+    {"lay": "navy",  "scene": "navy",      "pages": ["Then GPS | showed | something | *bigger.*"]},
+    {"lay": "panel", "scene": "third",     "pages": ["Out of 51,000 | eligible students,", "more than *17,000* | weren’t riding."]},
+    {"lay": "panel", "scene": "school",    "pages": ["So they rebuilt | the plan around", "the students | *who do.*"]},
+    {"lay": "panel", "scene": "routes",    "pages": ["436 routes | became *273.*"]},
+    {"lay": "panel", "scene": "midyear",   "pages": ["And they did it | *mid-year.*"]},
+    {"lay": "panel", "scene": "parked",    "pages": ["Short on | *drivers?*"]},
+    {"lay": "type",  "scene": "gold",      "pages": ["The answer | may already | be in | your data."]},
+    {"lay": "end",   "scene": "end",       "pages": ["BusPlanner can help you find it."]}
+  ]
+}
