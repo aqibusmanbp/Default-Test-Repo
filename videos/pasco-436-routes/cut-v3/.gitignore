@@ -1,0 +1,5 @@
+art/
+_overlay.html
+__pycache__/
+*.pyc
+audio/music*
