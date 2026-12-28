@@ -1,8 +1,8 @@
 // Every shot is one full 1080 x 1920 picture with one thing to look at. The buses and the school are Freepik stock in their own colours,
 // the laptop is the brand guide's with a real BusPlanner screen, and the ring is the guide's: one to a frame. This file places and moves them.
-const NAVY = '#00274C', GOLD = '#FCBA30', PALE = '#E2ECF4', MID = '#0D3459', LIGHT = '#FEEBC0', SOFT = '#FDDC97', SKY = '#D3E6EF', ROAD = '#5A6878';
+const NAVY = '#00274C', GOLD = '#FCBA30', PALE = '#E2ECF4', MID = '#0D3459', LIGHT = '#FEEBC0', SOFT = '#FDDC97', SKY = '#4D6A85', ROAD = '#204364';
 const LOGOS = '../../../storyboards/why-school-buses-yellow/assets/logo-';
-const NAMES = ['bus_right.png', 'bus_left.png', 'bus_front.png', 'bus_idle.png', 'hub.png', 'laptop.png', 'bus_right_idle.png', 'ui_stops.png', 'ui_gps0.png', 'ui_gps.png', 'ui_chart0.png', 'ui_chart.png', 'street_a.jpg'];
+const NAMES = ['bus_right.png', 'bus_left.png', 'bus_front.png', 'bus_idle.png', 'hub.png', 'laptop.png', 'bus_right_idle.png', 'ui_stops.png', 'ui_gps0.png', 'ui_gps.png', 'ui_chart0.png', 'ui_chart.png', 'street_a.jpg', 'street_b.jpg'];
 const IM = {};
 window.ready = Promise.all([...NAMES.map(n => [n.split('.')[0], 'art/' + n]), ...['navy', 'navy-mono', 'white'].map(n => [n, LOGOS + n + '.png'])]
   .map(([k, src]) => { const m = new Image(); m.src = src; IM[k] = m; return m.decode(); }));
@@ -15,7 +15,7 @@ const box = (x, y, w, h, c, css = '') => `<div style="left:${px(x)};top:${px(y)}
 const fill = c => box(0, 0, 1080, 1920, c);
 
 // a street: sky, one building down to the kerb at KERB, and a plain road for the bus and the words. Nothing in front of it.
-const KERB = 1000, GROUND = 1180;
+const KERB = 1000, GROUND = 1152;
 function street(n, off) {
   const m = IM[n], h = m.naturalHeight, dash = Array.from({length: 6}, (_, i) => box(((i * 380 - off * 1.35) % 2280 + 2280) % 2280 - 380, 1560, 210, 20, '#FFFFFF')).join('');
   return fill(SKY) + `<img src="${m.src}" style="transform:translate(${px(-off)},${px(KERB - h)})">` + box(0, KERB, 1080, 920, ROAD) + dash;
@@ -82,7 +82,7 @@ const SCENES = {
       for (let i = -8; i < 3; i++) { const x = 240 + i * pitch + off; if (x > -w && x < 1080) h += bus('right', x, L + 8, w, off + i * pitch) + (i % 2 === 0 && q > 0 ? `<div style="opacity:${q.toFixed(2)}">` + bus('right', x, L + 8, w, off + i * pitch, '_idle') + '</div>' : ''); }
       return h + po(396, '#FFFFFF', 'What would you do with', 436, 'routes', 232) + po(L + 76, NAVY, 'and only', 220, 'drivers?', 232); }
     return fill(NAVY) + hero(1470, 1740, 610, .5 * g, .9 + .1 * out(t / .5) + .004 * t) + po(376, '#FFFFFF', 'What would you do with', 436, 'routes', 268) + po(768, '#FFFFFF', 'and only', 220, 'drivers?', 150); },
-  pasco: t => street('street_a', 960 + 34 * t) + bus('right', -1000 + 1070 * out(t / 1.3) + 10 * t, GROUND, 930, 1070 * out(t / 1.3) + 50 * t),
+  pasco: t => street(window.V === 'real' ? 'street_b' : 'street_a', 960 + 34 * t) + bus('right', -1000 + 1070 * out(t / 1.3) + 10 * t, GROUND, 930, 1070 * out(t / 1.3) + 50 * t),
   data: t => fill('#FFFFFF') + box(540 - 400, 800 - 400, 800, 800, LIGHT, 'border-radius:50%') + laptop(stops(t), 1078, 860 + 900 * (1 - out((t + .1) / .6)), 910 + 90 * io((t - .35) / 1)),
   twenty: t => { const u = cl(t / SAID.twenty), n = Math.max(1, Math.floor(20 * u + .001)); return fill('#FFFFFF') + num(n, 290, 520, SOFT) + bus('right', -560 + 700 * u + 6 * t, GO, 800, 700 * u); },
   three: t => { const u = cl((t + .1) / 1.7), n = Math.max(1, Math.min(3, Math.floor(3 * u + .3))); return fill('#FFFFFF') + num(n, 290, 520, SOFT) + bus('right', -560 + 700 * steps(u, 3) + 6 * t, GO, 800, 700 * steps(u, 3)); },
@@ -100,6 +100,6 @@ const SCENES = {
   answer: t => fill(PALE) + laptop(chart(t - .4), 1176, 1380 + 860 * (1 - out((t + .1) / .6)), 920 + 80 * io((t - .6) / 1.2)),
   end: t => fill('#FFFFFF') + ring(1080, 0, 330 * (.8 + .2 * out(t / .6)) + 6 * t, 84, GOLD) + ring(0, 1920, 330 * (.8 + .2 * out(t / .6)) + 6 * t, 84, GOLD),
 };
-const TYPE = {mid: 1, answer: 1}, LOGO = {hook: 'white', short: 'white', gps: 'white', routes: 'white'};
+const TYPE = {mid: 1, answer: 1}, LOGO = {hook: 'white', pasco: 'white', short: 'white', gps: 'white', routes: 'white'};
 const WIPE = {data: 'circle', gps: 'circle', third: 'circle', mid: 'circle', answer: 'circle', end: 'circle'};   // the others: a gold bar crosses
 const FLOW = {school: 1};                                                                                           // no hand-over: the ring carries on

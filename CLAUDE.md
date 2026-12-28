@@ -29,7 +29,9 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Large display numbers over a picture are light yellow (tints between #FCBA30 and #FEEBC0), not solid navy.
 - Nothing too vibrant. Tone stock illustrations down (less saturation, a light veil) so the bus and the words lead.
 - A laptop or any object must stand off its background: a clear edge, a darker base, and a soft brand shape behind it on white.
-- Real colours for real things: yellow buses, green trees. Never all-blue schools or trees.
+- A street or town behind the bus is in BusPlanner navy midtones (mixes of #00274C and #E2ECF4, neither the darkest nor the palest),
+  with the white logo and a navy midtone road. The bus keeps its real yellow and is the one bright thing.
+- Real colours for the things a shot is about: yellow buses, real product screens.
 
 ## Pictures and motion
 

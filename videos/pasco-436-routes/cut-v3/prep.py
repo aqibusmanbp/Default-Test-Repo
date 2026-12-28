@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, SCREEN = map(os.path.abspath, sys.argv[1:3])
@@ -43,17 +43,47 @@ dark = (np.asarray(m)[..., :3].max(-1) < 70)[..., None]
 a[..., :3] = np.where(dark, np.asarray(m)[..., :3], a[..., :3])
 Image.fromarray(a).save(A("bus_idle.png"))
 
-# the streets, from the top of the picture to the kerb; 2.1 output pixels to a pixel of the 1575 px preview
+# the street, from the top of the picture to the kerb; 2.1 output pixels to a pixel of the 1575 px preview
 T = Image.open(os.path.join(SRC, "town/a.jpg")).convert("RGB")
 u = T.width / 1575
-SOFT = (.50, .34)
-for name, (x0, y0, x1, y1) in {"street_a": (0, 0, 1575, 530.5)}.items():
-    c = T.crop([round(v * u) for v in (x0, y0, x1, y1)])
-    c = c.resize((round((x1 - x0) * 2.1), round((y1 - y0) * 2.1)), Image.LANCZOS)
-    v = np.asarray(c).astype(float)                                         # softer than the stock file, so the bus and the words lead: less colour, then a light veil
-    v = v @ np.array([[.299], [.587], [.114]]) * (1 - SOFT[0]) + v * SOFT[0]
-    v = v * (1 - SOFT[1]) + np.array([238, 243, 247]) * SOFT[1]
-    Image.fromarray(v.round().astype("uint8")).save(A(name + ".jpg"), quality=95)
+N, P = np.array([0, 39, 76.]), np.array([226, 236, 244.])                   # brand navy and Navy 100; the midtones are mixes of the two
+
+
+def tones(lum, stops):
+    t = np.interp(lum, [x for x, _ in stops], [y for _, y in stops])[..., None]
+    return N * (1 - t) + P * t
+
+
+def grow(m, ok, steps):
+    for _ in range(steps):
+        n = m.copy()
+        n[1:] |= m[:-1]; n[:-1] |= m[1:]; n[:, 1:] |= m[:, :-1]; n[:, :-1] |= m[:, 1:]
+        n &= ok
+        if (n == m).all():
+            break
+        m = n
+    return m
+
+
+# shot 2: the street behind the bus in navy midtones (street_a), so the bus is the one bright thing; street_b keeps a real-colour school
+c = T.crop([round(v * u) for v in (0, 0, 1575, 530.5)]).resize((3308, 1114), Image.LANCZOS)
+airy = lambda v: (v[..., 2] > 205) & (v[..., 1] > 185) & (v[..., 2] >= v[..., 0] - 2) & ((v[..., 2] - v[..., 0] > 18) | (v.min(-1) > 228))
+s = airy(np.asarray(c.resize((827, 278), Image.LANCZOS)).astype(float))      # the sky and skyline: light blue joined to the top edge, found small, then finished at full size
+s[0] = True
+seed = np.zeros_like(s)
+seed[0] = True
+seed = Image.fromarray((grow(seed, s, 900) * 255).astype("uint8")).filter(ImageFilter.MinFilter(3)).resize(c.size, Image.NEAREST)
+v = np.asarray(c).astype(float)
+s = airy(v)
+s[0] = True
+s = Image.fromarray((grow(np.asarray(seed) > 0, s, 14) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(3))
+s = np.asarray(s.resize((6616, 2228), Image.BICUBIC).resize(c.size, Image.LANCZOS)).astype(float)[..., None] / 255
+lum = v @ np.array([.299, .587, .114]) / 255
+sky = tones(lum, [(.70, .24), (.775, .27), (.816, .34), (.87, .40), (1, .52)])
+town = tones(lum, [(0, 0), (.25, .06), (.45, .20), (.55, .40), (.68, .45), (.8, .52), (.9, .76), (1, .90)])
+real = (lum[..., None] * 255 * .42 + v * .58) * .80 + (N * .1 + P * .9) * .20
+for name, b in {"street_a": town, "street_b": real}.items():
+    Image.fromarray((sky * s + b * (1 - s)).round().astype("uint8")).save(A(name + ".jpg"), quality=95)
 
 # the brand guide's laptop with the real BusPlanner Pro screen, off its plain white page
 L = Image.open(SCREEN).convert("RGB")

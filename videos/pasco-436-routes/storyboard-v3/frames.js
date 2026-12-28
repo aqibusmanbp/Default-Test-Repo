@@ -9,8 +9,9 @@ const T = [[0, 2.5, 4.9], [5.75, 6.5, 8.2], [9.6, 10.15, 11.4], [12.9, 13.9, 16.
     await p.goto('file://' + page); await p.evaluate(() => document.fonts.load('800 80px Montserrat').then(() => document.fonts.ready).then(() => window.ready));
     for (let i = 0; i < T.length; i++) { await p.evaluate(t => window.render(t), T[i][k]); await p.screenshot({path: `${out}/s${String(i + 1).padStart(2, '0')}${'abc'[k]}.jpg`, type: 'jpeg', quality: 88}); }
   }));
-  const p = await br.newPage({viewport: {width: 1080, height: 1920}, deviceScaleFactor: .5});                 // the other opening
+  const p = await br.newPage({viewport: {width: 1080, height: 1920}, deviceScaleFactor: .5});                 // the second options for shots 2 and 1
   await p.goto('file://' + page); await p.evaluate(() => document.fonts.load('800 80px Montserrat').then(() => document.fonts.ready).then(() => window.ready));
+  for (const [k, t] of [['d', 5.75], ['e', 6.5], ['f', 8.2]]) { await p.evaluate(t => { window.V = 'real'; window.render(t); }, t); await p.screenshot({path: `${out}/s02${k}.jpg`, type: 'jpeg', quality: 88}); }
   for (const [k, t] of [['d', .5], ['e', 2.5], ['f', 4.9]]) { await p.evaluate(t => { window.V = 'drive'; window.render(t); }, t); await p.screenshot({path: `${out}/s01${k}.jpg`, type: 'jpeg', quality: 88}); }
   await br.close();
 })();
