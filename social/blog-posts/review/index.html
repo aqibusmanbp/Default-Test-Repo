@@ -35,7 +35,7 @@ li b{display:block;font-size:14px;font-weight:600;color:var(--soft);margin:10px 
 const U='https://www.busplanner.com/resources/blog/';
 const D=[
 {t:'Capturing route knowledge',u:'capturing-route-knowledge-before-experienced-drivers-leave',tag:'#StudentTransportation #SchoolBus #SchoolBusDrivers',
- s:'s1',alt:'An experienced driver points at notes on a clipboard held by a newer driver, beside a school bus',c:'Same stop. Two very different sets of directions.\n\nA route sheet can tell a substitute where to go. It may not mention the road that floods, or the lane with no room to turn.\n\nWhat would your drivers add to theirs?',
+ s:'s1',alt:'An experienced driver points at a clipboard held by a newer driver, beside a school bus',c:'Same stop. Two very different sets of directions.\n\nA route sheet can tell a substitute where to go. It may not mention the road that floods, or the lane with no room to turn.\n\nWhat would your drivers add to theirs?',
  k:'Video',n:'What does your route sheet leave out?',f:'v1',vo:1,b:[[3.5,'What does your route sheet leave out?'],[4,'The sheet says Stop 7, 7:12 AM.'],[4.5,'It doesn’t say the student waits inside until the bus is in sight.','The student’s window is the one that is lit.'],[4,'It doesn’t say Mill Road floods after heavy rain.'],[4,'Or, at Stop 12, where a bus can turn around.'],[3.5,'Your experienced driver knows.'],[5,'So ride the route together. Write it down, stop by stop.','The notes land one at a time.'],[4.5,'Then keep those notes with the route, ready for the next driver.'],[4,'Write it down before the last run.']],
  mc:'Experienced drivers carry details that rarely make it onto paper.\n\nAsk about them. Ride the route together. Write it down before the last run.'},
 {t:'Emergency response and reunification',u:'role-school-transportation-emergency-response-reunification',tag:'#StudentTransportation #SchoolSafety #SchoolBus',
@@ -56,7 +56,7 @@ const D=[
  mc:'Both buses reach the same stop sign. One wastes less fuel and wears its brakes less.\n\nEasing off the accelerator early is a small habit a driver can start today.'}];
 const cap=(c,d,id)=>`<p class="cap" id="${id}">${c}\n\nRead the blog: ${U+d.u}\n\n${d.tag}</p><button data-c="${id}">Copy caption</button>`;
 document.getElementById('m').innerHTML=D.map((d,i)=>{const T=d.b.reduce((a,x)=>a+x[0],0);return `<section><h2>${d.t}</h2><p class="src"><a href="${U+d.u}">Read the source blog</a></p>
-<div class="post"><img class="shot" src="img/${d.s}.jpg" alt="${d.alt}"><div><h3>Static post, round 5</h3>${cap(d.c,d,'c'+i)}</div></div>
+<div class="post"><img class="shot" src="img/${d.s}.jpg" alt="${d.alt}"><div><h3>Static post, round 6</h3>${cap(d.c,d,'c'+i)}</div></div>
 <h3>${d.k} storyboard: ${d.n} (${T} seconds)</h3><ol class="${d.vo?'v':''}">${d.b.map((x,j)=>`<li><img class="shot" loading="lazy" src="img/${d.f+'abcdefghi'[j]}.jpg" alt="Frame ${j+1}: ${x[1]}"><b>${x[0]} s</b><span>${d.vo?'“'+x[1]+'”':x[1]}</span>${x[2]?`<span class="note">${x[2]}</span>`:''}</li>`).join('')}</ol>${cap(d.mc,d,'m'+i)}</section>`}).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const p=document.getElementById(b.dataset.c);navigator.clipboard.writeText(p.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy caption',1600)},()=>{getSelection().selectAllChildren(p);b.textContent='Selected, now copy'})});
 }</script></body></html>

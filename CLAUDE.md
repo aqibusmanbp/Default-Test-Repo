@@ -43,13 +43,15 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Every headline is two lines at the same size (70 px), in every post of a set.
 - The supporting text box is exactly as wide as the headline, with two lines that nearly fill it.
 - The key words of every headline are yellow, or navy on a rounded yellow block.
-- A new scene is a clean flat vector: simple shapes, flat colours, one soft shadow tone, simple faces. Never semi-realistic: no skin
-  texture, hair strands, fabric detail or photo lighting. Not childish either. (Asked for on the emergency post; the other four of blog set 1 stay as they are.)
+- A scene is a soft illustration with the same amount of detail in every post of a set: painted light and shade, hair in soft
+  strokes, a zip, cuffs, leaves, things on the desk. The people are clearly drawn characters with simple, smooth faces. Not
+  semi-realistic like a photo, and not plain flat shapes either (both were sent back on the emergency post).
 - People look like staff and students in an American school district, the audience of the posts.
 - The scene has a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
   and royal blue clothes, soft greens, pale houses or a school. Not empty streets, cards or pins.
 - Each post in a set has its own kind of scene. Do not repeat a driver beside a bus.
 - One idea to a post and few words. The picture shows the idea and has no text in it.
+- Things are used the way people use them: no sticky notes on the back of a clipboard.
 - Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.
 - Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
 
