@@ -35,14 +35,20 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 
 ## Static social posts
 
-- Never a flat layout on an empty background. A post is a full scene: town, road and bus in their own toned colours, one thing very large, and cards or pins that belong to the scene.
-- Match the graphics in the BusPlanner blogs: cream (#FFF4DA to white) or pale blue behind, the logo top left, a bold navy headline.
-- Every headline has its key words in yellow: a #FCBA30 block behind navy words on a light background, yellow words on navy.
+- Follow the layout of BusPlanner's own recent posts, 1080 x 1350: white fading to cream (#FEF4DE), logo about 295 px wide at the top,
+  a small yellow label in capitals, a bold Title Case headline in navy, one short supporting line in slate, a scene in the lower part,
+  and a navy footer with the topic in yellow on the left and a globe with busplanner.com in white on the right.
+- Either centre everything, or align left and put one yellow ring in the top right corner. Mix the two in a set.
+- The key words of every headline are yellow, or navy on a rounded yellow block.
+- The scene is a soft painted illustration with a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
+  and royal blue clothes, soft greens, pale houses or a school. Not flat vector streets, cards or pins.
+- One idea to a post and few words. The picture shows the idea and has no text in it.
+- Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.
 - Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
 
 ## Pictures and motion
 
-- Professional stock vectors and real product screens, not drawings made here.
+- Professional stock vectors and real product screens, not drawings made here. Static posts may use generated illustrations.
 - When the voice talks about the software, show the real screen being used, not a still.
 - Captions appear word by word. The opening question is whole on screen from the first frame and the voice says it.
 - Visuals fill the whole frame. One brand circle or ring to a scene.

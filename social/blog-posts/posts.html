@@ -6,6 +6,9 @@
 .cap{left:0;width:1080px;text-align:center;font-weight:800;font-size:78px;line-height:1.24;letter-spacing:-.016em;white-space:nowrap}
 .cap b,.hl{background:#FCBA30;color:#00274C;padding:0 14px;font-weight:800}
 .note{background:#FEEBC0;color:#00274C;font-weight:700;display:flex;align-items:center;padding:0 26px;line-height:1.22;letter-spacing:-.01em}
+ .tag{display:inline-block;background:#FCBA30;color:#00274C;border-radius:20px;height:38px;line-height:38px;padding:0 28px;font-size:17px;font-weight:700;letter-spacing:.09em}
+ .hd{font-weight:700;color:#00274C;line-height:1.18;letter-spacing:-.012em}.hd i{font-style:normal;color:#FCBA30}.hb{background:#FCBA30;border-radius:9px;padding:0 18px 2px}
+ .sb{font-weight:500;font-size:30px;line-height:1.36;color:#34506E}
 </style></head><body><div id="f"></div><script>
 const NAVY='#00274C',GOLD='#FCBA30',PALE='#E2ECF4',LIGHT='#FEEBC0',SOFT='#FDDC97',W='#FFFFFF',MID='#0D3459';
 const mix=t=>'rgb('+[[0,226],[39,236],[76,244]].map(([a,b])=>Math.round(a+(b-a)*t)).join()+')';
@@ -49,30 +52,22 @@ const ride=(sc,sky,tm,who,x,off,road)=>street(sc,1010,off,.72,sky,road,0)+bus(x,
 const bars=(k)=>box(0,0,1080,1350,NAVY)+logo('white')+T(84,234,190,W,'7:35 AM','font-weight:900;letter-spacing:-.045em')+T(90,452,58,W,'Everyone arrives')+
   T(84,660,120,GOLD,'55 min','font-weight:900')+R(84,712,44,W,'First student on','font-weight:700')+box(84,812,912*k,52,GOLD)+T(84,952,120,W,'15 min','font-weight:900')+R(84,1004,44,W,'Last student on','font-weight:700')+box(84,1104,249*k,52,W)+fine(PALE,'Example times',1262);
 const v=(bg,c,h,t)=>{S=0;return box(0,0,1080,1920,bg)+h()+logo(c)+(t||'')};
-const CREAM=box(0,0,1080,1350,'linear-gradient(#FFF4DA,#FFFDF8 62%)'),SKYBG=box(0,0,1080,1350,'linear-gradient(#D5E6F3,#F6FAFD 62%)');
-const FADE=n=>`-webkit-mask-image:linear-gradient(transparent,#000 ${n}%)`;
-const card=(x,y,w,a,b)=>`<div style="left:${x}px;top:${y}px;width:${w}px;background:#FFF;border-radius:18px;padding:22px 28px 24px;color:${NAVY}"><div style="position:static;font-weight:800;font-size:40px;line-height:1.1;letter-spacing:-.02em">${a}</div><div style="position:static;font-weight:600;font-size:32px;line-height:1.26;margin-top:8px;white-space:nowrap">${b}</div></div>`;
-const tag=(x,y,n)=>pin(x,y,.92,NAVY,NAVY)+T(x-46,y-94,34,W,n,'width:92px;text-align:center;letter-spacing:-.03em');
 const say=(x,y,w,who,t,bg,c,c2,f)=>`<div style="left:${x}px;top:${y}px;width:${w}px;background:${bg};border-radius:26px;padding:24px 34px 30px;color:${c}"><div style="position:static;font-weight:700;font-size:28px;color:${c2}">${who}</div><div style="position:static;font-weight:800;font-size:${f}px;line-height:1.12;letter-spacing:-.025em;margin-top:6px;white-space:nowrap">${t}</div><svg viewBox="0 0 40 34" width="40" height="34" style="right:${54}px;bottom:-33px"><path d="M0 0H40V34Z" fill="${bg}"/></svg></div>`;
-const num=(x,y,w,a,n,f,to)=>`<div style="left:${x}px;top:${y}px;width:${w}px;background:#FFF;border-radius:20px;padding:20px 28px 16px;color:${NAVY}"><div style="position:static;font-weight:700;font-size:32px;white-space:nowrap;letter-spacing:-.01em">${a}</div><div style="position:static;font-weight:900;font-size:${f}px;line-height:1.08;letter-spacing:-.045em;white-space:nowrap">${n}</div><svg viewBox="0 0 48 34" width="48" height="34" style="left:${to-x-24}px;bottom:-33px"><path d="M0 0H48L24 34Z" fill="#FFF"/></svg></div>`;
-const week=(x,y)=>`<div style="left:${x}px;top:${y}px;width:540px;background:#FFF;border-radius:20px;height:336px"></div>`+T(x+32,y+26,36,NAVY,'Stop 14 this week')+['M','T','W','T','F'].map((d,i)=>T(x+212+i*62,y+92,26,'#4D6A85',d,'width:40px;text-align:center;font-weight:700')).join('')+[0,1,2].map(r=>T(x+32,y+144+r*60,30,NAVY,'Rider '+(r+1),'font-weight:600;letter-spacing:0')+[0,1,2,3,4].map(i=>box(x+212+i*62,y+140+r*60,40,40,W,'border:4px solid #B9CAD8;border-radius:50%')).join('')).join('');
+const GLOBE=`<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2" style="position:static;margin-right:18px"><circle cx="15" cy="15" r="13.5"/><ellipse cx="15" cy="15" rx="6" ry="13.5"/><path d="M1.5 15H28.5M3.6 8.4H26.4M3.6 21.6H26.4"/></svg>`;
+const post=o=>{const at=o.mid?'left:0;width:1080px;text-align:center':'left:60px;width:900px';
+ return box(0,0,1080,1350,'linear-gradient(#FFF 12%,#FFF6E4 44%)')+img(`post_${id}.jpg`,0,o.y,1080,'-webkit-mask-image:linear-gradient(transparent 14%,#000 36%)')+
+  box(0,0,1080,1350,'linear-gradient(#FFF 10%,#FFFAEF 40%,#FFF 56%)','mix-blend-mode:multiply')+(o.ring?ring(1010,96,155,40,GOLD):'')+
+  img('logo-navy.png',o.mid?392:60,62,296)+
+  `<div style="${at};top:190px"><span class="tag">${o.tag}</span></div><div class="hd" style="${at};top:242px;font-size:${o.s||68}px">${o.h}</div><div class="sb" style="${at};top:${242+(o.s||68)*1.18*(o.h.split('<br>').length)+(o.h.includes('hb')?26:18)}px">${o.p}</div>`+
+  box(0,1256,1080,94,NAVY)+`<div style="left:60px;top:1256px;height:94px;line-height:94px;font-size:25px;font-weight:600;color:${GOLD}">${o.f}</div><div style="right:60px;top:1256px;height:94px;display:flex;align-items:center;font-size:25px;font-weight:600;color:#FFF">${GLOBE}busplanner.com</div>`};
+let id='';
 const F={
- // finished posts, 1080 x 1350: a full scene in real colours, one idea, yellow behind the words that matter
- 's1':()=>{const X=0,Y=352,k=.9;return CREAM+img('map.png',X,Y,1080,FADE(24))+box(0,Y+1000,1080,60,'#898D92')+
-   `<svg viewBox="0 0 1080 1350" width="1080" height="1350" style="left:0;top:0"><path d="M300 858H470Q498 858 498 886V1286Q498 1314 526 1314H1110" fill="none" stroke="#FFF" stroke-width="30"/><path d="M300 858H470Q498 858 498 886V1286Q498 1314 526 1314H1110" fill="none" stroke="${GOLD}" stroke-width="18"/></svg>`+
-   bus(36,880,380,'bus_big')+logo('navy')+T(84,226,92,NAVY,'What does your<br>route sheet<br><span class="hl">leave out?</span>','line-height:1.14')+
-   card(560,612,436,'Stop 7','Waits inside until<br>the bus is in sight')+card(84,948,353,'Stop 9','Road floods<br>after heavy rain')+card(560,1010,436,'Stop 12','Turn around before<br>the dead end')+
-   tag(452,858,7)+tag(498,1100,9)+tag(860,1314,12)},
- 's2':()=>street('street_dawn',1090,1010,.86,mix(.30),mix(.12),0)+front(842,1318,650)+logo('white')+T(84,226,92,W,'Would a substitute<br>understand your<br><span style="color:#FCBA30">radio codes?</span>','line-height:1.14')+
-   say(84,622,430,'Instead of','Code 4 at<br>the loop.',mix(.14),W,PALE,56)+say(84,884,474,'Say','Hold at your<br>location.',W,NAVY,'#4D6A85',64)+T(84,1186,38,W,'Use plain words<br>on the radio.','line-height:1.3;letter-spacing:0;font-weight:700'),
- 's3':()=>{const w=1900,x=-24,g=1262,t=g-w*.3017*.967,wx=n=>x+w*(.0413+.0741*n),h=w*.3017,win=n=>box(wx(n)+6,t+h*.18,w*.0605,h*.205,'#FFF1C2')+box(wx(n)+6,t+h*.292,w*.0605,7,'#B7C4CE');
-   return CREAM+img('row.png',-1180,330,2700,FADE(20))+box(0,1225,1080,125,mix(.16))+bus(x,g,w,'bus_big')+win(1)+win(6)+logo('navy')+T(84,226,82,NAVY,'Same bus. Same run.<br><span class="hl">Two different rides.</span>','line-height:1.24')+
-   num(84,506,476,'First student on','55 min',122,wx(1)+58)+num(664,560,332,'Last student on','15 min',72,wx(6)+58)+T(84,1286,36,W,'Measure from the first seat.','font-weight:700;letter-spacing:0')+R(84,1294,26,PALE,'Example times','font-weight:600;letter-spacing:0')},
- 's4':()=>CREAM+img('low.png',-60,322,1200,FADE(16))+box(0,1176,1080,174,mix(.16))+bus(64,1236,952,'bus_big')+logo('navy')+T(84,226,124,NAVY,'3 assigned.<br><span class="hl">0 boarded.</span>','font-weight:900;line-height:1.18')+week(456,576)+
-   T(84,1274,36,W,'Compare your roster with who rides.','font-weight:700;letter-spacing:0')+R(84,1282,26,PALE,'Example','font-weight:600;letter-spacing:0'),
- 's5':()=>SKYBG+img('row.png',-700,300,2700,FADE(20))+box(0,1190,1080,160,mix(.16))+
-   [[318,1100,120,.95],[214,1050,190,.9],[70,968,270,.82],[-80,850,380,.72]].map(([x,y,w,o])=>img('puff.png',x,y,w,`opacity:${o};filter:brightness(.74)`)).join('')+bus(372,1240,900,'bus_big')+
-   logo('navy')+T(84,226,168,NAVY,'0 miles.','font-weight:900')+T(84,424,84,NAVY,'Still <span class="hl">burning fuel.</span>')+T(84,1268,38,W,'Parked for a while? Turn the engine off.','font-weight:700;letter-spacing:0'),
+ // finished posts, 1080 x 1350, laid out like BusPlanner's own posts: label, headline, one line, painted scene, navy footer
+ 's1':()=>post({y:92,mid:1,tag:'DRIVER KNOWLEDGE',h:'What Does Your<br>Route Sheet<br><span class="hb">Leave Out?</span>',p:'Write down what experienced<br>drivers know before they leave.',f:'Capturing Route Knowledge'}),
+ 's2':()=>post({y:24,ring:1,tag:'EMERGENCY RESPONSE',h:'Would a Substitute<br>Understand Your<br><i>Radio Codes?</i>',p:'Plain words like “hold at your location”<br>make sense on the first call.',f:'Emergency Response'}),
+ 's3':()=>post({y:72,mid:1,tag:'MORNING ROUTES',h:'How Long Is the<br><i>First Student’s Ride?</i>',p:'Measure each route from the first<br>pickup to the school door.',f:'Student Ride Times'}),
+ 's4':()=>post({y:62,ring:1,tag:'EMPTY STOPS',s:84,h:'3 Assigned.<br><i>0 Boarded.</i>',p:'Compare your roster with who rides.<br>Then check with each family.',f:'Clean Student Data'}),
+ 's5':()=>post({y:14,mid:1,tag:'SAVE FUEL',h:'Parked for a While?<br><span class="hb">Turn the Engine Off</span>',p:'Idling burns fuel and adds<br>wear to the engine.',f:'Driving Practices'}),
  // GIF 1, ride times
  'g1a':()=>ride('street_dusk',mix(.10),'6:40 AM','First student on',60,40,mix(.04)),
  'g1b':()=>ride('street_dawn',mix(.30),'7:20 AM','Last student on',300,360,mix(.10)),
@@ -108,6 +103,6 @@ const F={
  'v2g':()=>v(W,'white',()=>street('street_day',1000,960,1,mix(.44),mix(.16),1560),cap(W,'Pick one school and<br><b>one scenario.</b>')),
  'v2h':()=>{S=0;return end('Start With<br><span class="hl">One School.</span>')}
 };
-window.IDS=Object.keys(F);window.show=k=>{S=k[0]==='v'?0:1;const h=F[k]();S=k[0]==='v'?0:1;const f=document.getElementById('f');f.style.height=H()+'px';f.innerHTML=h;return Promise.all([...f.querySelectorAll('img')].map(i=>i.decode()))};
+window.IDS=Object.keys(F);window.show=k=>{id=k;S=k[0]==='v'?0:1;const h=F[k]();S=k[0]==='v'?0:1;const f=document.getElementById('f');f.style.height=H()+'px';f.innerHTML=h;return Promise.all([...f.querySelectorAll('img')].map(i=>i.decode()))};
 document.fonts.load('800 80px Montserrat').then(()=>show(location.hash.slice(1)||'s1'));
 </script></body></html>
