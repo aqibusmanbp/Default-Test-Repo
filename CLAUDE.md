@@ -44,8 +44,9 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - The supporting text box is exactly as wide as the headline, with two lines that nearly fill it.
 - The key words of every headline are yellow, or navy on a rounded yellow block.
 - A scene is a soft illustration with the same amount of detail in every post of a set: painted light and shade, hair in soft
-  strokes, a zip, cuffs, leaves, things on the desk. The people are clearly drawn characters with simple, smooth faces. Not
-  semi-realistic like a photo, and not plain flat shapes either (both were sent back on the emergency post).
+  strokes, a zip, cuffs, leaves, things on the desk. People are drawn adults with natural faces and proportions,
+  like the drivers in the route knowledge post. Not a cartoon (big eyes, pink cheeks, round face), and not plain flat shapes
+  (both were sent back on the emergency post).
 - People look like staff and students in an American school district, the audience of the posts.
 - The scene has a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
   and royal blue clothes, soft greens, pale houses or a school. Not empty streets, cards or pins.
