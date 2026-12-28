@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Storyboard for a 47 second vertical BusPlanner video about Pasco County Schools going from 436 routes to 273. Thirteen shots, each with three still frames, its timing, the voice line and the movement, for review before any render.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#001B35);--ink:light-dark(#00274C,#F3F7FB);--soft:light-dark(#3E5771,#B9C9D9);--line:light-dark(#D3DEE8,#1F4468);--band:light-dark(#FCBA30,#FCBA30)}
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#001B35);--ink:light-dark(#00274C,#F3F7FB);--soft:light-dark(#3E5771,#B9C9D9);--line:light-dark(#D3DEE8,#1F4468);--band:#00274C}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
@@ -13,18 +13,18 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:800;letter-spacin
 h2{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:0 0 6px}
 h3{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
 p{margin:0 0 12px;max-width:68ch}
-.top{background:var(--band);color:#00274C;padding:28px 0 34px}
+.top{background:var(--band);color:#FFFFFF;padding:28px 0 34px}
 .logo{width:190px;display:block;margin-bottom:30px}
 .top p{font-size:18px;font-weight:600;margin:0}
 .strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px;margin-top:28px}
-.strip a{color:#00274C;text-decoration:none;font-size:14px;font-weight:700;text-align:center}
-.strip a:focus-visible,.strip a:hover{outline:4px solid #00274C;outline-offset:2px}
+.strip a{color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;text-align:center}
+.strip a:focus-visible,.strip a:hover{outline:4px solid #FCBA30;outline-offset:2px}
 .strip img,.fr img{width:100%;height:auto;display:block;aspect-ratio:9/16}
 .shot{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;padding:48px 0;border-top:1px solid var(--line);align-items:start}
 .shot:first-child{border-top:0}
 .fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
 .fr figure{margin:0}.fr figcaption{font-size:14px;font-weight:600;color:var(--soft);padding-top:6px;font-variant-numeric:tabular-nums}
-.fr img{outline:1px solid var(--line)}.strip img{outline:2px solid #00274C}
+.fr img{outline:1px solid var(--line)}.strip img{outline:1px solid #48647F}
 .when{font-weight:700;color:var(--soft);margin-bottom:18px;font-variant-numeric:tabular-nums}
 blockquote{margin:0 0 20px;font-size:21px;line-height:1.4;font-weight:700}
 dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:0;color:var(--soft)}
@@ -35,13 +35,13 @@ dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:0;color:var(--soft)}
 @media(max-width:520px){.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.fr{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header class="top"><div class="in"><img class="logo" src="logo-navy-mono.png" alt="BusPlanner">
+<header class="top"><div class="in"><img class="logo" src="logo-white.png" alt="BusPlanner">
 <h1>436 routes, 220 drivers</h1>
-<p>Video 1 storyboard, round 3. 13 shots, 47 seconds, vertical, with voice and music. Nothing gets rendered until you approve this.</p>
+<p>Video 1 storyboard, round 4. 13 shots, 47 seconds, vertical, with voice and music. Nothing gets rendered until you approve this.</p>
 <nav class="strip" id="strip" aria-label="Jump to a shot"></nav></div></header>
 <main class="in" id="shots"></main>
 <section class="end"><div class="in two"><div><h2>Runs through the whole video</h2><ul>
-<li>One thing to look at in each shot, on navy, white, pale blue or yellow.</li>
+<li>One thing to look at in each shot, on navy, white or pale blue. No text sits on a full yellow background.</li>
 <li>Brand circles follow the booth video: one to a scene, and a pair in opposite corners on the closing screen.</li>
 <li>Whenever the voice talks about the software, a real BusPlanner screen is in use on the laptop.</li>
 <li>Grey on the bus means there is no driver.</li>
@@ -55,22 +55,22 @@ dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:0;color:var(--soft)}
 <li>Someone listens to the voice level, and to the music join at about 0:37.</li></ul></div></div></section>
 <script>{
 const S=[
-["The question",0,5.5,"What would you do with 436 routes and only 220 drivers?","A poster. Routes sit on navy, drivers sit on yellow, and two big buses stand between them. The whole question is there from the first frame.","The buses drive toward the viewer and bounce to the beat. On “220”, one of the two loses its colour, because 220 is about half of 436.","New opening. The question itself is now the design, not a caption under a picture.",[0,2.5,4.9]],
-["Pasco County Schools",5.5,8.7,"That was the reality at Pasco County Schools.","The school street.","A yellow bar sweeps in. The bus drives in and stops at the school.","",[5.75,6.5,8.2]],
-["The team’s data",8.7,12,"So the team turned to their data in BusPlanner.","The real Stop Sets screen, working on the laptop.","The view moves in. The cursor goes down the list, and each set of stops lights up on the map as it is picked.","The screen now works instead of standing still.",[9.6,10.15,11.4]],
-["20 stops",12,16.9,"In some areas, buses were stopping 20 times in one neighborhood.","One number, one bus and one line crowded with 20 stops.","The bus drives along the line. Each stop it reaches turns yellow and the number counts up, to 20 on “20 times”.","",[12.9,13.9,16.3]],
-["3 stops",16.9,19.1,"Three stops would have been enough.","The same frame with only three stops.","The bus covers the same line in three stops.","",[17.5,18,18.7]],
-["Something bigger",19.1,21.8,"Then GPS showed something bigger.","The real GPS screen that compares the planned route with the one the bus drove.","The cursor clicks “Compare to Actual”. The purple path draws itself over the green plan and leaves it.","The software replaces the text and ring. The navy background stays.",[19.8,20.5,21.5]],
+["The question",0,5.5,"What would you do with 436 routes and only 220 drivers?","One navy frame, read top to bottom: 436 routes first, large and yellow. Then 220 drivers, about half the size. Then one bus, clear of the words.","The bus moves gently toward the viewer. On “220”, half of it loses its colour, because 220 is about half of 436.","One bus instead of two, one background instead of two, and nothing touches the words.",[0,2.5,4.9]],
+["Pasco County Schools",5.5,8.7,"That was the reality at Pasco County Schools.","The school street.","A yellow bar sweeps in. The bus drives in and stops at the school.","Softer colours on the school, trees and sky, so the bus and the words come first.",[5.75,6.5,8.2]],
+["The team’s data",8.7,12,"So the team turned to their data in BusPlanner.","The real Stop Sets screen, working on the laptop, in front of a light yellow circle.","The view moves in. The cursor goes down the list, and each set of stops lights up on the map as it is picked.","The laptop has a darker base and a clear edge, and the circle lifts it off the white.",[9.6,10.15,11.4]],
+["20 stops",12,16.9,"In some areas, buses were stopping 20 times in one neighborhood.","One light yellow number, with one bus below it.","The bus drives in as the number counts up, to 20 on “20 times”.","The line and circles are gone. The number is light yellow and clear of the bus.",[12.9,13.9,16.3]],
+["3 stops",16.9,19.1,"Three stops would have been enough.","The same frame, counting only to 3.","The bus rolls and stops three times as the number counts up.","The same fixes as shot 4.",[17.5,18,18.7]],
+["Something bigger",19.1,21.8,"Then GPS showed something bigger.","The real GPS screen that compares the planned route with the one the bus drove.","The cursor clicks “Compare to Actual”. The purple path draws itself over the green plan and leaves it.","The laptop and the caption sit lower. The laptop also has the clearer edge from shot 3.",[19.8,20.5,21.5]],
 ["17K of 51K",21.8,27.8,"Out of 51,000 eligible students, more than 17,000 weren’t riding.","The brand ring as a chart. The full ring is all eligible students.","On “17,000”, a third of the ring fills with navy and 51K changes to 17K.","",[22.7,24.4,27.2]],
 ["The new plan",27.8,31.6,"So they rebuilt the plan around the students who do.","The same ring, closed in yellow around one bus.","No cut from shot 7. The navy part slides away, then the yellow ring draws itself around the bus.","",[28.2,29.1,31.2]],
 ["436 to 273",31.6,35.5,"436 routes became 273.","One large yellow number on navy, with a bar under it.","The number counts down from 436 to 273 and the bar shortens by the same share.","",[32.6,33.75,35]],
-["Mid-year",35.5,37.6,"And they did it mid-year.","Large type on yellow. The ring stands for the school year.","The ring fills and stops halfway, on “mid-year”.","",[35.95,36.9,37.2]],
-["Short on drivers?",37.6,39.3,"Short on drivers?","The navy and yellow of the opening again, with one bus close up.","The bus loses its colour on “drivers?”.","Restyled to match the new opening.",[38.05,38.35,38.9]],
-["The answer",39.3,42.5,"The answer may already be in your data.","Large type, with the real student eligibility chart on the laptop.","The chart fills in slice by slice, then its counts appear.","A different screen from shot 3, and it now works.",[40.3,40.9,42.1]],
-["Book a Demo",42.5,46.9,"","Logo, “Start With Your Data.”, the Book a Demo button and busplanner.com, with a brand ring in two corners.","The words appear, then the button and the web address land on the beat. The music ends on a downbeat.","The button has twice the space above it, and the web address moved down with it.",[42.95,43.5,46]]];
+["Mid-year",35.5,37.6,"And they did it mid-year.","Large navy type on white. The ring stands for the school year.","The ring fills in yellow and stops halfway, on “mid-year”.","White background instead of yellow.",[35.95,36.9,37.2]],
+["Short on drivers?",37.6,39.3,"Short on drivers?","The bus from the opening again, on navy.","The bus loses its colour on “drivers?”.","It had navy text on yellow too, so I fixed it the same way. It matches the new opening.",[38.05,38.35,38.9]],
+["The answer",39.3,42.5,"The answer may already be in your data.","Large type, with the real student eligibility chart on the laptop.","The chart fills in slice by slice, then its counts appear.","The laptop has the clearer edge from shot 3.",[40.3,40.9,42.1]],
+["Book a Demo",42.5,46.9,"","Logo, “Start With Your Data.”, the Book a Demo button and busplanner.com, with a brand ring in two corners.","The words appear, then the button and the web address land on the beat. The music ends on a downbeat.","",[42.95,43.5,46]]];
 const t=s=>{const r=Math.round(s*10)/10;return "0:"+(r<10?"0":"")+r.toFixed(1)},n=i=>String(i+1).padStart(2,"0");
-const OPT=`<section class="shot"><div class="fr">${[["d",.5],["e",2.5],["f",4.9]].map(([k,x])=>`<figure><img src="frames/s01${k}.jpg" alt="Second option for shot 1, at ${t(x)}"><figcaption>${t(x)}</figcaption></figure>`).join("")}</div><div><h3>Shot 1, second option</h3><div class="when">Same words, same length</div><dl><dt>Movement</dt><dd>A line of buses drives past at speed. On “220” they stop and every other bus loses its colour.</dd><dt>Which one</dt><dd>I recommend the first. The buses are larger and face the viewer, so it stops the scroll better. This one has more movement.</dd></dl></div></section>`;
+const OPT=`<section class="shot"><div class="fr">${[["d",.5],["e",2.5],["f",4.9]].map(([k,x])=>`<figure><img src="frames/s01${k}.jpg" alt="Second option for shot 1, at ${t(x)}"><figcaption>${t(x)}</figcaption></figure>`).join("")}</div><div><h3>Shot 1, second option</h3><div class="when">Same words, same length</div><dl><dt>Movement</dt><dd>A line of buses drives past at speed. On “220” they stop and every other bus loses its colour.</dd><dt>Changed in round 4</dt><dd>More space between the logo and the first line, and between the bus and the words. Pale blue replaces the yellow.</dd><dt>Which one</dt><dd>I recommend the first. It has one clear order and one bus. This one has more movement.</dd></dl></div></section>`;
 document.querySelector("#strip").innerHTML=S.map((s,i)=>`<a href="#shot-${i+1}"><img src="frames/s${n(i)}c.jpg" alt="">${i+1}</a>`).join("");
 document.querySelector("#shots").innerHTML=S.map(([h,a,b,v,p,m,c,f],i)=>`<section class="shot" id="shot-${i+1}"><div class="fr">${f.map((x,k)=>`<figure><img src="frames/s${n(i)}${"abc"[k]}.jpg" alt="Shot ${i+1}, ${h}, at ${t(x)}"><figcaption>${t(x)}</figcaption></figure>`).join("")}</div>
-<div><h3>Shot ${i+1}: ${h}</h3><div class="when">${t(a)} to ${t(b)}, ${(b-a).toFixed(1)} seconds</div><blockquote>${v?"“"+v+"”":"No voice, music only"}</blockquote><dl><dt>Picture</dt><dd>${p}</dd><dt>Movement</dt><dd>${m}</dd>${c?`<dt>Changed in round 3</dt><dd>${c}</dd>`:""}</dl></div></section>${i?"":OPT}`).join("");
+<div><h3>Shot ${i+1}: ${h}</h3><div class="when">${t(a)} to ${t(b)}, ${(b-a).toFixed(1)} seconds</div><blockquote>${v?"“"+v+"”":"No voice, music only"}</blockquote><dl><dt>Picture</dt><dd>${p}</dd><dt>Movement</dt><dd>${m}</dd>${c?`<dt>Changed in round 4</dt><dd>${c}</dd>`:""}</dl></div></section>${i?"":OPT}`).join("");
 }</script></body></html>

@@ -46,9 +46,14 @@ Image.fromarray(a).save(A("bus_idle.png"))
 # the streets, from the top of the picture to the kerb; 2.1 output pixels to a pixel of the 1575 px preview
 T = Image.open(os.path.join(SRC, "town/a.jpg")).convert("RGB")
 u = T.width / 1575
+SOFT = (.50, .34)
 for name, (x0, y0, x1, y1) in {"street_a": (0, 0, 1575, 530.5)}.items():
     c = T.crop([round(v * u) for v in (x0, y0, x1, y1)])
-    c.resize((round((x1 - x0) * 2.1), round((y1 - y0) * 2.1)), Image.LANCZOS).save(A(name + ".jpg"), quality=95)
+    c = c.resize((round((x1 - x0) * 2.1), round((y1 - y0) * 2.1)), Image.LANCZOS)
+    v = np.asarray(c).astype(float)                                         # softer than the stock file, so the bus and the words lead: less colour, then a light veil
+    v = v @ np.array([[.299], [.587], [.114]]) * (1 - SOFT[0]) + v * SOFT[0]
+    v = v * (1 - SOFT[1]) + np.array([238, 243, 247]) * SOFT[1]
+    Image.fromarray(v.round().astype("uint8")).save(A(name + ".jpg"), quality=95)
 
 # the brand guide's laptop with the real BusPlanner Pro screen, off its plain white page
 L = Image.open(SCREEN).convert("RGB")
@@ -70,8 +75,24 @@ fx, fy = al.getbbox()[:2]
 lap = np.asarray(Image.open(A("laptop.png"))).copy()
 sx, sy, sw, sh = 517 - fx, 359 - fy, 884, 544
 lap[sy:sy + sh, sx:sx + sw] = (255, 255, 255, 255)
-Image.fromarray(lap).save(A("laptop.png"))
-print("laptop", lap.shape[1], lap.shape[0], "screen", sx, sy, sw, sh)
+# it has to stand off a white, a pale and a navy page: a space-grey base, less wide, and a metal edge on the black lid
+y0 = 908 - fy
+base = Image.fromarray(lap[y0:]).resize((1092, lap.shape[0] - y0), Image.LANCZOS)
+b = np.asarray(base).copy()
+b[..., :3] = (b[..., :3] * .60 + np.array([4, 10, 18])).round()
+off = (lap.shape[1] - 1092) // 2
+new = lap[:, off:off + 1092].copy()
+new[y0:] = b
+on = new[:y0, :, 3] > 128
+core = on.copy()
+for _ in range(4):
+    q = core.copy()
+    q[1:] &= core[:-1]; q[0] = False; q[:, 1:] &= core[:, :-1]; q[:, :-1] &= core[:, 1:]
+    core = q
+new[:y0][on & ~core] = (142, 152, 163, 255)
+sx -= off
+Image.fromarray(new).save(A("laptop.png"))
+print("laptop", new.shape[1], new.shape[0], "screen", sx, sy, sw, sh)
 
 
 def idle(src, out):

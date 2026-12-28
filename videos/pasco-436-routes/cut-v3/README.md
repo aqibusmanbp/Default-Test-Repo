@@ -12,5 +12,7 @@ brand-video storyboard r1, frame 07, and the three product screens from BusPlann
 library: stop sets, planned against actual GPS, eligibility chart) and `audio/music*` (Envato, "Product Launch" by blacktrendmusic, licensed by a person).
 The voice is ElevenLabs, Jace Thornton Bradford.
 
+Colours and spacing follow the review rules in the repository's `CLAUDE.md`.
+
 Before posting: Pasco County Schools' written OK, a check that the map on the laptop holds no customer data, and a listen by a person.
 Say "436 routes became 273" only: 273 is still more than 220 drivers.

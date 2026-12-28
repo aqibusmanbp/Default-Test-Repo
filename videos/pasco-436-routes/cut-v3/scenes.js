@@ -1,6 +1,6 @@
 // Every shot is one full 1080 x 1920 picture with one thing to look at. The buses and the school are Freepik stock in their own colours,
 // the laptop is the brand guide's with a real BusPlanner screen, and the ring is the guide's: one to a frame. This file places and moves them.
-const NAVY = '#00274C', GOLD = '#FCBA30', PALE = '#E2ECF4', SKY = '#A7DEF3', ROAD = '#56606B';
+const NAVY = '#00274C', GOLD = '#FCBA30', PALE = '#E2ECF4', MID = '#0D3459', LIGHT = '#FEEBC0', SOFT = '#FDDC97', SKY = '#D3E6EF', ROAD = '#5A6878';
 const LOGOS = '../../../storyboards/why-school-buses-yellow/assets/logo-';
 const NAMES = ['bus_right.png', 'bus_left.png', 'bus_front.png', 'bus_idle.png', 'hub.png', 'laptop.png', 'bus_right_idle.png', 'ui_stops.png', 'ui_gps0.png', 'ui_gps.png', 'ui_chart0.png', 'ui_chart.png', 'street_a.jpg'];
 const IM = {};
@@ -30,14 +30,14 @@ const ring = (x, y, r, w, c) => `<div style="width:${px(2 * r + w)};height:${px(
 const arc = (x, y, r, w, c, a, b) => b - a < .001 ? '' : `<svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none"><circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" stroke-width="${w}" pathLength="1000" stroke-dasharray="${(1000 * (b - a)).toFixed(1)} 1000" transform="rotate(${(360 * a - 90).toFixed(2)} ${x} ${y})"/></svg>`;
 const num = (v, y, size, c, css = '') => `<div class="n" style="width:1080px;transform:translate(0,${px(y)});font-size:${size}px;color:${c};${css}">${v}</div>`;
 
-// shot 11: the driverless bus from the opening again, close up, losing the last of its colour
-function hero(t, gone, k) {
-  const g = 1140, w = 760, cut = 1080 * (1 - gone), one = (n, a, b) => b - a < 1 ? '' : `<div style="width:1080px;height:1920px;clip-path:inset(0 ${px(1080 - b)} 0 ${px(a)})">` + im(n, 540 - w / 2, g - w * .985, w, {o: '50% 98%', s: k}) + '</div>';
-  return fill(NAVY) + box(0, 1120, 1080, 800, GOLD) + one('bus_front', 0, cut) + one('bus_idle', cut, 1080);
+// one bus, face on, over the soft brand circle; the right-hand part of it (gone, 0 to 1) has lost its colour
+function hero(cy, ground, w, gone, k = 1) {
+  const cut = 1080 * (1 - gone), one = (n, b) => `<div style="width:1080px;height:1920px;clip-path:inset(0 ${px(1080 - b)} 0 0)">` + im(n, 540 - w / 2, ground - w * .985, w, {o: '50% 98%', s: k}) + '</div>';
+  return box(540 - w * .66, cy - w * .66, w * 1.32, w * 1.32, MID, 'border-radius:50%') + (gone > 0 ? one('bus_idle', 1080) : '') + (gone < 1 ? one('bus_front', cut) : '');
 }
-// the brand guide's laptop with a live screen: html in the screenshot's own pixels, W wide. The laptop is 1240 wide, its screen 884 x 544 at 177, 21
-const laptop = (html, W, cy, w, s = 1) => { const k = w / 1240 * s; return `<div style="width:1240px;height:627px;transform-origin:0 0;transform:translate(${px(540 - 620 * k)},${px(cy - 313 * k)}) scale(${k.toFixed(5)})">` + im('laptop', 0, 0, 1240) +
-  `<div style="left:177px;top:21px;width:884px;height:544px;overflow:hidden"><div style="width:${W}px;height:${W}px;transform-origin:0 0;transform:scale(${(884 / W).toFixed(5)})">${html}</div></div></div>`; };
+// the brand guide's laptop with a live screen: html in the screenshot's own pixels, W wide. The laptop is 1092 wide, its screen 884 x 544 at 103, 21
+const laptop = (html, W, cy, w, s = 1) => { const k = w / 1092 * s; return `<div style="width:1092px;height:627px;transform-origin:0 0;transform:translate(${px(540 - 546 * k)},${px(cy - 313 * k)}) scale(${k.toFixed(5)})">` + im('laptop', 0, 0, 1092) +
+  `<div style="left:103px;top:21px;width:884px;height:544px;overflow:hidden"><div style="width:${W}px;height:${W}px;transform-origin:0 0;transform:scale(${(884 / W).toFixed(5)})">${html}</div></div></div>`; };
 const at = (n, w) => `<img src="${IM[n].src}" style="width:${w}px">`;
 const cursor = (P, t, press = []) => { let i = 0; while (i < P.length - 1 && t > P[i + 1][0]) i++; const a = P[i], b = P[i + 1] || a, p = b === a ? 0 : io((t - a[0]) / (b[0] - a[0])), s = 1.9 - (press.some(c => t > c && t < c + .13) ? .35 : 0);
   return `<svg width="20" height="26" viewBox="0 0 20 26" style="transform-origin:0 0;transform:translate(${px(a[1] + (b[1] - a[1]) * p)},${px(a[2] + (b[2] - a[2]) * p)}) scale(${s})"><path d="M1.5 1.5V20L6 16L9 23.5L12.5 22L9.5 14.7H16Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/></svg>`; };
@@ -70,42 +70,36 @@ function chart(t) {
   return at('ui_chart0', 1176) + `<svg width="1176" height="723" viewBox="0 0 1176 723"><defs><clipPath id="pc"><path d="M670 239L${x0} ${y0}A${R} ${R} 0 ${a > Math.PI ? 1 : 0} 1 ${x} ${y}Z"/></clipPath><clipPath id="pb"><rect x="480" y="100" width="378" height="282"/></clipPath><mask id="pr" maskUnits="userSpaceOnUse" x="0" y="0" width="1176" height="723">${rows}</mask></defs>` +
     (p > 0 ? `<g clip-path="url(#pb)"><image href="${IM.ui_chart.src}" width="1176" height="723" clip-path="url(#pc)"/></g>` : '') + `<image href="${IM.ui_chart.src}" width="1176" height="723" mask="url(#pr)"/></svg>` + cursor([[0, 1000, 470], [1.3, 1000, 470], [1.9, 985, 300]], t);
 }
-// one road line and its stops: 20 crowded, then 3
-const LINE = 1062;
-const stop = (x, on, r, s = 1) => s <= 0 ? '' : `<div style="width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${on ? GOLD : '#FFFFFF'};border:${px(r * .3)} solid ${NAVY};transform:translate(${px(x - r)},${px(LINE - r)}) scale(${s.toFixed(3)})"></div>`;
+// the bus and its count, the number clear above it. For three it rolls on, stands, rolls on; twenty stops go by too fast for that, so there only the number ticks
+const GO = 1070, steps = (u, n) => { const k = Math.min(n, Math.floor(u * n)); return k >= n ? 1 : (k + io((u * n - k) / .72)) / n; };
 const RC = {x: 540, y: 740, r: 350, w: 84}, OUT = 17713 / 51525;
 
 const SCENES = {
-  // the question as a poster: routes on navy, drivers on yellow, two buses between them. On "220" one of the two loses its colour
-  hook: t => { const T = SAID.hook, g = cl((t - T + .1) / .3), L = 1120;
-    const q = (y, c, a, n, b) => `<div class="po" style="transform:translate(108px,${y}px);color:${c}">${a}<b${y < 600 ? ` style="color:${GOLD}"` : ''}>${n} <i>${b}</i></b></div>`, words = q(332, '#FFFFFF', 'What would you do with', 436, 'routes') + q(L + 40, NAVY, 'and only', 220, 'drivers?');
-    const base = fill(NAVY) + box(0, L, 1080, 800, GOLD);
+  // the question. First the routes, large and yellow; then the drivers, half the size; then one bus, clear of the words, that loses half its colour on "220"
+  hook: t => { const T = SAID.hook, g = io((t - T + .1) / .6), po = (y, c, a, n, b, z) => `<div class="po" style="transform:translate(108px,${y}px);color:${c}">${a}<b style="font-size:${z}px;${n === 436 ? 'color:' + GOLD : ''}">${n}<i style="margin-left:${z === 150 ? 30 : 22}px;font-size:${z === 150 ? 118 : z * .4}px">${b}</i></b></div>`;
     if (window.V === 'drive') {                                               // the other option: a line of buses drives past and stops
-      const w = 800, pitch = 860, stopAt = T + .1, tr = t < stopAt - .9 ? t : stopAt - .9 + .45 * (1 - Math.pow(1 - cl((t - stopAt + .9) / .9), 2)), off = 700 * (tr - stopAt + .45); let h = base;
-      for (let i = -8; i < 3; i++) { const x = 240 + i * pitch + off; if (x > -w && x < 1080) h += bus('right', x, L + 8, w, off + i * pitch) + (i % 2 === 0 && g > 0 ? `<div style="opacity:${g.toFixed(2)}">` + bus('right', x, L + 8, w, off + i * pitch, '_idle') + '</div>' : ''); }
-      return h + words; }
-    const k = .86 + .14 * out(t / .5) + .004 * t, hop = (x, d, on) => { const b = on ? 12 * Math.abs(Math.sin(Math.PI * (t / B + d))) : 0; return px(L + 14 - 484 * .985 * 1.02 - b); };
-    const one = (n, x, d, on) => im(n, x, parseFloat(hop(x, d, on)), 494, {s: k, o: '50% 98%'});
-    return base + one('bus_front', 34, 0, 1) + one('bus_front', 552, .5, g < 1) + (g > 0 ? `<div style="opacity:${g.toFixed(2)}">` + one('bus_idle', 552, .5, g < 1) + '</div>' : '') + words; },
+      const L = 1080, w = 800, pitch = 860, stopAt = T + .1, tr = t < stopAt - .9 ? t : stopAt - .9 + .45 * (1 - Math.pow(1 - cl((t - stopAt + .9) / .9), 2)), off = 700 * (tr - stopAt + .45), q = cl((t - T + .1) / .3); let h = fill(NAVY) + box(0, L, 1080, 1920 - L, PALE);
+      for (let i = -8; i < 3; i++) { const x = 240 + i * pitch + off; if (x > -w && x < 1080) h += bus('right', x, L + 8, w, off + i * pitch) + (i % 2 === 0 && q > 0 ? `<div style="opacity:${q.toFixed(2)}">` + bus('right', x, L + 8, w, off + i * pitch, '_idle') + '</div>' : ''); }
+      return h + po(396, '#FFFFFF', 'What would you do with', 436, 'routes', 232) + po(L + 76, NAVY, 'and only', 220, 'drivers?', 232); }
+    return fill(NAVY) + hero(1470, 1740, 610, .5 * g, .9 + .1 * out(t / .5) + .004 * t) + po(376, '#FFFFFF', 'What would you do with', 436, 'routes', 268) + po(768, '#FFFFFF', 'and only', 220, 'drivers?', 150); },
   pasco: t => street('street_a', 960 + 34 * t) + bus('right', -1000 + 1070 * out(t / 1.3) + 10 * t, GROUND, 930, 1070 * out(t / 1.3) + 50 * t),
-  data: t => fill('#FFFFFF') + laptop(stops(t), 1078, 800 + 900 * (1 - out((t + .1) / .6)), 1000 + 330 * io((t - .35) / 1)),
-  twenty: t => { const T = SAID.twenty, n = Math.max(0, Math.min(20, Math.floor(20 * t / T + .001))), nose = 27 + 54 * 20 * Math.min(t, T) / T - 27;
-    return fill(PALE) + num(n || 1, 335, 600, NAVY) + bus('right', nose - 800, LINE - 6, 800, nose) + box(0, LINE - 7, 1080, 14, NAVY) + Array.from({length: 20}, (_, i) => stop(27 + 54 * i, i < n, 21)).join(''); },
-  three: t => { const nose = 1010 * io((t + .1) / 1.7) + 14 * t; return fill(PALE) + num(3, 335, 600, NAVY) + bus('right', nose - 800, LINE - 6, 800, nose) + box(0, LINE - 7, 1080, 14, NAVY) + [180, 540, 900].map(x => stop(x, nose >= x, 38)).join(''); },
-  gps: t => fill(NAVY) + ring(1080, 200, 330, 84, '#0D3459') + laptop(compare(t), 874, 800, 1000 + 330 * io((t - .2) / 1)),
+  data: t => fill('#FFFFFF') + box(540 - 400, 800 - 400, 800, 800, LIGHT, 'border-radius:50%') + laptop(stops(t), 1078, 860 + 900 * (1 - out((t + .1) / .6)), 910 + 90 * io((t - .35) / 1)),
+  twenty: t => { const u = cl(t / SAID.twenty), n = Math.max(1, Math.floor(20 * u + .001)); return fill('#FFFFFF') + num(n, 290, 520, SOFT) + bus('right', -560 + 700 * u + 6 * t, GO, 800, 700 * u); },
+  three: t => { const u = cl((t + .1) / 1.7), n = Math.max(1, Math.min(3, Math.floor(3 * u + .3))); return fill('#FFFFFF') + num(n, 290, 520, SOFT) + bus('right', -560 + 700 * steps(u, 3) + 6 * t, GO, 800, 700 * steps(u, 3)); },
+  gps: t => fill(NAVY) + ring(1080, 200, 330, 84, MID) + laptop(compare(t), 874, 860, 910 + 90 * io((t - .2) / 1)),
   // the ring is all eligible students; the navy part is the 17,713 of 51,525 who were not riding
   third: t => { const no = t > SAID.third, a = OUT * io((t - SAID.third + .15) / .9), s = .9 + .1 * out(t / .5); return fill(PALE) + `<div style="width:1080px;height:1920px;transform-origin:540px 740px;transform:scale(${s.toFixed(4)})">` +
     ring(RC.x, RC.y, RC.r, RC.w, '#FFFFFF') + arc(RC.x, RC.y, RC.r, RC.w, NAVY, 0, a) + '</div>' + num(no ? '17K' : '51K', 602, 236, NAVY, 'letter-spacing:-3px') + num(no ? 'of 51K' : 'Eligible', 830, 62, NAVY, 'letter-spacing:-1px;font-weight:800'); },
   // the navy part leaves and the ring closes in yellow around the bus: the plan is drawn again, around the students who ride
   school: t => { const p = io(t / 1), q = io((t - .55) / 1.1), s = out((t - .7) / .35); return fill(PALE) + ring(RC.x, RC.y, RC.r, RC.w, '#FFFFFF') + arc(RC.x, RC.y, RC.r, RC.w, NAVY, OUT * p, OUT) + arc(RC.x, RC.y, RC.r, RC.w, GOLD, 0, q) +
     (s > 0 ? im('bus_front', 540 - 215, 740 - 222, 430, {s, o: '50% 50%'}) : num('17K', 602, 236, NAVY, `letter-spacing:-3px;opacity:${(1 - cl(t / .3)).toFixed(2)}`) + num('of 51K', 830, 62, NAVY, `letter-spacing:-1px;font-weight:800;opacity:${(1 - cl(t / .3)).toFixed(2)}`)); },
-  routes: t => { const p = io((t - SAID.routes + .15) / .8), v = 436 - 163 * p, n = Math.round(v); return fill(NAVY) + ring(1080, 200, 330, 84, '#0D3459') +
-    `<div class="lft" style="transform:translate(108px,620px)"><b>${n}</b><i>Routes</i></div>` + box(108, 1170, 864, 56, '#0D3459', 'border-radius:28px') + box(108, 1170, 864 * v / 436, 56, GOLD, 'border-radius:28px'); },
-  mid: t => { const p = .5 * io((t - SAID.mid + .25) / .7); return fill(GOLD) + ring(540, 1240, 265, 84, '#FDD27A') + arc(540, 1240, 265, 84, NAVY, 0, p); },
-  short: t => hero(t, io((t - SAID.short + .3) / .55), 1 + .012 * t),
-  answer: t => fill(PALE) + laptop(chart(t - .4), 1176, 1390 + 860 * (1 - out((t + .1) / .6)), 1040 + 200 * io((t - .6) / 1.2)),
+  routes: t => { const p = io((t - SAID.routes + .15) / .8), v = 436 - 163 * p, n = Math.round(v); return fill(NAVY) + ring(1080, 200, 330, 84, MID) +
+    `<div class="lft" style="transform:translate(108px,620px)"><b>${n}</b><i>Routes</i></div>` + box(108, 1170, 864, 56, MID, 'border-radius:28px') + box(108, 1170, 864 * v / 436, 56, GOLD, 'border-radius:28px'); },
+  mid: t => { const p = .5 * io((t - SAID.mid + .25) / .7); return fill('#FFFFFF') + ring(540, 1240, 265, 84, PALE) + arc(540, 1240, 265, 84, GOLD, 0, p); },
+  short: t => fill(NAVY) + hero(760, 1110, 690, io((t - SAID.short + .3) / .55), 1 + .012 * t),
+  answer: t => fill(PALE) + laptop(chart(t - .4), 1176, 1380 + 860 * (1 - out((t + .1) / .6)), 920 + 80 * io((t - .6) / 1.2)),
   end: t => fill('#FFFFFF') + ring(1080, 0, 330 * (.8 + .2 * out(t / .6)) + 6 * t, 84, GOLD) + ring(0, 1920, 330 * (.8 + .2 * out(t / .6)) + 6 * t, 84, GOLD),
 };
-const TYPE = {mid: 1, answer: 1}, LOGO = {hook: 'white', short: 'white', mid: 'navy-mono', gps: 'white', routes: 'white'};
+const TYPE = {mid: 1, answer: 1}, LOGO = {hook: 'white', short: 'white', gps: 'white', routes: 'white'};
 const WIPE = {data: 'circle', gps: 'circle', third: 'circle', mid: 'circle', answer: 'circle', end: 'circle'};   // the others: a gold bar crosses
 const FLOW = {school: 1};                                                                                           // no hand-over: the ring carries on
