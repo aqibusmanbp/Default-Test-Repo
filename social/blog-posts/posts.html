@@ -6,9 +6,11 @@
 .cap{left:0;width:1080px;text-align:center;font-weight:800;font-size:78px;line-height:1.24;letter-spacing:-.016em;white-space:nowrap}
 .cap b,.hl{background:#FCBA30;color:#00274C;padding:0 14px;font-weight:800}
 .note{background:#FEEBC0;color:#00274C;font-weight:700;display:flex;align-items:center;padding:0 26px;line-height:1.22;letter-spacing:-.01em}
- .tag{display:inline-block;background:#FCBA30;color:#00274C;border-radius:20px;height:38px;line-height:38px;padding:0 28px;font-size:17px;font-weight:700;letter-spacing:.09em}
- .hd{font-weight:700;color:#00274C;line-height:1.18;letter-spacing:-.012em}.hd i{font-style:normal;color:#FCBA30}.hb{background:#FCBA30;border-radius:9px;padding:0 18px 2px}
- .sb{font-weight:500;font-size:30px;line-height:1.36;color:#34506E}
+ .tag{display:inline-block;background:#FCBA30;color:#00274C;border-radius:21px;height:42px;line-height:42px;padding:0 28px;font-size:19px;font-weight:700;letter-spacing:.08em}
+ /* the supporting text takes exactly the width of the headline */
+ #f .copy{display:grid;grid-template-columns:max-content}#f .copy p{position:static}.copy .sb{width:0;min-width:100%}
+ .hd{font-weight:700;font-size:70px;color:#00274C;line-height:1.2;letter-spacing:-.012em;white-space:nowrap}.hd i{color:#FCBA30}.hb{background:#FCBA30;border-radius:9px;padding:0 16px 2px}
+ .sb{font-weight:500;font-size:32px;line-height:1.36;color:#34506E;margin-top:22px}
 </style></head><body><div id="f"></div><script>
 const NAVY='#00274C',GOLD='#FCBA30',PALE='#E2ECF4',LIGHT='#FEEBC0',SOFT='#FDDC97',W='#FFFFFF',MID='#0D3459';
 const mix=t=>'rgb('+[[0,226],[39,236],[76,244]].map(([a,b])=>Math.round(a+(b-a)*t)).join()+')';
@@ -56,18 +58,18 @@ const say=(x,y,w,who,t,bg,c,c2,f)=>`<div style="left:${x}px;top:${y}px;width:${w
 const GLOBE=`<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2" style="position:static;margin-right:18px"><circle cx="15" cy="15" r="13.5"/><ellipse cx="15" cy="15" rx="6" ry="13.5"/><path d="M1.5 15H28.5M3.6 8.4H26.4M3.6 21.6H26.4"/></svg>`;
 const post=o=>{const at=o.mid?'left:0;width:1080px;text-align:center':'left:60px;width:900px';
  return box(0,0,1080,1350,'linear-gradient(#FFF 12%,#FFF6E4 44%)')+img(`post_${id}.jpg`,0,o.y,1080,'-webkit-mask-image:linear-gradient(transparent 14%,#000 36%)')+
-  box(0,0,1080,1350,'linear-gradient(#FFF 10%,#FFFAEF 40%,#FFF 56%)','mix-blend-mode:multiply')+(o.ring?ring(1010,96,155,40,GOLD):'')+
+  box(0,0,1080,1350,'linear-gradient(#FFF 10%,#FFFAEF 40%,#FFF 56%)','mix-blend-mode:multiply')+(o.ring?ring(1034,64,140,38,GOLD):'')+
   img('logo-navy.png',o.mid?392:60,62,296)+
-  `<div style="${at};top:190px"><span class="tag">${o.tag}</span></div><div class="hd" style="${at};top:242px;font-size:${o.s||68}px">${o.h}</div><div class="sb" style="${at};top:${242+(o.s||68)*1.18*(o.h.split('<br>').length)+(o.h.includes('hb')?26:18)}px">${o.p}</div>`+
+  `<div style="${at};top:186px"><span class="tag">${o.tag}</span></div><div class="copy" style="${o.mid?'left:540px;transform:translateX(-50%);text-align:center':'left:60px'};top:244px"><p class="hd">${o.h}</p><p class="sb">${o.p}</p></div>`+
   box(0,1256,1080,94,NAVY)+`<div style="left:60px;top:1256px;height:94px;line-height:94px;font-size:25px;font-weight:600;color:${GOLD}">${o.f}</div><div style="right:60px;top:1256px;height:94px;display:flex;align-items:center;font-size:25px;font-weight:600;color:#FFF">${GLOBE}busplanner.com</div>`};
 let id='';
 const F={
  // finished posts, 1080 x 1350, laid out like BusPlanner's own posts: label, headline, one line, painted scene, navy footer
- 's1':()=>post({y:92,mid:1,tag:'DRIVER KNOWLEDGE',h:'What Does Your<br>Route Sheet<br><span class="hb">Leave Out?</span>',p:'Write down what experienced<br>drivers know before they leave.',f:'Capturing Route Knowledge'}),
- 's2':()=>post({y:24,ring:1,tag:'EMERGENCY RESPONSE',h:'Would a Substitute<br>Understand Your<br><i>Radio Codes?</i>',p:'Plain words like “hold at your location”<br>make sense on the first call.',f:'Emergency Response'}),
- 's3':()=>post({y:72,mid:1,tag:'MORNING ROUTES',h:'How Long Is the<br><i>First Student’s Ride?</i>',p:'Measure each route from the first<br>pickup to the school door.',f:'Student Ride Times'}),
- 's4':()=>post({y:62,ring:1,tag:'EMPTY STOPS',s:84,h:'3 Assigned.<br><i>0 Boarded.</i>',p:'Compare your roster with who rides.<br>Then check with each family.',f:'Clean Student Data'}),
- 's5':()=>post({y:14,mid:1,tag:'SAVE FUEL',h:'Parked for a While?<br><span class="hb">Turn the Engine Off</span>',p:'Idling burns fuel and adds<br>wear to the engine.',f:'Driving Practices'}),
+ 's1':()=>post({y:92,mid:1,tag:'DRIVER KNOWLEDGE',h:'What Does Your<br>Route Sheet <span class="hb">Leave Out?</span>',p:'Experienced drivers know what the page doesn’t say. Write it down, stop by stop, before their last run.',f:'Capturing Route Knowledge'}),
+ 's2':()=>post({y:8,ring:1,tag:'EMERGENCY RESPONSE',h:'Would a Substitute<br>Know Your <i>Radio Codes?</i>',p:'Plain words like “hold at your location” make sense to a new driver on the first call, with no code list.',f:'Emergency Response'}),
+ 's3':()=>post({y:72,mid:1,tag:'MORNING ROUTES',h:'How Long Is the<br><i>First Student’s Ride?</i>',p:'Compare the first student’s time on the bus with the time for the last student to board.',f:'Student Ride Times'}),
+ 's4':()=>post({y:62,ring:1,tag:'EMPTY STOPS',h:'3 Students Assigned.<br><i>0 Students Boarded.</i>',p:'Compare your roster with who rides, then ask the family before you remove the empty stop.',f:'Clean Student Data'}),
+ 's5':()=>post({y:14,mid:1,tag:'SAVE FUEL',h:'Parked for a While?<br><span class="hb">Turn the Engine Off</span>',p:'Idling burns fuel and wears the engine down while your bus sits parked outside the school.',f:'Driving Practices'}),
  // GIF 1, ride times
  'g1a':()=>ride('street_dusk',mix(.10),'6:40 AM','First student on',60,40,mix(.04)),
  'g1b':()=>ride('street_dawn',mix(.30),'7:20 AM','Last student on',300,360,mix(.10)),

@@ -39,9 +39,12 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   a small yellow label in capitals, a bold Title Case headline in navy, one short supporting line in slate, a scene in the lower part,
   and a navy footer with the topic in yellow on the left and a globe with busplanner.com in white on the right.
 - Either centre everything, or align left and put one yellow ring in the top right corner. Mix the two in a set.
+- Every headline is two lines at the same size (70 px), in every post of a set.
+- The supporting text box is exactly as wide as the headline, with two lines that nearly fill it.
 - The key words of every headline are yellow, or navy on a rounded yellow block.
 - The scene is a soft painted illustration with a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
   and royal blue clothes, soft greens, pale houses or a school. Not flat vector streets, cards or pins.
+- Each post in a set has its own kind of scene. Do not repeat a driver beside a bus.
 - One idea to a post and few words. The picture shows the idea and has no text in it.
 - Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.
 - Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
