@@ -3,7 +3,7 @@
 Five static posts, three GIFs and two videos from five blog articles.
 
 - `posts.html` holds every frame (`posts.html#s1`). `s` static, `g` GIF, `v` video.
-- `python3 prep.py <vectors dir>` makes the navy streets in `art/`. The static posts use `art/post_s1.jpg` to `post_s5.jpg`, flat 4:5 illustrations generated with Freepik's AI image tool. Keep it out of this public repository: `art/` and all images stay out of git.
+- `python3 prep.py <vectors dir>` makes the navy streets in `art/`. The static posts use `art/post_s1.jpg` to `post_s5.jpg`, 4:5 illustrations generated with Freepik's AI image tool (post 1 is mirrored). Keep it out of this public repository: `art/` and all images stay out of git.
 - `node shoot.js <out dir> [scale] [ids...]` takes the pictures.
 - `review/index.html` is the review page. It expects the frames as `img/<id>.jpg`.
 

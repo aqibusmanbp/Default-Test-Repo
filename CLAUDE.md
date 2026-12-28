@@ -8,7 +8,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 ## Process
 
 - Storyboard first, stills only. Render nothing, low-res drafts included, until the storyboard is approved.
-- Fix a note everywhere the same mistake appears, not only in the shot that was named, and say so.
+- In a video, fix a note everywhere the same mistake appears, and say so. For static posts, change only the post that was named.
+  If the others may need the same change, say so and ask first. Approved work is not touched.
 - Ask before any spend, download, install or upload.
 
 ## Layout and hierarchy
@@ -42,8 +43,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Every headline is two lines at the same size (70 px), in every post of a set.
 - The supporting text box is exactly as wide as the headline, with two lines that nearly fill it.
 - The key words of every headline are yellow, or navy on a rounded yellow block.
-- The scene is a clean flat vector: simple shapes, flat colours, one soft shadow tone, simple faces. Never semi-realistic: no skin
-  texture, hair strands, fabric detail or photo lighting. Not childish either. Every post in a set has the same style.
+- A new scene is a clean flat vector: simple shapes, flat colours, one soft shadow tone, simple faces. Never semi-realistic: no skin
+  texture, hair strands, fabric detail or photo lighting. Not childish either. (Asked for on the emergency post; the other four of blog set 1 stay as they are.)
 - People look like staff and students in an American school district, the audience of the posts.
 - The scene has a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
   and royal blue clothes, soft greens, pale houses or a school. Not empty streets, cards or pins.

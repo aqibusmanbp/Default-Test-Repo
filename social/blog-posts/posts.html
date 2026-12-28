@@ -65,11 +65,11 @@ const post=o=>{const at=o.mid?'left:0;width:1080px;text-align:center':'left:60px
 let id='';
 const F={
  // finished posts, 1080 x 1350, laid out like BusPlanner's own posts: label, headline, one line, painted scene, navy footer
- 's1':()=>post({y:-55,mid:1,tag:'DRIVER KNOWLEDGE',h:'What Does Your<br>Route Sheet <span class="hb">Leave Out?</span>',p:'Experienced drivers know what the page doesn’t say. Write it down, stop by stop, before their last run.',f:'Capturing Route Knowledge'}),
+ 's1':()=>post({y:92,mid:1,tag:'DRIVER KNOWLEDGE',h:'What Does Your<br>Route Sheet <span class="hb">Leave Out?</span>',p:'Experienced drivers know what the page doesn’t say. Write it down, stop by stop, before their last run.',f:'Capturing Route Knowledge'}),
  's2':()=>post({y:-46,ring:1,tag:'EMERGENCY RESPONSE',h:'Would a Substitute<br>Know Your <i>Radio Codes?</i>',p:'Plain words like “hold at your location” make sense to a new driver on the first call, with no code list.',f:'Emergency Response'}),
- 's3':()=>post({y:0,mid:1,tag:'MORNING ROUTES',h:'How Long Is the<br><i>First Student’s Ride?</i>',p:'Compare the first student’s time on the bus with the time for the last student to board.',f:'Student Ride Times'}),
- 's4':()=>post({y:0,ring:1,tag:'EMPTY STOPS',h:'3 Students Assigned.<br><i>0 Students Boarded.</i>',p:'Compare your roster with who rides, then ask the family before you remove the empty stop.',f:'Clean Student Data'}),
- 's5':()=>post({y:-55,mid:1,tag:'SAVE FUEL',h:'Parked for a While?<br><span class="hb">Turn the Engine Off</span>',p:'Idling burns fuel and wears the engine down while your bus sits parked outside the school.',f:'Driving Practices'}),
+ 's3':()=>post({y:72,mid:1,tag:'MORNING ROUTES',h:'How Long Is the<br><i>First Student’s Ride?</i>',p:'Compare the first student’s time on the bus with the time for the last student to board.',f:'Student Ride Times'}),
+ 's4':()=>post({y:62,ring:1,tag:'EMPTY STOPS',h:'3 Students Assigned.<br><i>0 Students Boarded.</i>',p:'Compare your roster with who rides, then ask the family before you remove the empty stop.',f:'Clean Student Data'}),
+ 's5':()=>post({y:14,mid:1,tag:'SAVE FUEL',h:'Parked for a While?<br><span class="hb">Turn the Engine Off</span>',p:'Idling burns fuel and wears the engine down while your bus sits parked outside the school.',f:'Driving Practices'}),
  // GIF 1, ride times
  'g1a':()=>ride('street_dusk',mix(.10),'6:40 AM','First student on',60,40,mix(.04)),
  'g1b':()=>ride('street_dawn',mix(.30),'7:20 AM','Last student on',300,360,mix(.10)),
