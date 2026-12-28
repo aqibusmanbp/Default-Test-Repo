@@ -53,7 +53,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Each post in a set has its own kind of scene. Do not repeat a driver beside a bus.
 - One idea to a post and few words. The picture shows the idea and has no text in it.
 - Things are used the way people use them: no sticky notes on the back of a clipboard. A dispatcher in the office
-  uses a desk telephone, not a radio box. A driver checking the roster holds a tablet, not a clipboard.
+  uses a desk telephone, not a radio box. The whole handset shows: earpiece on the ear we can see, hand round the
+  handle, mouthpiece by the mouth, cord from the end of the handset. A driver checking the roster holds a tablet, not a clipboard.
 - Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.
 - Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
 
