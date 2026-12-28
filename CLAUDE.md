@@ -33,6 +33,13 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   with the white logo and a navy midtone road. The bus keeps its real yellow and is the one bright thing.
 - Real colours for the things a shot is about: yellow buses, real product screens.
 
+## Static social posts
+
+- Never a flat layout on an empty background. A post is a full scene: town, road and bus in their own toned colours, one thing very large, and cards or pins that belong to the scene.
+- Match the graphics in the BusPlanner blogs: cream (#FFF4DA to white) or pale blue behind, the logo top left, a bold navy headline.
+- Every headline has its key words in yellow: a #FCBA30 block behind navy words on a light background, yellow words on navy.
+- Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
+
 ## Pictures and motion
 
 - Professional stock vectors and real product screens, not drawings made here.
