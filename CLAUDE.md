@@ -11,6 +11,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - In a video, fix a note everywhere the same mistake appears, and say so. For static posts, change only the post that was named.
   If the others may need the same change, say so and ask first. Approved work is not touched.
 - Ask before any spend, download, install or upload.
+- Blog content: work on one blog at a time. Every static post, GIF and video in a set comes from that one blog, each with its own
+  point from it. Do not mix blogs in a set or start the next blog until the person says so.
 
 ## Layout and hierarchy
 
