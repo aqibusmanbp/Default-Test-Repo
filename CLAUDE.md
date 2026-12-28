@@ -42,8 +42,11 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Every headline is two lines at the same size (70 px), in every post of a set.
 - The supporting text box is exactly as wide as the headline, with two lines that nearly fill it.
 - The key words of every headline are yellow, or navy on a rounded yellow block.
-- The scene is a soft painted illustration with a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
-  and royal blue clothes, soft greens, pale houses or a school. Not flat vector streets, cards or pins.
+- The scene is a clean flat vector: simple shapes, flat colours, one soft shadow tone, simple faces. Never semi-realistic: no skin
+  texture, hair strands, fabric detail or photo lighting. Not childish either. Every post in a set has the same style.
+- People look like staff and students in an American school district, the audience of the posts.
+- The scene has a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
+  and royal blue clothes, soft greens, pale houses or a school. Not empty streets, cards or pins.
 - Each post in a set has its own kind of scene. Do not repeat a driver beside a bus.
 - One idea to a post and few words. The picture shows the idea and has no text in it.
 - Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.

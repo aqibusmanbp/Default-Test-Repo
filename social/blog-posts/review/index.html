@@ -56,7 +56,7 @@ const D=[
  mc:'Both buses reach the same stop sign. One wastes less fuel and wears its brakes less.\n\nEasing off the accelerator early is a small habit a driver can start today.'}];
 const cap=(c,d,id)=>`<p class="cap" id="${id}">${c}\n\nRead the blog: ${U+d.u}\n\n${d.tag}</p><button data-c="${id}">Copy caption</button>`;
 document.getElementById('m').innerHTML=D.map((d,i)=>{const T=d.b.reduce((a,x)=>a+x[0],0);return `<section><h2>${d.t}</h2><p class="src"><a href="${U+d.u}">Read the source blog</a></p>
-<div class="post"><img class="shot" src="img/${d.s}.jpg" alt="${d.alt}"><div><h3>Static post, round 4</h3>${cap(d.c,d,'c'+i)}</div></div>
+<div class="post"><img class="shot" src="img/${d.s}.jpg" alt="${d.alt}"><div><h3>Static post, round 5</h3>${cap(d.c,d,'c'+i)}</div></div>
 <h3>${d.k} storyboard: ${d.n} (${T} seconds)</h3><ol class="${d.vo?'v':''}">${d.b.map((x,j)=>`<li><img class="shot" loading="lazy" src="img/${d.f+'abcdefghi'[j]}.jpg" alt="Frame ${j+1}: ${x[1]}"><b>${x[0]} s</b><span>${d.vo?'“'+x[1]+'”':x[1]}</span>${x[2]?`<span class="note">${x[2]}</span>`:''}</li>`).join('')}</ol>${cap(d.mc,d,'m'+i)}</section>`}).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const p=document.getElementById(b.dataset.c);navigator.clipboard.writeText(p.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy caption',1600)},()=>{getSelection().selectAllChildren(p);b.textContent='Selected, now copy'})});
 }</script></body></html>
