@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blog posts: frames</title><style>
+@font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{font-family:Montserrat;background:#777}
+#f{position:relative;width:1080px;overflow:hidden}#f *{position:absolute}#f span,#f b,#f br,#f i{position:static;font-style:normal}
+.t{font-weight:800;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
+.cap{left:0;width:1080px;text-align:center;font-weight:800;font-size:78px;line-height:1.24;letter-spacing:-.016em;white-space:nowrap}
+.cap b,.hl{background:#FCBA30;color:#00274C;padding:0 14px;font-weight:800}
+.note{background:#FEEBC0;color:#00274C;font-weight:700;display:flex;align-items:center;padding:0 26px;line-height:1.22;letter-spacing:-.01em}
+</style></head><body><div id="f"></div><script>
+const NAVY='#00274C',GOLD='#FCBA30',PALE='#E2ECF4',LIGHT='#FEEBC0',SOFT='#FDDC97',W='#FFFFFF',MID='#0D3459';
+const mix=t=>'rgb('+[[0,226],[39,236],[76,244]].map(([a,b])=>Math.round(a+(b-a)*t)).join()+')';
+const box=(x,y,w,h,c,css='')=>`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c};${css}"></div>`;
+const img=(n,x,y,w,css='')=>`<img src="art/${n}" style="left:${x}px;top:${y}px;width:${w}px;${css}">`;
+const T=(x,y,s,c,h,css='')=>`<div class="t" style="left:${x}px;top:${y}px;font-size:${s}px;color:${c};${css}">${h}</div>`;
+const R=(r,y,s,c,h,css='')=>T(0,y,s,c,h,`left:auto;right:${r}px;text-align:right;`+css);
+const M=(y,s,c,h,css='')=>T(0,y,s,c,h,'width:1080px;text-align:center;'+css);
+const circ=(x,y,r,c)=>box(x-r,y-r,2*r,2*r,c,'border-radius:50%');
+const ring=(x,y,r,w,c)=>`<div style="left:${x-r-w/2}px;top:${y-r-w/2}px;width:${2*r+w}px;height:${2*r+w}px;border:${w}px solid ${c};border-radius:50%"></div>`;
+const H=()=>S?1350:1920;let S=1;
+const logo=c=>S?img('logo-'+c+'.png',84,84,300):img('logo-'+c+'.png',108,200,360);
+const cap=(c,h)=>`<div class="cap" style="top:1212px;height:200px;color:${c};display:flex;align-items:center;justify-content:center"><div style="position:static">${h}</div></div>`;
+const bus=(x,ground,w,n='bus_right')=>img(n+'.png',x,ground-w*.3017*.967,w);
+const front=(x,ground,w,n='bus_front')=>img(n+'.png',x-w/2,ground-w*.985,w);
+const street=(n,kerb,off,sc,sky,road,dash)=>{const h=1114*sc;return box(0,0,1080,H(),sky)+img(n+'.jpg',-off,kerb-h,3308*sc)+box(0,kerb,1080,H()-kerb,road)+(dash?[0,1,2,3].map(i=>box(-60+i*380,dash,210,18,W)).join(''):'')};
+const pin=(x,y,s,c,d=NAVY)=>`<svg viewBox="0 0 100 132" width="${100*s}" height="${132*s}" style="left:${x-50*s}px;top:${y-130*s}px"><path d="M50 130C44 100 4 84 4 48A46 46 0 0 1 96 48C96 84 56 100 50 130Z" fill="${c}"/><circle cx="50" cy="48" r="17" fill="${d}"/></svg>`;
+const fine=(c,h,y=H()-76)=>T(S?84:108,y,26,c,h,'font-weight:600;letter-spacing:0');
+// the closing card, as in the videos: two rings, the logo, one line
+const end=(l,o={})=>{const cy=S?500:770,r=S?250:330;return box(0,0,1080,H(),W)+ring(1080,0,r,S?64:84,GOLD)+ring(0,H(),r,S?64:84,GOLD)+img('logo-navy.png',330,cy-170,420)+M(cy,o.f||(S?82:92),NAVY,l,'line-height:1.22')+M(cy+(S?380:420),S?36:42,NAVY,'busplanner.com/resources/blog','font-weight:700;letter-spacing:0')};
+// a route sheet: white paper, one row to a stop
+const sheet=(x,y,w,rows,o={})=>{const h=o.h||150,f=o.f||52,hd=o.hd||96;return `<div style="left:${x}px;top:${y}px;width:${w}px;height:${hd+rows.length*h}px;background:#FFF;overflow:hidden">`+box(0,0,w,hd,NAVY)+T(40,hd/2-f*.42,f*.76,W,'Route 14, AM')+rows.map(([a,b,c],i)=>(i?box(40,hd+i*h,w-80,3,PALE):'')+T(40,hd+i*h+h/2-f*.55,f,c||NAVY,a)+T(o.tx||300,hd+i*h+h/2-f*.55,f,c||NAVY,b,'font-weight:600')).join('')+'</div>'};
+const note=(x,y,w,h,s,t,r=0)=>`<div class="note" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${s}px;transform:rotate(${r}deg)"><span>${t}</span></div>`;
+const ROWS=[['Stop 7','7:12 AM'],['Stop 9','7:19 AM'],['Stop 12','7:31 AM']];
+// two invented maps, drawn like the map in a routing screen: parcels, roads, building footprints, trees
+const trees=L=>L.map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${mix(.66)}"/>`).join('');
+const road=(d,w)=>`<path d="${d}" fill="none" stroke="${mix(.58)}" stroke-width="${w+8}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#FFF" stroke-width="${w}" stroke-linecap="round"/>`;
+const foot=(d)=>`<path d="${d}" fill="${mix(.46)}" stroke="${mix(.3)}" stroke-width="3"/>`;
+const name=(x,y,t,a=0,z=24)=>`<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})" font-family="Montserrat" font-weight="600" font-size="${z}" fill="${mix(.12)}">${t}</text>`;
+const view=(top,h,vb,g)=>`<svg viewBox="${vb.join(' ')}" width="1080" height="${h}" preserveAspectRatio="xMidYMid slice" style="left:0;top:${top}px">${g}</svg>`;
+const FARM=`<rect x="-900" y="-900" width="3200" height="3000" fill="${mix(.86)}"/><path d="M-900 -900H60L90 690H-900Z" fill="${mix(.8)}"/><path d="M930 -900H2300V640H960Z" fill="${mix(.9)}"/><path d="M-900 800H2300V2100H-900Z" fill="${mix(.82)}"/>`+
+  `<path d="M100 -30L905 -60L940 660L118 684Z" fill="${mix(.75)}" stroke="${mix(.34)}" stroke-width="4" stroke-dasharray="16 12"/>`+trees([[170,40,34],[214,74,26],[150,96,24],[850,30,30],[812,2,24],[640,470,28],[606,500,22],[912,560,20],[250,900,34],[300,934,26],[1050,300,36],[1090,344,26],[-60,300,40],[-10,340,28]])+
+  road('M-900 770C-300 745 200 760 560 742S1300 730 2300 760',46)+road('M1010 740C1020 420 990 100 1040 -900',34)+road('M784 480C800 560 758 640 770 716',14)+foot('M722 372H838V480H770V440H722Z')+foot('M872 400H912V470H872Z')+foot('M1110 520H1190V590H1110Z')+foot('M160 850H240V880H160Z')+name(300,764,'Mill Road',-1);
+const LANE=`<rect width="1080" height="1180" fill="${mix(.86)}"/><path d="M0 0H440V1180H0Z" fill="${mix(.8)}"/><path d="M640 300H1080V1180H640Z" fill="${mix(.9)}"/>`+trees([[150,430,44],[210,470,32],[880,420,46],[820,462,30],[930,940,38],[130,900,40]])+
+  road('M-60 1090C300 1070 700 1100 1140 1080',70)+road('M540 1080C552 900 528 780 540 660',58)+foot('M250 560H400V700H310V650H250Z')+foot('M690 540H850V640H780V700H690Z')+foot('M270 800H390V910H270Z')+foot('M700 800H830V850H880V920H700Z')+name(700,1100,'Mill Road',0,34);
+const lane=(y,lab,x,from,tilt)=>box(0,y,1080,350,PALE)+box(0,y+278,1080,72,mix(.62))+(from?box(from,y+304,930-from,20,GOLD):'')+T(84,y+26,52,NAVY,lab)+
+  box(985,y+120,12,160,'#7F8B96')+`<svg viewBox="0 0 100 100" width="120" height="120" style="left:931px;top:${y+26}px"><path d="M30 2H70L98 30V70L70 98H30L2 70V30Z" fill="#C8202F" stroke="#FFF" stroke-width="4"/><text x="50" y="61" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="29" fill="#FFF">STOP</text></svg>`+
+  `<img src="art/bus_right.png" style="left:${x}px;top:${y+288-430*.3017*.967}px;width:430px;transform-origin:88% 92%;transform:rotate(${tilt||0}deg)">`;
+const lanes=(a,b,ta,ma,mb)=>box(0,0,1080,1350,W)+logo('navy')+T(84,238,76,NAVY,'Two ways to reach<br>a stop sign')+lane(520,'Brakes late',a,ma,ta)+lane(930,'Eases off early',b,mb);
+const ride=(sc,sky,tm,who,x,off,road)=>street(sc,1010,off,.72,sky,road,0)+bus(x,1120,560)+logo('white')+T(84,234,190,W,tm,'font-weight:900;letter-spacing:-.045em')+T(90,452,58,W,who)+fine(PALE,'Example times',1262);
+const bars=(k)=>box(0,0,1080,1350,NAVY)+logo('white')+T(84,234,190,W,'7:35 AM','font-weight:900;letter-spacing:-.045em')+T(90,452,58,W,'Everyone arrives')+
+  T(84,660,120,GOLD,'55 min','font-weight:900')+R(84,712,44,W,'First student on','font-weight:700')+box(84,812,912*k,52,GOLD)+T(84,952,120,W,'15 min','font-weight:900')+R(84,1004,44,W,'Last student on','font-weight:700')+box(84,1104,249*k,52,W)+fine(PALE,'Example times',1262);
+const v=(bg,c,h,t)=>{S=0;return box(0,0,1080,1920,bg)+h()+logo(c)+(t||'')};
+const F={
+ // finished posts, 1080 x 1350
+ 's1':()=>box(0,0,1080,1350,PALE)+logo('navy')+T(84,232,96,NAVY,'What does your<br>route sheet<br>leave out?')+sheet(84,612,640,ROWS,{h:156,tx:250})+
+   note(596,724,400,124,34,'Waits inside until<br>the bus is in sight',-1.2)+note(596,882,400,118,34,'Road floods after heavy rain',1)+note(596,1036,400,118,34,'Turn around before the dead end',-1)+T(84,1238,42,NAVY,'Write it down before the last run.','font-weight:700'),
+ 's2':()=>box(0,0,1080,1350,NAVY)+box(0,1180,1080,170,MID)+logo('white')+T(84,232,50,PALE,'A school goes into lockdown.','font-weight:700')+T(84,312,104,W,'Where do its<br>incoming<br><span style="color:#FCBA30">buses wait?</span>')+T(84,690,40,PALE,'Agree on a holding spot for each<br>campus before you need it.','font-weight:600;line-height:1.35;letter-spacing:-.01em')+
+   front(214,1232,330)+front(866,1232,330)+front(540,1276,430),
+ 's3':()=>box(0,0,1080,1350,W)+logo('navy')+T(84,232,88,NAVY,'Same bus.<br>Same run.<br>Two different rides.')+
+   T(88,600,40,NAVY,'First student on','font-weight:700')+T(84,648,124,NAVY,'55 min','font-weight:900')+box(84,816,912,56,GOLD)+bus(610,820,386)+
+   R(84,956,40,NAVY,'Last student on','font-weight:700')+R(84,1004,124,NAVY,'15 min','font-weight:900')+box(747,1172,249,56,GOLD)+T(84,1152,34,NAVY,'Measure from each<br>student’s pickup.','font-weight:700;line-height:1.3;letter-spacing:0')+fine('#4D6A85','Example times',1274),
+ 's4':()=>street('street',900,20,.72,mix(.34),mix(.14),0)+bus(330,1010,660)+logo('white')+T(84,232,118,W,'3 assigned.<br><span style="color:#FCBA30">0 boarded.</span>','font-weight:900')+T(84,1088,52,W,'Compare your roster with<br>who actually rides.','line-height:1.25')+fine(PALE,'Example counts',1272),
+ 's5':()=>box(0,0,1080,1350,PALE)+circ(740,1000,374,W)+logo('navy')+T(84,232,112,NAVY,'Parked<br>for a while?<br>Turn it off.')+T(84,660,36,NAVY,'Extra idling<br>wastes fuel<br>and adds<br>engine wear.','font-weight:600;line-height:1.35;letter-spacing:0')+front(740,1270,540,'bus_off'),
+ // GIF 1, ride times
+ 'g1a':()=>ride('street_dusk',mix(.10),'6:40 AM','First student on',60,40,mix(.04)),
+ 'g1b':()=>ride('street_dawn',mix(.30),'7:20 AM','Last student on',300,360,mix(.10)),
+ 'g1c':()=>bars(1),
+ 'g1d':()=>end('Measure the ride<br>from the <span class="hl">first seat.</span>'),
+ // GIF 2, the map pin
+ 'g2a':()=>view(470,880,[60,-90,860,701],FARM)+box(0,0,1080,470,NAVY)+logo('white')+T(84,238,104,W,'Address found')+pin(514,1023,2.6,NAVY,W),
+ 'g2b':()=>view(470,880,[-60,-70,1130,921],FARM)+box(0,0,1080,470,NAVY)+logo('white')+T(84,232,82,W,'But the student<br>waits here')+pin(506,872,1.7,NAVY,W)+ring(793,1221,46,18,GOLD),
+ 'g2c':()=>view(470,880,[-60,-70,1130,921],FARM)+box(0,0,1080,470,NAVY)+logo('white')+T(84,238,104,W,'Move the pin')+pin(793,1221,2,GOLD),
+ 'g2d':()=>end('Check where each<br><span class="hl">address lands.</span>'),
+ // GIF 3, the stop sign
+ 'g3a':()=>lanes(-120,-120,0,0,0),
+ 'g3b':()=>lanes(260,170,0,0,250),
+ 'g3c':()=>lanes(470,470,1.3,700,250),
+ 'g3d':()=>end('Same stop.<br><span class="hl">Less wasted fuel.</span>'),
+ // Video 1, what the sheet doesn't say
+ 'v1a':()=>v(PALE,'navy',()=>T(108,372,100,NAVY,'What does your<br>route sheet<br>leave out?')+sheet(108,790,864,ROWS,{h:180,f:76,hd:120,tx:430})),
+ 'v1b':()=>v(PALE,'navy',()=>sheet(108,560,864,[['Stop 7','7:12 AM']],{h:380,f:104,hd:130,tx:420}),cap(NAVY,'The sheet says<br><b>Stop 7, 7:12 AM.</b>')),
+ 'v1c':()=>v(mix(.16),'white',()=>img('house.jpg',-20,0,1118)+box(0,0,1080,0,W)+'',cap(W,'waits <b>inside</b> until<br>the bus is in sight.')),
+ 'v1d':()=>v(W,'white',()=>street('street',1000,0,1,mix(.34),mix(.14),0)+`<svg width="1080" height="260" viewBox="0 0 1080 260" style="left:0;top:948px"><path d="M560 96C620 40 700 66 770 48C860 26 950 52 1080 36V190C960 206 900 180 800 192C700 204 600 176 560 150C530 130 536 116 560 96Z" fill="${mix(.62)}"/><path d="M640 104H800M860 92H1010M720 146H930" stroke="${W}" stroke-width="8" stroke-linecap="round"/></svg>`+bus(-250,1152,800),cap(W,'Mill Road <b>floods</b><br>after heavy rain.')),
+ 'v1e':()=>v(PALE,'navy',()=>view(0,1180,[0,0,1080,1180],LANE)+pin(540,680,1.7,GOLD),cap(NAVY,'where a bus can<br><b>turn around.</b>')),
+ 'v1f':()=>v(NAVY,'white',()=>circ(540,735,400,MID)+front(540,1050,600),cap(W,'Your experienced<br>driver <b>knows.</b>')),
+ 'v1g':()=>v(PALE,'navy',()=>sheet(108,420,600,ROWS,{h:200,f:50,hd:110,tx:236})+note(586,558,386,144,31,'Waits inside until<br>the bus is in sight',-1.2)+note(586,758,386,144,31,'Road floods after<br>heavy rain',1)+note(586,958,386,144,31,'Turn around before<br>the dead end',-1),cap(NAVY,'Write it down,<br><b>stop by stop.</b>')),
+ 'v1h':()=>v(W,'white',()=>street('street_day',1000,960,1,mix(.44),mix(.16),1560)+bus(90,1152,930),cap(W,'Ready for the<br><b>next driver.</b>')),
+ 'v1i':()=>{S=0;return end('Write It Down<br>Before the <span class="hl">Last Run.</span>',{f:80})},
+ // Video 2, 10:15 AM
+ 'v2a':()=>v(NAVY,'white',()=>box(0,1290,1080,630,MID)+T(108,372,58,PALE,'A school has to evacuate.','font-weight:700')+T(108,470,128,W,'Who calls<br>your <span style="color:#FCBA30">drivers?</span>')+front(200,1370,380)+front(880,1370,380)+front(540,1430,540)),
+ 'v2b':()=>v(W,'navy',()=>M(372,268,SOFT,'10:15','font-weight:900;letter-spacing:-.05em')+bus(140,1080,800,'bus_right_idle'),cap(NAVY,'Some drivers are<br><b>between shifts.</b>')),
+ 'v2c':()=>v(NAVY,'white',()=>box(0,1010,1080,910,MID)+pin(540,610,2.2,GOLD)+front(540,1120,440),cap(W,'Where will the<br><b>buses wait?</b>')),
+ 'v2d':()=>v(PALE,'navy',()=>box(170,400,740,720,W)+box(170,400,740,130,NAVY)+T(214,432,54,W,'Bus 12 roster')+[0,1,2,3].map(i=>box(214,582+i*132,64,64,i<3?GOLD:W,`border:6px solid ${i<3?GOLD:NAVY}`)+(i<3?`<svg width="64" height="64" viewBox="0 0 64 64" style="left:214px;top:${582+i*132}px"><path d="M16 33L28 45L49 20" fill="none" stroke="${NAVY}" stroke-width="8"/></svg>`:'')+box(316,598+i*132,[430,360,470,390][i],32,mix(.8))).join(''),cap(NAVY,'Who has the<br><b>student list?</b>')),
+ 'v2e':()=>v(PALE,'navy',()=>bus(215,580,650,'bus_navy')+bus(140,872,800)+bus(215,1120,650,'bus_navy'),cap(NAVY,'Which bus<br><b>has a lift?</b>')),
+ 'v2f':()=>v(W,'navy',()=>box(270,420,540,640,PALE)+box(270,420,540,150,NAVY)+M(452,72,W,'Tuesday')+M(612,340,NAVY,'14','font-weight:900;letter-spacing:-.05em'),cap(NAVY,'Find out on a<br><b>quiet Tuesday.</b>')),
+ 'v2g':()=>v(W,'white',()=>street('street_day',1000,960,1,mix(.44),mix(.16),1560),cap(W,'Pick one school and<br><b>one scenario.</b>')),
+ 'v2h':()=>{S=0;return end('Start With<br><span class="hl">One School.</span>')}
+};
+window.IDS=Object.keys(F);window.show=k=>{S=k[0]==='v'?0:1;const h=F[k]();S=k[0]==='v'?0:1;const f=document.getElementById('f');f.style.height=H()+'px';f.innerHTML=h;return Promise.all([...f.querySelectorAll('img')].map(i=>i.decode()))};
+document.fonts.load('800 80px Montserrat').then(()=>show(location.hash.slice(1)||'s1'));
+</script></body></html>
