@@ -94,6 +94,8 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 - People are large in the scene: a pair is about 490 px tall, a group of four about 380 px. Leave at least 64 px under the text.
 - A bus is shown whole, in full side view: a long body with eight windows and both the front and back tyres in sight, with nobody
   and nothing in front of the tyres.
+- Keep each scene clean: two main things at most, with empty space round them (a bus and one person, not a bus, a big tablet and
+  a line of students). An indoor scene has no coloured wall behind it, only the white background and the sand floor.
 - Simple symbols are fine here: tick circles, a bell, a price tag, a dashed yellow line between two things. Screens and papers show
   plain bars, not readable words. Each slide has its own scene that shows its point.
 
