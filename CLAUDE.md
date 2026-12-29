@@ -84,13 +84,16 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   about 34 px. No pill and no yellow block. Five short progress bars at the top right, one for each numbered slide, with the
   current one yellow and the others pale grey-blue (#C7CFDA).
 - Footer on numbered slides: a thin navy line at y 1240, the topic in an outlined pill on the left, busplanner.com on the right.
-- Closing slide: the pill, a two-line headline with the last line on a yellow block ("Read the ... Guide"), "Link in the caption",
-  a scene, the thin line, LIKE, COMMENT and SHARE with small yellow dots, and busplanner.com on the right.
+- Closing slide: the pill, a two-line headline with the last line on a yellow block ("Read the ... Guide"), "Link in the caption"
+  with an arrow pointing up after it, a scene with the guide large on the floor (no table), the thin line, LIKE, COMMENT and SHARE with small yellow dots, and busplanner.com on the right.
 - Pictures: clean, flat vector scenes with soft shading, no outlines and simple shapes. The scene is in the lower half.
   Main objects in yellow and navy, with a little wood brown or plant green. The background (school, town, trees, hills) is only in
   pale grey-blues (about #9EB4CC to #DCE6F0), so the main object stands out.
 - People are simple flat figures shown from head to foot, with small friendly faces, navy, royal blue or yellow clothes and
   a yellow lanyard. This is right for carousels only. Static posts keep their painted people.
+- People are large in the scene: a pair is about 490 px tall, a group of four about 380 px. Leave at least 64 px under the text.
+- A bus is shown whole, in full side view: a long body with eight windows and both the front and back tyres in sight, with nobody
+  and nothing in front of the tyres.
 - Simple symbols are fine here: tick circles, a bell, a price tag, a dashed yellow line between two things. Screens and papers show
   plain bars, not readable words. Each slide has its own scene that shows its point.
 
