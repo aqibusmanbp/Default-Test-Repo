@@ -57,6 +57,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Things are used the way people use them: no sticky notes on the back of a clipboard. A dispatcher in the office
   uses a desk telephone, not a radio box. The whole handset shows: earpiece on the ear we can see, hand round the
   handle, mouthpiece by the mouth, cord from the end of the handset. A driver checking the roster holds a tablet, not a clipboard.
+- Make new illustrations in Higgsfield (`gpt_image_2_6`, 4:5, 2k), not Freepik.
+- A school bus has no second seat beside the driver. Someone riding along sits in the first row, across the aisle.
 - Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.
 - Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
 

@@ -7,4 +7,6 @@ Five static posts, three GIFs and two videos from five blog articles.
 - `node shoot.js <out dir> [scale] [ids...]` takes the pictures.
 - `review/index.html` is the review page. It expects the frames as `img/<id>.jpg`.
 
+`r2` to `r4` are the Capturing Route Knowledge posts that go with `s1`. They use `art/post_r2.jpg` to `post_r4.jpg`.
+
 The GIFs and videos are storyboards until approved. All stops, times, roads and counts are invented examples.
