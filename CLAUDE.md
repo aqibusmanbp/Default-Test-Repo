@@ -66,6 +66,32 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.
 - Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
 
+## Carousels
+
+BusPlanner's own carousel style, from the approved field trip carousel. It has its own look: the static post rules on headline
+size, footer, ring and painted scenes do not apply here. All measures are for 1080 x 1350.
+
+- Order: a cover, then numbered slides with one point each (the sample has five), then a closing slide.
+- Everything is aligned left at x 80, with an 80 px margin on the right. Logo at the top left, about 308 px wide, y 75.
+- Background: white, with a soft cream glow (about #FEF7E5) from the right-hand side. Numbered slides also have a very faint dot
+  pattern at the top left. The scene stands on a flat sand floor (about #F0DDBC) that runs to the bottom edge.
+- Font: Montserrat. Headlines bold, Title Case, navy (#00274C). Supporting text regular weight, navy, no more than two lines.
+- Cover: small yellow pill with the topic in navy capitals, a headline of about 92 px on two or three lines with the last line on
+  a rounded yellow block, two supporting lines, a wide scene, and "SWIPE" with an arrow at the bottom right. No footer line.
+- Numbered slides: a big yellow number (01, 02) at y 210 to 305, a two-line headline of about 70 px, then supporting text of
+  about 34 px. No pill and no yellow block. Five short progress bars at the top right, one for each numbered slide, with the
+  current one yellow and the others pale grey-blue (#C7CFDA).
+- Footer on numbered slides: a thin navy line at y 1240, the topic in an outlined pill on the left, busplanner.com on the right.
+- Closing slide: the pill, a two-line headline with the last line on a yellow block ("Read the ... Guide"), "Link in the caption",
+  a scene, the thin line, LIKE, COMMENT and SHARE with small yellow dots, and busplanner.com on the right.
+- Pictures: clean, flat vector scenes with soft shading, no outlines and simple shapes. The scene is in the lower half.
+  Main objects in yellow and navy, with a little wood brown or plant green. The background (school, town, trees, hills) is only in
+  pale grey-blues (about #9EB4CC to #DCE6F0), so the main object stands out.
+- People are simple flat figures shown from head to foot, with small friendly faces, navy, royal blue or yellow clothes and
+  a yellow lanyard. This is right for carousels only. Static posts keep their painted people.
+- Simple symbols are fine here: tick circles, a bell, a price tag, a dashed yellow line between two things. Screens and papers show
+  plain bars, not readable words. Each slide has its own scene that shows its point.
+
 ## Pictures and motion
 
 - Professional stock vectors and real product screens, not drawings made here. Static posts may use generated illustrations.
