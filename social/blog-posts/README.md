@@ -10,3 +10,5 @@ Five static posts, three GIFs and two videos from five blog articles.
 `r2` to `r4` are the Capturing Route Knowledge posts that go with `s1`. They use `art/post_r2.jpg` to `post_r4.jpg`. `e2` to `e4` go with `s2` for Emergency Response and Reunification.
 
 The GIFs and videos are storyboards until approved. All stops, times, roads and counts are invented examples.
+
+`carousel.html` holds the carousels in BusPlanner's carousel style. Make the slides with `PAGE=carousel.html node shoot.js <out> <scale>`.

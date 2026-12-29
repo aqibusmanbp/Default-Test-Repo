@@ -21,11 +21,29 @@ ol{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:22px 14px;grid-tem
 li b{display:block;font-size:14px;font-weight:600;color:var(--soft);margin:10px 0 2px}li span{display:block;font-size:15px;line-height:1.45}
 .note{color:var(--soft)}footer{border-top:1px solid var(--line)}
 @media(max-width:860px){.post{grid-template-columns:minmax(0,1fr);gap:22px}.post .shot{max-width:480px}ol,ol.v{grid-template-columns:repeat(2,minmax(0,1fr))}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slides{display:flex;gap:16px;overflow-x:auto;padding-bottom:14px;margin:0 0 28px;scroll-snap-type:x proximity}.slides img{width:min(400px,78vw);height:auto;flex:none;scroll-snap-align:start;border:1px solid #C7CFDA}
 </style></head><body>
 <header><h1>Emergency Response and Reunification</h1>
-<p>Four static posts from one blog. Post 1 is already approved. Posts 2, 3 and 4 are new and need your review. <a href="https://www.busplanner.com/resources/blog/role-school-transportation-emergency-response-reunification">Read the blog</a></p>
+<p>One carousel and four static posts from one blog. Post 1 is already approved. The carousel and posts 2, 3 and 4 need your review. <a href="https://www.busplanner.com/resources/blog/role-school-transportation-emergency-response-reunification">Read the blog</a></p>
 <div class="wall"><a href="#post-1"><img src="img/s2.jpg" alt="Would a Substitute Know Your Radio Codes?"></a><a href="#post-2"><img src="img/e2.jpg" alt="Which Bus Has a Wheelchair Lift?"></a><a href="#post-3"><img src="img/e3.jpg" alt="Do Your School Drills Include the Buses?"></a><a href="#post-4"><img src="img/e4.jpg" alt="Who Is on the Bus? Keep a Roster Ready"></a></div></header>
-<main><section id="post-1"><div class="post"><img class="shot" src="img/s2.jpg" alt="A dispatcher makes a call on an office telephone, with school buses outside the window"><div><h2>Post 1: Would a Substitute Know Your Radio Codes?</h2><p class="src">Approved earlier</p>
+<main><section id="carousel"><h2>Carousel: Is Your Emergency Plan Ready?</h2><p class="src">New, for review. Seven slides. Swipe or scroll sideways to see them all.</p>
+<div class="slides" tabindex="0" role="region" aria-label="Carousel slides"><img src="img/er0.jpg" alt="Cover: Is Your Emergency Plan Ready?"><img src="img/er1.jpg" alt="01: Name One Contact for Each School"><img src="img/er2.jpg" alt="02: Choose a Backup for Every Contact"><img src="img/er3.jpg" alt="03: Practice the Plan With Your Drivers"><img src="img/er4.jpg" alt="04: Keep a Student Roster for Each Bus"><img src="img/er5.jpg" alt="05: List the Buses With Wheelchair Lifts"><img src="img/er6.jpg" alt="Closing: Read the Emergency Response Guide"></div>
+<p class="cap" id="c5">Is your emergency plan ready for the buses?
+
+Five checks to make with your schools:
+
+1. Name one contact for each school.
+2. Choose a backup for every contact.
+3. Practice the plan with your drivers.
+4. Keep a student roster for each bus.
+5. List the buses with wheelchair lifts.
+
+Which one would you start with?
+
+Read the guide: https://www.busplanner.com/resources/blog/role-school-transportation-emergency-response-reunification
+
+#StudentTransportation #SchoolSafety #SchoolBus</p><button data-c="c5">Copy caption</button></section>
+<section id="post-1"><div class="post"><img class="shot" src="img/s2.jpg" alt="A dispatcher makes a call on an office telephone, with school buses outside the window"><div><h2>Post 1: Would a Substitute Know Your Radio Codes?</h2><p class="src">Approved earlier</p>
 <p class="cap" id="c1">Would a substitute driver know what your radio codes mean?
 
 “Hold at your location” makes sense on the first call. A code only helps the people who have learned it.
@@ -62,7 +80,7 @@ Read the blog: https://www.busplanner.com/resources/blog/role-school-transportat
 </main>
 <footer><h2>Before anything goes live</h2>
 <p>Hold these posts if a school emergency is in the news that week.</p>
-<p>The wording of posts 2 to 4 comes from a summary of the blog. Check it against the live article.</p>
+<p>The wording of the carousel and posts 2 to 4 comes from a summary of the blog. Check it against the live article.</p>
 <p>The illustrations were made with AI image tools. The people in them are not real.</p></footer>
 <script>{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const p=document.getElementById(b.dataset.c);navigator.clipboard.writeText(p.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy caption',1600)},()=>{getSelection().selectAllChildren(p);b.textContent='Selected, now copy'})});
