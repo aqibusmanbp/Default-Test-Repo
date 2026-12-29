@@ -15,6 +15,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   point from it. Do not mix blogs in a set or start the next blog until the person says so.
 - Deliver one file for each blog: a zip named after the blog, with all its posts, GIFs, carousels, videos and captions inside.
   Update that same file when content is added. Do not send the pieces as separate files.
+- Make one private review page for each blog and keep updating that same page (`social/blog-posts/review/route-knowledge.html` is the first).
 
 ## Layout and hierarchy
 
