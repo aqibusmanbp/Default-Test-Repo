@@ -13,6 +13,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Ask before any spend, download, install or upload.
 - Blog content: work on one blog at a time. Every static post, GIF and video in a set comes from that one blog, each with its own
   point from it. Do not mix blogs in a set or start the next blog until the person says so.
+- Deliver one file for each blog: a zip named after the blog, with all its posts, GIFs, carousels, videos and captions inside.
+  Update that same file when content is added. Do not send the pieces as separate files.
 
 ## Layout and hierarchy
 
