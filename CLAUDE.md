@@ -63,6 +63,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   handle, mouthpiece by the mouth, cord from the end of the handset. A driver checking the roster holds a tablet, not a clipboard.
 - Make new illustrations in Higgsfield (`gpt_image_2_6`, 4:5, 2k), not Freepik.
 - A school bus has no second seat beside the driver. Someone riding along sits in the first row, across the aisle.
+- A bus must look like a real school bus: a long body with a row of passenger windows and black rails, then the entrance door,
+  windshield, mirror, hood and front wheel. It stands on the road. Do not crop it so only the door and front corner show.
 - Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.
 - Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
 
