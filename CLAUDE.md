@@ -56,7 +56,6 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - The scene has a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
   and royal blue clothes, soft greens, pale houses or a school. Not empty streets, cards or pins.
 - Vary the clothes: a light blue work shirt or a soft light green staff jacket as well as navy and royal blue jackets.
-- The new driver at the wheel in the ride-along post wears a light green (soft sage) staff jacket over a light blue shirt.
 - Each post in a set has its own kind of scene. Do not repeat a driver beside a bus.
 - One idea to a post and few words. The picture shows the idea and has no text in it.
 - Things are used the way people use them: no sticky notes on the back of a clipboard. A dispatcher in the office
