@@ -103,7 +103,7 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 
 - One-road carousels (`road.html`, a second layout under trial): the footer is on every slide, the cover and the last one included.
   It is the navy footer of the static posts: the topic in yellow on the left, a globe with busplanner.com in white on the right.
-  The big years are BusPlanner yellow, bold, not heavy navy. A word on a yellow block lines up with the lines above it.
+  The big years are BusPlanner yellow, bold, not heavy navy. The cover heading is on two lines, not three.
   SWIPE sits at the top right of the cover. The last slide has Like, Comment and Share with icons.
 
 ## Pictures and motion
