@@ -48,7 +48,7 @@ document.getElementById('w').innerHTML=
  [1,2,3,4,5].map(i=>`<div class="fl" style="left:${X(i)}px">School Bus History</div><div class="fr" style="right:${6480-X(i,1000)}px">${GLOBE}busplanner.com</div>`).join('');
 // the last slide asks for a like, a comment and a share
 function ASK(){return [['Like','M12 20.5C5 15.5 2.5 12 2.5 8.4A5 5 0 0 1 12 6.2A5 5 0 0 1 21.5 8.4C21.5 12 19 15.5 12 20.5Z'],['Comment','M4 4H20A1.5 1.5 0 0 1 21.500 5.500V15.500A1.500 1.500 0 0 1 20 17H11L6 21.500V17H4A1.500 1.500 0 0 1 2.500 15.500V5.500A1.500 1.500 0 0 1 4 4Z'],['Share','M13.500 4L21.500 11L13.500 18V13.800C8 13.800 4.800 15.500 2.500 19.500C3 13 7 8.800 13.500 8.200Z']].map(([t,d],i)=>`<div class="ac" style="left:${X(5)}px;top:${750+i*92}px"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</div>`).join('')}
-function ART(){return art('horse',X(0,437),1560,G,[.03,.95])+art('inside',X(2,297),486,1236)+art('motor',X(3,115),850)+art('bus39',X(4,50),980,1204)+art('officials',X(4,425),262,1246)+art('rear',X(5,520),450)+`<div class="sign" style="left:${X(5,645)}px;top:751px">SCHOOL BUS</div>`}
+function ART(){return art('horse',X(0,437),1560,G,[.03,.95])+art('inside',X(2,297),486,1236)+art('motor',X(3,115),850)+art('bus39',X(4,50),980)+art('rear',X(5,520),450)+`<div class="sign" style="left:${X(5,645)}px;top:751px">SCHOOL BUS</div>`}
 window.IDS=['h1','h2','h3','h4','h5','h6','pano'];
 window.show=async id=>{await document.fonts.load('800 80px Montserrat');await document.fonts.ready;fit();const p=id==='pano',f=document.getElementById('f');f.style.width=p?'6480px':'1080px';document.getElementById('w').style.left=p?0:-1080*(id[1]-1)+'px';await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
 show(location.hash.slice(1)||'pano');

@@ -109,6 +109,7 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   bars at the top right of slides 2 to 6, none on the cover, the current one yellow and the others #C7CFDA. The cover subheading is large, about 50 px on two lines. The last slide has Like, Comment and Share with icons.
   The sign on the back of a bus reads SCHOOL BUS, never blank. A year sits close to its heading (about 50 px, never 85) and the
   supporting text about 33 px under it. "Today" sits a little higher because of its y. Big letters do not touch each other.
+  The 1939 bus stands alone: no people in front of it, and nothing yellow held against a yellow bus.
   Text is the same size on every slide after the cover: year or "Today" 236 px, heading 60 px, supporting text 33 px. Match the
   heading width by choosing where the lines break, not by changing the size.
 
