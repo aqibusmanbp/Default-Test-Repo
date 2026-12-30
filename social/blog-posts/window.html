@@ -15,6 +15,7 @@
 .ft{left:0;top:1270px;width:1080px;height:80px;background:#00274C}
 .fl,.fr{top:1270px;line-height:80px;font-size:26px;font-weight:600}.fl{left:80px;color:#FCBA30}.fr{right:80px;color:#FFF;display:flex;align-items:center}.fr svg{display:block}
 .sw{right:80px;top:1246px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700;line-height:44px}
+.pg{right:80px;top:83px;display:flex;gap:10px}.pg i{width:44px;height:8px;border-radius:4px;background:#C7CFDA}.pg .on{background:#FCBA30}
 .sign{text-align:center;font-weight:800;letter-spacing:.01em;color:#FCBA30;white-space:nowrap}
 .ac{height:52px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700}.ac svg{width:52px;height:52px;border-radius:50%;background:#FCBA30;padding:13px;fill:none;stroke:#00274C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body><div id="f"></div><script>
@@ -33,7 +34,7 @@ const fit=()=>document.querySelectorAll('.tx[data-fit]').forEach(t=>{const h=t.p
 const ASK=[['Like','M12 20.5C5 15.5 2.5 12 2.5 8.4A5 5 0 0 1 12 6.2A5 5 0 0 1 21.5 8.4C21.5 12 19 15.5 12 20.5Z'],['Comment','M4 4H20A1.5 1.5 0 0 1 21.500 5.500V15.500A1.500 1.500 0 0 1 20 17H11L6 21.500V17H4A1.500 1.500 0 0 1 2.500 15.500V5.500A1.500 1.500 0 0 1 4 4Z'],['Share','M13.500 4L21.500 11L13.500 18V13.800C8 13.800 4.800 15.500 2.500 19.500C3 13 7 8.800 13.500 8.200Z']];
 window.IDS=['w1','w2','w3','w4','w5','w6'];
 window.show=async id=>{const i=id[1]-1,s=S[i];
- document.getElementById('f').innerHTML=`<img class="logo" src="art/logo-navy.png"><div class="win"><img src="art/win_${i+1}.png" ></div>`+
+ document.getElementById('f').innerHTML=`<img class="logo" src="art/logo-navy.png"><div class="pg">${S.map((_,k)=>`<i${k===i?' class="on"':''}></i>`).join('')}</div><div class="win"><img src="art/win_${i+1}.png" ></div>`+
  (i?'':'<div class="sw">Swipe<svg width="44" height="34" viewBox="0 0 40 32" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>')+
  (s.cv?`<div class="cv" style="font-size:${s.f}px;${i?'top:852px':''}">${s.cv}</div><div class="tx" data-fit="${i?'k':'t'}" style="top:${s.ty}px">${s.t}</div>`:`<div class="yr">${s.y}</div><div class="hd">${s.h}</div><div class="tx" data-fit="k" style="top:1108px">${s.t}</div>`)+
  (i===5?'<div class="sign" style="left:322px;top:222px;width:207px;height:62px;line-height:62px;font-size:25px">SCHOOL BUS</div>'+ASK.map(([t,d],k)=>`<div class="ac" style="left:${[80,262,528][k]}px;top:1186px"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</div>`).join(''):'')+
