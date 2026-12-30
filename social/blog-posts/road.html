@@ -12,11 +12,12 @@
 .fl,.fr{top:1270px;line-height:80px;font-size:26px;font-weight:600;white-space:nowrap}.fl{color:#FCBA30}.fr{color:#FFF;display:flex;align-items:center;gap:12px}.fr svg{display:block}
 .sh{height:26px;border-radius:50%;background:#00274C;opacity:.16;filter:blur(7px)}
 .logo{top:75px;width:270px}
-.yr{top:172px;font-weight:800;font-size:270px;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.yr{top:172px;font-weight:700;color:#FCBA30;font-size:270px;letter-spacing:-.05em;line-height:1;white-space:nowrap}
 .hd{top:452px;font-weight:700;font-size:57px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
 .cv{font-weight:800;letter-spacing:-.03em;line-height:1.13;white-space:nowrap}
 .hl{background:#FCBA30;border-radius:12px;padding:0 18px 4px;margin-left:-4px}
 .tx{font-weight:500;font-size:36px;line-height:1.36;color:#23415F;white-space:nowrap}
+.ac{height:64px;display:flex;align-items:center;gap:20px;font-size:34px;font-weight:700}.ac svg{width:64px;height:64px;border-radius:50%;background:#FCBA30;padding:16px;fill:none;stroke:#00274C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sw{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:700}
 </style></head><body><div id="f"><div id="w"></div></div><script>
 const GLOBE=`<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2" style="position:static;margin-right:18px"><circle cx="15" cy="15" r="13.5"/><ellipse cx="15" cy="15" rx="6" ry="13.5"/><path d="M1.5 15H28.5M3.6 8.4H26.4M3.6 21.6H26.4"/></svg>`;
@@ -33,16 +34,18 @@ document.getElementById('w').innerHTML=
  bg(1,0,2160,0,0)+bg(1,1080,2160,0,1,1)+bg(2,3110,2160,1,1)+bg(3,5010,1470,1,0)+
  '<div class="road"></div><div class="edge"></div><div class="ft"></div>'+
  [0,1,2,3,4,5].map(i=>`<img class="logo" src="art/logo-navy.png" style="left:${X(i)}px">`).join('')+
- `<div class="cv" style="left:${X(0)}px;top:180px;font-size:112px">The School Bus<br>Once Had<br><span class="hl">a Horse</span></div><div class="tx" data-fit="t" style="left:${X(0)}px;top:592px">See how the ride to school has changed since 1892.</div>`+
- `<div class="sw" style="left:${X(0)}px;top:1182px">SWIPE<svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>`+
+ `<div class="cv" style="left:${X(0)}px;top:172px;font-size:112px">The School Bus<br>Once Had<br><span class="hl" style="display:inline-block;line-height:1.06;padding:0 18px 10px;margin:18px 0 0 -18px">a Horse</span></div><div class="tx" data-fit="t" style="left:${X(0)}px;top:614px">See how the ride to school has changed since 1892.</div>`+
+ `<div class="sw" style="right:${6480-X(0,1000)}px;top:84px">SWIPE<svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>`+
  year(1,'1892','A Wagon for Students','An Ohio school district gets<br>a horse-drawn ride to school.',40)+
  `<div class="cv" style="left:${X(2)}px;top:180px;font-size:112px">Inside<br>the Wagon</div><div class="tx" data-fit="t" style="left:${X(2)}px;top:462px">Students climb in from the back<br>and sit on long wooden benches.</div>`+
  year(3,'1914','A Motor Takes Over','Wooden school bus bodies start<br>to move onto motor vehicles.',37)+
  year(4,'1939','<span class="hl">Yellow</span> Becomes the Standard','Transportation officials from across the<br>country agree on 44 school bus standards.',39)+
  year(5,'<span style="font-size:212px;position:relative;top:-46px">Today</span>','The Back Door Remains','On many buses, it’s now an emergency exit.',34)+
- ART()+
+ ART()+ASK()+
  [0,1,2,3,4,5].map(i=>`<div class="fl" style="left:${X(i)}px">School Bus History</div><div class="fr" style="right:${6480-X(i,1000)}px">${GLOBE}busplanner.com</div>`).join('');
-function ART(){return art('horse',X(0,437),1560,G,[.03,.95])+art('inside',X(2,297),486,1236)+art('motor',X(3,115),850)+art('bus39',X(4,50),980,1204)+art('officials',X(4,425),262,1246)+art('rear',X(5,315),450)}
+// the last slide asks for a like, a comment and a share
+function ASK(){return [['Like','M12 20.5C5 15.5 2.5 12 2.5 8.4A5 5 0 0 1 12 6.2A5 5 0 0 1 21.5 8.4C21.5 12 19 15.5 12 20.5Z'],['Comment','M4 4H20A1.5 1.5 0 0 1 21.500 5.500V15.500A1.500 1.500 0 0 1 20 17H11L6 21.500V17H4A1.500 1.500 0 0 1 2.500 15.500V5.500A1.500 1.500 0 0 1 4 4Z'],['Share','M13.500 4L21.500 11L13.500 18V13.800C8 13.800 4.800 15.500 2.500 19.500C3 13 7 8.800 13.500 8.200Z']].map(([t,d],i)=>`<div class="ac" style="left:${X(5)}px;top:${750+i*92}px"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</div>`).join('')}
+function ART(){return art('horse',X(0,437),1560,G,[.03,.95])+art('inside',X(2,297),486,1236)+art('motor',X(3,115),850)+art('bus39',X(4,50),980,1204)+art('officials',X(4,425),262,1246)+art('rear',X(5,520),450)}
 window.IDS=['h1','h2','h3','h4','h5','h6','pano'];
 window.show=async id=>{await document.fonts.load('800 80px Montserrat');await document.fonts.ready;fit();const p=id==='pano',f=document.getElementById('f');f.style.width=p?'6480px':'1080px';document.getElementById('w').style.left=p?0:-1080*(id[1]-1)+'px';await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
 show(location.hash.slice(1)||'pano');
