@@ -101,9 +101,9 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 - Simple symbols are fine here: tick circles, a bell, a price tag, a dashed yellow line between two things. Screens and papers show
   plain bars, not readable words. Each slide has its own scene that shows its point.
 
-- One-road carousels (`road.html`, a second layout under trial): the footer is on every slide, the cover and the last one included.
+- One-road carousels (`road.html`, a second layout under trial): the footer is on every slide except the cover, the last one included.
   It is the navy footer of the static posts: the topic in yellow on the left, a globe with busplanner.com in white on the right.
-  The big years are BusPlanner yellow, bold, not heavy navy. The cover heading is on two lines, not three.
+  The big years are BusPlanner yellow, bold, not heavy navy. The cover heading is on three lines: The School / Bus Once / Had a Horse.
   SWIPE sits at the top right of the cover. The last slide has Like, Comment and Share with icons.
 
 ## Pictures and motion
