@@ -32,6 +32,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 
 ## Colour
 
+- Social posts and carousels have a light background (white or cream). Dark backgrounds did not perform well on BusPlanner's LinkedIn.
 - No navy or blue text on a full BusPlanner yellow (#FCBA30) background. Use white, pale blue (#E2ECF4) or navy as the background.
   Small yellow highlights behind a word and the yellow button keep navy text (asked for earlier; follow any newer answer).
 - Large display numbers over a picture are light yellow (tints between #FCBA30 and #FEEBC0), not solid navy.
@@ -110,7 +111,9 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   Text is the same size on every slide after the cover: year or "Today" 236 px, heading 60 px, supporting text 33 px. Match the
   heading width by choosing where the lines break, not by changing the size.
 
-- Bus-window carousels (`window.html`): no footer on the cover. "Swipe" with an arrow at its bottom right.
+- Bus-window carousels (`window.html`): light background, white fading to cream. No footer on the cover. "Swipe" with an arrow at its
+  bottom right. The navy footer, text sizes, line breaks, SCHOOL BUS sign and Like, Comment, Share follow the one-road carousel
+  (year 148 px here).
 
 ## Pictures and motion
 

@@ -1,39 +1,43 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Bus-window carousel</title><style>
 @font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:100 900}
-*{box-sizing:border-box;margin:0}body{font-family:Montserrat;color:#FFF;background:#777}
-#f{position:relative;width:1080px;height:1350px;overflow:hidden;background:#00274C}
+*{box-sizing:border-box;margin:0}body{font-family:Montserrat;color:#00274C;background:#777}
+#f{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(#FFF 0%,#FFFBF3 45%,#FEF4DE 100%)}
 #f>*{position:absolute}
 .logo{left:80px;top:62px;width:270px}
-/* a school bus window: black rubber edge, rounded corners */
-.win{left:48px;top:156px;width:984px;height:665px;border-radius:72px;border:14px solid #0B1622;box-shadow:0 0 0 6px #FCBA30;overflow:hidden}
-.win img{position:absolute;width:958px;left:-1px;top:0}
+/* a school bus window: navy rubber edge, yellow body round it, rounded corners */
+.win{left:52px;top:160px;width:976px;height:657px;border-radius:72px;border:10px solid #00274C;box-shadow:0 0 0 10px #FCBA30;overflow:hidden}
+.win img{position:absolute;width:964px;left:-4px;top:-1px}
 .tx,.cv,.yr,.hd{left:80px;white-space:nowrap}
-.cv{top:872px;font-weight:800;font-size:86px;line-height:1.16;letter-spacing:-.025em}.cv b{background:#FCBA30;color:#00274C;border-radius:12px;padding:0 18px 4px;margin-left:-4px;font-weight:800}
-.yr{top:848px;font-weight:800;font-size:142px;line-height:1.1;letter-spacing:-.045em;color:#FDD27C}
-.hd{top:1020px;font-weight:700;font-size:56px;line-height:1.2;letter-spacing:-.02em}
-.tx{font-weight:500;font-size:33px;line-height:1.34;color:#E2ECF4}
-.ln{left:80px;top:1262px;width:920px;height:2px;background:#33557A}
-.fl,.fr{top:1270px;line-height:72px;font-size:26px;font-weight:600}.fl{left:80px;color:#FCBA30}.fr{right:80px;display:flex;align-items:center}.fr svg{display:block}
+.cv{top:870px;font-weight:800;line-height:1.16;letter-spacing:-.025em}.hl{background:#FCBA30;border-radius:12px;padding:0 18px 4px;margin-left:-4px}
+.yr{top:846px;font-weight:700;font-size:148px;line-height:1;letter-spacing:-.035em;color:#FCBA30;margin-left:-3px}
+.hd{top:1018px;font-weight:700;font-size:60px;line-height:1.2;letter-spacing:-.025em}
+.tx{font-weight:500;font-size:33px;line-height:1.36;color:#23415F}
+.ft{left:0;top:1270px;width:1080px;height:80px;background:#00274C}
+.fl,.fr{top:1270px;line-height:80px;font-size:26px;font-weight:600}.fl{left:80px;color:#FCBA30}.fr{right:80px;color:#FFF;display:flex;align-items:center}.fr svg{display:block}
 .sw{right:80px;top:1246px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700;line-height:44px}
+.sign{text-align:center;font-weight:800;letter-spacing:.01em;color:#FCBA30;white-space:nowrap}
+.ac{height:52px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700}.ac svg{width:52px;height:52px;border-radius:50%;background:#FCBA30;padding:13px;fill:none;stroke:#00274C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body><div id="f"></div><script>
 // Second look for the school bus history carousel: every scene is seen through a bus window.
 const S=[
- {cv:'The School Bus<br>Once Had <b>a Horse</b>',z:33,t:'See how the ride to school has changed since 1892.',ty:1128},
- {y:'1892',h:'A Wagon for Students',z:37,t:'An Ohio school district gets<br>a horse-drawn ride to school.'},
- {cv:'Inside<br>the Wagon',t:'Students climb in from the back<br>and sit on long wooden benches.',ty:1118,z:33,f:98},
- {y:'1914',h:'A Motor Takes Over',z:34,t:'Wooden school bus bodies start<br>to move onto motor vehicles.'},
- {y:'1939',h:'<span style="color:#FCBA30">Yellow</span> Becomes the Standard',z:36,t:'Transportation officials from across the<br>country agree on 44 school bus standards.'},
- {y:'<span style="font-size:122px;position:relative;top:-14px">Today</span>',h:'The Back Door Remains',z:32,t:'On many buses, it’s now an emergency exit.'}];
+ {cv:'The School Bus<br>Once Had <span class="hl">a Horse</span>',f:96,t:'See how the ride to school has changed since 1892.',ty:1130},
+ {y:'1892',h:'<span style="letter-spacing:-.01em">A Wagon for Students</span>',t:'An Ohio school district gets a horse-drawn<br>ride to school.'},
+ {cv:'Inside<br>the Wagon',f:108,t:'Students climb in from the back and<br>sit on long wooden benches.',ty:1122},
+ {y:'1914',h:'A Motor Takes Over',t:'Wooden school bus bodies start to<br>move onto motor vehicles.'},
+ {y:'1939',h:'<span class="hl" style="padding:0 12px 4px">Yellow</span> Becomes the Standard',t:'Transportation officials from across the country agree<br>on 44 school bus standards.'},
+ {y:'Today',h:'The Back Door Remains',t:'On many buses, it’s now an emergency exit.'}];
 const GLOBE='<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2" style="margin-right:18px"><circle cx="15" cy="15" r="13.5"/><ellipse cx="15" cy="15" rx="6" ry="13.5"/><path d="M1.5 15H28.5M3.6 8.4H26.4M3.6 21.6H26.4"/></svg>';
-// The subheading is exactly as wide as its heading: 'h' sizes the heading to the text, 't' sizes the text to the heading.
-const fit=()=>document.querySelectorAll('.tx[data-fit]').forEach(t=>{const h=t.previousElementSibling,[a,b]=t.dataset.fit==='h'?[h,t]:[t,h];
+// The subheading is exactly as wide as its heading: 't' sizes the text to the heading, 'k' keeps the size and adjusts the letter spacing.
+const fit=()=>document.querySelectorAll('.tx[data-fit]').forEach(t=>{const h=t.previousElementSibling;if(t.dataset.fit==='k'){const n=Math.max(...t.innerHTML.split('<br>').map(l=>l.length));for(let i=0;i<6;i++){const d=h.getBoundingClientRect().width-t.getBoundingClientRect().width;t.style.letterSpacing=(parseFloat(t.style.letterSpacing)||0)+d/n+'px'}return}const [a,b]=t.dataset.fit==='h'?[h,t]:[t,h];
  for(let i=0;i<4;i++)a.style.fontSize=parseFloat(getComputedStyle(a).fontSize)*b.getBoundingClientRect().width/a.getBoundingClientRect().width+'px'});
+const ASK=[['Like','M12 20.5C5 15.5 2.5 12 2.5 8.4A5 5 0 0 1 12 6.2A5 5 0 0 1 21.5 8.4C21.5 12 19 15.5 12 20.5Z'],['Comment','M4 4H20A1.5 1.5 0 0 1 21.500 5.500V15.500A1.500 1.500 0 0 1 20 17H11L6 21.500V17H4A1.500 1.500 0 0 1 2.500 15.500V5.500A1.500 1.500 0 0 1 4 4Z'],['Share','M13.500 4L21.500 11L13.500 18V13.800C8 13.800 4.800 15.500 2.500 19.500C3 13 7 8.800 13.500 8.200Z']];
 window.IDS=['w1','w2','w3','w4','w5','w6'];
 window.show=async id=>{const i=id[1]-1,s=S[i];
- document.getElementById('f').innerHTML=`<img class="logo" src="art/logo-white.png"><div class="win"><img src="art/win_${i+1}.png" ></div>`+
- (i?'':'<div class="sw">Swipe<svg width="44" height="34" viewBox="0 0 40 32" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>')+
- (s.cv?`<div class="cv" style="font-size:${s.f||86}px${i?'':';top:888px'}">${s.cv}</div><div class="tx" data-fit="t" style="top:${s.ty}px;font-size:${s.z}px">${s.t}</div>`:`<div class="yr">${s.y}</div><div class="hd">${s.h}</div><div class="tx" data-fit="h" style="top:1120px;font-size:${s.z}px">${s.t}</div>`)+
- (i?`<div class="ln"></div><div class="fl">School Bus History</div><div class="fr">${GLOBE}busplanner.com</div>`:'');
+ document.getElementById('f').innerHTML=`<img class="logo" src="art/logo-navy.png"><div class="win"><img src="art/win_${i+1}.png" ></div>`+
+ (i?'':'<div class="sw">Swipe<svg width="44" height="34" viewBox="0 0 40 32" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>')+
+ (s.cv?`<div class="cv" style="font-size:${s.f}px;${i?'top:852px':''}">${s.cv}</div><div class="tx" data-fit="${i?'k':'t'}" style="top:${s.ty}px">${s.t}</div>`:`<div class="yr">${s.y}</div><div class="hd">${s.h}</div><div class="tx" data-fit="k" style="top:1108px">${s.t}</div>`)+
+ (i===5?'<div class="sign" style="left:322px;top:222px;width:207px;height:62px;line-height:62px;font-size:25px">SCHOOL BUS</div>'+ASK.map(([t,d],k)=>`<div class="ac" style="left:${[80,262,528][k]}px;top:1186px"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</div>`).join(''):'')+
+ (i?`<div class="ft"></div><div class="fl">School Bus History</div><div class="fr">${GLOBE}busplanner.com</div>`:'');
  await document.fonts.load('800 80px Montserrat');await document.fonts.ready;fit();
  await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
 show(location.hash.slice(1)||'w1');
