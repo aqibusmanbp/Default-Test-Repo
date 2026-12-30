@@ -30,6 +30,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 
 ## Colour
 
+- No dark backgrounds on social media visuals (posts, carousels, GIFs). Use white, cream or a very pale blue. Pictures are in
+  daylight, and a large jacket or wall that fills the frame is light too. Navy is for text and small parts.
 - No navy or blue text on a full BusPlanner yellow (#FCBA30) background. Use white, pale blue (#E2ECF4) or navy as the background.
   Small yellow highlights behind a word and the yellow button keep navy text (asked for earlier; follow any newer answer).
 - Large display numbers over a picture are light yellow (tints between #FCBA30 and #FEEBC0), not solid navy.
@@ -41,6 +43,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 
 ## Static social posts
 
+- The layout below is the standard one. A set made only from it looks like a template, so also offer versions with their own idea
+  and layout (`versions.html`): a conversation, a checklist, fill in the blank, a view from above, text on a tablet. The original stays.
 - Follow the layout of BusPlanner's own recent posts, 1080 x 1350: white fading to cream (#FEF4DE), logo about 295 px wide at the top,
   a small yellow label in capitals, a bold Title Case headline in navy, one short supporting line in slate, a scene in the lower part,
   and a navy footer with the topic in yellow on the left and a globe with busplanner.com in white on the right.

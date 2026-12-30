@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blog posts: new versions</title><style>
+/* New versions of the static posts, each with its own idea and layout.  PAGE=versions.html node shoot.js <out dir> [scale] [ids...] */
+@font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{font-family:Montserrat;background:#777}
+#f{position:relative;width:1080px;height:1350px;overflow:hidden;color:#00274C}#f>*{position:absolute}
+.h{font-weight:800;letter-spacing:-.03em;line-height:1.04;white-space:nowrap}.w{color:#FFF}
+/* the supporting text is exactly as wide as the headline */
+.c{display:grid;grid-template-columns:max-content}.s{width:0;min-width:100%;font-weight:500;font-size:34px;line-height:1.36;margin-top:28px;text-wrap:pretty}.s b{font-weight:600}
+.y{background:#FCBA30;border-radius:14px;padding:0 22px 6px;margin-left:-4px}
+.u{font-size:25px;font-weight:600;white-space:nowrap}
+.m{display:flex;align-items:flex-end;gap:24px}.m img{width:104px;height:104px;border-radius:50%;flex:none}.b{border-radius:34px;padding:24px 36px 28px;font-weight:700;letter-spacing:-.015em;line-height:1.12;white-space:nowrap}
+.k{left:80px;right:80px;height:150px;display:flex;align-items:center;font-weight:800;font-size:104px;letter-spacing:-.035em;color:#7F97AE}.q{position:absolute;left:520px;width:92px;height:92px;border:9px solid #9EB4CC;border-radius:14px}
+.r{display:flex;align-items:center;height:80px;border-top:2px solid #DCE6F0}.r i{width:42px;height:42px;border-radius:9px;background:#00274C;margin-right:26px;flex:none;display:grid;place-items:center}.r b{height:18px;border-radius:9px;background:#C3D2DF}
+</style></head><body><div id="f"></div><script>
+const G='#FCBA30',L='#FEEBC0',N='#00274C';
+const pic=(n,x,y,w,css='')=>`<img src="art/${n}.jpg" style="left:${x}px;top:${y}px;width:${w}px;${css}">`;
+const logo=(c,x,y,w=296)=>`<img src="art/logo-${c}.png" style="left:${x}px;top:${y}px;width:${w}px">`;
+const url=(css)=>`<div class="u" style="${css}">busplanner.com</div>`;
+const copy=(x,y,z,h,s,css='',sc='')=>`<div class="c" style="left:${x}px;top:${y}px;${css}"><p class="h" style="font-size:${z}px">${h}</p><p class="s" style="${sc}">${s}</p></div>`;
+const tick=(z,c,w)=>`<svg viewBox="0 0 64 64" width="${z}" height="${z}" style="display:block"><path d="M12 34L26 48L53 17" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const fill=(c)=>`<div style="inset:0;background:${c}"></div>`;
+const msg=(y,side,face,t,z,bg,c)=>`<div class="m" style="top:${y}px;${side?'right:80px;flex-direction:row-reverse':'left:80px'}"><img src="art/${face}.jpg"><div class="b" style="font-size:${z}px;background:${bg};color:${c}">${t}</div></div>`;
+const F={
+ // 1: radio codes
+ 'n1a':()=>fill('#E8F0F6')+logo('navy',80,80)+`<p class="h" style="left:80px;top:172px;font-size:112px;line-height:1.24">Say It in<br><span class="y">Plain Words</span></p>`+
+  msg(530,0,'face_dispatch','Code 12.',46,'#D3E1EC','#4D6A85')+msg(666,1,'face_driver','What is Code 12?',46,'#FFF',N)+
+  msg(802,0,'face_dispatch','Hold at your<br>location.',88,L,N)+msg(1078,1,'face_driver','Holding now.',46,'#FFF',N)+url('left:80px;bottom:62px'),
+ 'n1b':()=>fill('#FFFDF8')+pic('x1c',0,110,1080,'-webkit-mask-image:linear-gradient(transparent 4%,#000 30%)')+logo('navy',80,80)+
+  copy(76,180,172,'“Code 12.”','Would a substitute driver know what <b>your radio codes mean?</b>','','font-size:46px;line-height:1.25;margin-top:18px')+url('right:80px;top:92px'),
+ // 2: wheelchair lift
+ 'n2a':()=>fill('#FFF')+pic('x2b',0,0,1080,'mix-blend-mode:multiply')+logo('navy',80,80)+
+  copy(80,196,90,`Bus <span style="display:inline-block;width:330px;height:16px;border-radius:8px;background:${G}"></span> Has<br>the Wheelchair Lift.`,'Write the <b>bus number</b> in your emergency plan, so dispatch knows which bus to send.')+url('right:80px;top:92px'),
+ 'n2b':()=>pic('x2c',0,0,1080)+logo('navy',84,72)+`<div class="c" style="left:84px;top:158px"><p class="h" style="font-size:96px;line-height:1.2">Which Bus<br><span class="y">Can Take Him?</span></p><p class="s" style="margin-top:30px">Name your <b>lift-equipped buses</b> in the plan.</p></div>`+url('right:84px;top:88px'),
+ // 3: drills
+ 'n3a':()=>fill('#FFF')+logo('navy',80,80)+url('right:80px;top:92px')+
+  [['Students',1],['Teachers',1],['Office',1]].map(([t],i)=>`<div class="k" style="top:${230+i*176}px">${t}<span class="q" style="left:640px;display:grid;place-items:center">${tick(64,'#7F97AE',10)}</span></div>`).join('')+
+  `<div class="k" style="top:780px;height:190px;color:${N};font-size:168px"><span>Buses</span><span class="q" style="left:640px;width:128px;height:128px;border:13px solid ${G};border-radius:20px"></span></div>`+
+  pic('x3b',514,404,864,'mix-blend-mode:multiply')+`<p class="s" style="left:80px;top:1110px;width:470px;min-width:0;margin:0;font-size:40px;line-height:1.3">Do your school drills <b>include the buses?</b></p>`,
+ 'n3b':()=>pic('x3c',0,0,1080)+`<div style="inset:0;background:linear-gradient(rgba(255,253,248,.72) 38%,rgba(255,253,248,0) 50%)"></div>`+logo('navy',392,76)+copy(540,176,92,`Everyone Knows<br>the Drill. Except<br>the Driver?`,'Walk through <b>one scenario</b> with your drivers and dispatch before the next school drill.','transform:translateX(-50%);text-align:center'),
+ // 4: rosters
+ 'n4a':()=>pic('x4b',0,0,1080)+logo('navy',64,80)+copy(64,430,80,`Who Is<br>Missing?`,'A <b>student list for each bus</b> tells you before the bus leaves.')+
+  `<div style="left:${Q[0]-44}px;top:${Q[1]-44}px;width:88px;height:88px;border-radius:50%;background:${G};display:grid;place-items:center;font-weight:800;font-size:58px;color:${N}">?</div>`+url('left:64px;bottom:62px'),
+ 'n4b':()=>pic('x4c',0,0,1080)+logo('navy',232,262,250)+`<p class="h" style="left:232px;top:362px;font-size:106px">Who Is on<br>This Bus?</p>`+
+  `<div style="left:232px;top:636px;width:616px">`+[330,260,380,300].map((w,i)=>`<div class="r" style="${i==2?`background:${L};margin:0 -20px;padding:0 20px;border-color:transparent;border-radius:12px`:''}"><i style="${i==2?`background:#FFF;border:5px solid ${G}`:''}">${i==2?'':tick(28,'#FFF',9)}</i><b style="width:${w}px"></b></div>`).join('')+`</div>`+
+  `<p class="s" style="left:232px;top:1008px;width:590px;min-width:0;margin:0;font-size:36px">Keep a <b>student list for each bus</b> and check who is on board.</p>`
+};
+const Q=[592,708];window.IDS=Object.keys(F);window.show=k=>{document.getElementById('f').innerHTML=F[k]()};show(location.hash.slice(1)||IDS[0]);
+</script></body></html>
