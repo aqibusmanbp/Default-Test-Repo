@@ -96,6 +96,9 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   and nothing in front of the tyres.
 - Keep each scene clean: two main things at most, with empty space round them (a bus and one person, not a bus, a big tablet and
   a line of students). An indoor scene has no coloured wall behind it, only the white background and the sand floor.
+- The place fits the activity: a planning or training session is in a classroom or an office, not outside the school.
+- Hair and clothes stand out from what is behind them: no blonde or pale grey hair on a white, cream or pale blue background.
+- An icon fits the topic: an emergency beacon for emergency response, not a shield with a tick.
 - Simple symbols are fine here: tick circles, a bell, a price tag, a dashed yellow line between two things. Screens and papers show
   plain bars, not readable words. Each slide has its own scene that shows its point.
 
