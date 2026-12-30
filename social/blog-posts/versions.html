@@ -1,48 +1,52 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blog posts: new versions</title><style>
-/* New versions of the static posts, each with its own idea and layout.  PAGE=versions.html node shoot.js <out dir> [scale] [ids...] */
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blog posts: layout versions</title><style>
+/* The original post pictures in other layouts: only type, shapes and layout change.  PAGE=versions.html node shoot.js <out dir> [scale] [ids...] */
 @font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:100 900}
 *{box-sizing:border-box;margin:0}body{font-family:Montserrat;background:#777}
-#f{position:relative;width:1080px;height:1350px;overflow:hidden;color:#00274C}#f>*{position:absolute}
-.h{font-weight:800;letter-spacing:-.03em;line-height:1.04;white-space:nowrap}.w{color:#FFF}
+#f{position:relative;width:1080px;height:1350px;overflow:hidden;color:#00274C;background:#FFF}#f>*{position:absolute}
+.p{overflow:hidden}.p img{position:absolute;max-width:none}
 /* the supporting text is exactly as wide as the headline */
-.c{display:grid;grid-template-columns:max-content}.s{width:0;min-width:100%;font-weight:500;font-size:34px;line-height:1.36;margin-top:28px;text-wrap:pretty}.s b{font-weight:600}
-.y{background:#FCBA30;border-radius:14px;padding:0 22px 6px;margin-left:-4px}
-.u{font-size:25px;font-weight:600;white-space:nowrap}
-.m{display:flex;align-items:flex-end;gap:24px}.m img{width:104px;height:104px;border-radius:50%;flex:none}.b{border-radius:34px;padding:24px 36px 28px;font-weight:700;letter-spacing:-.015em;line-height:1.12;white-space:nowrap}
-.k{left:80px;right:80px;height:150px;display:flex;align-items:center;font-weight:800;font-size:104px;letter-spacing:-.035em;color:#7F97AE}.q{position:absolute;left:520px;width:92px;height:92px;border:9px solid #9EB4CC;border-radius:14px}
-.r{display:flex;align-items:center;height:80px;border-top:2px solid #DCE6F0}.r i{width:42px;height:42px;border-radius:9px;background:#00274C;margin-right:26px;flex:none;display:grid;place-items:center}.r b{height:18px;border-radius:9px;background:#C3D2DF}
+.c{display:grid;grid-template-columns:max-content}.h{font-weight:700;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}.h i{font-style:normal;font-weight:300;letter-spacing:-.03em}
+.h u{text-decoration:none;background:#FCBA30;border-radius:12px;padding:0 20px 4px;margin-left:-4px}
+.s{width:0;min-width:100%;font-weight:500;font-size:33px;line-height:1.4;color:#34506E}.s b{font-weight:600;color:#00274C}
+.u{font-size:24px;font-weight:600;white-space:nowrap}
 </style></head><body><div id="f"></div><script>
-const G='#FCBA30',L='#FEEBC0',N='#00274C';
-const pic=(n,x,y,w,css='')=>`<img src="art/${n}.jpg" style="left:${x}px;top:${y}px;width:${w}px;${css}">`;
-const logo=(c,x,y,w=296)=>`<img src="art/logo-${c}.png" style="left:${x}px;top:${y}px;width:${w}px">`;
-const url=(css)=>`<div class="u" style="${css}">busplanner.com</div>`;
-const copy=(x,y,z,h,s,css='',sc='')=>`<div class="c" style="left:${x}px;top:${y}px;${css}"><p class="h" style="font-size:${z}px">${h}</p><p class="s" style="${sc}">${s}</p></div>`;
-const tick=(z,c,w)=>`<svg viewBox="0 0 64 64" width="${z}" height="${z}" style="display:block"><path d="M12 34L26 48L53 17" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const fill=(c)=>`<div style="inset:0;background:${c}"></div>`;
-const msg=(y,side,face,t,z,bg,c)=>`<div class="m" style="top:${y}px;${side?'right:80px;flex-direction:row-reverse':'left:80px'}"><img src="art/${face}.jpg"><div class="b" style="font-size:${z}px;background:${bg};color:${c}">${t}</div></div>`;
+const G='#FCBA30',B='#E8F0F6',C='#FEF7E5',N='#00274C';
+const bg=c=>`<div style="inset:0;background:${c}"></div>`;
+const box=(x,y,w,h,css)=>`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}"></div>`;
+// a picture n, drawn w wide with its corner at ox,oy, seen through a frame
+const pic=(n,x,y,fw,fh,w,ox,oy,css='')=>`<div class="p" style="left:${x}px;top:${y}px;width:${fw}px;height:${fh}px;${css}"><img src="art/post_${n}.jpg" style="left:${ox}px;top:${oy}px;width:${w}px"></div>`;
+const logo=(x,y,w=280)=>`<img src="art/logo-navy.png" style="left:${x}px;top:${y}px;width:${w}px">`;
+const t=(css,s='busplanner.com')=>`<div class="u" style="${css}">${s}</div>`;
+const copy=(x,y,z,h,s,gap=26,css='',hc='')=>`<div class="c" style="left:${x}px;top:${y}px;${css}"><p class="h" style="font-size:${z}px;${hc}">${h}</p><p class="s" style="margin-top:${gap}px">${s}</p></div>`;
+const S1='Plain words like <b>“hold at your location”</b> make sense to a new driver on the first call.',S2='Name your <b>lift-equipped buses</b> in the plan, so nobody searches on the day.',
+ S3='Start with <b>one school and one scenario</b>, then walk through it with drivers and dispatch.',S4='Give each bus <b>its own student list</b>, so staff can check who is on board before the bus leaves.',S5='Give each bus <b>its own student list</b>, so staff can check who is on board.';
 const F={
- // 1: radio codes
- 'n1a':()=>fill('#E8F0F6')+logo('navy',80,80)+`<p class="h" style="left:80px;top:172px;font-size:112px;line-height:1.24">Say It in<br><span class="y">Plain Words</span></p>`+
-  msg(530,0,'face_dispatch','Code 12.',46,'#D3E1EC','#4D6A85')+msg(666,1,'face_driver','What is Code 12?',46,'#FFF',N)+
-  msg(802,0,'face_dispatch','Hold at your<br>location.',88,L,N)+msg(1078,1,'face_driver','Holding now.',46,'#FFF',N)+url('left:80px;bottom:62px'),
- 'n1b':()=>fill('#FFFDF8')+pic('x1c',0,110,1080,'-webkit-mask-image:linear-gradient(transparent 4%,#000 30%)')+logo('navy',80,80)+
-  copy(76,180,172,'“Code 12.”','Would a substitute driver know what <b>your radio codes mean?</b>','','font-size:46px;line-height:1.25;margin-top:18px')+url('right:80px;top:92px'),
- // 2: wheelchair lift
- 'n2a':()=>fill('#FFF')+pic('x2b',0,0,1080,'mix-blend-mode:multiply')+logo('navy',80,80)+
-  copy(80,196,90,`Bus <span style="display:inline-block;width:330px;height:16px;border-radius:8px;background:${G}"></span> Has<br>the Wheelchair Lift.`,'Write the <b>bus number</b> in your emergency plan, so dispatch knows which bus to send.')+url('right:80px;top:92px'),
- 'n2b':()=>pic('x2c',0,0,1080)+logo('navy',84,72)+`<div class="c" style="left:84px;top:158px"><p class="h" style="font-size:96px;line-height:1.2">Which Bus<br><span class="y">Can Take Him?</span></p><p class="s" style="margin-top:30px">Name your <b>lift-equipped buses</b> in the plan.</p></div>`+url('right:84px;top:88px'),
- // 3: drills
- 'n3a':()=>fill('#FFF')+logo('navy',80,80)+url('right:80px;top:92px')+
-  [['Students',1],['Teachers',1],['Office',1]].map(([t],i)=>`<div class="k" style="top:${230+i*176}px">${t}<span class="q" style="left:640px;display:grid;place-items:center">${tick(64,'#7F97AE',10)}</span></div>`).join('')+
-  `<div class="k" style="top:780px;height:190px;color:${N};font-size:168px"><span>Buses</span><span class="q" style="left:640px;width:128px;height:128px;border:13px solid ${G};border-radius:20px"></span></div>`+
-  pic('x3b',514,404,864,'mix-blend-mode:multiply')+`<p class="s" style="left:80px;top:1110px;width:470px;min-width:0;margin:0;font-size:40px;line-height:1.3">Do your school drills <b>include the buses?</b></p>`,
- 'n3b':()=>pic('x3c',0,0,1080)+`<div style="inset:0;background:linear-gradient(rgba(255,253,248,.72) 38%,rgba(255,253,248,0) 50%)"></div>`+logo('navy',392,76)+copy(540,176,92,`Everyone Knows<br>the Drill. Except<br>the Driver?`,'Walk through <b>one scenario</b> with your drivers and dispatch before the next school drill.','transform:translateX(-50%);text-align:center'),
- // 4: rosters
- 'n4a':()=>pic('x4b',0,0,1080)+logo('navy',64,80)+copy(64,430,80,`Who Is<br>Missing?`,'A <b>student list for each bus</b> tells you before the bus leaves.')+
-  `<div style="left:${Q[0]-44}px;top:${Q[1]-44}px;width:88px;height:88px;border-radius:50%;background:${G};display:grid;place-items:center;font-weight:800;font-size:58px;color:${N}">?</div>`+url('left:64px;bottom:62px'),
- 'n4b':()=>pic('x4c',0,0,1080)+logo('navy',232,262,250)+`<p class="h" style="left:232px;top:362px;font-size:106px">Who Is on<br>This Bus?</p>`+
-  `<div style="left:232px;top:636px;width:616px">`+[330,260,380,300].map((w,i)=>`<div class="r" style="${i==2?`background:${L};margin:0 -20px;padding:0 20px;border-color:transparent;border-radius:12px`:''}"><i style="${i==2?`background:#FFF;border:5px solid ${G}`:''}">${i==2?'':tick(28,'#FFF',9)}</i><b style="width:${w}px"></b></div>`).join('')+`</div>`+
-  `<p class="s" style="left:232px;top:1008px;width:590px;min-width:0;margin:0;font-size:36px">Keep a <b>student list for each bus</b> and check who is on board.</p>`
+ // 1A one large round corner, the picture runs off the page
+ 'n1a':()=>bg('#FFF')+logo(80,72)+t('right:80px;top:84px')+copy(80,168,84,'<i>Would a Substitute</i><br><i>Know Your</i><br>Radio Codes?',S1,24)+
+  box(104,624,976,726,`background:${G};border-radius:300px 0 0 0`)+pic('s2',140,660,940,690,1050,-10,-527,'border-radius:264px 0 0 0'),
+ // 1B type set to one width, a round picture with an open ring
+ 'n1b':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(80,170,57,'<i style="font-weight:500;letter-spacing:-.02em">Would a Substitute Know Your</i><br><span style="font-size:131px;letter-spacing:-.045em;line-height:1.08">Radio Codes?</span>',S1,20)+
+  box(344,570,860,860,`border:22px solid ${G};border-radius:50%`)+pic('s2',400,626,748,748,1080,0,-520,'border-radius:50%'),
+ // 2A an arch, everything centred
+ 'n2a':()=>bg(B)+logo(400,66)+copy(540,150,80,'Which Bus Has<br>a Wheelchair Lift?',S2,22,'transform:translateX(-50%);text-align:center')+
+  box(54,532,972,900,`border:16px solid ${G};border-radius:486px 486px 0 0`)+pic('e2',94,572,892,778,1080,-94,-560,'border-radius:446px 446px 0 0'),
+ // 2B picture first, the text on a white panel with one round corner
+ 'n2b':()=>bg('#FFF')+box(0,0,1080,742,`background:${G};border-radius:0 0 220px 0`)+pic('e2',0,0,1080,718,1080,0,-630,'border-radius:0 0 220px 0')+
+  copy(80,812,88,'<i>Which Bus Has</i><br>a Wheelchair Lift?',S2,24)+logo(80,1226,250)+t('right:80px;top:1236px'),
+ // 3A a wide picture between two blocks of type
+ 'n3a':()=>bg('#FFF')+logo(80,72)+t('right:80px;top:84px')+`<p class="h" style="left:80px;top:172px;font-size:87px"><i>Do Your School Drills</i><br>Include the Buses?</p>`+
+  pic('e3',0,436,1080,690,1080,0,-650)+`<p class="s" style="left:80px;top:1176px;width:920px;min-width:0;font-size:38px;line-height:1.36">${S3}</p>`,
+ // 3B one picture in two frames of different height
+ 'n3b':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(80,168,78,'Do Your School Drills<br><u>Include the Buses?</u>',S3,26,'','line-height:1.2')+
+  pic('e3',40,690,566,660,1000,0,-576,'border-radius:44px 44px 0 0')+pic('e3',626,560,414,790,1000,-576,-446,'border-radius:207px 207px 0 0'),
+ // 4A a wide curve, large type
+ 'n4a':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(80,160,128,'<i>Who Is on</i><br>the Bus?',S5,22,'','line-height:1.04')+
+  box(-250,622,1580,1580,`background:${G};border-radius:50%`)+pic('e4',-230,642,1540,1540,1080,230,-612,'border-radius:50%'),
+ // 4B a grid of tiles
+ 'n4b':()=>bg('#FFF')+box(40,40,680,470,`background:${B};border-radius:36px`)+logo(84,84,250)+`<p class="h" style="left:84px;top:212px;font-size:112px;line-height:1.1"><i>Who Is on</i><br>the Bus?</p>`+
+  `<div class="p" style="left:740px;top:40px;width:300px;height:470px;background:${C};border-radius:36px"><div style="position:absolute;left:60px;top:170px;width:480px;height:480px;border:84px solid ${G};border-radius:50%"></div></div>`+
+  pic('e4',40,530,1000,560,1000,0,-585,'border-radius:36px')+box(40,1110,1000,200,`background:${C};border-radius:36px`)+
+  `<p class="s" style="left:84px;top:1160px;width:660px;min-width:0;font-size:34px;line-height:1.46">Give each bus <b>its own student list</b>, so staff can check who is on board.</p>`+t('right:84px;top:1196px')
 };
-const Q=[592,708];window.IDS=Object.keys(F);window.show=k=>{document.getElementById('f').innerHTML=F[k]()};show(location.hash.slice(1)||IDS[0]);
+window.IDS=Object.keys(F);window.show=k=>{document.getElementById('f').innerHTML=F[k]()};show(location.hash.slice(1)||IDS[0]);
 </script></body></html>

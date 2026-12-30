@@ -43,8 +43,11 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 
 ## Static social posts
 
-- The layout below is the standard one. A set made only from it looks like a template, so also offer versions with their own idea
-  and layout (`versions.html`): a conversation, a checklist, fill in the blank, a view from above, text on a tablet. The original stays.
+- The posts are for LinkedIn, a professional platform. No playful ideas: chat bubbles, checklists, fill in the blank, puzzles or
+  jokes were all sent back.
+- The layout below is the standard one. A set made only from it looks like a template, so also offer other versions
+  (`versions.html`). These reuse the approved pictures and change only the typography, shapes and layout: light and bold type
+  together, two type sizes set to one width, an arch, a circle, a wide curve, a full-width picture, tiles. The original stays.
 - Follow the layout of BusPlanner's own recent posts, 1080 x 1350: white fading to cream (#FEF4DE), logo about 295 px wide at the top,
   a small yellow label in capitals, a bold Title Case headline in navy, one short supporting line in slate, a scene in the lower part,
   and a navy footer with the topic in yellow on the left and a globe with busplanner.com in white on the right.
