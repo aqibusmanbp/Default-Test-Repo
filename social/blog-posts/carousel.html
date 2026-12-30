@@ -30,7 +30,7 @@ const SETS={
    {h:'Choose a Backup<br>for Every Contact',p:'If the first person is away, everyone<br>knows who to call next.',z:1.18,foot:1210,at:1212},
    {h:'Practice the Plan<br>With Your Drivers',p:'Start with one school and one scenario.',z:1.15,cx:608,foot:1193,at:1212,c:'#F9E5CB'},
    {h:'Keep a Student<br>Roster for Each Bus',p:'Staff can check who is on board<br>before the bus leaves.',y:-26,c:'#F9E5CB'},
-   {h:'List the Buses With<br>Wheelchair Lifts',p:'Write them into the plan, so dispatch<br>knows which ones to send.',y:-44,c:'#F8E5CC'}],
+   {h:'List the Buses With<br>Wheelchair Lifts',p:'Write them into the plan, so dispatch<br>knows which ones to send.',y:-44,c:'#FAE7D3'}],
   close:{h:'Read the Emergency<br><b>Response Guide</b>',y:-30,c:'#F3DCBC'}}};
 const logo='<img class="logo" src="art/logo-navy.png">',pic=(k,o)=>`<div class="fl" style="background:${o.c||'#F1DABA'}"></div><img class="pic" src="art/${k}.jpg" style="${o.z?`width:${1080*o.z}px;left:${540-(o.cx||540)*o.z}px;top:${o.at-o.foot*o.z}px`:`top:${o.y}px`}"><div class="glow"></div>`;
 window.IDS=Object.entries(SETS).flatMap(([k,s])=>[...Array(s.slides.length+2).keys()].map(i=>k+i));

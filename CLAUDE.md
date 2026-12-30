@@ -55,6 +55,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - People look like staff and students in an American school district, the audience of the posts.
 - The scene has a person or a hand large in front: drivers, students, a clipboard, a key. Yellow bus, navy
   and royal blue clothes, soft greens, pale houses or a school. Not empty streets, cards or pins.
+- Hair stands out from what is behind it: no blonde hair in front of a yellow bus. Dark brown works.
+- Trees, hedges and grass are a fresh, lively green, not a dull olive.
 - Vary the clothes: a light blue work shirt or a soft light green staff jacket as well as navy and royal blue jackets.
 - Each post in a set has its own kind of scene. Do not repeat a driver beside a bus.
 - One idea to a post and few words. The picture shows the idea and has no text in it.
@@ -101,6 +103,7 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 - The place fits the activity: a planning or training session is in a classroom or an office, not outside the school.
   In a training scene the instructor stands at the board and teaches, and the others sit on chairs facing the instructor.
 - Hair and clothes stand out from what is behind them: no blonde or pale grey hair on a white, cream or pale blue background.
+- Seats inside a bus are one tidy, level row of the same size, all facing the front of the bus, standing on the floor.
 - An icon fits the topic: an emergency beacon for emergency response, not a shield with a tick.
 - Simple symbols are fine here: tick circles, a bell, a price tag, a dashed yellow line between two things. Screens and papers show
   plain bars, not readable words. Each slide has its own scene that shows its point.
