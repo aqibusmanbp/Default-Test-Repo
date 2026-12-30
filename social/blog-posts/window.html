@@ -17,7 +17,7 @@
 .sw{right:80px;top:1246px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700;line-height:44px}
 .pg{right:80px;top:83px;display:flex;gap:10px}.pg i{width:44px;height:8px;border-radius:4px;background:#C7CFDA}.pg .on{background:#FCBA30}
 .sign{text-align:center;font-weight:800;letter-spacing:.01em;color:#FCBA30;white-space:nowrap}
-.ac{height:52px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700}.ac svg{width:52px;height:52px;border-radius:50%;background:#FCBA30;padding:13px;fill:none;stroke:#00274C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.as{left:80px;top:1270px;height:80px;display:flex;align-items:center;gap:32px}.ac{color:#FFF;display:flex;align-items:center;gap:12px;font-size:26px;font-weight:600}.ac svg{width:44px;height:44px;border-radius:50%;background:#FCBA30;padding:10px;fill:none;stroke:#00274C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body><div id="f"></div><script>
 // Second look for the school bus history carousel: every scene is seen through a bus window.
 const S=[
@@ -37,8 +37,8 @@ window.show=async id=>{const i=id[1]-1,s=S[i];
  document.getElementById('f').innerHTML=`<img class="logo" src="art/logo-navy.png"><div class="pg">${S.map((_,k)=>`<i${k===i?' class="on"':''}></i>`).join('')}</div><div class="win"><img src="art/win_${i+1}.png" ></div>`+
  (i?'':'<div class="sw">Swipe<svg width="44" height="34" viewBox="0 0 40 32" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>')+
  (s.cv?`<div class="cv" style="font-size:${s.f}px;${i?'top:852px':''}">${s.cv}</div><div class="tx" data-fit="${i?'k':'t'}" style="top:${s.ty}px">${s.t}</div>`:`<div class="yr">${s.y}</div><div class="hd">${s.h}</div><div class="tx" data-fit="k" style="top:1108px">${s.t}</div>`)+
- (i===5?'<div class="sign" style="left:322px;top:222px;width:207px;height:62px;line-height:62px;font-size:25px">SCHOOL BUS</div>'+ASK.map(([t,d],k)=>`<div class="ac" style="left:${[80,262,528][k]}px;top:1186px"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</div>`).join(''):'')+
- (i?`<div class="ft"></div><div class="fl">School Bus History</div><div class="fr">${GLOBE}busplanner.com</div>`:'');
+ (i===5?'<div class="sign" style="left:322px;top:222px;width:207px;height:62px;line-height:62px;font-size:25px">SCHOOL BUS</div>':'')+
+ (i?`<div class="ft"></div>${i===5?'<div class="as">'+ASK.map(([t,d])=>`<div class="ac"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</div>`).join('')+'</div>':'<div class="fl">School Bus History</div>'}<div class="fr">${GLOBE}busplanner.com</div>`:'');
  await document.fonts.load('800 80px Montserrat');await document.fonts.ready;fit();
  await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
 show(location.hash.slice(1)||'w1');

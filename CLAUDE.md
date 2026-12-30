@@ -113,8 +113,8 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   heading width by choosing where the lines break, not by changing the size.
 
 - Bus-window carousels (`window.html`): light background, white fading to cream. No footer on the cover. "Swipe" with an arrow at its
-  bottom right. The navy footer, progress bars, text sizes, line breaks, SCHOOL BUS sign and Like, Comment, Share follow the one-road carousel
-  (year 148 px here).
+  bottom right. The navy footer, progress bars, text sizes, line breaks, and SCHOOL BUS sign follow the one-road carousel
+  (year 148 px here). On the last slide, Like, Comment and Share sit in the footer, on the left, in place of the topic.
 
 ## Pictures and motion
 
