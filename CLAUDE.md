@@ -99,6 +99,9 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 - Simple symbols are fine here: tick circles, a bell, a price tag, a dashed yellow line between two things. Screens and papers show
   plain bars, not readable words. Each slide has its own scene that shows its point.
 
+- One-road carousels (`road.html`, a second layout under trial): the footer is on every slide, the cover and the last one included.
+  It is the navy footer of the static posts: the topic in yellow on the left, a globe with busplanner.com in white on the right.
+
 ## Pictures and motion
 
 - Professional stock vectors and real product screens, not drawings made here. Static posts may use generated illustrations.
