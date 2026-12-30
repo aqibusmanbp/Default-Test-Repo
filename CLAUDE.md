@@ -102,7 +102,7 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 - The supporting text box is exactly as wide as the headline, on every slide (`carousel.html` sets it). No single word alone on the last line.
 - Footer on numbered slides: a thin navy line at y 1240, the topic in an outlined pill on the left, busplanner.com on the right.
 - Closing slide: the pill, a two-line headline with the last line on a yellow block ("Read the ... Guide"), "Link in the caption"
-  with an arrow pointing up after it, a scene with the guide large on the floor (no table, no school behind it), the thin line, LIKE, COMMENT and SHARE with small yellow dots, and busplanner.com on the right.
+  with an arrow pointing up after it, a scene with the guide large on the floor (no table, school or trees behind it; about 860 px wide, its top about 120 px under the link line), the thin line, LIKE, COMMENT and SHARE with small yellow dots, and busplanner.com on the right.
 - Pictures: clean, flat vector scenes with soft shading, no outlines and simple shapes. The scene is in the lower half.
   Main objects in yellow and navy, with a little wood brown or plant green. The background (school, town, trees, hills) is only in
   pale grey-blues (about #9EB4CC to #DCE6F0), so the main object stands out.
