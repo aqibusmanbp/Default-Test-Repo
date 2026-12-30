@@ -21,32 +21,17 @@ const copy=(x,y,z,h,s,gap=26,css='',hc='')=>`<div class="c" style="left:${x}px;t
 const S1='Plain words like <b>“hold at your location”</b> make sense to a new driver on the first call.',S2='Name your <b>lift-equipped buses</b> in the plan, so nobody searches on the day.',
  S3='Start with <b>one school and one scenario</b>, then walk through it with drivers and dispatch.',S4='Give each bus <b>its own student list</b>, so staff can check who is on board before the bus leaves.',S5='Give each bus <b>its own student list</b>, so staff can check who is on board.';
 const F={
- // 1A one large round corner, the picture runs off the page
- 'n1a':()=>bg('#FFF')+logo(80,72)+t('right:80px;top:84px')+copy(80,168,84,'<i>Would a Substitute</i><br><i>Know Your</i><br>Radio Codes?',S1,24)+
-  box(104,624,976,726,`background:${G};border-radius:300px 0 0 0`)+pic('s2',140,660,940,690,1050,-10,-527,'border-radius:264px 0 0 0'),
- // 1B type set to one width, a round picture with an open ring
- 'n1b':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(80,170,57,'<i style="font-weight:500;letter-spacing:-.02em">Would a Substitute Know Your</i><br><span style="font-size:131px;letter-spacing:-.045em;line-height:1.08">Radio Codes?</span>',S1,20)+
-  box(344,570,860,860,`border:22px solid ${G};border-radius:50%`)+pic('s2',400,626,748,748,1080,0,-520,'border-radius:50%'),
- // 2A an arch, everything centred
- 'n2a':()=>bg(B)+logo(400,66)+copy(540,150,80,'Which Bus Has<br>a Wheelchair Lift?',S2,22,'transform:translateX(-50%);text-align:center')+
-  box(54,532,972,900,`border:16px solid ${G};border-radius:486px 486px 0 0`)+pic('e2',94,572,892,778,1080,-94,-560,'border-radius:446px 446px 0 0'),
- // 2B picture first, the text on a white panel with one round corner
- 'n2b':()=>bg('#FFF')+box(0,0,1080,742,`background:${G};border-radius:0 0 220px 0`)+pic('e2',0,0,1080,718,1080,0,-630,'border-radius:0 0 220px 0')+
+ // the approved layout: the picture leads, one round corner with a yellow edge, the words on white below
+ 'n1':()=>bg('#FFF')+box(0,0,1080,742,`background:${G};border-radius:0 0 0 220px`)+pic('s2',0,0,1080,718,1080,0,-532,'border-radius:0 0 0 220px')+
+  copy(80,822,73,'<i>Would a Substitute</i><br>Know Your Radio Codes?',S1,26,'','line-height:1.14')+logo(80,1226,250)+t('right:80px;top:1236px'),
+ 'n2':()=>bg('#FFF')+box(0,0,1080,742,`background:${G};border-radius:0 0 220px 0`)+pic('e2',0,0,1080,718,1080,0,-630,'border-radius:0 0 220px 0')+
   copy(80,812,88,'<i>Which Bus Has</i><br>a Wheelchair Lift?',S2,24)+logo(80,1226,250)+t('right:80px;top:1236px'),
- // 3A a wide picture between two blocks of type
- 'n3a':()=>bg('#FFF')+logo(80,72)+t('right:80px;top:84px')+`<p class="h" style="left:80px;top:172px;font-size:87px"><i>Do Your School Drills</i><br>Include the Buses?</p>`+
-  pic('e3',0,436,1080,690,1080,0,-650)+`<p class="s" style="left:80px;top:1176px;width:920px;min-width:0;font-size:38px;line-height:1.36">${S3}</p>`,
- // 3B one picture in two frames of different height
- 'n3b':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(80,168,78,'Do Your School Drills<br><u>Include the Buses?</u>',S3,26,'','line-height:1.2')+
-  pic('e3',40,690,566,660,1000,0,-576,'border-radius:44px 44px 0 0')+pic('e3',626,560,414,790,1000,-576,-446,'border-radius:207px 207px 0 0'),
- // 4A a wide curve, large type
- 'n4a':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(80,160,128,'<i>Who Is on</i><br>the Bus?',S5,22,'','line-height:1.04')+
-  box(-250,622,1580,1580,`background:${G};border-radius:50%`)+pic('e4',-230,642,1540,1540,1080,230,-612,'border-radius:50%'),
- // 4B a grid of tiles
- 'n4b':()=>bg('#FFF')+box(40,40,680,470,`background:${B};border-radius:36px`)+logo(84,84,250)+`<p class="h" style="left:84px;top:212px;font-size:112px;line-height:1.1"><i>Who Is on</i><br>the Bus?</p>`+
-  `<div class="p" style="left:740px;top:40px;width:300px;height:470px;background:${C};border-radius:36px"><div style="position:absolute;left:60px;top:170px;width:480px;height:480px;border:84px solid ${G};border-radius:50%"></div></div>`+
-  pic('e4',40,530,1000,560,1000,0,-585,'border-radius:36px')+box(40,1110,1000,200,`background:${C};border-radius:36px`)+
-  `<p class="s" style="left:84px;top:1160px;width:660px;min-width:0;font-size:34px;line-height:1.46">Give each bus <b>its own student list</b>, so staff can check who is on board.</p>`+t('right:84px;top:1196px')
+ // the headline stands in the open sky of the picture, a yellow edge closes it, the supporting text is as wide as the headline
+ 'n3':()=>bg('#FFF')+pic('e3',0,0,1080,1134,1080,0,-208)+box(0,0,1080,470,'background:linear-gradient(#FFF 62%,rgba(255,255,255,0))')+box(0,1134,1080,20,`background:${G}`)+
+  logo(80,72)+t('right:80px;top:84px')+`<div class="c" style="left:80px;top:172px"><p class="h" style="font-size:86px;line-height:1.12"><i>Do Your School Drills</i><br>Include the Buses?</p><p class="s" style="position:absolute;top:1020px;font-size:35px">${S3}</p></div>`,
+ // centred type above a wide curve
+ 'n4':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(540,164,128,'<i>Who Is on</i><br>the Bus?',S5,24,'transform:translateX(-50%);text-align:center','line-height:1.04')+
+  box(-250,634,1580,1580,`background:${G};border-radius:50%`)+pic('e4',-230,654,1540,1540,1080,230,-612,'border-radius:50%')
 };
 window.IDS=Object.keys(F);window.show=k=>{document.getElementById('f').innerHTML=F[k]()};show(location.hash.slice(1)||IDS[0]);
 </script></body></html>

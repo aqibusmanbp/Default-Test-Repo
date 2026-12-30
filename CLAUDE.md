@@ -46,8 +46,11 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - The posts are for LinkedIn, a professional platform. No playful ideas: chat bubbles, checklists, fill in the blank, puzzles or
   jokes were all sent back.
 - The layout below is the standard one. A set made only from it looks like a template, so also offer other versions
-  (`versions.html`). These reuse the approved pictures and change only the typography, shapes and layout: light and bold type
-  together, two type sizes set to one width, an arch, a circle, a wide curve, a full-width picture, tiles. The original stays.
+  (`versions.html`). These reuse the approved pictures and change only the typography, shapes and layout. The original stays.
+- The approved version layout: the picture fills the top with one round corner and a yellow edge, and the words sit on white below
+  (light first line, bold second line, supporting text, then logo and busplanner.com). Also approved: a full-width picture with
+  the headline in its open sky, and centred text above a wide curve. No circle or ring in every post: one round shape in a set is enough.
+- New layouts keep the core brand: the real logo, Montserrat, navy, yellow, white and pale blue.
 - Follow the layout of BusPlanner's own recent posts, 1080 x 1350: white fading to cream (#FEF4DE), logo about 295 px wide at the top,
   a small yellow label in capitals, a bold Title Case headline in navy, one short supporting line in slate, a scene in the lower part,
   and a navy footer with the topic in yellow on the left and a globe with busplanner.com in white on the right.
