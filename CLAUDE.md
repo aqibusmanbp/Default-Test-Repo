@@ -85,6 +85,7 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 - Numbered slides: a big yellow number (01, 02) at y 210 to 305, a two-line headline of about 70 px, then supporting text of
   about 34 px. No pill and no yellow block. Five short progress bars at the top right, one for each numbered slide, with the
   current one yellow and the others pale grey-blue (#C7CFDA).
+- The supporting text box is exactly as wide as the headline, on every slide (`carousel.html` sets it). No single word alone on the last line.
 - Footer on numbered slides: a thin navy line at y 1240, the topic in an outlined pill on the left, busplanner.com on the right.
 - Closing slide: the pill, a two-line headline with the last line on a yellow block ("Read the ... Guide"), "Link in the caption"
   with an arrow pointing up after it, a scene with the guide large on the floor (no table), the thin line, LIKE, COMMENT and SHARE with small yellow dots, and busplanner.com on the right.
@@ -102,6 +103,7 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   a line of students). An indoor scene has no coloured wall behind it, only the white background and the sand floor.
 - The place fits the activity: a planning or training session is in a classroom or an office, not outside the school.
   In a training scene the instructor stands at the board and teaches, and the others sit on chairs facing the instructor.
+  The instructor is clearly the tallest figure, with the head above the board.
 - Hair and clothes stand out from what is behind them: no blonde or pale grey hair on a white, cream or pale blue background.
 - Seats inside a bus are one tidy, level row of the same size, all facing the front of the bus, standing on the floor.
 - An icon fits the topic: an emergency beacon for emergency response, not a shield with a tick.

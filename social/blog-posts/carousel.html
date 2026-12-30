@@ -12,7 +12,7 @@
 .big{left:80px;font-weight:700;letter-spacing:-.012em;line-height:1.25;white-space:nowrap}
 .big b{background:#FCBA30;border-radius:9px;padding:0 14px 3px;margin-left:-14px;font-weight:700}
 .n{left:80px;top:180px;font-size:128px;line-height:1.24;font-weight:700;color:#FCBA30;letter-spacing:-.01em}
-.s{left:80px;width:920px;font-weight:400;line-height:1.36}
+.s{left:80px;text-wrap:pretty;font-weight:400;line-height:1.36}
 .bars{right:80px;top:100px;display:flex;gap:7px}.bars i{width:30px;height:6px;border-radius:3px;background:#C7CFDA}.bars .on{background:#FCBA30}
 .ln{left:80px;width:920px;top:1239px;height:1px;background:#00274C}
 .tp{left:80px;top:1267px;height:45px;line-height:42px;border:1.5px solid #00274C;border-radius:23px;padding:0 30px;font-size:24px;font-weight:500}
@@ -24,20 +24,23 @@
 const SETS={
  // Emergency Response and Reunification
  er:{topic:'Emergency Response',
-  cover:{h:'Is Your Emergency<br><b>Plan Ready?</b>',p:'Five checks to make with your schools<br>before the day you need them.',y:-62,c:'#EDD8B8'},
+  cover:{h:'Is Your Emergency<br><b>Plan Ready?</b>',p:'Five checks to make with your schools before the day you need them.',y:-62,c:'#EDD8B8'},
   slides:[
-   {h:'Name One Contact<br>for Each School',p:'Drivers and dispatch then know<br>exactly who to call.',y:-58,c:'#F2DBB9'},
-   {h:'Choose a Backup<br>for Every Contact',p:'If the first person is away, everyone<br>knows who to call next.',z:1.18,foot:1210,at:1212},
-   {h:'Practice the Plan<br>With Your Drivers',p:'Start with one school and one scenario.',z:1.15,cx:608,foot:1193,at:1212,c:'#F9E5CB'},
-   {h:'Keep a Student<br>Roster for Each Bus',p:'Staff can check who is on board<br>before the bus leaves.',y:-26,c:'#F9E5CB'},
-   {h:'List the Buses With<br>Wheelchair Lifts',p:'Write them into the plan, so dispatch<br>knows which ones to send.',y:-44,c:'#FAE7D3'}],
+   {h:'Name One Contact<br>for Each School',p:'Drivers and dispatch then know exactly who to call.',y:-58,c:'#F2DBB9'},
+   {h:'Choose a Backup<br>for Every Contact',p:'If the first person is away, everyone knows who to call next.',z:1.18,foot:1210,at:1212},
+   {h:'Practice the Plan<br>With Your Drivers',p:'Start with one school and one scenario.',ps:32.2,z:1.15,cx:608,foot:1193,at:1212,c:'#F9E5CB'},
+   {h:'Keep a Student<br>Roster for Each Bus',p:'Staff can check who is on board before the bus leaves.',y:-26,c:'#F9E5CB'},
+   {h:'List the Buses With<br>Wheelchair Lifts',p:'Write them into the plan, so dispatch knows which ones to send.',y:-44,c:'#FAE7D3'}],
   close:{h:'Read the Emergency<br><b>Response Guide</b>',y:-30,c:'#F3DCBC'}}};
 const logo='<img class="logo" src="art/logo-navy.png">',pic=(k,o)=>`<div class="fl" style="background:${o.c||'#F1DABA'}"></div><img class="pic" src="art/${k}.jpg" style="${o.z?`width:${1080*o.z}px;left:${540-(o.cx||540)*o.z}px;top:${o.at-o.foot*o.z}px`:`top:${o.y}px`}"><div class="glow"></div>`;
 window.IDS=Object.entries(SETS).flatMap(([k,s])=>[...Array(s.slides.length+2).keys()].map(i=>k+i));
 window.show=async id=>{const k=id.replace(/\d+$/,''),i=+id.slice(k.length),s=SETS[k],n=s.slides.length;let h;
  if(!i)h=pic(id,s.cover)+logo+`<div class="pill" style="top:204px">${s.topic.toUpperCase()}</div><div class="big" style="top:246px;font-size:92px">${s.cover.h}</div><div class="s" style="top:506px;font-size:36px">${s.cover.p}</div><div class="sw">SWIPE<svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>`;
- else if(i<=n){const o=s.slides[i-1];h=pic(id,o)+'<div class="dots"></div>'+logo+`<div class="bars">${s.slides.map((_,j)=>`<i class="${j==i-1?'on':''}"></i>`).join('')}</div><div class="n">0${i}</div><div class="big" style="top:340px;font-size:70px;line-height:1.215">${o.h}</div><div class="s" style="top:540px;font-size:34px">${o.p}</div><div class="ln"></div><div class="tp">${s.topic}</div><div class="url">busplanner.com</div>`}
+ else if(i<=n){const o=s.slides[i-1];h=pic(id,o)+'<div class="dots"></div>'+logo+`<div class="bars">${s.slides.map((_,j)=>`<i class="${j==i-1?'on':''}"></i>`).join('')}</div><div class="n">0${i}</div><div class="big" style="top:340px;font-size:70px;line-height:1.215">${o.h}</div><div class="s" style="top:540px;font-size:${o.ps||34}px">${o.p}</div><div class="ln"></div><div class="tp">${s.topic}</div><div class="url">busplanner.com</div>`}
  else h=pic(id,s.close)+logo+`<div class="pill" style="top:224px">${s.topic.toUpperCase()}</div><div class="big" style="top:266px;font-size:84px;line-height:1.32">${s.close.h}</div><div class="s" style="top:520px;font-size:36px;font-weight:500">Link in the caption<svg width="30" height="36" viewBox="0 0 30 36" fill="none" stroke="#00274C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:18px;vertical-align:-5px"><path d="M15 33V4M3 16L15 4L27 16"/></svg></div><div class="ln"></div><div class="act"><span><i></i>LIKE</span><span><i></i>COMMENT</span><span><i></i>SHARE</span></div><div class="url">busplanner.com</div>`;
- document.getElementById('f').innerHTML=h;await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
+ document.getElementById('f').innerHTML=h;
+ // the supporting text box is exactly as wide as the headline
+ await document.fonts.ready;const H=document.querySelector('#f .big'),r=document.createRange();r.selectNodeContents(H);document.querySelector('#f .s').style.width=Math.ceil(r.getBoundingClientRect().right-80)+'px';
+ await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
 show(location.hash.slice(1)||IDS[0]);
 </script></body></html>
