@@ -110,6 +110,8 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   Text is the same size on every slide after the cover: year or "Today" 236 px, heading 60 px, supporting text 33 px. Match the
   heading width by choosing where the lines break, not by changing the size.
 
+- Bus-window carousels (`window.html`): no footer on the cover. "Swipe" with an arrow at its bottom right.
+
 ## Pictures and motion
 
 - Professional stock vectors and real product screens, not drawings made here. Static posts may use generated illustrations.
