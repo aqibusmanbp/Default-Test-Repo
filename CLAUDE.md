@@ -105,6 +105,8 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   It is the navy footer of the static posts: the topic in yellow on the left, a globe with busplanner.com in white on the right.
   The big years are BusPlanner yellow, bold, not heavy navy. The cover heading is on three lines: The School / Bus Once / Had a Horse.
   "Swipe" with an arrow sits at the bottom right of the cover, on the road, not at the top. The cover subheading is large, about 50 px on two lines. The last slide has Like, Comment and Share with icons.
+  The sign on the back of a bus reads SCHOOL BUS, never blank. The gap between a year (or "Today") and its heading looks the same
+  on every slide, and big letters do not touch each other.
 
 ## Pictures and motion
 
