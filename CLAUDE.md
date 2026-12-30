@@ -95,19 +95,19 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   pale grey-blues (about #9EB4CC to #DCE6F0), so the main object stands out.
 - People are simple flat figures shown from head to foot, with small friendly faces, navy, royal blue or yellow clothes and
   a yellow lanyard. This is right for carousels only. Static posts keep their painted people.
-- People are large in the scene: a pair is about 490 px tall, a standing instructor
-  about 560 px with two seated drivers about 460 px. Use three people at most: a fourth makes everyone small. Leave out a clock,
+- People are large in the scene: a pair is about 490 px tall, a standing person is
+  470 px tall on every slide, the height of the woman on the "Choose a Backup" slide, and seated people match that scale. Use three people at most: a fourth makes everyone small. Leave out a clock,
   window or shelf before making people smaller. Leave at least 64 px under the text.
-- When a slide has a person and a bus, show only half of the bus, running out of the frame, so the people are large (about 430 px
-  or more, near the height of the bus) and complete from head to foot. Show the half that fits the point: the front with the door
+- When a slide has a person and a bus, show only half of the bus, running out of the frame, so the people are large (470 px tall,
+  near the height of the bus) and complete from head to foot. Show the half that fits the point: the front with the door
   and front tyre, or the rear with the wheelchair lift and back tyre. Nothing covers the tyre. A bus alone is shown whole,
   in full side view, with eight windows and both tyres in sight.
 - Keep each scene clean: two main things at most, with empty space round them (a bus and one person, not a bus, a big tablet and
   a line of students). An indoor scene has no coloured wall behind it, only the white background and the sand floor.
 - The place fits the activity: a planning or training session is in a classroom or an office, not outside the school.
   In a training scene the instructor stands at the board and teaches, and the others sit on chairs facing the instructor.
-  The instructor is clearly the tallest figure, with the head level with the top of the board or above it.
-  The board is large too: about half the width of the slide, with a big bus, pins and route that nobody covers.
+  The instructor is clearly the tallest figure.
+  The board is large (about 450 px wide) and fully visible: the instructor stands to its left and the drivers sit to its right.
 - Hair and clothes stand out from what is behind them: no blonde or pale grey hair on a white, cream or pale blue background.
 - Seats inside a bus are one tidy, level row of the same size, all facing the front of the bus, standing on the floor.
 - An icon fits the topic: an emergency beacon for emergency response, not a shield with a tick.
