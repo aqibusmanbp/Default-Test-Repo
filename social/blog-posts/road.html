@@ -17,6 +17,7 @@
 .cv{font-weight:800;letter-spacing:-.03em;line-height:1.13;white-space:nowrap}
 .hl{background:#FCBA30;border-radius:12px;padding:0 18px 4px;margin-left:-4px}
 .tx{font-weight:500;font-size:36px;line-height:1.36;color:#23415F;white-space:nowrap}
+.sw{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700;line-height:44px}
 .ac{height:64px;display:flex;align-items:center;gap:20px;font-size:34px;font-weight:700}.ac svg{width:64px;height:64px;border-radius:50%;background:#FCBA30;padding:16px;fill:none;stroke:#00274C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body><div id="f"><div id="w"></div></div><script>
 const GLOBE=`<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2" style="position:static;margin-right:18px"><circle cx="15" cy="15" r="13.5"/><ellipse cx="15" cy="15" rx="6" ry="13.5"/><path d="M1.5 15H28.5M3.6 8.4H26.4M3.6 21.6H26.4"/></svg>`;
@@ -34,6 +35,7 @@ document.getElementById('w').innerHTML=
  '<div class="road"></div><div class="edge"></div><div class="ft"></div>'+
  [0,1,2,3,4,5].map(i=>`<img class="logo" src="art/logo-navy.png" style="left:${X(i)}px">`).join('')+
  `<div class="cv" style="left:${X(0)}px;top:166px;font-size:106px;line-height:1.14">The School<br>Bus Once<br>Had <span class="hl" style="display:inline-block;line-height:1.02;padding:0 18px 12px;margin:0">a Horse</span></div><div class="tx" data-fit="t" style="left:${X(0)}px;top:565px;line-height:1.24">See how the ride to school<br>has changed since 1892.</div>`+
+ `<div class="sw" style="right:${6480-X(0,1000)}px;top:1274px">Swipe<svg width="44" height="34" viewBox="0 0 40 32" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>`+
  year(1,'1892','A Wagon for Students','An Ohio school district gets<br>a horse-drawn ride to school.',40)+
  `<div class="cv" style="left:${X(2)}px;top:180px;font-size:112px">Inside<br>the Wagon</div><div class="tx" data-fit="t" style="left:${X(2)}px;top:462px">Students climb in from the back<br>and sit on long wooden benches.</div>`+
  year(3,'1914','A Motor Takes Over','Wooden school bus bodies start<br>to move onto motor vehicles.',37)+
