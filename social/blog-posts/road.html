@@ -12,7 +12,7 @@
 .fl,.fr{top:1270px;line-height:80px;font-size:26px;font-weight:600;white-space:nowrap}.fl{color:#FCBA30}.fr{color:#FFF;display:flex;align-items:center;gap:12px}.fr svg{display:block}
 .sh{height:26px;border-radius:50%;background:#00274C;opacity:.16;filter:blur(7px)}
 .logo{top:75px;width:270px}
-.yr{top:186px;font-weight:700;color:#FCBA30;font-size:236px;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.yr{top:204px;font-weight:700;color:#FCBA30;font-size:236px;letter-spacing:-.035em;line-height:1;white-space:nowrap}
 .hd{top:464px;font-weight:700;font-size:60px;letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
 .cv{font-weight:800;letter-spacing:-.03em;line-height:1.13;white-space:nowrap}
 .hl{background:#FCBA30;border-radius:12px;padding:0 18px 4px;margin-left:-4px}
@@ -31,7 +31,7 @@ const bg=(n,x,w,l,r,m)=>m?`<div class="bg" style="left:2160px;width:1210px;backg
 // The subheading is exactly as wide as its heading: 'h' sizes the heading to the text, 't' sizes the text to the heading.
 const fit=()=>document.querySelectorAll('.tx[data-fit]').forEach(t=>{const h=t.previousElementSibling;if(t.dataset.fit==='k'){const n=Math.max(...t.innerHTML.split('<br>').map(l=>l.length));for(let i=0;i<6;i++){const d=h.getBoundingClientRect().width-t.getBoundingClientRect().width;t.style.letterSpacing=(parseFloat(t.style.letterSpacing)||0)+d/n+'px'}return}const [a,b]=t.dataset.fit==='h'?[h,t]:[t,h];
  for(let i=0;i<4;i++)a.style.fontSize=parseFloat(getComputedStyle(a).fontSize)*b.getBoundingClientRect().width/a.getBoundingClientRect().width+'px'});
-const year=(i,y,h,t)=>`<div class="yr" style="left:${X(i,78)}px">${y}</div><div class="hd" style="left:${X(i)}px">${h}</div><div class="tx" data-fit="k" style="left:${X(i)}px;top:566px">${t}</div>`;
+const year=(i,y,h,t)=>`<div class="yr" style="left:${X(i,78)}px${/\d/.test(y)?';top:220px':''}">${y}</div><div class="hd" style="left:${X(i)}px">${h}</div><div class="tx" data-fit="k" style="left:${X(i)}px;top:556px">${t}</div>`;
 document.getElementById('w').innerHTML=
  bg(1,0,2160,0,0)+bg(1,1080,2160,0,1,1)+bg(2,3110,2160,1,1)+bg(3,5010,1470,1,0)+
  '<div class="road"></div><div class="edge"></div><div class="ft"></div>'+
