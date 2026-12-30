@@ -12,3 +12,5 @@ Five static posts, three GIFs and two videos from five blog articles.
 The GIFs and videos are storyboards until approved. All stops, times, roads and counts are invented examples.
 
 `carousel.html` holds the carousels in BusPlanner's carousel style. Make the slides with `PAGE=carousel.html node shoot.js <out> <scale>`.
+
+`road.html` is the one-road carousel (School Bus History): six slides cut from one 6480 x 1350 panorama. Put the generated pictures through `python3 prep_road.py <pictures dir> art`, then `PAGE=road.html node shoot.js <out>`. Slides are `h1` to `h6`, and `pano` is the whole strip.
