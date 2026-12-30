@@ -94,7 +94,9 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   pale grey-blues (about #9EB4CC to #DCE6F0), so the main object stands out.
 - People are simple flat figures shown from head to foot, with small friendly faces, navy, royal blue or yellow clothes and
   a yellow lanyard. This is right for carousels only. Static posts keep their painted people.
-- People are large in the scene: a pair is about 490 px tall, a group of four about 380 px. Leave at least 64 px under the text.
+- People are large in the scene: a pair is about 490 px tall, a standing instructor
+  about 560 px with two seated drivers about 460 px. Use three people at most: a fourth makes everyone small. Leave out a clock,
+  window or shelf before making people smaller. Leave at least 64 px under the text.
 - When a slide has a person and a bus, show only half of the bus, running out of the frame, so the people are large (about 430 px
   or more, near the height of the bus) and complete from head to foot. Show the half that fits the point: the front with the door
   and front tyre, or the rear with the wheelchair lift and back tyre. Nothing covers the tyre. A bus alone is shown whole,
