@@ -107,6 +107,8 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   "Swipe" with an arrow sits at the bottom right of the cover, on the road, not at the top. The cover subheading is large, about 50 px on two lines. The last slide has Like, Comment and Share with icons.
   The sign on the back of a bus reads SCHOOL BUS, never blank. The gap between a year (or "Today") and its heading looks the same
   on every slide, and big letters do not touch each other.
+  Text is the same size on every slide after the cover: year or "Today" 236 px, heading 60 px, supporting text 33 px. Match the
+  heading width by choosing where the lines break, not by changing the size.
 
 ## Pictures and motion
 
