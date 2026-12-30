@@ -92,11 +92,14 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 - People are simple flat figures shown from head to foot, with small friendly faces, navy, royal blue or yellow clothes and
   a yellow lanyard. This is right for carousels only. Static posts keep their painted people.
 - People are large in the scene: a pair is about 490 px tall, a group of four about 380 px. Leave at least 64 px under the text.
-- A bus is shown whole, in full side view: a long body with eight windows and both the front and back tyres in sight, with nobody
-  and nothing in front of the tyres.
+- When a slide has a person and a bus, show only half of the bus, running out of the frame, so the people are large (about 430 px
+  or more, near the height of the bus) and complete from head to foot. Show the half that fits the point: the front with the door
+  and front tyre, or the rear with the wheelchair lift and back tyre. Nothing covers the tyre. A bus alone is shown whole,
+  in full side view, with eight windows and both tyres in sight.
 - Keep each scene clean: two main things at most, with empty space round them (a bus and one person, not a bus, a big tablet and
   a line of students). An indoor scene has no coloured wall behind it, only the white background and the sand floor.
 - The place fits the activity: a planning or training session is in a classroom or an office, not outside the school.
+  In a training scene the instructor stands at the board and teaches, and the others sit on chairs facing the instructor.
 - Hair and clothes stand out from what is behind them: no blonde or pale grey hair on a white, cream or pale blue background.
 - An icon fits the topic: an emergency beacon for emergency response, not a shield with a tick.
 - Simple symbols are fine here: tick circles, a bell, a price tag, a dashed yellow line between two things. Screens and papers show
