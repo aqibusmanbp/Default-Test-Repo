@@ -30,8 +30,20 @@ const F={
  'n3':()=>bg('#FFF')+pic('e3',0,0,1080,1134,1080,0,-208)+box(0,0,1080,470,'background:linear-gradient(#FFF 62%,rgba(255,255,255,0))')+box(0,1134,1080,20,`background:${G}`)+
   logo(80,72)+t('right:80px;top:84px')+`<div class="c" style="left:80px;top:172px"><p class="h" style="font-size:86px;line-height:1.12"><i>Do Your School Drills</i><br>Include the Buses?</p><p class="s" style="position:absolute;top:1020px;font-size:35px">${S3}</p></div>`,
  // centred type above a wide curve
- 'n4':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(540,164,128,'<i>Who Is on</i><br>the Bus?',S5,24,'transform:translateX(-50%);text-align:center','line-height:1.04')+
-  box(-250,634,1580,1580,`background:${G};border-radius:50%`)+pic('e4',-230,654,1540,1540,1080,230,-612,'border-radius:50%')
+ 'n4':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(540,238,88,'<i>Who Is on</i> the Bus?',S4,30,'transform:translateX(-50%);text-align:center;text-wrap:balance')+
+  box(-250,634,1580,1580,`background:${G};border-radius:50%`)+pic('e4',-230,654,1540,1540,1080,230,-612,'border-radius:50%'),
+ // School Drills, more layouts of the same picture
+ // a: pale blue page, the picture in one tall frame with a round corner at the top left, running off the right edge
+ 'n3a':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(80,176,86,'<i>Do Your School Drills</i><br>Include the Buses?',S3,22,'','line-height:1.12')+
+  pic('e3',80,560,1000,790,1000,0,-460,'border-radius:200px 0 0 0'),
+ // b: the picture fills the page, the words sit on a white card in its open sky
+ 'n3b':()=>pic('e3',0,0,1080,1350,1080,0,0)+box(0,0,1080,760,'background:linear-gradient(#DCE8F2 55%,#FFF);mix-blend-mode:multiply')+box(60,60,960,530,'background:#FFF;border-radius:36px')+
+  logo(112,108,250)+t('right:112px;top:118px')+copy(112,216,84,'<i>Do Your School Drills</i><br>Include the Buses?',S3,24,'','line-height:1.12'),
+ // c: one full picture with no frame, everything centred
+ 'n3c':()=>pic('e3',0,0,1080,1350,1080,0,0)+logo(400,72)+copy(540,184,88,'<i>Do Your School Drills</i><br>Include the Buses?',S3,26,'transform:translateX(-50%);text-align:center;text-wrap:balance','line-height:1.12'),
+ // d: a framed picture with a yellow shape behind it, the headline large below
+ 'n3d':()=>bg('#FFF')+logo(80,72)+t('right:80px;top:84px')+box(104,194,896,646,`background:${G};border-radius:32px`)+pic('e3',80,170,896,646,896,0,-474,'border-radius:32px')+
+  copy(80,916,89,'<i>Do Your School Drills</i><br>Include the Buses?',S3,26,'','line-height:1.12')
 };
 window.IDS=Object.keys(F);window.show=k=>{document.getElementById('f').innerHTML=F[k]()};show(location.hash.slice(1)||IDS[0]);
 </script></body></html>
