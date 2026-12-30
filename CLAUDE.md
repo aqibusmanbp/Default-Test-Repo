@@ -47,6 +47,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Either centre everything, or align left and put one yellow ring in the top right corner. Mix the two in a set.
 - Every headline is two lines at the same size (70 px), in every post of a set.
 - The supporting text box is exactly as wide as the headline, with two lines that nearly fill it.
+- One key phrase in the supporting text is semibold (600) and navy; the rest stays medium weight in slate.
 - The key words of every headline are yellow, or navy on a rounded yellow block.
 - A scene is a soft illustration with the same amount of detail in every post of a set: painted light and shade, hair in soft
   strokes, a zip, cuffs, leaves, things on the desk. People are drawn adults with natural faces and proportions,
@@ -105,7 +106,8 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   a line of students). An indoor scene has no coloured wall behind it, only the white background and the sand floor.
 - The place fits the activity: a planning or training session is in a classroom or an office, not outside the school.
   In a training scene the instructor stands at the board and teaches, and the others sit on chairs facing the instructor.
-  The instructor is clearly the tallest figure, with the head above the board.
+  The instructor is clearly the tallest figure, with the head level with the top of the board or above it.
+  The board is large too: about half the width of the slide, with a big bus, pins and route that nobody covers.
 - Hair and clothes stand out from what is behind them: no blonde or pale grey hair on a white, cream or pale blue background.
 - Seats inside a bus are one tidy, level row of the same size, all facing the front of the bus, standing on the floor.
 - An icon fits the topic: an emergency beacon for emergency response, not a shield with a tick.

@@ -10,7 +10,7 @@
  /* the supporting text takes exactly the width of the headline */
  #f .copy{display:grid;grid-template-columns:max-content}#f .copy p{position:static}.copy .sb{width:0;min-width:100%}
  .hd{font-weight:700;font-size:70px;color:#00274C;line-height:1.2;letter-spacing:-.012em;white-space:nowrap}.hd i{color:#FCBA30}.hb{background:#FCBA30;border-radius:9px;padding:0 16px 2px}
- .sb{font-weight:500;font-size:32px;line-height:1.36;color:#34506E;margin-top:22px}
+ .sb{font-weight:500;font-size:32px;line-height:1.36;color:#34506E;margin-top:22px}.sb b{font-weight:600;color:#00274C}
 </style></head><body><div id="f"></div><script>
 const NAVY='#00274C',GOLD='#FCBA30',PALE='#E2ECF4',LIGHT='#FEEBC0',SOFT='#FDDC97',W='#FFFFFF',MID='#0D3459';
 const mix=t=>'rgb('+[[0,226],[39,236],[76,244]].map(([a,b])=>Math.round(a+(b-a)*t)).join()+')';
@@ -75,9 +75,9 @@ const F={
  'r3':()=>post({y:52,mid:1,tag:'DRIVER HANDOFF',h:'New Driver Taking Over?<br><span class="hb">Ride the Route Together</span>',p:'Share the stop notes first and ride the run together. Then swap seats and talk through what was missed.',f:'Capturing Route Knowledge'}),
  'r4':()=>post({y:-20,ring:1,tag:'ROUTE RECORDS',h:'Would Next Year’s Driver<br><i>Understand Your Notes?</i>',p:'File each note by run and stop. Add the date and the driver’s name, so the next person knows who to ask.',f:'Capturing Route Knowledge'}),
  // Emergency Response and Reunification set (post 1 is s2)
- 'e2':()=>post({y:14,mid:1,tag:'EMERGENCY PLAN',h:'Which Bus Has<br><span class="hb">a Wheelchair Lift?</span>',p:'Name your lift-equipped buses in the plan, so nobody searches on the day.',f:'Emergency Response'}),
+ 'e2':()=>post({y:14,mid:1,tag:'EMERGENCY PLAN',h:'Which Bus Has<br><span class="hb">a Wheelchair Lift?</span>',p:'Name your <b>lift-equipped buses</b> in the plan, so nobody searches on the day.',f:'Emergency Response'}),
  'e3':()=>post({y:-40,ring:1,tag:'SCHOOL DRILLS',h:'Do Your School Drills<br><i>Include the Buses?</i>',p:'Start with one school and one scenario, then walk through it with drivers and dispatch.',f:'Emergency Response'}),
- 'e4':()=>post({y:-34,mid:1,tag:'STUDENT ROSTERS',h:'Who Is on the Bus?<br><span class="hb">Keep a Roster Ready</span>',p:'Give each bus its own student list, so staff can check who is on board before the bus leaves.',f:'Emergency Response'}),
+ 'e4':()=>post({y:-34,mid:1,tag:'STUDENT ROSTERS',h:'Who Is on the Bus?<br><span class="hb">Keep a Roster Ready</span>',p:'Give each bus <b>its own student list</b>, so staff can check who is on board before the bus leaves.',f:'Emergency Response'}),
  // GIF 1, ride times
  'g1a':()=>ride('street_dusk',mix(.10),'6:40 AM','First student on',60,40,mix(.04)),
  'g1b':()=>ride('street_dawn',mix(.30),'7:20 AM','Last student on',300,360,mix(.10)),
