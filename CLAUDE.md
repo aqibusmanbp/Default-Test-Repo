@@ -23,6 +23,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - The opening frame is the simplest one: one background, one picture, one question.
 - Nothing touches or overlaps the text or numbers: no bus over a number, no caption on the edge of a circle. Leave at least 64 px.
 - Leave at least 96 px between the logo and the first line of text. The logo sits at x 108, y 200, 360 px wide.
+- The subheading is exactly as wide as its heading, in every design (posts, carousels, GIFs, videos): the longest line of each ends
+  at the same point. Break the lines so the others nearly fill that width, and size the heading or the text to match.
 - Generous space between the headline and the Book a Demo button.
 - Captions sit in the lower part of the frame, like all the text, and end above y 1440.
 - With a laptop on screen, place the laptop and its caption a little below the middle, not high in the frame.

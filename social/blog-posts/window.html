@@ -18,19 +18,23 @@
 </style></head><body><div id="f"></div><script>
 // Second look for the school bus history carousel: every scene is seen through a bus window.
 const S=[
- {cv:'The School Bus<br>Once Had <b>a Horse</b>',t:'See how the ride to school has changed since 1892.',ty:1112},
- {y:'1892',h:'A Wagon for Students',t:'An Ohio school district gets<br>a horse-drawn ride to school.'},
- {cv:'Inside the Wagon',t:'Students climb in from the back<br>and sit on long wooden benches.',ty:1014,big:1},
- {y:'1914',h:'A Motor Takes Over',t:'Wooden school bus bodies start to<br>move onto motor vehicles.'},
- {y:'1939',h:'<span style="color:#FCBA30">Yellow</span> Becomes the Standard',t:'Transportation officials from across the<br>country agree on 44 school bus standards.'},
- {y:'<span style="font-size:122px;position:relative;top:-14px">Today</span>',h:'The Back Door Remains',t:'On many buses, it’s now<br>an emergency exit.'}];
+ {cv:'The School Bus<br>Once Had <b>a Horse</b>',z:33,t:'See how the ride to school has changed since 1892.',ty:1112},
+ {y:'1892',h:'A Wagon for Students',z:37,t:'An Ohio school district gets<br>a horse-drawn ride to school.'},
+ {cv:'Inside<br>the Wagon',t:'Students climb in from the back<br>and sit on long wooden benches.',ty:1118,z:33,f:98},
+ {y:'1914',h:'A Motor Takes Over',z:34,t:'Wooden school bus bodies start<br>to move onto motor vehicles.'},
+ {y:'1939',h:'<span style="color:#FCBA30">Yellow</span> Becomes the Standard',z:36,t:'Transportation officials from across the<br>country agree on 44 school bus standards.'},
+ {y:'<span style="font-size:122px;position:relative;top:-14px">Today</span>',h:'The Back Door Remains',z:32,t:'On many buses, it’s now an emergency exit.'}];
 const GLOBE='<svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="#FFF" stroke-width="2" style="margin-right:18px"><circle cx="15" cy="15" r="13.5"/><ellipse cx="15" cy="15" rx="6" ry="13.5"/><path d="M1.5 15H28.5M3.6 8.4H26.4M3.6 21.6H26.4"/></svg>';
+// The subheading is exactly as wide as its heading: 'h' sizes the heading to the text, 't' sizes the text to the heading.
+const fit=()=>document.querySelectorAll('.tx[data-fit]').forEach(t=>{const h=t.previousElementSibling,[a,b]=t.dataset.fit==='h'?[h,t]:[t,h];
+ for(let i=0;i<4;i++)a.style.fontSize=parseFloat(getComputedStyle(a).fontSize)*b.getBoundingClientRect().width/a.getBoundingClientRect().width+'px'});
 window.IDS=['w1','w2','w3','w4','w5','w6'];
 window.show=async id=>{const i=id[1]-1,s=S[i];
  document.getElementById('f').innerHTML=`<img class="logo" src="art/logo-white.png"><div class="win"><img src="art/win_${i+1}.png" ></div>`+
  (i?'':'<div class="sw">SWIPE<svg width="36" height="29" viewBox="0 0 40 32" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>')+
- (s.cv?`<div class="cv" style="${s.big?'font-size:98px;top:876px':''}">${s.cv}</div><div class="tx" style="top:${s.ty}px">${s.t}</div>`:`<div class="yr">${s.y}</div><div class="hd">${s.h}</div><div class="tx" style="top:1120px">${s.t}</div>`)+
+ (s.cv?`<div class="cv" style="font-size:${s.f||86}px">${s.cv}</div><div class="tx" data-fit="t" style="top:${s.ty}px;font-size:${s.z}px">${s.t}</div>`:`<div class="yr">${s.y}</div><div class="hd">${s.h}</div><div class="tx" data-fit="h" style="top:1120px;font-size:${s.z}px">${s.t}</div>`)+
  `<div class="ln"></div><div class="fl">School Bus History</div><div class="fr">${GLOBE}busplanner.com</div>`;
+ await document.fonts.load('800 80px Montserrat');await document.fonts.ready;fit();
  await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
 show(location.hash.slice(1)||'w1');
 </script></body></html>

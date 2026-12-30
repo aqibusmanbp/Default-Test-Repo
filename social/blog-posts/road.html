@@ -25,22 +25,25 @@ const X=(i,x=80)=>i*1080+x,G=1230;
 const art=(n,x,w,base=G,sh=[.04,.92])=>`<div class="sh" style="left:${x+w*sh[0]}px;top:${base-15}px;width:${w*sh[1]}px"></div><img src="art/road_${n}.png" style="left:${x}px;bottom:${1350-base}px;width:${w}px">`;
 // m: the same strip mirrored, so its first edge continues the strip before it
 const bg=(n,x,w,l,r,m)=>m?`<div class="bg" style="left:2160px;width:1210px;background-image:url(art/road_bg${n}.png);transform:scaleX(-1);background-position:right bottom;-webkit-mask-image:linear-gradient(90deg,transparent,#000 260px)"></div>`:`<div class="bg" style="left:${x}px;width:${w}px;background-image:url(art/road_bg${n}.png);-webkit-mask-image:linear-gradient(90deg,${l?'transparent 0,#000 260px':'#000 0'},${r?`#000 ${w-260}px,transparent ${w}px`:'#000 100%'})"></div>`;
-const year=(i,y,h,t)=>`<div class="yr" style="left:${X(i,78)}px">${y}</div><div class="hd" style="left:${X(i)}px">${h}</div><div class="tx" style="left:${X(i)}px;top:548px">${t}</div>`;
+// The subheading is exactly as wide as its heading: 'h' sizes the heading to the text, 't' sizes the text to the heading.
+const fit=()=>document.querySelectorAll('.tx[data-fit]').forEach(t=>{const h=t.previousElementSibling,[a,b]=t.dataset.fit==='h'?[h,t]:[t,h];
+ for(let i=0;i<4;i++)a.style.fontSize=parseFloat(getComputedStyle(a).fontSize)*b.getBoundingClientRect().width/a.getBoundingClientRect().width+'px'});
+const year=(i,y,h,t,z)=>`<div class="yr" style="left:${X(i,78)}px">${y}</div><div class="hd" style="left:${X(i)}px">${h}</div><div class="tx" data-fit="h" style="left:${X(i)}px;top:548px;font-size:${z}px">${t}</div>`;
 document.getElementById('w').innerHTML=
  bg(1,0,2160,0,0)+bg(1,1080,2160,0,1,1)+bg(2,3110,2160,1,1)+bg(3,5010,1470,1,0)+
  '<div class="road"></div><div class="edge"></div><div class="ft"></div>'+
  [0,1,2,3,4,5].map(i=>`<img class="logo" src="art/logo-navy.png" style="left:${X(i)}px">`).join('')+
- `<div class="cv" style="left:${X(0)}px;top:180px;font-size:112px">The School Bus<br>Once Had<br><span class="hl">a Horse</span></div><div class="tx" style="left:${X(0)}px;top:590px">See how the ride to school<br>has changed since 1892.</div>`+
+ `<div class="cv" style="left:${X(0)}px;top:180px;font-size:112px">The School Bus<br>Once Had<br><span class="hl">a Horse</span></div><div class="tx" data-fit="t" style="left:${X(0)}px;top:592px">See how the ride to school has changed since 1892.</div>`+
  `<div class="sw" style="left:${X(0)}px;top:1182px">SWIPE<svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16H36M23 3L36 16L23 29"/></svg></div>`+
- year(1,'1892','A Wagon for Students','An Ohio school district gets<br>a horse-drawn ride to school.')+
- `<div class="cv" style="left:${X(2)}px;top:180px;font-size:99px">Inside the Wagon</div><div class="tx" style="left:${X(2)}px;top:324px">Students climb in from the back<br>and sit on long wooden benches.</div>`+
- year(3,'1914','A Motor Takes Over','Wooden school bus bodies start to<br>move onto motor vehicles.')+
- year(4,'1939','<span class="hl">Yellow</span> Becomes the Standard','Transportation officials from across the<br>country agree on 44 school bus standards.')+
- year(5,'<span style="font-size:212px;position:relative;top:-46px">Today</span>','The Back Door Remains','On many buses, it’s now<br>an emergency exit.')+
+ year(1,'1892','A Wagon for Students','An Ohio school district gets<br>a horse-drawn ride to school.',40)+
+ `<div class="cv" style="left:${X(2)}px;top:180px;font-size:112px">Inside<br>the Wagon</div><div class="tx" data-fit="t" style="left:${X(2)}px;top:462px">Students climb in from the back<br>and sit on long wooden benches.</div>`+
+ year(3,'1914','A Motor Takes Over','Wooden school bus bodies start<br>to move onto motor vehicles.',37)+
+ year(4,'1939','<span class="hl">Yellow</span> Becomes the Standard','Transportation officials from across the<br>country agree on 44 school bus standards.',39)+
+ year(5,'<span style="font-size:212px;position:relative;top:-46px">Today</span>','The Back Door Remains','On many buses, it’s now an emergency exit.',34)+
  ART()+
  [0,1,2,3,4,5].map(i=>`<div class="fl" style="left:${X(i)}px">School Bus History</div><div class="fr" style="right:${6480-X(i,1000)}px">${GLOBE}busplanner.com</div>`).join('');
-function ART(){return art('horse',X(0,437),1560,G,[.03,.95])+art('inside',X(2,240),600,1240)+art('motor',X(3,115),850)+art('bus39',X(4,50),980,1204)+art('officials',X(4,425),262,1246)+art('rear',X(5,315),450)}
+function ART(){return art('horse',X(0,437),1560,G,[.03,.95])+art('inside',X(2,297),486,1236)+art('motor',X(3,115),850)+art('bus39',X(4,50),980,1204)+art('officials',X(4,425),262,1246)+art('rear',X(5,315),450)}
 window.IDS=['h1','h2','h3','h4','h5','h6','pano'];
-window.show=async id=>{const p=id==='pano',f=document.getElementById('f');f.style.width=p?'6480px':'1080px';document.getElementById('w').style.left=p?0:-1080*(id[1]-1)+'px';await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
+window.show=async id=>{await document.fonts.load('800 80px Montserrat');await document.fonts.ready;fit();const p=id==='pano',f=document.getElementById('f');f.style.width=p?'6480px':'1080px';document.getElementById('w').style.left=p?0:-1080*(id[1]-1)+'px';await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
 show(location.hash.slice(1)||'pano');
 </script></body></html>
