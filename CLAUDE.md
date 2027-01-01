@@ -66,6 +66,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - The supporting text box is exactly as wide as the headline, with two lines that nearly fill it.
   Measure the words, not the box: the longer line ends exactly where the headline ends, and the other line is at least 90% of it.
   Write the text as two lines with `<br>` and the page scales it to fit. This holds for static posts and carousels.
+- No flat one-colour page behind a cut-out either: give it a soft sky that fades to warm light, with painted trees from the same set.
 - A framed picture does not sit on a plain flat page: use a pale blue band behind it, a fade from white to cream and a soft shadow.
 - One key phrase in the supporting text is semibold (600) and navy; the rest stays medium weight in slate.
 - The key words of every headline are yellow, or navy on a rounded yellow block.
