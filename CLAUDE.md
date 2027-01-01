@@ -102,7 +102,7 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
 - A new layout is made on a copy. The original carousel stays as it is. The first experiment is `carousel-route.html`: one yellow route
   runs through all the slides, the scenes stand on it, and the words sit above or below it in turn. It waits for approval.
   Its numbered slides carry the topic in an outlined pill at the bottom left. The cover has the yellow topic pill above its headline.
-  The closing slide shows Like, Comment and Share, each with its icon (yellow with a navy outline).
+  The closing slide shows Like, Comment and Share, each with its icon (navy outline only, no yellow fill).
 - Order: a cover, then numbered slides with one point each (the sample has five), then a closing slide.
 - Everything is aligned left at x 80, with an 80 px margin on the right. Logo at the top left, about 308 px wide, y 75.
 - Background: white, with a soft cream glow (about #FEF7E5) from the right-hand side. Numbered slides also have a very faint dot
