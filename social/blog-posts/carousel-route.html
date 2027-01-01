@@ -8,8 +8,8 @@
 .h{font-weight:700;letter-spacing:-.02em;line-height:1.14;white-space:nowrap}.h u{text-decoration:none;display:inline-block;background:#FCBA30;border-radius:12px;padding:0 18px 4px;margin:8px 0 0 -4px}
 .s{font-weight:500;line-height:1.4;color:#34506E;white-space:nowrap}
 .n{width:150px;height:150px;border-radius:50%;background:#FFF;border:16px solid #FCBA30;font-weight:700;font-size:60px;line-height:118px;text-align:center;letter-spacing:-.02em}
-.u{font-size:24px;font-weight:600;white-space:nowrap}
-.t{height:54px;line-height:48px;padding:0 24px;border:3px solid #00274C;border-radius:27px;font-size:24px;font-weight:600;white-space:nowrap}
+.u{font-size:24px;font-weight:500;white-space:nowrap}
+.t{height:54px;line-height:48px;padding:0 24px;border:3px solid #00274C;border-radius:27px;font-size:24px;font-weight:500;white-space:nowrap}
 .pill{height:40px;line-height:40px;border-radius:20px;padding:0 28px;background:#FCBA30;font-size:22px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 </style></head><body><div id="f"><div id="w"></div></div><script>
 const LO=1112,HI=744,Y=[LO,HI,LO,HI,LO,HI,LO],R=135,W=1080;
@@ -30,7 +30,7 @@ const acts=[['Like','<path d="M7 10.5v10.5H3.5V10.5zM7 10.5l4.2-7.6c1.7 0 2.8 1.
  .map(([t,d],k)=>`<div class="u" style="left:${6*W+80+[-4,146,369][k]}px;top:1249px;height:40px;line-height:40px;padding-left:50px"><svg width="40" height="40" viewBox="0 0 24 24" style="position:absolute;left:0;top:0" fill="none" stroke="#00274C" stroke-width="1.7" stroke-linejoin="round">${d}</svg>${t}</div>`).join('');
 document.getElementById('w').innerHTML=ground+[0,1,2,3,4,5,6].map(logo).join('')+[0,1,2,3,4,5,6].map(url).join('')+[1,2,3,4,5].map(topic).join('')+
  `<div class="pill" style="left:80px;top:170px">ROUTE KNOWLEDGE</div><p class="h" style="left:80px;top:218px;font-size:92px">What Leaves When<br><u>a Driver Leaves?</u></p><p class="s" style="left:80px;top:458px">Five steps to keep what your experienced drivers<br>know about every run, before they hand it over.</p>`+on('0a',-165,436)+on('0b',545,470)+
- `<div class="u" style="left:80px;top:1244px;font-size:36px">Follow the route</div>`+arrow(410,1249)+
+ `<div class="u" style="left:80px;top:1244px;font-size:36px;font-weight:600">Follow the route</div>`+arrow(410,1249)+
  step(1,'Find the Runs Only<br>One Driver Knows','Start with the runs one driver has held<br>for years, then ask who plans to leave.')+on(1,190,500)+
  step(2,'Compare the Plan<br>to the Real Run','GPS history can show repeated detours.<br>Ask your driver why they go that way.')+on(2,150,282)+
  `<svg width="1080" height="300" style="left:${2*W}px;top:520px" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="26 22"><path d="M190 236H880" stroke="#8FA9C4"/><path d="M190 236C330 40 740 20 890 200" stroke="#FCBA30" stroke-width="11"/><g stroke-dasharray="none"><circle cx="180" cy="236" r="17" fill="#FFF" stroke="#00274C"/><path d="M896 250C868 212 856 196 856 176A40 40 0 0 1 936 176C936 196 924 212 896 250Z" fill="#FCBA30" stroke="none"/><circle cx="896" cy="176" r="15" fill="#FFF" stroke="none"/></g></svg>`+
