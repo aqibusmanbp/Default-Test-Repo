@@ -9,7 +9,7 @@
 .s{font-weight:500;line-height:1.4;color:#34506E;white-space:nowrap}
 .n{width:150px;height:150px;border-radius:50%;background:#FFF;border:16px solid #FCBA30;font-weight:700;font-size:60px;line-height:118px;text-align:center;letter-spacing:-.02em}
 .u{font-size:24px;font-weight:500;white-space:nowrap}
-.t{height:54px;line-height:52px;padding:0 24px;border:.75pt solid #00274C;border-radius:27px;font-size:24px;font-weight:500;white-space:nowrap}
+.t{height:54px;line-height:54px;padding:0 25px;font-size:24px;font-weight:500;white-space:nowrap}
 .pill{height:40px;line-height:40px;border-radius:20px;padding:0 28px;background:#FCBA30;font-size:22px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 </style></head><body><div id="f"><div id="w"></div></div><script>
 const LO=1112,HI=744,Y=[LO,HI,LO,HI,LO,HI,LO],R=135,W=1080;
@@ -22,7 +22,7 @@ const ground=`<svg width="7560" height="1350" style="left:0;top:0"><defs><linear
 const on=(n,x,h,i=parseInt(n))=>`<img src="art/v${n}.png" style="left:${i*W+x}px;top:${Y[i]-13-h}px;height:${h}px">`;
 const logo=i=>`<img src="art/logo-navy.png" style="left:${i*W+80}px;top:75px;width:270px">`,url=i=>`<div class="u" style="left:${i*W+790}px;width:210px;text-align:right;top:1254px">busplanner.com</div>`;
 // the topic, on the numbered slides only
-const topic=i=>`<div class="t" style="left:${i*W+80}px;top:1242px">Route Knowledge</div>`;
+const topic=i=>`<div class="t" style="left:${i*W+80}px;top:1242px"><svg width="100%" height="54" style="position:absolute;left:0;top:0;overflow:visible"><rect x=".375" y=".375" height="53.25" rx="26.625" style="width:calc(100% - .75px)" fill="none" stroke="#00274C" stroke-width=".75"/></svg>Route Knowledge</div>`;
 const step=(i,h,s)=>{const t=Y[i]==LO?196:826;return `<div class="n" style="left:${i*W+80}px;top:${t+8}px">0${i}</div><p class="h" data-i="${i}" style="left:${i*W+272}px;top:${t}px;font-size:66px">${h}</p><p class="s" style="left:${i*W+272}px;top:${t+174}px">${s}</p>`};
 const arrow=(x,y,up)=>`<svg width="44" height="36" viewBox="0 0 44 36" style="left:${x}px;top:${y}px${up?';transform:rotate(-90deg)':''}" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18H40M26 4L40 18L26 32"/></svg>`;
 // closing slide: like, comment and share, each with its icon (24 px grid)
