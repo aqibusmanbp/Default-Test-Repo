@@ -98,6 +98,9 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 BusPlanner's own carousel style, from the approved field trip carousel. It has its own look: the static post rules on headline
 size, footer, ring and painted scenes do not apply here. All measures are for 1080 x 1350.
 
+- Carousels use only the flat vector pictures, never the painted ones.
+- A new layout is made on a copy. The original carousel stays as it is. The first experiment is `carousel-route.html`: one yellow route
+  runs through all the slides, the scenes stand on it, and the words sit above or below it in turn. It waits for approval.
 - Order: a cover, then numbered slides with one point each (the sample has five), then a closing slide.
 - Everything is aligned left at x 80, with an 80 px margin on the right. Logo at the top left, about 308 px wide, y 75.
 - Background: white, with a soft cream glow (about #FEF7E5) from the right-hand side. Numbered slides also have a very faint dot

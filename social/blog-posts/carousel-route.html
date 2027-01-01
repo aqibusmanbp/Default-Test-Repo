@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Carousel, new layout: one route</title><style>
+/* A second layout for the Blog 1 carousel (the first is carousel.html, unchanged). The seven slides are one long picture, 7560 x 1350:
+   a yellow route runs through all of them and each swipe moves along it. The scenes stand on the route; the words sit above it where it
+   runs low and below it where it runs high.  PAGE=carousel-route.html node shoot.js <out dir> [scale] [v0 ... v6] */
+@font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{font-family:Montserrat;background:#777;color:#00274C}
+#f{position:relative;width:1080px;height:1350px;overflow:hidden;background:#FFF}#w{position:absolute;left:0;top:0;width:7560px;height:1350px}#w>*{position:absolute}
+.h{font-weight:700;letter-spacing:-.02em;line-height:1.14;white-space:nowrap}.h u{text-decoration:none;display:inline-block;background:#FCBA30;border-radius:12px;padding:0 18px 4px;margin:8px 0 0 -4px}
+.s{font-weight:500;line-height:1.4;color:#34506E;white-space:nowrap}
+.n{width:150px;height:150px;border-radius:50%;background:#FFF;border:16px solid #FCBA30;font-weight:700;font-size:60px;line-height:118px;text-align:center;letter-spacing:-.02em}
+.u{font-size:24px;font-weight:600;white-space:nowrap}
+</style></head><body><div id="f"><div id="w"></div></div><script>
+const LO=1112,HI=744,Y=[LO,HI,LO,HI,LO,HI,LO],R=135,W=1080;
+// the route: flat under each scene, a smooth slope where two slides meet
+const route=()=>{let d=`M-40 ${Y[0]}`;for(let i=1;i<7;i++)d+=`H${i*W-R}C${i*W} ${Y[i-1]} ${i*W} ${Y[i]} ${i*W+R} ${Y[i]}`;return d};
+const ground=`<svg width="7560" height="1350" style="left:0;top:0"><defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#D9E6F1"/><stop offset=".75" stop-color="#F3F8FB"/></linearGradient></defs><rect width="7560" height="1350" fill="url(#k)"/>`+
+ `<path d="M0 860C300 700 620 760 900 640S1500 560 1900 700S2500 900 2900 760S3600 480 4050 620S4700 880 5100 760S5800 470 6250 620S7000 900 7560 740V1350H0Z" fill="#C6D7E6" opacity=".55"/>`+
+ `<path d="${route()}H7600V1400H-40Z" fill="#FFFAEE"/><path d="${route()}H7600" fill="none" stroke="#FCBA30" stroke-width="26"/></svg>`;
+// scene i, h px tall, its left edge at x of its slide, standing on the route
+const on=(n,x,h,i=parseInt(n))=>`<img src="art/v${n}.png" style="left:${i*W+x}px;top:${Y[i]-13-h}px;height:${h}px">`;
+const logo=i=>`<img src="art/logo-navy.png" style="left:${i*W+80}px;top:75px;width:270px">`,url=i=>`<div class="u" style="left:${i*W+790}px;width:210px;text-align:right;top:1254px">busplanner.com</div>`;
+const step=(i,h,s)=>{const t=Y[i]==LO?196:826;return `<div class="n" style="left:${i*W+80}px;top:${t+8}px">0${i}</div><p class="h" data-i="${i}" style="left:${i*W+272}px;top:${t}px;font-size:66px">${h}</p><p class="s" style="left:${i*W+272}px;top:${t+174}px">${s}</p>`};
+const arrow=(x,y,up)=>`<svg width="44" height="36" viewBox="0 0 44 36" style="left:${x}px;top:${y}px${up?';transform:rotate(-90deg)':''}" fill="none" stroke="#00274C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18H40M26 4L40 18L26 32"/></svg>`;
+document.getElementById('w').innerHTML=ground+[0,1,2,3,4,5,6].map(logo).join('')+[0,1,2,3,4,5,6].map(url).join('')+
+ `<p class="h" style="left:80px;top:178px;font-size:92px">What Leaves When<br><u>a Driver Leaves?</u></p><p class="s" style="left:80px;top:420px">Five steps to keep what your experienced drivers<br>know about every run, before they hand it over.</p>`+on('0a',-165,436)+on('0b',540,480)+
+ `<div class="u" style="left:80px;top:1244px;font-size:36px">Follow the route</div>`+arrow(410,1249)+
+ step(1,'Find the Runs Only<br>One Driver Knows','Start with the runs one driver has held<br>for years, then ask who plans to leave.')+on(1,190,500)+
+ step(2,'Compare the Plan<br>to the Real Run','GPS history can show repeated detours.<br>Ask your driver why they go that way.')+on(2,150,282)+
+ `<svg width="1080" height="300" style="left:${2*W}px;top:520px" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="26 22"><path d="M190 236H880" stroke="#8FA9C4"/><path d="M190 236C330 40 740 20 890 200" stroke="#FCBA30" stroke-width="11"/><g stroke-dasharray="none"><circle cx="180" cy="236" r="17" fill="#FFF" stroke="#00274C"/><path d="M896 250C868 212 856 196 856 176A40 40 0 0 1 936 176C936 196 924 212 896 250Z" fill="#FCBA30" stroke="none"/><circle cx="896" cy="176" r="15" fill="#FFF" stroke="none"/></g></svg>`+
+ step(3,'Ask What the Route<br>Sheet Leaves Out','Go stop by stop. Cover blind driveways,<br>turnarounds and the roads to avoid in ice.')+on(3,135,495)+
+ step(4,'Ride the Route<br>Before the Handoff','Share the stop notes first, then ride the<br>run together, swap seats and talk after.')+on('4b',112,424)+
+ step(5,'File Every Note<br>by Run and Stop','Add the date and the driver’s name,<br>then confirm each note every year.')+on(5,235,500)+
+ `<p class="h" style="left:${6*W+80}px;top:186px;font-size:84px">Read the Route<br><u>Knowledge Guide</u></p><p class="s" style="left:${6*W+80}px;top:428px;font-size:38px;font-weight:600;color:#00274C">Link in the caption</p>`+arrow(6*W+470,434,1)+on(6,150,485)+
+ `<div class="u" style="left:${6*W+80}px;top:1254px">Like, comment and share</div>`;
+// every supporting text ends where its headline ends
+const wide=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};
+const fit=()=>{for(const h of document.querySelectorAll('.h')){const s=h.nextElementSibling;if(!s.querySelector('br'))continue;s.style.fontSize='100px';s.style.fontSize=(100*wide(h)/wide(s)).toFixed(2)+'px'}};
+window.IDS=[0,1,2,3,4,5,6].map(i=>'v'+i);
+window.show=async k=>{await document.fonts.load('700 80px Montserrat');await document.fonts.ready;fit();document.getElementById('w').style.left=-W*k.slice(1)+'px';await Promise.all([...document.images].map(m=>m.decode()))};
+show(location.hash.slice(1)||'v0');
+</script></body></html>
