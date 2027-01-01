@@ -18,7 +18,7 @@ const copy=(x,y,z,h,s,gap=28,css='')=>`<div class="c" style="left:${x}px;top:${y
 const F={
  // 1. the whole headline first, the picture runs to the bottom edge
  'p1':()=>bg('linear-gradient(#FFF 160px,#FEF2DE 560px)')+pic('post_r1.jpg',0,530,1080,820,1242,-28,-621,'-webkit-mask:linear-gradient(transparent,#000 60px)')+logo(80,76)+url('right:80px;top:88px')+
-  copy(80,222,76.4,'What Does Your<br>Route Sheet Leave Out?','Experienced drivers know <b>what the page doesn’t say</b>.<br>Write it down, stop by stop, before their last run.',28),
+  `<div style="position:absolute;left:0;top:222px;width:1080px;display:flex;justify-content:center;text-align:center"><div style="position:relative;width:max-content">`+copy(0,0,76.4,'What Does Your<br>Route Sheet Leave Out?','Experienced drivers know <b>what the page doesn’t say</b>.<br>Write it down, stop by stop, before their last run.',28)+`</div></div>`,
  // 2. a slanted cut, following the edge of the map
  'p2':()=>bg(C)+box(0,0,1080,788,`background:${G};clip-path:polygon(0 0,100% 0,100% 84%,0 100%)`)+pic('post_r2.jpg',0,0,1080,768,1080,0,-582,'clip-path:polygon(0 0,100% 0,100% 84%,0 100%)')+
   copy(80,850,70,'Which Runs Does<br>Only One Driver Know?','Start with <b>the runs one driver has held for years</b>,<br>then ask the drivers who plan to leave this year.',32)+logo(80,1236,230)+url('right:80px;top:1244px'),
