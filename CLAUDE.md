@@ -89,6 +89,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - No large empty band between the text and the people (300 px was "too much negative space" on post 1). Make the picture larger so the people come up near the text.
 - The split layout of post 4 (words in a left column on white, pale blue on the right, a large person across both) is liked. Three copies
   that only swapped its background (window light, a curve, the full office) were discarded. Do not bring them back.
+- No plain white block under an outdoor picture (post 6 was "flat"). Let the picture fill the post and put the words in its sky, pale blue
+  with soft clouds, at least 90 px above the trees.
 - No bento grid: a picture is never cut into tiles. Show one whole picture.
 - A wall or sky behind the text has some depth: soft window light or a gentle fade, not one flat colour.
 - A headline in three bold lines (86 px) over a full picture was "very heavy". Use two lines, about 72 px, semibold (600).
