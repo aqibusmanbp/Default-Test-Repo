@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blog 1: route knowledge posts</title><style>
+/* Blog 1 static posts. Every post has its own composition, built round its picture; none of them is a Blog 2 layout.  PAGE=route-knowledge.html node shoot.js <out dir> [scale] [ids...] */
+@font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{font-family:Montserrat;background:#777}
+#f{position:relative;width:1080px;height:1350px;overflow:hidden;color:#00274C;background:#FFF}#f>*{position:absolute}
+.p{overflow:hidden}.p img{position:absolute;max-width:none}
+.c{display:grid;grid-template-columns:max-content}.h{font-weight:700;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
+.h i{font-style:normal;font-weight:300;letter-spacing:-.03em}.h u{text-decoration:none;background:#FCBA30;border-radius:12px;padding:0 18px 4px;margin-left:-4px}
+.s{width:0;min-width:100%;font-weight:500;font-size:33px;line-height:1.42;color:#34506E}.s b{font-weight:600;color:#00274C}
+.u{font-size:24px;font-weight:600;white-space:nowrap}
+</style></head><body><div id="f"></div><script>
+const G='#FCBA30',B='#E2ECF4',C='#FEF4DE';
+const bg=c=>`<div style="inset:0;background:${c}"></div>`,box=(x,y,w,h,css)=>`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}"></div>`;
+// picture n drawn w wide with its corner at ox,oy, seen through a frame
+const pic=(n,x,y,fw,fh,w,ox,oy,css='')=>`<div class="p" style="left:${x}px;top:${y}px;width:${fw}px;height:${fh}px;${css}"><img src="art/${n}" style="left:${ox}px;top:${oy}px;width:${w}px"></div>`;
+const logo=(x,y,w=270)=>`<img src="art/logo-navy.png" style="left:${x}px;top:${y}px;width:${w}px">`,url=css=>`<div class="u" style="${css}">busplanner.com</div>`;
+const copy=(x,y,z,h,s,gap=28,css='')=>`<div class="c" style="left:${x}px;top:${y}px;${css}"><p class="h" style="font-size:${z}px">${h}</p><p class="s" style="margin-top:${gap}px">${s}</p></div>`;
+const F={
+ // 1. the headline is split: the picture stands in the gap the question is about
+ 'p1':()=>bg('#FFF')+logo(80,76)+url('right:80px;top:88px')+`<p class="h" style="left:80px;top:196px;font-size:88px"><i>What Does Your</i></p>`+pic('post_r1.jpg',0,336,1080,620,1080,0,-632)+
+  copy(80,1012,75.5,'Route Sheet Leave Out?','Experienced drivers know <b>what the page doesn’t say</b>.<br>Write it down, stop by stop, before their last run.',26),
+ // 2. a slanted cut, following the edge of the map
+ 'p2':()=>bg(C)+box(0,0,1080,846,`background:${G};clip-path:polygon(0 0,100% 0,100% 84%,0 100%)`)+pic('post_r2.jpg',0,0,1080,824,1080,0,-566,'clip-path:polygon(0 0,100% 0,100% 84%,0 100%)')+
+  copy(80,902,77,'Which Runs Does<br>Only One Driver Know?','Start with <b>the runs one driver has held for years</b>,<br>then ask the drivers who plan to leave this year.',24)+logo(80,1240,230)+url('right:80px;top:1248px'),
+ // 3. the bus cut out, straight on, on a flat pale blue page
+ 'p3':()=>bg(B)+logo(80,76)+url('right:80px;top:88px')+copy(80,186,70,'New Driver Taking Over?<br><u style="display:inline-block;margin-top:10px">Ride the Route Together</u>','Share the stop notes first and <b>ride the run together</b>.<br>Then swap seats and talk through what was missed.',30)+pic('cut_r3.png',0,0,1080,1350,1120,-21,0),
+ // 4. a column of type beside the cut-out writer
+ 'p4':()=>bg(`linear-gradient(90deg,#FFF 50%,${B} 50%)`)+pic('cut_r4.png',0,0,1080,1350,1230,-50,-186)+logo(80,76)+url('right:80px;top:88px')+copy(80,212,70,'Would a<br>New Driver<br>Understand<br>Your Notes?','Add <b>the date and the</b><br><b>driver’s name</b> to every<br>note, so the next person<br>knows who to ask.',30),
+ // 5. no frame at all: the whole post is the view from the seat
+ 'p5':()=>bg('#FFF')+pic('post_r5.jpg',0,0,1080,1350,1080,0,132)+box(0,0,1080,420,'background:linear-gradient(#FFF 38%,rgba(255,255,255,0))')+logo(80,76)+url('right:80px;top:88px')+
+  copy(80,176,86,'Why Does<br>Your Driver Go<br>the Long Way?','GPS history can show <b>a weekly detour</b>.<br>Ask why before you change the route.',22),
+ // 6. a wide picture, then question and answer in two equal columns
+ 'p6':()=>bg('#FFF')+pic('post_r6.jpg',0,0,1080,830,1080,0,-458)+`<p class="h" style="left:80px;top:906px;font-size:66px">Where Does<br>the Bus Turn<br>Around?</p>`+
+  `<div class="c" style="left:572px;top:904px"><p class="h" style="width:428px;height:0"></p><p class="s" style="line-height:1.5">Write down <b>every safe</b><br><b>turnaround</b> on the route,<br>so a substitute knows it<br>before the first stop.</p></div>`+logo(80,1232,250)+url('right:80px;top:1242px'),
+ // 7. the picture is divided like the window it shows
+ 'p7':()=>bg(B)+logo(80,76)+url('right:80px;top:88px')+copy(80,188,92,'<i>Which Students Wait</i><br>Inside for the Bus?','Note <b>who waits indoors</b> until the bus is in sight,<br>and follow your district’s student privacy policy.',24)+
+  pic('post_r7.jpg',80,582,448,688,962,-10,-466,'border-radius:24px')+pic('post_r7.jpg',552,582,448,332,960,-512,-566,'border-radius:24px')+pic('post_r7.jpg',552,938,448,332,1380,-925,-1235,'border-radius:24px'),
+ // 8. two people, two staggered portraits
+ 'p8':()=>bg(`linear-gradient(#FFF 60%,${C})`)+pic('post_r8.jpg',80,0,448,650,900,-4,-420,'border-radius:0 0 32px 32px')+pic('post_r8.jpg',552,110,448,650,1010,-562,-540,'border-radius:32px')+
+  copy(80,862,92,'What Did Your<br>Substitute Notice?','A substitute can see <b>the gaps in your route notes</b>.<br>Ask them what was missing as soon as they return.',24)+logo(80,1242,230)+url('right:80px;top:1250px'),
+ // 9. type first, the picture as a strip
+ 'p9':()=>bg(C)+logo(80,76)+url('right:80px;top:88px')+copy(80,180,92,'Did a Driver<br>Leave Without<br>Notice?','Start with <b>GPS history and the dispatch log</b>,<br>then build up the route notes stop by stop.',30)+box(0,692,1080,18,`background:${G}`)+pic('post_r9.jpg',0,710,1080,640,1080,0,-612),
+};
+// a supporting text written as two lines (with <br>) is scaled until its longer line is exactly as wide as the headline
+const wide=e=>{const r=document.createRange();r.selectNodeContents(e);const b=[...r.getClientRects()];return Math.max(...b.map(q=>q.right))-Math.min(...b.map(q=>q.left))};
+const fit=(h,s)=>{if(!h||!s||!s.querySelector('br'))return;const W=h.textContent?wide(h):h.offsetWidth;s.style.whiteSpace='nowrap';s.style.fontSize='100px';s.style.fontSize=(100*W/wide(s)).toFixed(2)+'px'};
+window.IDS=Object.keys(F);window.show=async k=>{const f=document.getElementById('f');f.innerHTML=F[k]();await document.fonts.ready;fit(f.querySelector('.c .h'),f.querySelector('.c .s'));await Promise.all([...f.querySelectorAll('img')].map(i=>i.decode()))};
+show(location.hash.slice(1)||'p1');
+</script></body></html>
