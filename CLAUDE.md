@@ -93,7 +93,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   with soft clouds, at least 90 px above the trees.
 - No bento grid: a picture is never cut into tiles. Show one whole picture.
 - A wall or sky behind the text has some depth: a gentle fade, not one flat colour. No light beams or other overlay on a wall (post 9).
-- A headline in three bold lines (86 px) over a full picture was "very heavy". Use two lines, about 72 px, semibold (600).
+- A headline in three bold lines (86 px) over a full picture was "very heavy". Use two lines, about 72 px, bold (semibold was sent back).
 - One idea to a post and few words. The picture shows the idea and has no text in it.
 - Things are used the way people use them: no sticky notes on the back of a clipboard. A dispatcher in the office
   uses a desk telephone, not a radio box. The whole handset shows: earpiece on the ear we can see, hand round the
