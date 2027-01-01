@@ -20,6 +20,11 @@ const t=(css,s='busplanner.com')=>`<div class="u" style="${css}">${s}</div>`;
 const copy=(x,y,z,h,s,gap=26,css='',hc='')=>`<div class="c" style="left:${x}px;top:${y}px;${css}"><p class="h" style="font-size:${z}px;${hc}">${h}</p><p class="s" style="margin-top:${gap}px">${s}</p></div>`;
 const S1='Plain words like <b>“hold at your location”</b> make sense to a new driver on the first call.',S2='Name your <b>lift-equipped buses</b> in the plan, so nobody searches on the day.',
  S3='Start with <b>one school and one scenario</b>, then walk through it with drivers and dispatch.',S4='Give each bus <b>its own student list</b>, so staff can check who is on board before the bus leaves.',S5='Give each bus <b>its own student list</b>, so staff can check who is on board.';
+const foot=()=>logo(80,1226,250)+t('right:80px;top:1236px'),T=(y,r)=>`border-radius:0 0 ${r?'0 220px':'220px 0'}`;
+const corner=(n,oy,r)=>bg('#FFF')+box(0,0,1080,742,`background:${G};${T(0,r)}`)+pic(n,0,0,1080,718,1080,0,oy,T(0,r));
+const sky=(n,h,z,s,oy)=>bg('#FFF')+pic(n,0,0,1080,1134,1080,0,oy)+box(0,0,1080,400,'background:linear-gradient(#FFF 55%,rgba(255,255,255,0))')+box(0,1134,1080,20,`background:${G}`)+logo(80,72)+t('right:80px;top:84px')+`<div class="c" style="left:80px;top:172px"><p class="h" style="font-size:${z}px;line-height:1.12">${h}</p><p class="s" style="position:absolute;top:1014px;font-size:35px">${s}</p></div>`;
+const full=(n,y,h,z,s)=>bg('#FFF')+pic(n,0,y,1080,1350-y,1080,0,0)+logo(400,72)+copy(540,212,z,h,s,28,'transform:translateX(-50%);text-align:center;text-wrap:balance','line-height:1.12');
+const frame=(n,oy,h,z,s)=>bg('#FFF')+logo(80,72)+t('right:80px;top:84px')+box(104,194,896,646,`background:${G};border-radius:32px`)+pic(n,80,170,896,646,896,0,oy,'border-radius:32px')+copy(80,916,z,h,s,26,'','line-height:1.12');
 const F={
  // the approved layout: the picture leads, one round corner with a yellow edge, the words on white below
  'n1':()=>bg('#FFF')+box(0,0,1080,742,`background:${G};border-radius:0 0 0 220px`)+pic('s2',0,0,1080,718,1080,0,-532,'border-radius:0 0 0 220px')+
@@ -43,7 +48,17 @@ const F={
  'n3c':()=>pic('e3',0,0,1080,1350,1080,0,0)+logo(400,72)+copy(540,212,94,'<i>Do Your School Drills</i><br>Include the Buses?',S3,30,'transform:translateX(-50%);text-align:center;text-wrap:balance','line-height:1.12').replace('class="s" style="','class="s" style="font-size:35px;'),
  // d: a framed picture with a yellow shape behind it, the headline large below
  'n3d':()=>bg('#FFF')+logo(80,72)+t('right:80px;top:84px')+box(104,194,896,646,`background:${G};border-radius:32px`)+pic('e3',80,170,896,646,896,0,-474,'border-radius:32px')+
-  copy(80,916,89,'<i>Do Your School Drills</i><br>Include the Buses?',S3,26,'','line-height:1.12')
+  copy(80,916,89,'<i>Do Your School Drills</i><br>Include the Buses?',S3,26,'','line-height:1.12'),
+ // Capturing Route Knowledge: the same layouts, one point of the blog in each post
+ 'k1':()=>corner('r1',-537,1)+copy(80,816,86,'<i>What Does Your Route</i><br>Sheet Leave Out?','Experienced drivers know <b>what the page doesn’t say</b>. Write it down, stop by stop, before their last run.',24)+foot(),
+ 'k2':()=>sky('r2','<i>Which Runs Does</i><br>Only One Driver Know?',78,'Start with <b>the runs one driver has held for years</b>, then ask the drivers who plan to leave this year.',-216),
+ 'k3':()=>full('r3',60,'<i>New Driver Taking Over?</i><br>Ride the Route Together',76,'Share the stop notes first and <b>ride the run together</b>. Then swap seats and talk through what was missed.'),
+ 'k4':()=>frame('r4',-474,'<i>Would a New Driver</i><br>Understand Your Notes?',75,'Add <b>the date and the driver’s name</b> to every note, so the next person knows who to ask.'),
+ 'k5':()=>sky('r5','<i>Why Does Your Driver</i><br>Go the Long Way?',86,'GPS history can show <b>a repeated detour</b>. Ask the driver why before you change the run.',-96),
+ 'k6':()=>corner('r6',-412,1)+copy(80,812,92,'<i>Where Does the Bus</i><br>Turn Around?','Write down <b>every safe turnaround</b>, so a substitute driver knows before the run.',24)+foot(),
+ 'k7':()=>bg(B)+logo(80,72)+t('right:80px;top:84px')+copy(80,176,86,'<i>Which Students Wait</i><br>Inside for the Bus?','Note <b>who waits until the bus is in sight</b>, and follow your district’s privacy policy.',22,'','line-height:1.12')+pic('r7',80,560,1000,790,1000,0,-460,'border-radius:200px 0 0 0'),
+ 'k8':()=>full('r8',72,'<i>What Did Your</i><br>Substitute Notice?',92,'A substitute sees <b>the gaps in your notes</b>. Ask what was missing after the run.'),
+ 'k9':()=>frame('r9',-474,'<i>Did a Driver Leave</i><br>Without Notice?',92,'Start with <b>GPS history and the dispatch log</b>, then build the notes stop by stop.')
 };
 window.IDS=Object.keys(F);window.show=k=>{document.getElementById('f').innerHTML=F[k]()};show(location.hash.slice(1)||IDS[0]);
 </script></body></html>

@@ -31,7 +31,17 @@ const SETS={
    {h:'Practice the Plan<br>With Your Drivers',p:'Start with one school and one scenario.',ps:32.2,y:139,m:41,c:'#FEEDDB'},
    {h:'Keep a Student<br>Roster for Each Bus',p:'Staff can check who is on board before the bus leaves.',y:-26,c:'#F9E5CB'},
    {h:'List the Buses With<br>Wheelchair Lifts',p:'Write them into the plan, so dispatch knows which ones to send.',y:-44,c:'#FAE7D3'}],
-  close:{h:'Read the Emergency<br><b>Response Guide</b>',y:-42,c:'#F3DCBC'}}};
+  close:{h:'Read the Emergency<br><b>Response Guide</b>',y:-42,c:'#F3DCBC'}},
+ // Capturing Route Knowledge
+ rk:{topic:'Route Knowledge',
+  cover:{h:'What Leaves When<br><b>a Driver Leaves?</b>',p:'Five steps to keep what your experienced drivers know about each route.',y:-75,c:'#F3DFC1'},
+  slides:[
+   {h:'Find the Runs Only<br>One Driver Knows',p:'Start with long-held runs and drivers who plan to leave.',y:-60,c:'#F1DEBF'},
+   {h:'Compare the Plan<br>to the Real Run',p:'GPS history shows repeated detours. Ask the driver why.',y:-40,c:'#F3E2C8'},
+   {h:'Ask What the Route<br>Sheet Leaves Out',p:'Go stop by stop: blind driveways, turnarounds and icy roads.',y:-78,c:'#F4DCBC'},
+   {h:'Ride the Route<br>Before the Handoff',p:'Share the stop notes first, then ride together and swap seats.',y:-62,c:'#F9E8D8'},
+   {h:'File Every Note<br>by Run and Stop',p:'Add the date and the driver’s name, and confirm it every year.',y:-60,c:'#F5E0C0'}],
+  close:{h:'Read the Route<br><b>Knowledge Guide</b>',y:4,c:'#F9E2C2'}}};
 const logo='<img class="logo" src="art/logo-navy.png">',pic=(k,o)=>`<div class="fl" style="background:${o.c||'#F1DABA'}"></div><img class="pic" src="art/${k}.jpg" style="${o.z?`width:${1080*o.z}px;left:${540-(o.cx||540)*o.z}px;top:${o.at-o.foot*o.z}px`:`top:${o.y}px`}${o.m?`;-webkit-mask-image:linear-gradient(transparent ${o.m-8}%,#000 ${o.m}%)`:''}"><div class="glow"></div>`;
 window.IDS=Object.entries(SETS).flatMap(([k,s])=>[...Array(s.slides.length+2).keys()].map(i=>k+i));
 window.show=async id=>{const k=id.replace(/\d+$/,''),i=+id.slice(k.length),s=SETS[k],n=s.slides.length;let h;
