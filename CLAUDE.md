@@ -104,6 +104,7 @@ size, footer, ring and painted scenes do not apply here. All measures are for 10
   Its numbered slides carry the topic in an outlined pill at the bottom left. The cover has the yellow topic pill above its headline.
   The closing slide shows Like, Comment and Share, each with its icon (navy outline only, no yellow fill).
   Footer text (topic pill, busplanner.com, Like, Comment, Share) is medium weight, not semibold. The pill outline is 0.75 px at 1080 wide.
+  The sky is very light: #EDF4FA fading to #FBFDFE, with hills in #DCE8F2 (a darker blue was sent back).
   Cover spacing: about 65 px from logo to pill, 40 px from pill to headline, 35 px from headline to supporting text and 90 px from there to the people.
 - Order: a cover, then numbered slides with one point each (the sample has five), then a closing slide.
 - Everything is aligned left at x 80, with an 80 px margin on the right. Logo at the top left, about 308 px wide, y 75.

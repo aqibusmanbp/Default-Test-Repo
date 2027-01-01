@@ -15,8 +15,8 @@
 const LO=1112,HI=744,Y=[1160,HI,LO,HI,LO,HI,LO],R=135,W=1080;
 // the route: flat under each scene, a smooth slope where two slides meet
 const route=()=>{let d=`M-40 ${Y[0]}`;for(let i=1;i<7;i++)d+=`H${i*W-R}C${i*W} ${Y[i-1]} ${i*W} ${Y[i]} ${i*W+R} ${Y[i]}`;return d};
-const ground=`<svg width="7560" height="1350" style="left:0;top:0"><defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#D9E6F1"/><stop offset=".75" stop-color="#F3F8FB"/></linearGradient></defs><rect width="7560" height="1350" fill="url(#k)"/>`+
- `<path d="M0 860C300 700 620 760 900 640S1500 560 1900 700S2500 900 2900 760S3600 480 4050 620S4700 880 5100 760S5800 470 6250 620S7000 900 7560 740V1350H0Z" fill="#C6D7E6" opacity=".55"/>`+
+const ground=`<svg width="7560" height="1350" style="left:0;top:0"><defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#EDF4FA"/><stop offset=".75" stop-color="#FBFDFE"/></linearGradient></defs><rect width="7560" height="1350" fill="url(#k)"/>`+
+ `<path d="M0 860C300 700 620 760 900 640S1500 560 1900 700S2500 900 2900 760S3600 480 4050 620S4700 880 5100 760S5800 470 6250 620S7000 900 7560 740V1350H0Z" fill="#DCE8F2" opacity=".7"/>`+
  `<path d="${route()}H7600V1400H-40Z" fill="#FFFAEE"/><path d="${route()}H7600" fill="none" stroke="#FCBA30" stroke-width="26"/></svg>`;
 // scene i, h px tall, its left edge at x of its slide, standing on the route
 const on=(n,x,h,i=parseInt(n))=>`<img src="art/v${n}.png" style="left:${i*W+x}px;top:${Y[i]-13-h}px;height:${h}px">`;
