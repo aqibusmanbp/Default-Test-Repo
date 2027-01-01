@@ -60,6 +60,9 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Either centre everything, or align left and put one yellow ring in the top right corner. Mix the two in a set.
 - Every headline is two lines at the same size (70 px), in every post of a set.
 - The supporting text box is exactly as wide as the headline, with two lines that nearly fill it.
+  Measure the words, not the box: the longer line ends exactly where the headline ends, and the other line is at least 90% of it.
+  Write the text as two lines with `<br>` and the page scales it to fit. This holds for static posts and carousels.
+- A framed picture does not sit on a plain flat page: use a pale blue band behind it, a fade from white to cream and a soft shadow.
 - One key phrase in the supporting text is semibold (600) and navy; the rest stays medium weight in slate.
 - The key words of every headline are yellow, or navy on a rounded yellow block.
 - A scene is a soft illustration with the same amount of detail in every post of a set: painted light and shade, hair in soft
