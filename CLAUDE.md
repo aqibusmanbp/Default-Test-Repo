@@ -55,7 +55,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   The gap from the logo to the text equals the gap from the text to the picture (about 120 px).
 - Each blog gets its own set of layouts. Do not reuse the layouts of an earlier blog (Blog 1's static posts were sent back because
   they looked like Blog 2's template), and do not repeat a layout inside a set. Build each composition round its picture: split
-  headline, slanted cut, cut-out on a flat page, side column, full picture, two columns, window tiles, staggered portraits, type first
+  headline, slanted cut, cut-out on a flat page, side column, full picture, two columns, staggered portraits, type first
   (`route-knowledge.html`). Do not give every headline the same light and bold treatment. Put a contact sheet of the blogs side by side before sending.
 - New layouts keep the core brand: the real logo, Montserrat, navy, yellow, white and pale blue.
 - Follow the layout of BusPlanner's own recent posts, 1080 x 1350: white fading to cream (#FEF4DE), logo about 295 px wide at the top,
@@ -84,6 +84,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - When the picture is busy and the headline is already two full lines, use one short supporting line, as wide as the headline
   (two lines were "too much content" on the ride-along post).
 - Headlines are two lines, not three (posts 5 and 9). No yellow bar or stroke between the text and the picture: let the picture's own wall fade into the page.
+- No bento grid: a picture is never cut into tiles. Show one whole picture.
+- A wall or sky behind the text has some depth: soft window light or a gentle fade, not one flat colour.
 - A headline in three bold lines (86 px) over a full picture was "very heavy". Use two lines, about 72 px, semibold (600).
 - One idea to a post and few words. The picture shows the idea and has no text in it.
 - Things are used the way people use them: no sticky notes on the back of a clipboard. A dispatcher in the office

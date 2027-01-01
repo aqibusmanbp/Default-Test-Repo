@@ -32,14 +32,14 @@ const F={
  // 6. a wide picture, then question and answer in two equal columns
  'p6':()=>bg('#FFF')+pic('post_r6.jpg',0,0,1080,830,1080,0,-458)+`<p class="h" style="left:80px;top:906px;font-size:66px">Where Does<br>the Bus Turn<br>Around?</p>`+
   `<div class="c" style="left:572px;top:904px"><p class="h" style="width:428px;height:0"></p><p class="s" style="line-height:1.5">Write down <b>every safe</b><br><b>turnaround</b> on the route,<br>so a substitute knows it<br>before the first stop.</p></div>`+logo(80,1232,250)+url('right:80px;top:1242px'),
- // 7. the picture is divided like the window it shows
- 'p7':()=>bg(B)+logo(80,76)+url('right:80px;top:88px')+copy(80,188,92,'<i>Which Students Wait</i><br>Inside for the Bus?','Note <b>who waits indoors</b> until the bus is in sight,<br>and follow your district’s student privacy policy.',24)+
-  pic('post_r7.jpg',80,582,448,688,962,-10,-466,'border-radius:24px')+pic('post_r7.jpg',552,582,448,332,960,-512,-566,'border-radius:24px')+pic('post_r7.jpg',552,938,448,332,1380,-925,-1235,'border-radius:24px'),
+ // 7. one whole picture, everything centred above it
+ 'p7':()=>bg('#FFF')+pic('post_r7.jpg',0,0,1080,1350,1080,0,0)+`<div style="position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(#DCE9F5,rgba(241,247,252,.75) 55%,rgba(255,255,255,0))"></div>`+logo(405,76)+url('right:150px;top:1276px')+
+  `<div style="position:absolute;left:0;top:186px;width:1080px;display:flex;justify-content:center;text-align:center"><div style="position:relative;width:max-content">`+copy(0,0,76,'Which Students Wait<br>Inside for the Bus?','Note <b>who waits indoors</b> until the bus is in sight,<br>and follow your district’s student privacy policy.',24)+`</div></div>`,
  // 8. two people, two staggered portraits
  'p8':()=>bg(`linear-gradient(#FFF 60%,${C})`)+pic('post_r8.jpg',80,0,448,650,900,-4,-420,'border-radius:0 0 32px 32px')+pic('post_r8.jpg',552,110,448,650,1010,-562,-540,'border-radius:32px')+
   copy(80,862,92,'What Did Your<br>Substitute Notice?','A substitute can see <b>the gaps in your route notes</b>.<br>Ask them what was missing as soon as they return.',24)+logo(80,1242,230)+url('right:80px;top:1250px'),
  // 9. type first, the picture as a strip
- 'p9':()=>bg('#FFF')+pic('post_r9.jpg',0,0,1080,1350,1080,0,0)+logo(80,76)+url('right:80px;top:88px')+copy(80,200,80,'Did a Driver<br>Leave Without Notice?','Start with <b>GPS history and the dispatch log</b>,<br>then build up the route notes stop by stop.',26),
+ 'p9':()=>bg('#FFF')+pic('post_r9.jpg',0,0,1080,1350,1080,0,0)+`<svg style="position:absolute;left:0;top:0;-webkit-mask:linear-gradient(#000 380px,transparent 590px)" width="1080" height="600" viewBox="0 0 1080 600"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE9F5"/><stop offset="1" stop-color="#FBE9CC"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="1080" height="600" fill="url(#w)" opacity=".75"/><g fill="#FFF" opacity=".62" filter="url(#b)"><path d="M250 -20H460L250 620H40Z"/><path d="M500 -20H710L500 620H290Z"/><path d="M750 -20H960L750 620H540Z"/><path d="M1000 -20H1210L1000 620H790Z"/></g></svg>`+logo(80,76)+url('right:80px;top:88px')+copy(80,200,80,'Did a Driver<br>Leave Without Notice?','Start with <b>GPS history and the dispatch log</b>,<br>then build up the route notes stop by stop.',26),
 };
 // a supporting text written as two lines (with <br>) is scaled until its longer line is exactly as wide as the headline
 const wide=e=>{const r=document.createRange();r.selectNodeContents(e);const b=[...r.getClientRects()];return Math.max(...b.map(q=>q.right))-Math.min(...b.map(q=>q.left))};
