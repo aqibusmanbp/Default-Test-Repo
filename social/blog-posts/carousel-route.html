@@ -12,7 +12,7 @@
 .t{height:54px;line-height:54px;padding:0 25px;font-size:24px;font-weight:500;white-space:nowrap}
 .pill{height:40px;line-height:40px;border-radius:20px;padding:0 28px;background:#FCBA30;font-size:22px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 </style></head><body><div id="f"><div id="w"></div></div><script>
-const LO=1112,HI=744,Y=[LO,HI,LO,HI,LO,HI,LO],R=135,W=1080;
+const LO=1112,HI=744,Y=[1160,HI,LO,HI,LO,HI,LO],R=135,W=1080;
 // the route: flat under each scene, a smooth slope where two slides meet
 const route=()=>{let d=`M-40 ${Y[0]}`;for(let i=1;i<7;i++)d+=`H${i*W-R}C${i*W} ${Y[i-1]} ${i*W} ${Y[i]} ${i*W+R} ${Y[i]}`;return d};
 const ground=`<svg width="7560" height="1350" style="left:0;top:0"><defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#D9E6F1"/><stop offset=".75" stop-color="#F3F8FB"/></linearGradient></defs><rect width="7560" height="1350" fill="url(#k)"/>`+
@@ -29,7 +29,7 @@ const arrow=(x,y,up)=>`<svg width="44" height="36" viewBox="0 0 44 36" style="le
 const acts=[['Like','<path d="M7 10.5v10.5H3.5V10.5zM7 10.5l4.2-7.6c1.7 0 2.8 1.2 2.8 2.9V9h5a2 2 0 0 1 2 2.35l-1.3 7.9A2 2 0 0 1 17.7 21H7"/>'],['Comment','<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.5L8 21v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>'],['Share','<path d="M13.5 4.5L21 11.5l-7.5 7v-4.2C8.500 14.300 5.300 16 3 19.500c.6-6 4-10 10.500-10.700z"/>']]
  .map(([t,d],k)=>`<div class="u" style="left:${6*W+80+[-4,146,369][k]}px;top:1249px;height:40px;line-height:40px;padding-left:50px"><svg width="40" height="40" viewBox="0 0 24 24" style="position:absolute;left:0;top:0" fill="none" stroke="#00274C" stroke-width="1.7" stroke-linejoin="round">${d}</svg>${t}</div>`).join('');
 document.getElementById('w').innerHTML=ground+[0,1,2,3,4,5,6].map(logo).join('')+[0,1,2,3,4,5,6].map(url).join('')+[1,2,3,4,5].map(topic).join('')+
- `<div class="pill" style="left:80px;top:170px">ROUTE KNOWLEDGE</div><p class="h" style="left:80px;top:218px;font-size:92px">What Leaves When<br><u>a Driver Leaves?</u></p><p class="s" style="left:80px;top:458px">Five steps to keep what your experienced drivers<br>know about every run, before they hand it over.</p>`+on('0a',-165,436)+on('0b',545,470)+
+ `<div class="pill" style="left:80px;top:190px">ROUTE KNOWLEDGE</div><p class="h" style="left:80px;top:255px;font-size:88px">What Leaves When<br><u>a Driver Leaves?</u></p><p class="s" style="left:80px;top:494px">Five steps to keep what your experienced drivers<br>know about every run, before they hand it over.</p>`+on('0a',-165,436)+on('0b',545,470)+
  `<div class="u" style="left:80px;top:1244px;font-size:36px;font-weight:600">Follow the route</div>`+arrow(410,1249)+
  step(1,'Find the Runs Only<br>One Driver Knows','Start with the runs one driver has held<br>for years, then ask who plans to leave.')+on(1,190,500)+
  step(2,'Compare the Plan<br>to the Real Run','GPS history can show repeated detours.<br>Ask your driver why they go that way.')+on(2,150,282)+
