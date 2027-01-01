@@ -54,8 +54,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   middle of the open space. A very large headline (128 px) was sent back.
   The gap from the logo to the text equals the gap from the text to the picture (about 120 px).
 - Each blog gets its own set of layouts. Do not reuse the layouts of an earlier blog (Blog 1's static posts were sent back because
-  they looked like Blog 2's template), and do not repeat a layout inside a set. Build each composition round its picture: split
-  headline, slanted cut, cut-out on a flat page, side column, full picture, two columns, staggered portraits, type first
+  they looked like Blog 2's template), and do not repeat a layout inside a set. Build each composition round its picture:
+  slanted cut, cut-out on a flat page, side column, full picture, two columns, staggered portraits, type first
   (`route-knowledge.html`). Do not give every headline the same light and bold treatment. Put a contact sheet of the blogs side by side before sending.
 - New layouts keep the core brand: the real logo, Montserrat, navy, yellow, white and pale blue.
 - Follow the layout of BusPlanner's own recent posts, 1080 x 1350: white fading to cream (#FEF4DE), logo about 295 px wide at the top,
@@ -85,6 +85,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   (two lines were "too much content" on the ride-along post).
 - Headlines are two lines, not three (posts 5 and 9). No yellow bar or stroke between the text and the picture: let the picture's own wall fade into the page.
 - Supporting text and a logo below it need about 100 px between them (40 px was "tight" on post 2), and about 70 px from the picture to the headline.
+- Never break a headline round a picture. The whole headline stays together.
 - No bento grid: a picture is never cut into tiles. Show one whole picture.
 - A wall or sky behind the text has some depth: soft window light or a gentle fade, not one flat colour.
 - A headline in three bold lines (86 px) over a full picture was "very heavy". Use two lines, about 72 px, semibold (600).

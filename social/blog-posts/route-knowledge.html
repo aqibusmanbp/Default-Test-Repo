@@ -16,9 +16,9 @@ const pic=(n,x,y,fw,fh,w,ox,oy,css='')=>`<div class="p" style="left:${x}px;top:$
 const logo=(x,y,w=270)=>`<img src="art/logo-navy.png" style="left:${x}px;top:${y}px;width:${w}px">`,url=css=>`<div class="u" style="${css}">busplanner.com</div>`;
 const copy=(x,y,z,h,s,gap=28,css='')=>`<div class="c" style="left:${x}px;top:${y}px;${css}"><p class="h" style="font-size:${z}px">${h}</p><p class="s" style="margin-top:${gap}px">${s}</p></div>`;
 const F={
- // 1. the headline is split: the picture stands in the gap the question is about
- 'p1':()=>bg('#FFF')+logo(80,76)+url('right:80px;top:88px')+`<p class="h" style="left:80px;top:196px;font-size:88px"><i>What Does Your</i></p>`+pic('post_r1.jpg',0,336,1080,620,1080,0,-632)+
-  copy(80,1012,75.5,'Route Sheet Leave Out?','Experienced drivers know <b>what the page doesn’t say</b>.<br>Write it down, stop by stop, before their last run.',26),
+ // 1. the whole headline first, the picture runs to the bottom edge
+ 'p1':()=>bg('linear-gradient(#FFF 160px,#FEF2DE 640px)')+pic('post_r1.jpg',0,636,1080,714,1080,0,-541,'-webkit-mask:linear-gradient(transparent,#000 70px)')+logo(80,76)+url('right:80px;top:88px')+
+  copy(80,204,76.4,'What Does Your<br>Route Sheet Leave Out?','Experienced drivers know <b>what the page doesn’t say</b>.<br>Write it down, stop by stop, before their last run.',28),
  // 2. a slanted cut, following the edge of the map
  'p2':()=>bg(C)+box(0,0,1080,788,`background:${G};clip-path:polygon(0 0,100% 0,100% 84%,0 100%)`)+pic('post_r2.jpg',0,0,1080,768,1080,0,-582,'clip-path:polygon(0 0,100% 0,100% 84%,0 100%)')+
   copy(80,850,70,'Which Runs Does<br>Only One Driver Know?','Start with <b>the runs one driver has held for years</b>,<br>then ask the drivers who plan to leave this year.',32)+logo(80,1236,230)+url('right:80px;top:1244px'),
