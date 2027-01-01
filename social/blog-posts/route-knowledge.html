@@ -39,7 +39,7 @@ const F={
  'p8':()=>bg(`linear-gradient(#FFF 60%,${C})`)+pic('post_r8.jpg',80,0,448,650,900,-4,-420,'border-radius:0 0 32px 32px')+pic('post_r8.jpg',552,110,448,650,1010,-562,-540,'border-radius:32px')+
   copy(80,862,92,'What Did Your<br>Substitute Notice?','A substitute can see <b>the gaps in your route notes</b>.<br>Ask them what was missing as soon as they return.',24)+logo(80,1242,230)+url('right:80px;top:1250px'),
  // 9. type first, the picture as a strip
- 'p9':()=>bg(C)+logo(80,76)+url('right:80px;top:88px')+copy(80,180,92,'Did a Driver<br>Leave Without<br>Notice?','Start with <b>GPS history and the dispatch log</b>,<br>then build up the route notes stop by stop.',30)+box(0,692,1080,18,`background:${G}`)+pic('post_r9.jpg',0,710,1080,640,1080,0,-612),
+ 'p9':()=>bg('#FFF')+pic('post_r9.jpg',0,0,1080,1350,1080,0,0)+logo(80,76)+url('right:80px;top:88px')+copy(80,200,80,'Did a Driver<br>Leave Without Notice?','Start with <b>GPS history and the dispatch log</b>,<br>then build up the route notes stop by stop.',26),
 };
 // a supporting text written as two lines (with <br>) is scaled until its longer line is exactly as wide as the headline
 const wide=e=>{const r=document.createRange();r.selectNodeContents(e);const b=[...r.getClientRects()];return Math.max(...b.map(q=>q.right))-Math.min(...b.map(q=>q.left))};
