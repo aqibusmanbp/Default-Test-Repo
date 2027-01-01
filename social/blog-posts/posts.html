@@ -71,7 +71,7 @@ const F={
  's4':()=>post({y:62,ring:1,tag:'EMPTY STOPS',h:'3 Students Assigned.<br><i>0 Students Boarded.</i>',p:'Compare your roster with who rides, then ask the family before you remove the empty stop.',f:'Clean Student Data'}),
  's5':()=>post({y:14,mid:1,tag:'SAVE FUEL',h:'Parked for a While?<br><span class="hb">Turn the Engine Off</span>',p:'Idling burns fuel and wears the engine down while your bus sits parked outside the school.',f:'Driving Practices'}),
  // Capturing Route Knowledge set (post 1 is s1)
- 'r2':()=>post({y:-62,ring:1,tag:'DRIVER KNOWLEDGE',h:'Which Runs Does<br><i>Only One Driver Know?</i>',p:'Start with the runs one driver has held for years, then ask the drivers who plan to leave this year.',f:'Capturing Route Knowledge'}),
+ 'r2':()=>post({y:-30,ring:1,tag:'DRIVER KNOWLEDGE',h:'Which Runs Does<br><i>Only One Driver Know?</i>',p:'Start with <b>the runs one driver has held for years</b>,<br>then ask the drivers who plan to leave this year.',f:'Capturing Route Knowledge'}),
  'r3':()=>post({y:52,mid:1,tag:'DRIVER HANDOFF',h:'New Driver Taking Over?<br><span class="hb">Ride the Route Together</span>',p:'Share the stop notes first and ride the run together. Then swap seats and talk through what was missed.',f:'Capturing Route Knowledge'}),
  'r4':()=>post({y:-20,ring:1,tag:'ROUTE RECORDS',h:'Would Next Year’s Driver<br><i>Understand Your Notes?</i>',p:'File each note by run and stop. Add the date and the driver’s name, so the next person knows who to ask.',f:'Capturing Route Knowledge'}),
  // Emergency Response and Reunification set (post 1 is s2)
@@ -113,6 +113,9 @@ const F={
  'v2g':()=>v(W,'white',()=>street('street_day',1000,960,1,mix(.44),mix(.16),1560),cap(W,'Pick one school and<br><b>one scenario.</b>')),
  'v2h':()=>{S=0;return end('Start With<br><span class="hl">One School.</span>')}
 };
-window.IDS=Object.keys(F);window.show=k=>{id=k;S=k[0]==='v'?0:1;const h=F[k]();S=k[0]==='v'?0:1;const f=document.getElementById('f');f.style.height=H()+'px';f.innerHTML=h;return Promise.all([...f.querySelectorAll('img')].map(i=>i.decode()))};
+window.IDS=Object.keys(F);window.show=k=>{id=k;S=k[0]==='v'?0:1;const h=F[k]();S=k[0]==='v'?0:1;const f=document.getElementById('f');f.style.height=H()+'px';f.innerHTML=h;
+ // a supporting text written as two lines (with <br>) is scaled until it is exactly as wide as the headline
+ const hd=f.querySelector('.copy .hd'),sb=f.querySelector('.copy .sb');if(hd&&sb&&sb.querySelector('br')){const w=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};sb.style.whiteSpace='nowrap';const W=w(hd);sb.style.fontSize='100px';sb.style.fontSize=(100*W/w(sb)).toFixed(2)+'px'}
+ return Promise.all([...f.querySelectorAll('img')].map(i=>i.decode()))};
 document.fonts.load('800 80px Montserrat').then(()=>show(location.hash.slice(1)||'s1'));
 </script></body></html>

@@ -86,6 +86,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
   windshield, mirror, hood and front wheel. It stands on the road. Do not crop it so only the door and front corner show.
 - A bus that faces right in the picture shows its door. A bus that faces left shows the driver's window and no door.
 - Check generated pictures: the door is on the right-hand side of the bus, hands look natural, no stray letters, no extra parts.
+- Do not use the hand reaching for a bus key on a hook board. That idea was discarded.
 - Rows of buses with "where do the buses wait?" are used in another post. Do not repeat that idea.
 
 ## Carousels
