@@ -80,6 +80,8 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - Trees, hedges and grass are a fresh, lively green, not a dull olive.
 - Vary the clothes: a light blue work shirt or a soft light green staff jacket as well as navy and royal blue jackets.
 - Each post in a set has its own kind of scene. Do not repeat a driver beside a bus.
+- When the picture is busy and the headline is already two full lines, use one short supporting line, as wide as the headline
+  (two lines were "too much content" on the ride-along post).
 - One idea to a post and few words. The picture shows the idea and has no text in it.
 - Things are used the way people use them: no sticky notes on the back of a clipboard. A dispatcher in the office
   uses a desk telephone, not a radio box. The whole handset shows: earpiece on the ear we can see, hand round the
