@@ -84,6 +84,7 @@ This repository is public. Keep names, customer details, stock artwork, licensed
 - When the picture is busy and the headline is already two full lines, use one short supporting line, as wide as the headline
   (two lines were "too much content" on the ride-along post).
 - Headlines are two lines, not three (posts 5 and 9). No yellow bar or stroke between the text and the picture: let the picture's own wall fade into the page.
+- Supporting text and a logo below it need about 100 px between them (40 px was "tight" on post 2), and about 70 px from the picture to the headline.
 - No bento grid: a picture is never cut into tiles. Show one whole picture.
 - A wall or sky behind the text has some depth: soft window light or a gentle fade, not one flat colour.
 - A headline in three bold lines (86 px) over a full picture was "very heavy". Use two lines, about 72 px, semibold (600).
